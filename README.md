@@ -2,6 +2,12 @@
 
 手掌大的圆盘形 EDC 灯效玩具。ESP32-S3 驱动三圈共 76 颗 RGB 灯，响应声音、按压与运动，内置锂电池。
 
+## v0.4 设计演示
+
+这段 48 秒的 3D 动画展示了整机拆解、三圈灯阵和五种玩法。
+
+https://github.com/user-attachments/assets/15e311f3-0c2f-47d4-be48-a42e74c8d121
+
 [![Light Ring 整机灯效示意，未经光学仿真](enclosure/product/preview/assembled.png)](enclosure/product/README.md)
 
 [整机 STEP](enclosure/product/output/step/light-ring.step) · [四件打印 STL](enclosure/product/output/stl/) · [爆炸装配图](enclosure/product/preview/exploded.png) · [背面视图](enclosure/product/preview/back.png)
