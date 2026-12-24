@@ -1,12 +1,15 @@
 /* ICS-43434 on I2S. A task owns the channel so that reads never block the main loop. */
 #include "drivers.h"
 
+#include <stdatomic.h>
+
 #include "board.h"
 #include "driver/i2s_std.h"
 #include "esp_check.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "lr/audio.h"
+#include "speaker.h"
 
 #define SAMPLE_RATE 32000
 #define BLOCK 512 /* 16 ms */
@@ -14,8 +17,8 @@
 
 static const char *TAG = "mic";
 static i2s_chan_handle_t rx;
-static volatile bool wanted, running;
-static volatile float latest;
+static atomic_bool wanted, running;
+static _Atomic float latest;
 
 static void task(void *arg)
 {
@@ -36,6 +39,9 @@ static void task(void *arg)
         if (!running) {
             vTaskDelay(pdMS_TO_TICKS(10));
         } else if (i2s_channel_read(rx, block, sizeof(block), &bytes, 100) == ESP_OK) {
+#ifdef CONFIG_LR_VOICE
+            speaker_capture(block, bytes / sizeof(block[0]));
+#endif
             if (warmup > 0) {
                 warmup--;
             } else {
@@ -47,7 +53,7 @@ static void task(void *arg)
 
 esp_err_t mic_init(void)
 {
-    const i2s_chan_config_t chan_cfg = I2S_CHANNEL_DEFAULT_CONFIG(I2S_NUM_AUTO, I2S_ROLE_MASTER);
+    const i2s_chan_config_t chan_cfg = I2S_CHANNEL_DEFAULT_CONFIG(I2S_NUM_0, I2S_ROLE_MASTER);
     ESP_RETURN_ON_ERROR(i2s_new_channel(&chan_cfg, NULL, &rx), TAG, "channel");
 
     i2s_std_config_t cfg = {

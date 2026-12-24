@@ -59,8 +59,8 @@ def size(obj):
     return [round(v, 4) for v in (box.xlen, box.ylen, box.zlen)]
 
 
-def save_mesh(obj, path):
-    ok = obj.exportStl(str(path), tolerance=0.008, angularTolerance=0.08, relative=False)
+def save_mesh(obj, path, angular_tolerance=0.08):
+    ok = obj.exportStl(str(path), tolerance=0.008, angularTolerance=angular_tolerance, relative=False)
     require(ok, f"STL 导出失败：{path}")
 
 
@@ -143,11 +143,11 @@ def check_fit(items, mechanical, p, b):
                 usb_vertical_entry_width_mm=round(usb.xlen, 4))
 
 
-def print_mesh(name, obj, path):
+def print_mesh(name, obj, path, angular_tolerance=0.08):
     if name in ("front", "button"):
         obj = obj.rotate((0, 0, 0), (1, 0, 0), 180)
     obj = obj.translate((0, 0, -bounds_of(obj).zmin))
-    save_mesh(obj, path)
+    save_mesh(obj, path, angular_tolerance)
     mesh = trimesh.load_mesh(path)
     require(mesh.is_volume and mesh.body_count == 1 and mesh.is_watertight
             and mesh.is_winding_consistent, f"{name} 网格未闭合、法线不一致或实体不连通")
@@ -171,16 +171,20 @@ def step_check(path, expected):
     return dict(solids=count, size_mm=size(obj), valid=True)
 
 
+def export_assembly(path, items, *, title="Light Ring", colors=COLORS, write_pcurves=False):
+    assembly = cq.Assembly(name=title)
+    for name, obj in items.items():
+        srgb = bytes.fromhex(colors[name])
+        rgb = [Quantity_Color.Convert_sRGB_To_LinearRGB_s(v / 255) for v in srgb]
+        assembly.add(obj, name=name, color=cq.Color(*rgb))
+    assembly.export(str(path), write_pcurves=write_pcurves)
+    return step_check(path, assembly.toCompound())
+
+
 def export(folder, items, report):
     step, stl = folder / "step", folder / "stl"
     step.mkdir()
     stl.mkdir()
-    assembly = cq.Assembly(name="Light Ring")
-    for name, obj in items.items():
-        srgb = bytes.fromhex(COLORS[name])
-        rgb = [Quantity_Color.Convert_sRGB_To_LinearRGB_s(v / 255) for v in srgb]
-        assembly.add(obj, name=name, color=cq.Color(*rgb))
-
     report["step"] = {}
     report["stl"] = {}
     for name in PRINT:
@@ -191,9 +195,7 @@ def export(folder, items, report):
         report["stl"][name] = print_mesh(name, obj, stl / f"{name}.stl")
         print(f"{name}  {size(obj)} mm   STEP + STL OK", flush=True)
 
-    path = step / "light-ring.step"
-    assembly.export(str(path), write_pcurves=False)
-    report["step"]["light-ring"] = step_check(path, assembly.toCompound())
+    report["step"]["light-ring"] = export_assembly(step / "light-ring.step", items)
     write_json(folder / "checks.json", report)
 
 

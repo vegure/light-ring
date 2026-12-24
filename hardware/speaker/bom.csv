@@ -1,0 +1,7 @@
+"Designator","Value","Footprint","Qty"
+"C1","100nF","Capacitor_SMD:C_0402_1005Metric","1"
+"C2","10uF","Capacitor_SMD:C_0805_2012Metric","1"
+"R1","100k","Resistor_SMD:R_0402_1005Metric","1"
+"R2","2k","Resistor_SMD:R_0603_1608Metric","1"
+"R3","10k","Resistor_SMD:R_0402_1005Metric","1"
+"U1","MAX98357AETE+T","LR_Audio:T1633-4","1"

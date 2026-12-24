@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="540" viewBox="0 0 1000 540" role="img" aria-labelledby="title desc">
+  <title id="title">Light Ring 扬声器后盖内侧装配示意</title>
+  <desc id="desc">USB-C 在下方，扬声器靠右，功放位于电池下侧。蓝色线束从背面的 J12 绕过右下螺柱，橙色双线沿底边连接扬声器。</desc>
+  <rect width="1000" height="540" fill="#f8fafb"/>
+  <g transform="translate(260 270) scale(5.6 -5.6)" stroke-linejoin="round" stroke-linecap="round">
+    <circle r="40" fill="#5d7080"/>
+    <circle r="38" fill="#e2e9ed"/>
+    <g fill="#9aaebb" stroke="#738899" stroke-width=".2">
+      <path d="M-28.1-10h1.6v20h-1.6zM26.5-3h.8v14h-.8zM-10 17.5h20v1.6h-20zM-12-19.1H0v1.6h-12z"/>
+      <path d="M28.1 8.4h7v1h-7zM28.1-9.4h7v1h-7zM37.1-3H38v6h-.9z"/>
+      <path d="M-4.4-29h1v5h-1zM13.4-29h1v5h-1zM1-33.9h8v1H1zM7-20.1h4v1H7z"/>
+    </g>
+    <path d="M-33 17A37 37 0 0 0-15 34" fill="none" stroke="#8c9cab" stroke-width="1.2" stroke-dasharray="1 1"/>
+    <g fill="#91a5b3" stroke="#fff" stroke-width=".4">
+      <circle cx="18.32" cy="21.83" r="3.4"/><circle cx="-18.32" cy="21.83" r="3.4"/>
+      <circle cx="18.32" cy="-21.83" r="3.4"/><circle cx="-18.32" cy="-21.83" r="3.4"/>
+    </g>
+    <g fill="#495c6c">
+      <circle cx="18.32" cy="21.83" r="1.2"/><circle cx="-18.32" cy="21.83" r="1.2"/>
+      <circle cx="18.32" cy="-21.83" r="1.2"/><circle cx="-18.32" cy="-21.83" r="1.2"/>
+    </g>
+    <rect x="-26" y="-17" width="52" height="34" rx="2" fill="#fff" stroke="#8ca1ae" stroke-width=".3"/>
+    <path d="M24-15v30" stroke="#bac9d2" stroke-width=".8"/>
+    <rect x="-4.5" y="-40" width="9" height="9" rx="1" fill="#afbdc6" stroke="#798f9f" stroke-width=".3"/>
+    <rect x="27.7" y="-8" width="9" height="16" rx=".45" fill="#493629"/>
+    <rect x="28.7" y="-6" width="7" height="12" rx=".8" fill="#dea470"/>
+    <path d="M28.2-7.2h1.3M34.9-7.2h1.3" stroke="#ffc958" stroke-width=".8"/>
+    <rect x="-3" y="-32.5" width="16" height="12" rx=".35" fill="#046e69"/>
+    <rect x="3.5" y="-28" width="3" height="3" fill="#1d2e39"/>
+    <path d="M-2.5-25h2M-2.5-28h2M10.5-21.5h2M10.5-23.5h2M10.5-25.5h2M10.5-27.5h2M10.5-29.5h2M10.5-31.5h2" stroke="#ffd681" stroke-width=".85"/>
+    <path d="M-1.5-26.5H-5.2L-5-34.7L12-34.8L21-28.5L24-24L27-18L31-13L32.2-9.2V-7.2" fill="none" stroke="#d66c26" stroke-width="1.2"/>
+    <path d="M11.5-26.5H14.5L16-27H20L23-24L24.5-21L29.5-15.5L29-11" fill="none" stroke="#2270be" stroke-width="1.5"/>
+    <rect x="28.1" y="-14.9" width="3.8" height="9.8" rx=".2" fill="#eff7ff" fill-opacity=".85" stroke="#2270be" stroke-width=".25" stroke-dasharray=".6 .5"/>
+    <path d="M29-6h2.1M29-8h2.1M29-10h2.1M29-12h2.1M29-14h2.1" stroke="#2270be" stroke-width="1.15" stroke-dasharray=".01 1.99"/>
+  </g>
+  <g font-family="'PingFang SC','Microsoft Yahei',sans-serif" fill="#203947">
+    <g text-anchor="middle">
+      <text x="260" y="134" font-size="15">+Y</text>
+      <text x="260" y="267" font-size="23" font-weight="600">603450 电池</text>
+      <text x="260" y="295" font-size="16" fill="#526878">保护板朝右 →</text>
+      <text x="260" y="519" font-size="16" font-weight="600">USB-C</text>
+    </g>
+    <text x="539" y="82" font-size="31" font-weight="600">扬声器后盖 · 内侧</text>
+    <text x="540" y="118" font-size="18" fill="#536b7b">主板移开后，从灯面一侧看向后盖。</text>
+    <path d="M540 147h406" stroke="#d4dfe6"/>
+    <g font-size="21" font-weight="600">
+      <rect x="541" y="177" width="17" height="26" rx="3" fill="#493629"/>
+      <text x="575" y="198">扬声器</text>
+      <rect x="539" y="263" width="24" height="18" rx="2" fill="#046e69"/>
+      <text x="575" y="280">功放板</text>
+      <path d="M539 355h24" stroke="#2270be" stroke-width="6" stroke-linecap="round"/>
+      <text x="575" y="362">J12 线束</text>
+      <path d="M539 437h24" stroke="#d66c26" stroke-width="6" stroke-linecap="round"/>
+      <text x="575" y="444">扬声器双线</text>
+    </g>
+    <g font-size="17" fill="#455e70">
+      <text x="575" y="226">振膜朝下对正格栅，焊盘靠 USB 侧。</text>
+      <text x="575" y="308">元件朝上，六个输入焊盘朝右。</text>
+      <text x="575" y="390">虚线框是主板焊盘投影。线束绕开螺柱。</text>
+      <text x="575" y="472">沿底边贴壳布置，两根线均接功放输出。</text>
+    </g>
+  </g>
+</svg>

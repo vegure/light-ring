@@ -164,38 +164,44 @@ def _front(p, b, plug):
     return cover.union(socket).cut(_round(p.vent_d / 2, c - 1, p.front_h + 1, b.mic))
 
 
-def _cell_stops(p, floor_z):
+def _cell_stops(p, floor_z, speaker):
     # Low rails clear the rear components. Leave the lower right corner open
     # for the leads from the protected end of the pouch to J2–J5.
     rails = []
 
     def rail(w, d, x, y):
         rails.append(_box(w, d, floor_z, floor_z + 2.2, (x, y))
-                     .edges("|Z").fillet(0.75).edges(">Z").fillet(0.4))
+                     .edges("|Z").fillet(min(0.75, w / 2 - 0.05)).edges(">Z").fillet(min(0.4, w * 0.3)))
 
     x = p.battery_l / 2 + p.battery_gap + 0.8
     y = p.battery_w / 2 + p.battery_gap + 0.8
     rail(1.6, 20, -x, 0)
-    rail(1.6, 14, x, 4)
+    # Preserve the cell-facing datum. The thinner wall separates the speaker
+    # from the pouch while leaving the south-east lead exit unobstructed.
+    if speaker:
+        rail(0.8, 14, x - 0.4, 4)
+    else:
+        rail(1.6, 14, x, 4)
     rail(20, 1.6, 0, y)
     rail(12, 1.6, -6, -y)
     return _group(rails)
 
 
-def _rear(p, b, port, plug):
+def _rear(p, b, port, plug, speaker):
     bot = -p.rear_h
     floor_z = bot + p.floor
     rim = p.radius - p.wall
     tray = (_round(p.radius, bot, 0).edges("<Z").fillet(2.6)
             .edges(">Z").chamfer(0.22).cut(_round(rim, floor_z, 1))
             .cut(port).cut(plug))
-    tray = tray.union(_cell_stops(p, floor_z))
+    tray = tray.union(_cell_stops(p, floor_z, speaker))
 
     # Short registration steps leave the upper-left inner wall free for FPC.
     seat = _box(3, 6, floor_z, 0, (rim, 0)).intersect(_round(rim + 0.5, floor_z, 0))
     seat = (seat.cut(_round(b.radius - 0.6, floor_z - 1, 1))
             .cut(_round(b.radius + p.clearance, -b.thickness, 1)))
-    tray = tray.union(_group(_turn(seat, angle) for angle in (15, 78, 174, 215, 317)))
+    # Leave the upper corner of the speaker pocket clear of the PCB step.
+    tray = tray.union(_group(_turn(seat, angle) for angle in (22 if speaker else 15, 78, 174, 215, 317)))
 
     boss = _round(3.5, floor_z, floor_z + 2).union(_round(2.8, floor_z, -b.thickness))
     tray = tray.union(_group(boss.translate((*xy, 0)) for xy in b.holes))
@@ -248,13 +254,13 @@ def _hardware(p, b):
             "nuts": _group(_locate(nut, xy) for xy in b.holes)}
 
 
-def make_parts(p, b):
+def make_parts(p, b, *, speaker=False):
     """Return one Workplane per assembly item. Board datums come from board.py."""
     port, plug = _usb_cutouts(p, b)
     mid = (-p.rear_h + p.floor - b.thickness) / 2
     cell = (_box(p.battery_l, p.battery_w, mid - p.battery_h / 2, mid + p.battery_h / 2)
             .edges("|Z").fillet(2).edges("#Z").fillet(0.8))
     tube = _round(p.tube_d / 2, 0, p.chamber, b.mic).cut(_round(p.vent_d / 2, -1, p.chamber + 1, b.mic))
-    return {"front": _front(p, b, plug), "rear": _rear(p, b, port, plug),
+    return {"front": _front(p, b, plug), "rear": _rear(p, b, port, plug, speaker),
             "button": _button(p), "baffle": _baffle(p, b),
             "battery": cell, "tube": tube, **_hardware(p, b)}

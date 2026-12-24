@@ -10,6 +10,7 @@
 #include "freertos/task.h"
 #include "lr/audio.h"
 #include "lr/sense.h"
+#include "speaker.h"
 
 #define TICK_MS 10
 #define MAG_PERIOD_MS 20   /* 50 Hz */
@@ -56,8 +57,10 @@ void app_main(void)
     storage_init();
     warn_if_failed("adc", adc_init());
     warn_if_failed("magnetometer", mag_init());
-    warn_if_failed("leds", leds_init());
-    warn_if_failed("microphone", mic_init());
+    esp_err_t leds = leds_init();
+    warn_if_failed("leds", leds);
+    esp_err_t mic = mic_init();
+    warn_if_failed("microphone", mic);
     optional_init();
 
     lr_app_init(&app, storage_load(&saved) ? &saved : NULL, wake);
@@ -67,6 +70,15 @@ void app_main(void)
     lr_usb_state usb = {0};
     lr_audio_meter meter = {0};
     lr_app_input in = {.accel = {0, 0, 1}};
+#ifdef CONFIG_LR_SPEAKER
+    esp_err_t speaker = speaker_init();
+    warn_if_failed("speaker", speaker);
+    in.speaker_enabled = speaker == ESP_OK;
+#ifdef CONFIG_LR_VOICE
+    in.voice_enabled = in.speaker_enabled && mic == ESP_OK && leds == ESP_OK && voice_configured();
+    if (!in.voice_enabled) ESP_LOGW(TAG, "voice unavailable, check audio and gateway configuration");
+#endif
+#endif
 
     uint32_t slow_ms = 0, mag_ms = MAG_PERIOD_MS, log_ms = 0, render_ms = 0;
     bool mag_pending = false;
@@ -116,6 +128,9 @@ void app_main(void)
 
         in.audio_level = out.mic_on ? lr_audio_level(&meter, mic_rms(), dt) : 0;
 
+#ifdef CONFIG_LR_SPEAKER
+        in.audio_state = speaker_state();
+#endif
         lr_app_step(&app, &in, &out);
 
         if (out.mag_on && !mag_pending && mag_ms >= MAG_PERIOD_MS) {
@@ -123,7 +138,12 @@ void app_main(void)
             mag_pending = true;
             mag_ms = 0;
         }
+#ifdef CONFIG_LR_SPEAKER
+        speaker_command(out.audio);
+        mic_set(out.mic_on || speaker_state() == LR_AUDIO_RECORDING);
+#else
         mic_set(out.mic_on);
+#endif
         if (out.save) {
             storage_save(&app.settings);
         }

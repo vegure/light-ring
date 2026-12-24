@@ -16,3 +16,34 @@ menu "Light ring optional parts"
         bool "Vibration motor on GPIO35"
 
 endmenu
+
+menu "Light Ring speaker and voice"
+
+    config LR_SPEAKER
+        bool "MAX98357A speaker board on J12"
+        help
+            Reserves GPIO36/37/38/47. Enables offline UI feedback.
+
+    config LR_VOICE
+        bool "Push-to-talk via a trusted HTTPS gateway"
+        depends on LR_SPEAKER && MBEDTLS_CERTIFICATE_BUNDLE && MBEDTLS_HAVE_TIME
+        select MBEDTLS_HAVE_TIME_DATE
+        help
+            Use the large app partition. Credentials are embedded in the firmware.
+            Only the second press of a double tap, held, enables recording.
+
+    if LR_VOICE
+        config LR_WIFI_SSID
+            string "Wi-Fi SSID (2.4 GHz WPA2/WPA3)"
+
+        config LR_WIFI_PASSWORD
+            string "Wi-Fi password"
+
+        config LR_VOICE_URL
+            string "Full HTTPS gateway URL, including /v1/talk"
+
+        config LR_DEVICE_TOKEN
+            string "Gateway token, 32-128 URL-safe characters (never a model API key)"
+    endif
+
+endmenu

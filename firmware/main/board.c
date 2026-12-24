@@ -23,6 +23,9 @@ void board_init(void)
     output(PIN_CHG_EN1, 1);
     output(PIN_CHG_EN2, 0);
     output(PIN_HAPTIC, 0);
+#ifdef CONFIG_LR_SPEAKER
+    output(PIN_SPK_SD, 0);
+#endif
     input(PIN_KEY, GPIO_FLOATING);
     input(PIN_IMU_INT1, GPIO_FLOATING);
     input(PIN_PGOOD, GPIO_PULLUP_ONLY);

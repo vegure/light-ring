@@ -1,0 +1,85 @@
+{
+  "fit": {
+    "pairs_checked": 262,
+    "exact_intersections": 73,
+    "collisions": 0,
+    "overlap_limit_mm3": 1e-05,
+    "switch_travel_mm": 0.25,
+    "button_travel_mm": 0.25,
+    "mic_path_diameter_mm": 0.45,
+    "plug_grip_mm": [
+      12.6,
+      6.6
+    ],
+    "plug_tip_mm": [
+      8.4,
+      2.6
+    ],
+    "usb_vertical_entry_width_mm": 8.94,
+    "clear_grille_channels": 5,
+    "driver_centre_mm": [
+      32.2,
+      0
+    ],
+    "amp_centre_mm": [
+      5,
+      -26.5
+    ],
+    "speaker_to_u9_xy_mm": 61.7,
+    "speaker_max_with_gasket_mm": [
+      9.2,
+      16.2,
+      3.7
+    ],
+    "amp_with_tape_and_wires_mm": [
+      16.0,
+      12.0,
+      2.6
+    ],
+    "j12_bundle_d_mm": 2.0,
+    "speaker_pair_d_mm": 1.4,
+    "nominal_gaps_mm": {
+      "speaker_to_battery": 1.6,
+      "speaker_to_electronics": 1.8,
+      "amp_to_usb": 1.14,
+      "j12_pads_to_spk_pads": 0.96,
+      "j12_route_to_battery": 1.406,
+      "spk_route_to_battery": 1.517,
+      "spk_route_to_j12_route": 0.583
+    }
+  },
+  "step": {
+    "rear-speaker": {
+      "solids": 1,
+      "size_mm": [
+        80.0,
+        80.0,
+        10.6
+      ],
+      "valid": true
+    },
+    "light-ring-speaker": {
+      "solids": 805,
+      "size_mm": [
+        80.0,
+        80.0,
+        18.94
+      ],
+      "valid": true
+    }
+  },
+  "stl": {
+    "rear-speaker": {
+      "size_mm": [
+        80.0,
+        80.0,
+        10.6
+      ],
+      "volume_mm3": 14831.769,
+      "faces": 30514,
+      "watertight": true,
+      "bodies": 1,
+      "print_rotate_x_deg": 0
+    }
+  }
+}

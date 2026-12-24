@@ -1,0 +1,182 @@
+(footprint "T1633-4"
+	(version 20241229)
+	(generator "light-ring")
+	(layer "F.Cu")
+	(descr "MAX98357AETE TQFN-16 3x3 P0.5 EP1.23, ADI 90-0031 rev C, https://mds.analog.com/api/public/content/90-0031.pdf")
+	(attr smd)
+	(property "Reference" "REF**"
+		(at 0 -3.1 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(property "Value" "T1633-4"
+		(at 0 3.1 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_rect
+		(start -2.1 -2.1)
+		(end 2.1 2.1)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+	)
+	(fp_rect
+		(start -1.5 -1.5)
+		(end 1.5 1.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -1.5 -0.8)
+		(end -0.8 -1.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_circle
+		(center -1.65 -1.65)
+		(end -1.49 -1.65)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+	)
+	(pad "1" smd rect
+		(at -1.425 -0.75 0)
+		(size 0.8 0.3)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "2" smd rect
+		(at -1.425 -0.25 0)
+		(size 0.8 0.3)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "3" smd rect
+		(at -1.425 0.25 0)
+		(size 0.8 0.3)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "4" smd rect
+		(at -1.425 0.75 0)
+		(size 0.8 0.3)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "5" smd rect
+		(at -0.75 1.425 90)
+		(size 0.8 0.3)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "6" smd rect
+		(at -0.25 1.425 90)
+		(size 0.8 0.3)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "7" smd rect
+		(at 0.25 1.425 90)
+		(size 0.8 0.3)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "8" smd rect
+		(at 0.75 1.425 90)
+		(size 0.8 0.3)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "9" smd rect
+		(at 1.425 0.75 180)
+		(size 0.8 0.3)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "10" smd rect
+		(at 1.425 0.25 180)
+		(size 0.8 0.3)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "11" smd rect
+		(at 1.425 -0.25 180)
+		(size 0.8 0.3)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "12" smd rect
+		(at 1.425 -0.75 180)
+		(size 0.8 0.3)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "13" smd rect
+		(at 0.75 -1.425 270)
+		(size 0.8 0.3)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "14" smd rect
+		(at 0.25 -1.425 270)
+		(size 0.8 0.3)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "15" smd rect
+		(at -0.25 -1.425 270)
+		(size 0.8 0.3)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "16" smd rect
+		(at -0.75 -1.425 270)
+		(size 0.8 0.3)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "17" smd rect
+		(at 0 0)
+		(size 1.23 1.23)
+		(layers "F.Cu" "F.Mask")
+	)
+	(pad "" smd rect
+		(at -0.31 -0.31)
+		(size 0.5 0.5)
+		(layers "F.Paste")
+	)
+	(pad "" smd rect
+		(at -0.31 0.31)
+		(size 0.5 0.5)
+		(layers "F.Paste")
+	)
+	(pad "" smd rect
+		(at 0.31 -0.31)
+		(size 0.5 0.5)
+		(layers "F.Paste")
+	)
+	(pad "" smd rect
+		(at 0.31 0.31)
+		(size 0.5 0.5)
+		(layers "F.Paste")
+	)
+	(model "${KIPRJMOD}/T1633-4.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

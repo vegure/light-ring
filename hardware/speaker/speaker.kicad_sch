@@ -1,0 +1,828 @@
+(kicad_sch (version 20250114) (generator "light-ring") (uuid "691c3973-3b64-5952-a10c-7e1f49a2b643") (paper "A4")
+(title_block (title "Light Ring  /  J12 mono speaker") (rev "A") (comment 1 "MAX98357AETE+T   •   8 ohm BTL output"))
+(lib_symbols (symbol "Device:C"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.254)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "C"
+			(at 0.635 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "C"
+			(at 0.635 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0.9652 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "cap capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "C_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "C_0_1"
+			(polyline
+				(pts
+					(xy -2.032 0.762)
+					(xy 2.032 0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.032 -0.762)
+					(xy 2.032 -0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "C_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Device:R"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "R"
+			(at 2.032 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "R"
+			(at 0 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at -1.778 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "R res resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "R_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "R_0_1"
+			(rectangle
+				(start -1.016 -2.54)
+				(end 1.016 2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "R_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "LR_Audio:J12_Wires"
+		(in_bom no)
+		(on_board yes)
+		(property "Reference" "J"
+			(at 0 19.05 0)
+		)
+		(property "Value" "J12_Wires"
+			(at 0 -19.05 0)
+		)
+		(property "Footprint" "LR_Audio:Wires_6"
+			(at 0 0 0)
+			(hide yes)
+		)
+		(property "ki_fp_filters" "LR_Audio:Wires_6"
+			(at 0 0 0)
+			(hide yes)
+		)
+		(symbol "J12_Wires_0_1"
+			(rectangle
+				(start -7.62 -16.51)
+				(end 7.62 16.51)
+				(stroke
+					(width 0.254)
+				)
+				(fill
+					(type background)
+				)
+			)
+		)
+		(symbol "J12_Wires_1_1"
+			(pin passive line
+				(at 11.43 12.70 180)
+				(length 3.81)
+				(name "J12.6")
+				(number "1")
+			)
+			(pin passive line
+				(at 11.43 7.62 180)
+				(length 3.81)
+				(name "J12.5")
+				(number "2")
+			)
+			(pin passive line
+				(at 11.43 2.54 180)
+				(length 3.81)
+				(name "J12.7")
+				(number "3")
+			)
+			(pin passive line
+				(at 11.43 -2.54 180)
+				(length 3.81)
+				(name "J12.8")
+				(number "4")
+			)
+			(pin passive line
+				(at 11.43 -7.62 180)
+				(length 3.81)
+				(name "J12.2")
+				(number "5")
+			)
+			(pin passive line
+				(at 11.43 -12.70 180)
+				(length 3.81)
+				(name "J12.10")
+				(number "6")
+			)
+		)
+	)
+(symbol "LR_Audio:MAX98357AETE"
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U"
+			(at 0 19.05 0)
+		)
+		(property "Value" "MAX98357AETE"
+			(at 0 -19.05 0)
+		)
+		(property "Footprint" "LR_Audio:T1633-4"
+			(at 0 0 0)
+			(hide yes)
+		)
+		(property "ki_fp_filters" "LR_Audio:T1633-4"
+			(at 0 0 0)
+			(hide yes)
+		)
+		(symbol "MAX98357AETE_0_1"
+			(rectangle
+				(start -15.24 -16.51)
+				(end 15.24 16.51)
+				(stroke
+					(width 0.254)
+				)
+				(fill
+					(type background)
+				)
+			)
+		)
+		(symbol "MAX98357AETE_1_1"
+			(pin input line
+				(at -19.05 10.16 0)
+				(length 3.81)
+				(name "LRCLK")
+				(number "14")
+			)
+			(pin input line
+				(at -19.05 5.08 0)
+				(length 3.81)
+				(name "BCLK")
+				(number "16")
+			)
+			(pin input line
+				(at -19.05 0.00 0)
+				(length 3.81)
+				(name "DIN")
+				(number "1")
+			)
+			(pin input line
+				(at -19.05 -5.08 0)
+				(length 3.81)
+				(name "SD_MODE")
+				(number "4")
+			)
+			(pin passive line
+				(at -19.05 -10.16 0)
+				(length 3.81)
+				(name "GAIN_SLOT")
+				(number "2")
+			)
+			(pin power_in line
+				(at -2.54 20.32 270)
+				(length 3.81)
+				(name "VDD")
+				(number "7")
+			)
+			(pin power_in line
+				(at 2.54 20.32 270)
+				(length 3.81)
+				(name "VDD")
+				(number "8")
+			)
+			(pin power_in line
+				(at -7.62 -20.32 90)
+				(length 3.81)
+				(name "GND")
+				(number "3")
+			)
+			(pin power_in line
+				(at -2.54 -20.32 90)
+				(length 3.81)
+				(name "GND")
+				(number "11")
+			)
+			(pin power_in line
+				(at 2.54 -20.32 90)
+				(length 3.81)
+				(name "GND")
+				(number "15")
+			)
+			(pin power_in line
+				(at 7.62 -20.32 90)
+				(length 3.81)
+				(name "EP")
+				(number "17")
+			)
+			(pin output line
+				(at 19.05 10.16 180)
+				(length 3.81)
+				(name "OUTN")
+				(number "10")
+			)
+			(pin output line
+				(at 19.05 5.08 180)
+				(length 3.81)
+				(name "OUTP")
+				(number "9")
+			)
+			(pin no_connect line
+				(at 19.05 0.00 180)
+				(length 3.81)
+				(name "NC")
+				(number "5")
+			)
+			(pin no_connect line
+				(at 19.05 -3.81 180)
+				(length 3.81)
+				(name "NC")
+				(number "6")
+			)
+			(pin no_connect line
+				(at 19.05 -7.62 180)
+				(length 3.81)
+				(name "NC")
+				(number "12")
+			)
+			(pin no_connect line
+				(at 19.05 -11.43 180)
+				(length 3.81)
+				(name "NC")
+				(number "13")
+			)
+		)
+	)
+(symbol "LR_Audio:Speaker_Wires"
+		(in_bom no)
+		(on_board yes)
+		(property "Reference" "J"
+			(at 0 8.89 0)
+		)
+		(property "Value" "Speaker_Wires"
+			(at 0 -8.89 0)
+		)
+		(property "Footprint" "LR_Audio:Wires_2"
+			(at 0 0 0)
+			(hide yes)
+		)
+		(property "ki_fp_filters" "LR_Audio:Wires_2"
+			(at 0 0 0)
+			(hide yes)
+		)
+		(symbol "Speaker_Wires_0_1"
+			(rectangle
+				(start -7.62 -6.35)
+				(end 7.62 6.35)
+				(stroke
+					(width 0.254)
+				)
+				(fill
+					(type background)
+				)
+			)
+		)
+		(symbol "Speaker_Wires_1_1"
+			(pin passive line
+				(at -11.43 2.54 0)
+				(length 3.81)
+				(name "SPK-")
+				(number "1")
+			)
+			(pin passive line
+				(at -11.43 -2.54 0)
+				(length 3.81)
+				(name "SPK+")
+				(number "2")
+			)
+		)
+	)
+(symbol "power:PWR_FLAG"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#FLG"
+			(at 0 1.905 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 0 3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "flag power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "PWR_FLAG_0_0"
+			(pin power_out line
+				(at 0 0 90)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(symbol "PWR_FLAG_0_1"
+			(polyline
+				(pts
+					(xy 0 0)
+					(xy 0 1.27)
+					(xy -1.016 1.905)
+					(xy 0 2.54)
+					(xy 1.016 1.905)
+					(xy 0 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(embedded_fonts no)
+	))
+(symbol (lib_id "LR_Audio:MAX98357AETE") (at 139.70 88.90 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "4f2576ea-500b-57e6-a5bf-7916373d39ff")
+(property "Reference" "U1" (at 125.73 66.04 0) (effects (font (size 1.27 1.27))))
+(property "Value" "MAX98357AETE+T" (at 123.19 69.85 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "LR_Audio:T1633-4" (at 139.70 88.90 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "https://www.analog.com/media/en/technical-documentation/data-sheets/MAX98357A-MAX98357B.pdf" (at 139.70 88.90 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "14" (uuid "13dd8b71-c32c-53a8-a2e3-a098bdb79068"))
+(pin "16" (uuid "f4849811-2d12-5569-b12c-b996d8c62318"))
+(pin "1" (uuid "0911f66c-fe7b-5250-a658-926ad6a7b1c0"))
+(pin "4" (uuid "e36bdff1-f8d7-5ce6-a750-f0513b8695a7"))
+(pin "2" (uuid "91158559-39b0-5a12-b291-d7b41b4a179c"))
+(pin "7" (uuid "2a03e063-7148-5e22-97b7-ea54b2d08a2a"))
+(pin "8" (uuid "c0f44e60-2b83-5c98-8c44-fe76502d7b3d"))
+(pin "3" (uuid "b9ef38ec-96fc-5a59-82ea-e3481f9cb774"))
+(pin "11" (uuid "729585bf-0b0b-587b-9b25-7b94a0fe3bba"))
+(pin "15" (uuid "73ed6990-9f4e-5c65-b88c-425e2afba958"))
+(pin "17" (uuid "17ed8fb1-4e03-5c6e-a8a0-0bcbf8664d9f"))
+(pin "10" (uuid "363155e6-5267-58ff-9103-4fcca63450f5"))
+(pin "9" (uuid "846076be-d11c-5b8b-8535-941fb761830d"))
+(pin "5" (uuid "6af3f2e1-a6fd-518e-9304-f0db91a5b7ae"))
+(pin "6" (uuid "7ae18752-26c6-558d-b8f4-bd748a498da5"))
+(pin "12" (uuid "eae5f87b-2426-58c8-af9c-2c3b8cce7cf0"))
+(pin "13" (uuid "d47eba27-38d1-5b66-8a29-97b8ed48aaf5"))
+(instances (project "speaker" (path "/691c3973-3b64-5952-a10c-7e1f49a2b643" (reference "U1") (unit 1)))))
+(symbol (lib_id "LR_Audio:J12_Wires") (at 45.72 91.44 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "96e41e58-3b47-5af8-9758-f1985d1f9b45")
+(property "Reference" "J1" (at 45.72 68.58 0) (effects (font (size 1.27 1.27))))
+(property "Value" "Host" (at 45.72 71.75 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "LR_Audio:Wires_6" (at 45.72 91.44 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "56062580-c680-51f7-af5a-955cdbaae1c5"))
+(pin "2" (uuid "ea77f669-b1ac-5aee-ae66-2881cda0d76d"))
+(pin "3" (uuid "6a51ba58-2d27-5041-a919-f8a6b92fb4e8"))
+(pin "4" (uuid "a7be3d90-0c5a-5fef-8e05-a075c91c536d"))
+(pin "5" (uuid "b4930d06-3e80-5abf-a8f0-b2ccf727e91e"))
+(pin "6" (uuid "5a0e9c5b-eb81-5f38-b9f4-73cdf498aee5"))
+(instances (project "speaker" (path "/691c3973-3b64-5952-a10c-7e1f49a2b643" (reference "J1") (unit 1)))))
+(symbol (lib_id "LR_Audio:Speaker_Wires") (at 220.98 81.28 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "e5d114b5-1a82-5841-babd-2d0e21824014")
+(property "Reference" "J2" (at 220.98 68.58 0) (effects (font (size 1.27 1.27))))
+(property "Value" "Speaker" (at 220.98 71.75 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "LR_Audio:Wires_2" (at 220.98 81.28 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "bb8b297f-0e7a-5360-8923-e8381666918d"))
+(pin "2" (uuid "6dddddbb-458c-5b23-9f25-125d16346a74"))
+(instances (project "speaker" (path "/691c3973-3b64-5952-a10c-7e1f49a2b643" (reference "J2") (unit 1)))))
+(symbol (lib_id "Device:R") (at 82.55 93.98 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "257f352e-8356-5d20-8908-a5c18225f7ab")
+(property "Reference" "R2" (at 82.55 91.44 90) (effects (font (size 1.27 1.27))))
+(property "Value" "2k" (at 82.55 97.16 90) (effects (font (size 1.27 1.27))))
+(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 82.55 93.98 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "d7aa0f56-eb3a-5300-b432-8e17239d9d12"))
+(pin "2" (uuid "d0bec8bd-6a94-5c19-b823-dcf81f82520f"))
+(instances (project "speaker" (path "/691c3973-3b64-5952-a10c-7e1f49a2b643" (reference "R2") (unit 1)))))
+(symbol (lib_id "Device:R") (at 100.33 105.41 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "50dbd967-1756-5fbb-b3d7-fdd27ace1790")
+(property "Reference" "R3" (at 95.25 104.14 0) (effects (font (size 1.27 1.27))))
+(property "Value" "10k" (at 95.25 106.68 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 100.33 105.41 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "ed992774-15c3-5ecc-ae43-50b25f160d9a"))
+(pin "2" (uuid "cc07877c-05ca-5772-aab3-d7c2a6153a33"))
+(instances (project "speaker" (path "/691c3973-3b64-5952-a10c-7e1f49a2b643" (reference "R3") (unit 1)))))
+(symbol (lib_id "Device:R") (at 110.49 105.41 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "39947559-b95f-5a0c-9070-703d3dfac01e")
+(property "Reference" "R1" (at 115.57 104.14 0) (effects (font (size 1.27 1.27))))
+(property "Value" "100k" (at 115.57 106.68 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 110.49 105.41 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "a3a62a0c-c425-53f0-aad4-5d1fa5633bc1"))
+(pin "2" (uuid "dfbd20db-7ebb-58ee-bcef-31f03f808db5"))
+(instances (project "speaker" (path "/691c3973-3b64-5952-a10c-7e1f49a2b643" (reference "R1") (unit 1)))))
+(symbol (lib_id "Device:C") (at 167.64 67.31 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "4ad2a1a6-a281-513c-92e0-a29d6d177287")
+(property "Reference" "C1" (at 173.99 66.04 0) (effects (font (size 1.27 1.27))))
+(property "Value" "100nF" (at 173.99 68.58 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 167.64 67.31 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "0d87e750-4d09-5678-82eb-48aef4d90406"))
+(pin "2" (uuid "ef2de129-cdce-5f49-b8e5-41ab751fc3dd"))
+(instances (project "speaker" (path "/691c3973-3b64-5952-a10c-7e1f49a2b643" (reference "C1") (unit 1)))))
+(symbol (lib_id "Device:C") (at 185.42 67.31 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "c57fb03e-fa31-543e-91a5-b709a2f2fc23")
+(property "Reference" "C2" (at 191.77 66.04 0) (effects (font (size 1.27 1.27))))
+(property "Value" "10uF" (at 191.77 68.58 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 185.42 67.31 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "084fcc75-6923-5790-9d98-a3f2bff4c1a2"))
+(pin "2" (uuid "6c99466f-81e1-5605-8549-8d7d50bdd797"))
+(instances (project "speaker" (path "/691c3973-3b64-5952-a10c-7e1f49a2b643" (reference "C2") (unit 1)))))
+(symbol (lib_id "power:PWR_FLAG") (at 66.04 99.06 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "bcfad210-4ec0-569b-b903-e8021695752c")
+(property "Reference" "#FLG01" (at 66.04 99.06 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Value" "PWR_FLAG" (at 66.04 99.06 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Footprint" "" (at 66.04 99.06 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "2f01aca6-5bdd-5867-a2c5-30d656022168"))
+(instances (project "speaker" (path "/691c3973-3b64-5952-a10c-7e1f49a2b643" (reference "#FLG01") (unit 1)))))
+(symbol (lib_id "power:PWR_FLAG") (at 76.20 104.14 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "3f321b96-1347-55cb-af0b-33f36e39b104")
+(property "Reference" "#FLG02" (at 76.20 104.14 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Value" "PWR_FLAG" (at 76.20 104.14 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Footprint" "" (at 76.20 104.14 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(pin "1" (uuid "d40dad31-94bc-5d7c-8e80-8d97305aba29"))
+(instances (project "speaker" (path "/691c3973-3b64-5952-a10c-7e1f49a2b643" (reference "#FLG02") (unit 1)))))
+(wire (pts (xy 57.15 78.74) (xy 120.65 78.74)) (stroke (width 0) (type default)) (uuid "2867cc29-4352-56fe-8ee5-eebfc6fcfc3e"))
+(label "LRCLK" (at 59.69 78.74 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "6d20e24f-41d4-50d6-b76f-8d3923d30e0a"))
+(wire (pts (xy 57.15 83.82) (xy 120.65 83.82)) (stroke (width 0) (type default)) (uuid "8bf0cec7-87dd-5540-851e-8fb3dafff2c3"))
+(label "BCLK" (at 59.69 83.82 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "4be8e23e-0203-57d2-9116-65259d29de64"))
+(wire (pts (xy 57.15 88.90) (xy 120.65 88.90)) (stroke (width 0) (type default)) (uuid "f70c6644-fe9c-5857-9b25-b0d4e960ede3"))
+(label "DIN" (at 59.69 88.90 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "789aeba0-7a78-5f6e-b045-6f254fb9197f"))
+(wire (pts (xy 57.15 93.98) (xy 78.74 93.98)) (stroke (width 0) (type default)) (uuid "f451ae84-a0b8-5a36-94d8-092d0a3c5d42"))
+(label "EN" (at 59.69 93.98 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "f86abe3c-5216-5d46-a4d2-64c332ba0ab0"))
+(wire (pts (xy 86.36 93.98) (xy 100.33 93.98)) (stroke (width 0) (type default)) (uuid "38bb57e3-486a-557c-99d0-ec52704288d3"))
+(wire (pts (xy 100.33 93.98) (xy 120.65 93.98)) (stroke (width 0) (type default)) (uuid "a1fb4d7d-a55e-56fa-9140-7c47006bb72a"))
+(junction (at 100.33 93.98) (diameter 0) (color 0 0 0 0) (uuid "145a28a8-e189-5fef-a6c2-edc5e41d4d33"))
+(label "SD_MODE" (at 105.41 93.98 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c8d34a67-1990-5be2-b4f2-1d3a70270a74"))
+(wire (pts (xy 100.33 93.98) (xy 100.33 101.60)) (stroke (width 0) (type default)) (uuid "2a63baa7-08d3-5eea-b2d4-f6fdea5bb8be"))
+(wire (pts (xy 100.33 109.22) (xy 100.33 114.30)) (stroke (width 0) (type default)) (uuid "733631c3-439d-5cd1-9b3f-eeb506cca3f9"))
+(label "GND" (at 100.33 114.30 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "3a06cb33-60ee-5209-b6b4-fe5a9ca862d5"))
+(wire (pts (xy 120.65 99.06) (xy 110.49 99.06)) (stroke (width 0) (type default)) (uuid "34b3301d-9c80-5ab4-a1a3-a089b3893017"))
+(wire (pts (xy 110.49 99.06) (xy 110.49 101.60)) (stroke (width 0) (type default)) (uuid "59e9eba7-749f-5c3f-9f73-0237ba69237c"))
+(label "GAIN" (at 111.76 99.06 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "f68f6907-135a-5c2a-a9a4-4705b1f7263b"))
+(wire (pts (xy 110.49 109.22) (xy 110.49 114.30)) (stroke (width 0) (type default)) (uuid "b4ab861e-8495-5dd8-b0df-4e273762e25c"))
+(label "VSYS" (at 110.49 114.30 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "35c933a8-453e-56a7-a113-f1bd149b3562"))
+(wire (pts (xy 57.15 99.06) (xy 66.04 99.06)) (stroke (width 0) (type default)) (uuid "881586c8-c5b4-50d5-a2d7-87d2e3295e58"))
+(label "GND" (at 58.42 99.06 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "f84806ae-b207-5b5b-8be6-7297fc8ee4d2"))
+(wire (pts (xy 57.15 104.14) (xy 76.20 104.14)) (stroke (width 0) (type default)) (uuid "a60efbe7-5ca9-5a1f-8380-0b160d95e4a1"))
+(label "VSYS" (at 58.42 104.14 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "99d2394f-1637-5f04-918a-e6bb263f275f"))
+(wire (pts (xy 137.16 68.58) (xy 137.16 59.69)) (stroke (width 0) (type default)) (uuid "d3016017-b781-5f36-a510-016ae4f08485"))
+(wire (pts (xy 137.16 59.69) (xy 142.24 59.69)) (stroke (width 0) (type default)) (uuid "07c350ff-47f1-5ffe-ac68-e5d7704d1cb6"))
+(wire (pts (xy 142.24 59.69) (xy 167.64 59.69)) (stroke (width 0) (type default)) (uuid "66a1589a-9c4e-5298-bdcc-22f717c92424"))
+(wire (pts (xy 167.64 59.69) (xy 185.42 59.69)) (stroke (width 0) (type default)) (uuid "60d1ad03-e759-56d7-9ba8-ac9bfab8cd95"))
+(wire (pts (xy 185.42 59.69) (xy 185.42 63.50)) (stroke (width 0) (type default)) (uuid "38cb3807-a4de-5ae2-ab05-8e29b3238422"))
+(junction (at 142.24 59.69) (diameter 0) (color 0 0 0 0) (uuid "61f7a709-9a79-5208-b5f1-9ebb2059a9be"))
+(junction (at 167.64 59.69) (diameter 0) (color 0 0 0 0) (uuid "6eb5bf49-7055-5fe6-977a-dea30875b023"))
+(label "VSYS" (at 137.16 59.69 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "188bc176-1890-5284-b9d9-42046fe58ed4"))
+(wire (pts (xy 142.24 59.69) (xy 142.24 68.58)) (stroke (width 0) (type default)) (uuid "09e1ca9d-c3fd-5173-8012-2ee1da7feae7"))
+(wire (pts (xy 167.64 59.69) (xy 167.64 63.50)) (stroke (width 0) (type default)) (uuid "fc0c980b-6657-5731-88d6-6c189b45b706"))
+(wire (pts (xy 167.64 71.12) (xy 167.64 73.66)) (stroke (width 0) (type default)) (uuid "e8dd5fd5-085f-5575-aed6-b0237bbd9e5d"))
+(wire (pts (xy 167.64 73.66) (xy 185.42 73.66)) (stroke (width 0) (type default)) (uuid "f99230ba-c984-5b6d-bce0-918ea3c74f97"))
+(wire (pts (xy 185.42 73.66) (xy 185.42 71.12)) (stroke (width 0) (type default)) (uuid "24751ee3-2da1-5393-9c51-30370476c745"))
+(label "GND" (at 176.53 73.66 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "f839295c-f1b5-52aa-84ca-145ff4cc0e66"))
+(wire (pts (xy 132.08 114.30) (xy 137.16 114.30)) (stroke (width 0) (type default)) (uuid "e2966959-1b71-5bb9-b3a3-626a7489109c"))
+(wire (pts (xy 137.16 114.30) (xy 142.24 114.30)) (stroke (width 0) (type default)) (uuid "2cf7a3df-55f4-5ead-a6a1-360e3ff30d34"))
+(wire (pts (xy 142.24 114.30) (xy 147.32 114.30)) (stroke (width 0) (type default)) (uuid "5ba378ad-8e85-5dba-993d-7628bfc9b941"))
+(wire (pts (xy 132.08 109.22) (xy 132.08 114.30)) (stroke (width 0) (type default)) (uuid "9ec29657-ca56-54c2-b3b0-c29052106d39"))
+(wire (pts (xy 137.16 109.22) (xy 137.16 114.30)) (stroke (width 0) (type default)) (uuid "bf76c1c7-2687-554c-b1ab-ebe4ccdc77ad"))
+(wire (pts (xy 142.24 109.22) (xy 142.24 114.30)) (stroke (width 0) (type default)) (uuid "aedfbad6-b195-5be6-a1ec-cde77b5d5431"))
+(wire (pts (xy 147.32 109.22) (xy 147.32 114.30)) (stroke (width 0) (type default)) (uuid "a82aeb70-1f82-53e5-a4fe-4771b165dad2"))
+(junction (at 137.16 114.30) (diameter 0) (color 0 0 0 0) (uuid "d4ac44eb-59e3-5bbb-b131-2ed834534d6e"))
+(junction (at 142.24 114.30) (diameter 0) (color 0 0 0 0) (uuid "e66d8618-07ef-5450-8da2-1b0a96ba2360"))
+(label "GND" (at 142.24 114.30 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "1ce0f933-c1a3-5bb9-85a3-719d53cb02c6"))
+(wire (pts (xy 158.75 78.74) (xy 209.55 78.74)) (stroke (width 0) (type default)) (uuid "9fb887cb-b808-5555-a11e-2fe049aa4f0a"))
+(label "OUTN" (at 163.83 78.74 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "cb4332f1-5d4f-59ec-94c7-8f10c83e2442"))
+(wire (pts (xy 158.75 83.82) (xy 209.55 83.82)) (stroke (width 0) (type default)) (uuid "d207aabe-b6ff-5cd3-906f-19f807306d91"))
+(label "OUTP" (at 163.83 83.82 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "fb4ff567-a71c-50de-b344-23333a81bea0"))
+(no_connect (at 158.75 88.90) (uuid "bfed605c-c8a2-5eec-9877-b28519af3b8a"))
+(no_connect (at 158.75 92.71) (uuid "d465521b-0a04-5757-82d0-c55f8cdab8f5"))
+(no_connect (at 158.75 96.52) (uuid "3d11731f-57d1-5ef5-affd-b45c8c94698b"))
+(no_connect (at 158.75 100.33) (uuid "e406576d-7ea5-56a6-a353-e6b5d9a1a74a"))
+(text "Light Ring   /   Mono speaker" (exclude_from_sim no) (at 25.40 27.94 0) (effects (font (size 3.5 3.5)) (justify left)) (uuid "9227f795-3aa4-5efa-bf9f-5fd58fbaa3ee"))
+(text "J12 expansion   •   Two-layer PCB   •   16 × 12 × 1.0 mm" (exclude_from_sim no) (at 25.40 35.56 0) (effects (font (size 1.6 1.6)) (justify left)) (uuid "df82059d-bf30-5af1-b7df-baf8a23e25c2"))
+(text "01    Host wiring" (exclude_from_sim no) (at 30.48 52.07 0) (effects (font (size 2 2)) (justify left)) (uuid "86b0da6e-2391-5d5f-b94c-2a0f39d95bb4"))
+(text "02    I²S power amplifier" (exclude_from_sim no) (at 120.65 52.07 0) (effects (font (size 2 2)) (justify left)) (uuid "9d645a0a-379c-57f5-aa01-e7f2cc2cb6f6"))
+(text "03    BTL output" (exclude_from_sim no) (at 209.55 52.07 0) (effects (font (size 2 2)) (justify left)) (uuid "1a0b87d1-682a-52ff-895a-180da8fc585e"))
+(text "GPIO37    WS" (exclude_from_sim no) (at 19.05 78.74 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "6a36dff3-f673-51dd-822d-a35370463809"))
+(text "GPIO36    BCLK" (exclude_from_sim no) (at 19.05 83.82 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "5371dff0-149c-5585-b547-8cf2f76f1ba2"))
+(text "GPIO38    DATA" (exclude_from_sim no) (at 19.05 88.90 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "bc9caf78-6521-56c0-81ed-81f03620c60f"))
+(text "GPIO47    EN" (exclude_from_sim no) (at 19.05 93.98 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "d1bf755a-8a53-520d-befc-8eb40c340e7f"))
+(text "GND" (exclude_from_sim no) (at 19.05 99.06 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "9f6c1b78-ea38-57d4-af70-893d3c23d2e6"))
+(text "VSYS" (exclude_from_sim no) (at 19.05 104.14 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "374a64fa-7e7c-559b-a02f-e1267897dcd9"))
+(text "8 Ω  /  1 W" (exclude_from_sim no) (at 209.55 93.98 0) (effects (font (size 1.7 1.7)) (justify left)) (uuid "4ff68151-da56-5a27-831e-1f18bcc9308e"))
+(text "Both terminals are driven. Do not ground either terminal." (exclude_from_sim no) (at 179.07 101.60 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "ce060803-ff93-53c1-99be-2a39d144deb7"))
+(text "04    Assembly & startup" (exclude_from_sim no) (at 30.48 133.35 0) (effects (font (size 2 2)) (justify left)) (uuid "fcdfe4b0-4e02-5779-a6e0-a5452eaa9cfa"))
+(text "Fit the I²S A variant. Terminate the exposed pad (17) on the ground plane. Keep both speaker leads short and paired." (exclude_from_sim no) (at 30.48 140.97 0) (effects (font (size 1.5 1.5)) (justify left)) (uuid "33571210-2939-5e08-ab76-a259c08f3b57"))
+(text "R1 selects +3 dB. R2 limits SD_MODE input current. R3 holds the amplifier off while GPIO47 floats." (exclude_from_sim no) (at 30.48 147.32 0) (effects (font (size 1.5 1.5)) (justify left)) (uuid "3ceb2c08-0709-584b-866b-a5ad3a139c87"))
+(text "Start 48 kHz I²S clocks. Raise GPIO47 for the left channel. Send 15 ms of silence. Disable before stopping BCLK." (exclude_from_sim no) (at 30.48 153.67 0) (effects (font (size 1.5 1.5)) (justify left)) (uuid "b7630bab-829f-5d70-a19f-56ece9b1bf8d"))
+(sheet_instances (path "/" (page "1")))
+)

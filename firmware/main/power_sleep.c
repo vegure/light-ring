@@ -8,6 +8,7 @@
 #include "esp_system.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
+#include "speaker.h"
 
 #define KEY_RELEASE_MS 50
 
@@ -42,6 +43,9 @@ static _Noreturn void enter(lr_sleep kind)
 
 _Noreturn void power_sleep(lr_sleep kind)
 {
+#ifdef CONFIG_LR_SPEAKER
+    speaker_sleep();
+#endif
     leds_off();
     mic_stop();
     if (kind == LR_SLEEP_STANDBY) {

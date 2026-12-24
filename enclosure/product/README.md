@@ -4,6 +4,8 @@
 
 [整机 STEP](output/step/light-ring.step) · [爆炸装配图](preview/exploded.png) · [前后盖内侧](preview/inside.png) · [背面视图](preview/back.png) · [几何检查记录](output/checks.json)
 
+**选装扬声器**时，用[扬声器后盖 STL](output/stl/rear-speaker.stl)替换下表的普通后盖。前盖、按键帽、隔光架和紧固件保持不变。另见[带扬声器的整机 STEP](output/step/light-ring-speaker.step)和[安装图、接线空间与检查记录](speaker.md)。本页预览仍为原版。
+
 ![整机正面与 USB-C 开口](preview/assembled.png)
 
 图中灯效仅示意外观。实际亮度、均匀度和串光需用打印件实测。

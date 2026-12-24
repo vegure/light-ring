@@ -1,5 +1,6 @@
 #pragma once
 
+#include "lr/audio.h"
 #include "lr/button.h"
 #include "lr/effects.h"
 #include "lr/magcal.h"
@@ -51,6 +52,8 @@ typedef struct {
     bool mag_fresh;
     lr_vec3 mag;   /* device frame, raw, uT */
     float audio_level;
+    bool speaker_enabled, voice_enabled;
+    lr_audio_state audio_state;
     lr_power_limit power;
     bool external_power;
 } lr_app_input;
@@ -59,6 +62,7 @@ typedef struct {
     lr_rgb frame[LR_LED_COUNT]; /* already current limited */
     lr_sleep sleep;
     bool mic_on;
+    lr_audio_action audio;
     bool mag_on;
     bool save; /* settings changed and should be written */
 } lr_app_output;

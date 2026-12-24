@@ -70,6 +70,51 @@ static void start_mag_cal(lr_app *app)
     enter(app, LR_MODE_MAG_ROTATE);
 }
 
+static bool sound_allowed(const lr_app *app, const lr_app_input *in)
+{
+    return in->speaker_enabled && app->mode == LR_MODE_ACTIVE && !app->face_down &&
+           app->settings.play != LR_PLAY_COMPASS && in->power.cap_ma > LR_BUDGET_LOW_MA;
+}
+
+/* The ordinary long press is never a record command. Claim only a held second tap. */
+static bool voice_step(lr_app *app, const lr_app_input *in, lr_app_output *out)
+{
+    lr_button *b = &app->button;
+    lr_audio_state state = in->audio_state;
+    if (state == LR_AUDIO_IDLE && b->pressed && b->pending_click && !b->consumed &&
+        b->held_ms >= LR_TALK_HOLD_MS && b->held_ms - LR_TALK_HOLD_MS < in->dt_ms && in->key_down) {
+        lr_button_ignore_current(b);
+        out->audio = LR_AUDIO_RECORD;
+        state = LR_AUDIO_RECORDING;
+    }
+    if (state == LR_AUDIO_IDLE || state == LR_AUDIO_EFFECT) {
+        return false;
+    }
+    if (state == LR_AUDIO_RECORDING) {
+        if (b->held_ms >= LR_TALK_MAX_MS) {
+            out->audio = LR_AUDIO_CANCEL;
+        } else if (!b->pressed) {
+            out->audio = LR_AUDIO_SEND;
+        }
+    } else if (b->pressed && !b->consumed) {
+        lr_button_ignore_current(b);
+        out->audio = LR_AUDIO_CANCEL;
+    }
+    app->idle_ms = 0;
+    lr_rgb color = {48, 0, 0};
+    if (state == LR_AUDIO_RECORDING) {
+        color = (lr_rgb){0, 44, 42};
+    } else if (state == LR_AUDIO_WAITING) {
+        color = (lr_rgb){45, 16, 0};
+    } else if (state == LR_AUDIO_SPEAKING) {
+        color = (lr_rgb){5, 15, 62};
+    }
+    if (state != LR_AUDIO_STOPPING && out->audio != LR_AUDIO_CANCEL) {
+        lr_ring_add_dot(out->frame, 2, (app->mode_ms % 1800) * 0.2f, 65, color);
+    }
+    return true;
+}
+
 static void step_active(lr_app *app, const lr_app_input *in, lr_button_event ev, bool shaken, lr_vec3 gyro,
                         lr_app_output *out)
 {
@@ -205,6 +250,7 @@ void lr_app_step(lr_app *app, const lr_app_input *in, lr_app_output *out)
     bool shaken = lr_shake_update(&app->shake, accel, in->dt_ms);
 
     if (in->power.shutdown) {
+        out->audio = LR_AUDIO_CANCEL;
         out->sleep = LR_SLEEP_OFF;
         out->save = true;
         memset(app->ring_ma, 0, sizeof(app->ring_ma));
@@ -238,6 +284,14 @@ void lr_app_step(lr_app *app, const lr_app_input *in, lr_app_output *out)
         app->face_down = true;
     } else if (accel.z > -0.5f) {
         app->face_down = false;
+    }
+
+    /* A face-down sample cancels audio immediately, before the light's 1 s debounce. */
+    bool allow_audio = accel.z >= -0.8f && sound_allowed(app, in);
+    if (allow_audio && in->voice_enabled && voice_step(app, in, out)) {
+        lr_frame_limit(out->frame, 30);
+        lr_ring_current_ma(out->frame, app->ring_ma);
+        return;
     }
 
     uint8_t level = app->settings.level;
@@ -323,6 +377,19 @@ void lr_app_step(lr_app *app, const lr_app_input *in, lr_app_output *out)
         lr_frame_clear(out->frame);
         out->save = true;
     }
+    if (!allow_audio || !sound_allowed(app, in) || out->sleep != LR_SLEEP_NONE) {
+        if (in->audio_state != LR_AUDIO_IDLE) {
+            out->audio = LR_AUDIO_CANCEL;
+        }
+    } else if (in->audio_state == LR_AUDIO_IDLE && out->save) {
+        if (ev == LR_BTN_CLICK) out->audio = LR_AUDIO_MODE;
+        if (ev == LR_BTN_DOUBLE) out->audio = LR_AUDIO_LEVEL;
+    }
+    bool feedback = in->audio_state == LR_AUDIO_EFFECT || out->audio == LR_AUDIO_MODE ||
+                    out->audio == LR_AUDIO_LEVEL;
+    if (feedback && budget > LR_BUDGET_LOW_MA) {
+        budget = LR_BUDGET_LOW_MA;
+    }
     if (in->power.cap_ma < budget) {
         budget = in->power.cap_ma;
     }
@@ -330,6 +397,7 @@ void lr_app_step(lr_app *app, const lr_app_input *in, lr_app_output *out)
     lr_ring_current_ma(out->frame, app->ring_ma);
 
     bool calibrating = app->mode == LR_MODE_MAG_ROTATE || app->mode == LR_MODE_MAG_LEDS;
-    out->mic_on = app->mode == LR_MODE_ACTIVE && app->settings.play == LR_PLAY_SOUND && !app->face_down;
+    out->mic_on = app->mode == LR_MODE_ACTIVE && app->settings.play == LR_PLAY_SOUND && !app->face_down &&
+                  !feedback && out->sleep == LR_SLEEP_NONE;
     out->mag_on = calibrating || (app->settings.play == LR_PLAY_COMPASS && !in->external_power);
 }

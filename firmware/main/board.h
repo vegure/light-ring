@@ -35,3 +35,9 @@ bool board_key_down(void);
 bool board_power_good(void);
 bool board_charging(void);
 void board_charger_set(lr_charger_pins pins);
+
+/* J12 pads 5..8. Reserved only with CONFIG_LR_SPEAKER. */
+#define PIN_SPK_BCLK GPIO_NUM_36
+#define PIN_SPK_WS GPIO_NUM_37
+#define PIN_SPK_DOUT GPIO_NUM_38
+#define PIN_SPK_SD GPIO_NUM_47

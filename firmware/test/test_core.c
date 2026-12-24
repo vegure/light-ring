@@ -476,6 +476,109 @@ static void test_app_mag_cal(void)
     CHECK(!out.mag_on);
 }
 
+static void test_voice_codec(void)
+{
+    CHECK(lr_mulaw(0) == 0xff && lr_mulaw(8) == 0xfe);
+    CHECK(lr_mulaw(-32124) == 0 && lr_mulaw(32124) == 128);
+    CHECK(lr_mulaw(INT32_MIN) == 0 && lr_mulaw(INT32_MAX) == 128);
+    lr_voice_filter filter = {0};
+    const int32_t zero[4] = {0};
+    CHECK(lr_voice_sample(&filter, zero) == 0xff);
+    const int32_t limits[4] = {INT32_MIN, INT32_MAX, INT32_MIN, INT32_MAX};
+    for (int i = 0; i < 500; i++) lr_voice_sample(&filter, limits);
+    CHECK((lr_voice_sample(&filter, limits) & 0x7f) >= 125);
+
+    int16_t prev = 0, stereo[12];
+    const int16_t pcm[] = {8000, INT16_MIN, INT16_MAX};
+    lr_speaker_frames(&prev, pcm, 1, stereo);
+    lr_speaker_frames(&prev, pcm + 1, 2, stereo + 4);
+    CHECK(LR_SPEAKER_RATE == 48000 && stereo[0] == 1000 && stereo[2] == 2000);
+    CHECK(stereo[4] == -3096 && stereo[6] == -8192 && stereo[8] == 0 && stereo[10] == 8191);
+    for (int i = 0; i < 12; i += 2) CHECK(stereo[i] == stereo[i + 1]);
+}
+
+static void test_speaker(void)
+{
+    lr_app_input in = rest();
+    in.speaker_enabled = in.voice_enabled = true;
+    lr_app_init(&app, NULL, LR_WAKE_COLD);
+    in.key_down = true;
+    run(in, 80);
+    in.key_down = false;
+    run(in, 330);
+    CHECK(out.audio == LR_AUDIO_MODE && !out.mic_on && app.settings.play == LR_PLAY_SOUND);
+    CHECK(lr_frame_current_ma(out.frame) <= 100);
+    in.audio_state = LR_AUDIO_EFFECT;
+    run(in, 100);
+    CHECK(!out.mic_on && out.audio == LR_AUDIO_NONE);
+    in.audio_state = LR_AUDIO_IDLE;
+    run(in, 10);
+    CHECK(out.mic_on);
+
+    for (int i = 0; i < 2; ++i) {
+        in.key_down = true;
+        run(in, 80);
+        in.key_down = false;
+        run(in, i == 0 ? 100 : 30);
+    }
+    CHECK(out.audio == LR_AUDIO_LEVEL && app.settings.level == 2);
+
+    in.key_down = true;
+    run(in, 80);
+    in.key_down = false;
+    run(in, 100);
+    in.key_down = true;
+    run(in, LR_TALK_HOLD_MS + 10);
+    CHECK(out.audio == LR_AUDIO_NONE);
+    run(in, 10);
+    CHECK(out.audio == LR_AUDIO_RECORD && !out.mic_on && !out.save);
+    CHECK(lr_frame_current_ma(out.frame) > 0 && lr_frame_current_ma(out.frame) <= 30);
+    in.audio_state = LR_AUDIO_RECORDING;
+    CHECK(run(in, 6000) == LR_SLEEP_NONE && out.audio == LR_AUDIO_NONE);
+    lr_app held = app;
+    in.key_down = false;
+    run(in, 30);
+    CHECK(out.audio == LR_AUDIO_SEND && app.settings.level == 2);
+    in.audio_state = LR_AUDIO_WAITING;
+    run(in, 200);
+    CHECK(!out.mic_on && !out.mag_on && out.audio == LR_AUDIO_NONE);
+    in.audio_state = LR_AUDIO_SPEAKING;
+    in.key_down = true;
+    run(in, 30);
+    CHECK(out.audio == LR_AUDIO_CANCEL);
+    in.key_down = false;
+    in.audio_state = LR_AUDIO_IDLE;
+    run(in, 500);
+    CHECK(out.mic_on && app.settings.play == LR_PLAY_SOUND);
+
+    app = held;
+    in.audio_state = LR_AUDIO_RECORDING;
+    in.accel.z = -1;
+    run(in, 30); /* even on the release tick, do not upload */
+    CHECK(out.audio == LR_AUDIO_CANCEL);
+    app = held;
+    in.accel.z = 1;
+    in.key_down = true;
+    in.power.cap_ma = LR_BUDGET_LOW_MA;
+    run(in, 10);
+    CHECK(out.audio == LR_AUDIO_CANCEL);
+    in.power.cap_ma = LR_BUDGET_MAX_MA;
+    app = held;
+    run(in, LR_TALK_MAX_MS - 6000);
+    CHECK(out.audio == LR_AUDIO_CANCEL);
+    in.power.shutdown = true;
+    CHECK(run(in, 10) == LR_SLEEP_OFF && out.audio == LR_AUDIO_CANCEL);
+
+    /* An ordinary long press still powers off, even with voice configured. */
+    lr_app_init(&app, NULL, LR_WAKE_COLD);
+    in = rest();
+    in.voice_enabled = in.speaker_enabled = true;
+    in.key_down = true;
+    run(in, 1700);
+    in.key_down = false;
+    CHECK(run(in, 30) == LR_SLEEP_OFF && out.audio == LR_AUDIO_NONE);
+}
+
 int main(void)
 {
     test_ring();
@@ -489,6 +592,8 @@ int main(void)
     test_compass();
     test_audio();
     test_app();
+    test_voice_codec();
+    test_speaker();
     test_app_mag_cal();
     printf(failures ? "%d check(s) failed\n" : "all checks passed\n", failures);
     return failures != 0;
