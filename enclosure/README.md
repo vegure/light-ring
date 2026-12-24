@@ -1,6 +1,6 @@
 # 扩散样片与按键试配件
 
-依据 [整机方案 v0.3](../docs/system-design.md) 第 7 节。整机外壳要等电池实物尺寸和本次测试结果，这里不做。
+整机前后盖、按键帽和隔光架见[整机参数化设计与打印文件](product/README.md)。本目录下的 `stl/` 仅含 18 个试验件，最初依据整机方案 v0.3 制作。实测后，将下文的气隙、板厚、单边间隙和帽长偏移分别填入整机参数 `gap`、`skin`、`clearance`、`cap_delta`。
 
 - `coupons.py`：参数化模型（CadQuery），尺寸常量在文件开头。`uv run enclosure/coupons.py` 重新导出 STL，并检查网格闭合、单一实体、按键装配干涉。
 - `preview.py`：`uv run enclosure/preview.py` 重新生成预览图。

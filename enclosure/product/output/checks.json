@@ -1,0 +1,146 @@
+{
+  "params": {
+    "gap": 5.0,
+    "skin": 1.5,
+    "clearance": 0.3,
+    "cap_delta": 0.0,
+    "battery_l": 52.0,
+    "battery_w": 34.0,
+    "battery_h": 6.0,
+    "battery_gap": 0.5,
+    "head_d": 4.0,
+    "head_h": 1.1,
+    "head_recess": 1.2,
+    "screw_l": 12.0,
+    "nut_af": 4.0,
+    "nut_h": 1.6,
+    "nut_clearance": 0.15,
+    "usb_w": 9.4,
+    "usb_h": 3.8,
+    "plug_w": 13.0,
+    "plug_h": 7.0,
+    "plug_seat": 38.7,
+    "tube_d": 3.0,
+    "vent_d": 1.5,
+    "rib": 0.8,
+    "baffle_gap": 0.15
+  },
+  "pcb_thickness_mm": 1.6,
+  "led_count": 76,
+  "shell_height_mm": 17.94,
+  "fit": {
+    "pairs_checked": 133,
+    "exact_intersections": 59,
+    "collisions": 0,
+    "overlap_limit_mm3": 1e-05,
+    "switch_travel_mm": 0.25,
+    "button_travel_mm": 0.25,
+    "mic_path_diameter_mm": 0.45,
+    "plug_grip_mm": [
+      12.6,
+      6.6
+    ],
+    "plug_tip_mm": [
+      8.4,
+      2.6
+    ],
+    "usb_vertical_entry_width_mm": 8.94
+  },
+  "step": {
+    "front": {
+      "solids": 1,
+      "size_mm": [
+        80.0,
+        80.0,
+        8.67
+      ],
+      "valid": true
+    },
+    "rear": {
+      "solids": 1,
+      "size_mm": [
+        80.0,
+        80.0,
+        10.6
+      ],
+      "valid": true
+    },
+    "button": {
+      "solids": 1,
+      "size_mm": [
+        21.0,
+        21.0,
+        6.84
+      ],
+      "valid": true
+    },
+    "baffle": {
+      "solids": 1,
+      "size_mm": [
+        57.8,
+        62.7812,
+        5.69
+      ],
+      "valid": true
+    },
+    "light-ring": {
+      "solids": 799,
+      "size_mm": [
+        80.0,
+        80.0,
+        18.94
+      ],
+      "valid": true
+    }
+  },
+  "stl": {
+    "front": {
+      "size_mm": [
+        80.0,
+        80.0,
+        8.67
+      ],
+      "volume_mm3": 10584.959,
+      "faces": 41102,
+      "watertight": true,
+      "bodies": 1,
+      "print_rotate_x_deg": 180
+    },
+    "rear": {
+      "size_mm": [
+        80.0,
+        80.0,
+        10.6
+      ],
+      "volume_mm3": 14911.047,
+      "faces": 79568,
+      "watertight": true,
+      "bodies": 1,
+      "print_rotate_x_deg": 0
+    },
+    "button": {
+      "size_mm": [
+        21.0,
+        21.0,
+        6.84
+      ],
+      "volume_mm3": 1072.457,
+      "faces": 14848,
+      "watertight": true,
+      "bodies": 1,
+      "print_rotate_x_deg": 180
+    },
+    "baffle": {
+      "size_mm": [
+        57.8,
+        62.7812,
+        5.69
+      ],
+      "volume_mm3": 1525.005,
+      "faces": 6454,
+      "watertight": true,
+      "bodies": 1,
+      "print_rotate_x_deg": 0
+    }
+  }
+}
