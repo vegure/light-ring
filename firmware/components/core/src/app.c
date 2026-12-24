@@ -1,0 +1,335 @@
+#include "lr/app.h"
+
+#include <math.h>
+#include <string.h>
+
+#include "lr/ring.h"
+
+#define COMPASS_BUDGET_MA 100
+#define CALIB_UI_BUDGET_MA 30
+#define COMP_BUDGET_MA 100
+#define MAG_CAL_TIMEOUT_MS 120000
+#define ACCEL_CAL_TIMEOUT_MS 120000
+
+/* Rotation phase: LEDs dark while sampling, short coverage display in between. */
+#define ROTATE_PERIOD_MS 1000
+#define ROTATE_DARK_MS 700
+#define ROTATE_SETTLE_MS 100
+
+#define COMP_SETTLE_MS 300
+#define COMP_SAMPLES 50
+
+static const uint16_t budgets[LR_BRIGHTNESS_LEVELS] = {LR_BUDGET_LOW_MA, LR_BUDGET_DEFAULT_MA, LR_BUDGET_MAX_MA};
+static const float intensities[LR_BRIGHTNESS_LEVELS] = {0.25f, 0.5f, 1.0f};
+
+void lr_settings_default(lr_settings *s)
+{
+    memset(s, 0, sizeof(*s));
+    s->version = LR_SETTINGS_VERSION;
+    s->level = 1;
+    lr_mag_cal_identity(&s->mag);
+    lr_accel_cal_identity(&s->accel);
+}
+
+static void enter(lr_app *app, lr_mode mode)
+{
+    app->mode = mode;
+    app->mode_ms = 0;
+    app->idle_ms = 0;
+}
+
+void lr_app_init(lr_app *app, const lr_settings *saved, lr_wake wake)
+{
+    memset(app, 0, sizeof(*app));
+    if (saved && saved->version == LR_SETTINGS_VERSION && saved->play < LR_PLAY_COUNT &&
+        saved->level < LR_BRIGHTNESS_LEVELS) {
+        app->settings = *saved;
+    } else {
+        lr_settings_default(&app->settings);
+    }
+    switch (wake) {
+    case LR_WAKE_KEY_FROM_OFF:
+        app->mode = LR_MODE_POWER_ON;
+        break;
+    case LR_WAKE_KEY_FROM_STANDBY:
+        app->mode = LR_MODE_ACTIVE;
+        lr_button_ignore_current(&app->button);
+        break;
+    case LR_WAKE_MOTION:
+        app->mode = LR_MODE_CONFIRM;
+        break;
+    default:
+        app->mode = LR_MODE_ACTIVE;
+        break;
+    }
+}
+
+static void start_mag_cal(lr_app *app)
+{
+    lr_mag_fit_reset(&app->fit);
+    enter(app, LR_MODE_MAG_ROTATE);
+}
+
+static void step_active(lr_app *app, const lr_app_input *in, lr_button_event ev, bool shaken, lr_vec3 gyro,
+                        lr_app_output *out)
+{
+    lr_settings *s = &app->settings;
+    switch (ev) {
+    case LR_BTN_CLICK:
+        s->play = (s->play + 1) % LR_PLAY_COUNT;
+        memset(&app->play_state, 0, sizeof(app->play_state));
+        out->save = true;
+        break;
+    case LR_BTN_DOUBLE:
+        s->level = (s->level + 1) % LR_BRIGHTNESS_LEVELS;
+        out->save = true;
+        break;
+    case LR_BTN_LONG:
+        out->sleep = LR_SLEEP_OFF;
+        break;
+    case LR_BTN_VERY_LONG:
+        if (s->play == LR_PLAY_COMPASS && !in->external_power) {
+            start_mag_cal(app);
+        } else if (s->play == LR_PLAY_LEVEL) {
+            memset(&app->faces, 0, sizeof(app->faces));
+            enter(app, LR_MODE_ACCEL_CAL);
+        } else {
+            out->sleep = LR_SLEEP_OFF;
+        }
+        break;
+    default:
+        break;
+    }
+
+    bool moving = fabsf(gyro.x) > 30 || fabsf(gyro.y) > 30 || fabsf(gyro.z) > 30;
+    bool loud = s->play == LR_PLAY_SOUND && in->audio_level > 0.5f;
+    if (in->key_down || moving || shaken || loud) {
+        app->idle_ms = 0;
+    } else {
+        app->idle_ms += in->dt_ms;
+    }
+    if (app->idle_ms >= LR_IDLE_TIMEOUT_MS && out->sleep == LR_SLEEP_NONE) {
+        out->sleep = LR_SLEEP_STANDBY;
+    }
+}
+
+static void render_mag_rotate(lr_app *app, const lr_app_input *in, lr_app_output *out)
+{
+    uint32_t phase = app->mode_ms % ROTATE_PERIOD_MS;
+    if (phase >= ROTATE_DARK_MS) {
+        for (int i = 0; i < LR_MAG_BINS; i++) {
+            out->frame[lr_rings[1].first + i] =
+                (app->fit.coverage & (1u << i)) ? lr_hsv(120, 0.3f) : lr_hsv(0, 0.1f);
+        }
+    } else if (phase >= ROTATE_SETTLE_MS && in->mag_fresh) {
+        lr_mag_fit_add(&app->fit, in->mag);
+    }
+
+    if (lr_mag_fit_ready(&app->fit) && phase < ROTATE_DARK_MS) {
+        if (lr_mag_fit_solve(&app->fit, &app->pending)) {
+            app->comp_step = 0;
+            app->comp_ms = 0;
+            app->comp_n = 0;
+            app->comp_sum = lr_v3(0, 0, 0);
+            enter(app, LR_MODE_MAG_LEDS);
+        } else {
+            lr_mag_fit_reset(&app->fit);
+        }
+    }
+}
+
+/* Device still and flat or not, measure the field each ring adds (docs 7.10 step 2). */
+static void render_mag_leds(lr_app *app, const lr_app_input *in, lr_vec3 accel, lr_vec3 gyro,
+                            uint32_t cap_ma, lr_app_output *out)
+{
+    bool still = fabsf(gyro.x) < 3 && fabsf(gyro.y) < 3 && fabsf(gyro.z) < 3;
+    if (!still) {
+        app->comp_step = 0;
+        app->comp_ms = 0;
+        app->comp_n = 0;
+        app->comp_sum = lr_v3(0, 0, 0);
+        /* amber hint: put it down */
+        lr_ring_add_dot(out->frame, 0, 90, 30, lr_hsv(35, 0.3f));
+        return;
+    }
+
+    if (app->comp_step > 0) {
+        const lr_ring_def *r = &lr_rings[app->comp_step - 1];
+        for (int i = r->first; i < r->first + r->count; i++) {
+            out->frame[i] = (lr_rgb){80, 80, 80};
+        }
+        uint32_t budget = cap_ma < COMP_BUDGET_MA ? cap_ma : COMP_BUDGET_MA;
+        lr_frame_limit(out->frame, budget);
+        app->comp_ma = (float)lr_frame_current_ma(out->frame);
+    }
+
+    app->comp_ms += in->dt_ms;
+    if (app->comp_ms < COMP_SETTLE_MS || !in->mag_fresh) {
+        return;
+    }
+    app->comp_sum = lr_v3_add(app->comp_sum, in->mag);
+    if (++app->comp_n < COMP_SAMPLES) {
+        return;
+    }
+
+    lr_vec3 mean = lr_v3_scale(app->comp_sum, 1.0f / app->comp_n);
+    if (app->comp_step == 0) {
+        float none[LR_RING_COUNT] = {0};
+        app->comp_base = mean;
+        app->pending.ref_dip_deg = lr_mag_dip_deg(accel, lr_mag_apply(&app->pending, mean, none));
+    } else if (app->comp_ma > 1) {
+        app->pending.led_per_ma[app->comp_step - 1] =
+            lr_v3_scale(lr_v3_sub(mean, app->comp_base), 1.0f / app->comp_ma);
+    }
+    app->comp_step++;
+    app->comp_ms = 0;
+    app->comp_n = 0;
+    app->comp_sum = lr_v3(0, 0, 0);
+
+    if (app->comp_step > LR_RING_COUNT) {
+        app->settings.mag = app->pending;
+        memset(&app->compass, 0, sizeof(app->compass));
+        out->save = true;
+        enter(app, LR_MODE_ACTIVE);
+    }
+}
+
+void lr_app_step(lr_app *app, const lr_app_input *in, lr_app_output *out)
+{
+    memset(out, 0, sizeof(*out));
+    app->mode_ms += in->dt_ms;
+
+    lr_button_event ev = lr_button_update(&app->button, in->key_down, in->dt_ms);
+    lr_vec3 gyro = lr_gyro_apply(&app->gyro_cal, in->gyro, in->dt_ms);
+    lr_vec3 accel = lr_accel_apply(&app->settings.accel, in->accel);
+    bool shaken = lr_shake_update(&app->shake, accel, in->dt_ms);
+
+    if (in->power.shutdown) {
+        out->sleep = LR_SLEEP_OFF;
+        out->save = true;
+        memset(app->ring_ma, 0, sizeof(app->ring_ma));
+        return;
+    }
+
+    if (app->mode == LR_MODE_POWER_ON) {
+        if (!in->key_down) {
+            out->sleep = LR_SLEEP_OFF;
+        } else if (app->mode_ms >= LR_BTN_LONG_MS) {
+            lr_button_ignore_current(&app->button);
+            enter(app, LR_MODE_ACTIVE);
+        }
+        return;
+    }
+
+    float ring_ma[LR_RING_COUNT];
+    memcpy(ring_ma, app->ring_ma, sizeof(ring_ma));
+    bool compass_ready = false;
+    if (in->mag_fresh) {
+        lr_vec3 field = lr_mag_apply(&app->settings.mag, in->mag, ring_ma);
+        if (app->settings.mag.valid && !in->external_power) {
+            lr_compass_update(&app->compass, &app->settings.mag, accel, gyro, field, in->dt_ms);
+        }
+    }
+    compass_ready = app->compass.initialised;
+
+    /* face down mutes the light */
+    app->face_down_ms = accel.z < -0.8f ? app->face_down_ms + in->dt_ms : 0;
+    if (app->face_down_ms >= 1000) {
+        app->face_down = true;
+    } else if (accel.z > -0.5f) {
+        app->face_down = false;
+    }
+
+    uint8_t level = app->settings.level;
+    uint32_t budget = budgets[level];
+    lr_play_input play_in = {
+        .dt_ms = in->dt_ms,
+        .accel = accel,
+        .gyro = gyro,
+        .audio_level = in->audio_level,
+        .intensity = intensities[level],
+        .shaken = shaken,
+        .compass_calibrated = app->settings.mag.valid,
+        .compass_ready = compass_ready,
+        .compass_disturbed = app->compass.disturbed,
+        .external_power = in->external_power,
+        .north_deg = app->compass.north_deg,
+    };
+
+    switch (app->mode) {
+    case LR_MODE_CONFIRM:
+        if (ev == LR_BTN_LONG || ev == LR_BTN_VERY_LONG) {
+            out->sleep = LR_SLEEP_OFF;
+        } else if (ev != LR_BTN_NONE || shaken) {
+            enter(app, LR_MODE_ACTIVE);
+        } else if (in->key_down || app->button.pending_click) {
+            app->mode_ms = 0;
+        } else if (app->mode_ms >= LR_CONFIRM_TIMEOUT_MS) {
+            out->sleep = LR_SLEEP_STANDBY;
+        }
+        budget = LR_BUDGET_LOW_MA;
+        play_in.intensity = intensities[0];
+        break;
+    case LR_MODE_ACTIVE:
+        step_active(app, in, ev, shaken, gyro, out);
+        level = app->settings.level;
+        budget = budgets[level];
+        play_in.intensity = intensities[level];
+        break;
+    default:
+        break;
+    }
+
+    switch (app->mode) {
+    case LR_MODE_MAG_ROTATE:
+    case LR_MODE_MAG_LEDS:
+        if (ev == LR_BTN_CLICK || in->external_power || app->mode_ms >= MAG_CAL_TIMEOUT_MS) {
+            enter(app, LR_MODE_ACTIVE);
+        } else if (app->mode == LR_MODE_MAG_ROTATE) {
+            budget = CALIB_UI_BUDGET_MA;
+            render_mag_rotate(app, in, out);
+        } else {
+            budget = COMP_BUDGET_MA;
+            render_mag_leds(app, in, accel, gyro, in->power.cap_ma, out);
+        }
+        break;
+    case LR_MODE_ACCEL_CAL:
+        if (ev == LR_BTN_CLICK || app->mode_ms >= ACCEL_CAL_TIMEOUT_MS) {
+            enter(app, LR_MODE_ACTIVE);
+        } else if (lr_accel_faces_update(&app->faces, in->accel, in->dt_ms, &app->settings.accel)) {
+            out->save = true;
+            enter(app, LR_MODE_ACTIVE);
+        } else {
+            /* two LEDs per collected face */
+            for (int i = 0; i < 6; i++) {
+                lr_rgb c = lr_hsv((app->faces.done & (1u << i)) ? 120 : 0, 0.3f);
+                out->frame[lr_rings[2].first + 2 * i] = c;
+                out->frame[lr_rings[2].first + 2 * i + 1] = c;
+            }
+        }
+        break;
+    default:
+        app->play_state.t_ms += in->dt_ms;
+        if (!app->face_down) {
+            lr_plays[app->settings.play].render(&app->play_state, &play_in, out->frame);
+        }
+        if (app->settings.play == LR_PLAY_COMPASS && budget > COMPASS_BUDGET_MA) {
+            budget = COMPASS_BUDGET_MA;
+        }
+        break;
+    }
+
+    if (out->sleep != LR_SLEEP_NONE) {
+        lr_frame_clear(out->frame);
+        out->save = true;
+    }
+    if (in->power.cap_ma < budget) {
+        budget = in->power.cap_ma;
+    }
+    lr_frame_limit(out->frame, budget);
+    lr_ring_current_ma(out->frame, app->ring_ma);
+
+    bool calibrating = app->mode == LR_MODE_MAG_ROTATE || app->mode == LR_MODE_MAG_LEDS;
+    out->mic_on = app->mode == LR_MODE_ACTIVE && app->settings.play == LR_PLAY_SOUND && !app->face_down;
+    out->mag_on = calibrating || (app->settings.play == LR_PLAY_COMPASS && !in->external_power);
+}

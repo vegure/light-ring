@@ -1,0 +1,18 @@
+menu "Light ring optional parts"
+
+    config LR_HAS_FSR
+        bool "Press force sensor (FSR) on GPIO5"
+
+    config LR_HAS_TOUCH
+        bool "Touch pads on GPIO8/GPIO9"
+
+    config LR_HAS_LTR303
+        bool "LTR-303 ambient light sensor"
+
+    config LR_HAS_MAX17048
+        bool "MAX17048 fuel gauge"
+
+    config LR_HAS_HAPTIC
+        bool "Vibration motor on GPIO35"
+
+endmenu
