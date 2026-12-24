@@ -396,7 +396,12 @@ def place(netlist, dsn):
     zone(board, F, circle(0, 0, 36.3), vled)
     zone(board, F, circle(0, 0, 12.6), gnd, priority=2)
     zone(board, IN1, disc, gnd)
-    zone(board, IN2, disc, gnd)
+    # Keep the two In2 GND zones disjoint so KiCad's iterative refill converges.
+    outer_gnd = zone(board, IN2, disc, gnd)
+    outline = outer_gnd.Outline()
+    cutout = outline.NewHole(0)
+    for x, y in circle(0, 0, 13.0):
+        outline.Append(V(x, -y), 0, cutout)  # opposite winding to the outer contour
     zone(board, IN2, circle(0, 0, 36.3), vled, priority=1)
     zone(board, B, disc, gnd)
     for layer, r in ((F, 4.5), (IN2, 5.0)):

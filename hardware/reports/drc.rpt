@@ -1,40 +1,8 @@
 ** Drc report for light-ring.kicad_pcb **
-** Created on 2026-12-24T20:14:05 **
+** Created on 2026-12-24T21:16:03 **
 ** Report includes: Errors, Warnings, Exclusions **
 
-** Found 49 DRC violations **
-[clearance]: 间距违规 ( 间距 0.1270 mm; 实际 0.1250 mm)
-    Local override; error
-    @(104.7566 mm, 124.3565 mm): 过孔 [GND] (F.Cu - B.Cu)
-    @(105.4000 mm, 122.9000 mm): 走线 [BATN] (In2.Cu), 长度: 1.8385 mm
-[clearance]: 间距违规 ( 间距 0.1270 mm; 实际 0.1250 mm)
-    Local override; error
-    @(127.2435 mm, 115.2434 mm): 过孔 [GND] (F.Cu - B.Cu)
-    @(128.0000 mm, 115.3000 mm): 走线 [VSYS] (B.Cu), 长度: 0.8485 mm
-[starved_thermal]: 缓释热焊盘 (花焊盘) 与填充区的连接不完整 (层 F.Cu; 填充区 最小引线数量 2; 实际 1)
-    Local override; error
-    @(136.3000 mm, 100.0000 mm): 填充区[VLED]在 F.Cu 上, 优先级 0
-    @(97.9003 mm, 65.5017 mm): F.Cu 上 D110 的焊盘 4 [VLED]
-[starved_thermal]: 缓释热焊盘 (花焊盘) 与填充区的连接不完整 (层 F.Cu; 填充区 最小引线数量 2; 实际 1)
-    Local override; error
-    @(136.3000 mm, 100.0000 mm): 填充区[VLED]在 F.Cu 上, 优先级 0
-    @(107.2379 mm, 76.5234 mm): F.Cu 上 D142 的焊盘 4 [VLED]
-[starved_thermal]: 缓释热焊盘 (花焊盘) 与填充区的连接不完整 (层 F.Cu; 填充区 最小引线数量 2; 实际 1)
-    Local override; error
-    @(136.3000 mm, 100.0000 mm): 填充区[VLED]在 F.Cu 上, 优先级 0
-    @(111.4826 mm, 121.7184 mm): F.Cu 上 D157 的焊盘 4 [VLED]
-[starved_thermal]: 缓释热焊盘 (花焊盘) 与填充区的连接不完整 (层 F.Cu; 填充区 最小引线数量 2; 实际 1)
-    Local override; error
-    @(136.3000 mm, 100.0000 mm): 填充区[VLED]在 F.Cu 上, 优先级 0
-    @(109.3720 mm, 122.6149 mm): F.Cu 上 C157 的焊盘 1 [VLED]
-[starved_thermal]: 缓释热焊盘 (花焊盘) 与填充区的连接不完整 (层 F.Cu; 填充区 最小引线数量 2; 实际 1)
-    Local override; error
-    @(136.3000 mm, 100.0000 mm): 填充区[VLED]在 F.Cu 上, 优先级 0
-    @(105.4702 mm, 123.9503 mm): F.Cu 上 D156 的焊盘 4 [VLED]
-[starved_thermal]: 缓释热焊盘 (花焊盘) 与填充区的连接不完整 (层 F.Cu; 填充区 最小引线数量 2; 实际 1)
-    Local override; error
-    @(136.3000 mm, 100.0000 mm): 填充区[VLED]在 F.Cu 上, 优先级 0
-    @(94.5298 mm, 76.0497 mm): F.Cu 上 D144 的焊盘 4 [VLED]
+** Found 39 DRC violations **
 [track_dangling]: Track has unconnected end
     Local override; warning
     @(75.0716 mm, 122.7150 mm): 走线 [LED_D22] (F.Cu), 长度: 0.1363 mm
@@ -106,9 +74,6 @@
     @(111.4525 mm, 90.7414 mm): 走线 [LED_D62] (F.Cu), 长度: 0.1168 mm
 [track_dangling]: Track has unconnected end
     Local override; warning
-    @(109.1844 mm, 122.1731 mm): 走线 [LED_D56] (F.Cu), 长度: 0.7500 mm
-[track_dangling]: Track has unconnected end
-    Local override; warning
     @(98.6000 mm, 129.2000 mm): 走线 [USB_DP] (B.Cu), 长度: 0.1414 mm
 [track_dangling]: Track has unconnected end
     Local override; warning
@@ -155,34 +120,8 @@
 [track_dangling]: Track has unconnected end
     Local override; warning
     @(112.4033 mm, 123.8787 mm): 走线 [CHG_STAT] (B.Cu), 长度: 1.0304 mm
-[copper_sliver]: 铜箔毛刺 (In2.Cu)
-    Local override; warning
 
-** Found 6 unconnected pads **
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(99.0850 mm, 124.5500 mm): F.Cu 上 D155 的焊盘 4 [VLED]
-    @(136.3000 mm, 100.0000 mm): 填充区[VLED]在 F.Cu 上, 优先级 0
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(107.2379 mm, 76.5234 mm): F.Cu 上 D142 的焊盘 4 [VLED]
-    @(136.3000 mm, 100.0000 mm): 填充区[VLED]在 F.Cu 上, 优先级 0
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(136.3000 mm, 100.0000 mm): 填充区[VLED]在 F.Cu 上, 优先级 0
-    @(136.3000 mm, 100.0000 mm): 填充区[VLED]在 F.Cu 上, 优先级 0
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(111.4826 mm, 121.7184 mm): F.Cu 上 D157 的焊盘 4 [VLED]
-    @(109.3720 mm, 122.6149 mm): F.Cu 上 C157 的焊盘 1 [VLED]
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(136.3000 mm, 100.0000 mm): 填充区[VLED]在 F.Cu 上, 优先级 0
-    @(136.3000 mm, 100.0000 mm): 填充区[VLED]在 F.Cu 上, 优先级 0
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(136.3000 mm, 100.0000 mm): 填充区[VLED]在 F.Cu 上, 优先级 0
-    @(123.7835 mm, 125.0775 mm): F.Cu 上 D132 的焊盘 4 [VLED]
+** Found 0 unconnected pads **
 
 ** Found 11 Footprint errors **
 [footprint_symbol_mismatch]: 封装特性与符号不匹配: '从物料清单中移除' 设置不一致
