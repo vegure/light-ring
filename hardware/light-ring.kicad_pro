@@ -1,0 +1,133 @@
+{
+  "meta": {
+    "filename": "light-ring.kicad_pro",
+    "version": 3
+  },
+  "board": {
+    "design_settings": {
+      "rules": {
+        "min_clearance": 0.127,
+        "min_track_width": 0.127,
+        "min_via_diameter": 0.45,
+        "min_via_annular_width": 0.075,
+        "min_through_hole_diameter": 0.2,
+        "min_copper_edge_clearance": 0.2,
+        "min_hole_clearance": 0.2,
+        "min_hole_to_hole": 0.25
+      },
+      "rule_severities": {
+        "silk_overlap": "ignore",
+        "silk_over_copper": "ignore",
+        "silk_edge_clearance": "ignore",
+        "lib_footprint_issues": "ignore",
+        "lib_footprint_mismatch": "ignore"
+      }
+    }
+  },
+  "net_settings": {
+    "meta": {
+      "version": 4
+    },
+    "classes": [
+      {
+        "name": "Default",
+        "track_width": 0.15,
+        "clearance": 0.127,
+        "via_diameter": 0.5,
+        "via_drill": 0.3,
+        "diff_pair_gap": 0.15,
+        "diff_pair_width": 0.15,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "bus_width": 12,
+        "wire_width": 6,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 2147483647
+      },
+      {
+        "name": "Power",
+        "track_width": 0.4,
+        "clearance": 0.127,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "diff_pair_gap": 0.15,
+        "diff_pair_width": 0.15,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "bus_width": 12,
+        "wire_width": 6,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 0
+      },
+      {
+        "name": "Rail",
+        "track_width": 0.3,
+        "clearance": 0.127,
+        "via_diameter": 0.5,
+        "via_drill": 0.3,
+        "diff_pair_gap": 0.15,
+        "diff_pair_width": 0.15,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "bus_width": 12,
+        "wire_width": 6,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 0
+      }
+    ],
+    "netclass_patterns": [
+      {
+        "netclass": "Power",
+        "pattern": "VBUS"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VSYS"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VBAT"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VLED"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VLED_SW"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "BATN"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "PROT_D"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "V5"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "BOOST_SW"
+      },
+      {
+        "netclass": "Rail",
+        "pattern": "+3V3"
+      }
+    ]
+  },
+  "sheets": [
+    [
+      "3560d28d-5b88-5d33-a950-14d2d3a0c570",
+      "Root"
+    ]
+  ]
+}
