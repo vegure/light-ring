@@ -1,17 +1,9 @@
-ERC report (2026-12-24T21:10:35, Encoding UTF8)
+ERC report (2026-12-24T21:31:57, Encoding UTF8)
 Report includes: Errors, Warnings, Exclusions
 
 ***** Sheet /
-[pin_to_pin]: 类型为 双向 和 电源输出 的引脚已连接
-    ; warning
-    @(434.34 mm, 287.02 mm): Symbol U8 引脚 1 [SDO/SA0, 双向, 图线]
-    @(64.77 mm, 10.16 mm): Symbol #FLG02 引脚 1 [电源输出, 图线]
-[pin_to_pin]: 类型为 双向 和 电源输出 的引脚已连接
-    ; warning
-    @(434.34 mm, 289.56 mm): Symbol U8 引脚 2 [SDX, 双向, 图线]
-    @(64.77 mm, 10.16 mm): Symbol #FLG02 引脚 1 [电源输出, 图线]
 
- ** ERC messages: 2  Errors 0  Warnings 2
+ ** ERC messages: 0  Errors 0  Warnings 0
 
  ** Ignored checks:
     - Global label only appears once in the schematic

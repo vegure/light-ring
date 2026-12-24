@@ -11,7 +11,7 @@
 | 模块 | 当前进展 | 下一步 |
 |---|---|---|
 | [整机方案设计](docs/system-design.md) | v0.4 已记录 PCB 布局带来的尺寸和电路调整 | 用实物核对电池尺寸与整机空间 |
-| [硬件](hardware/README.md) | [KiCad 四层板](hardware/light-ring.kicad_pro) DRC 无错误、无未连接焊盘，VLED 已全部连通 | 打样前复核悬空走线、BOM 设置和原理图警告 |
+| [硬件](hardware/README.md) | [KiCad 四层板](hardware/light-ring.kicad_pro) DRC、ERC 均为零错误、零警告，默认贴装 219 位 | [首板评审](hardware/reports/prototype-review.md)建议先做工程样板，复核 USB、充电温度和贴装工艺 |
 | [固件（ESP-IDF）](firmware/README.md) | 已实现五种玩法、传感器驱动、电源管理和主机测试 | 上板核对灯链、传感器轴向、功耗与唤醒 |
 | [整机结构](enclosure/product/README.md) | 已按 v0.4 与现有 PCB 建立参数化模型，前后盖、按键帽和隔光架已通过几何检查 | 实测电池和紧固件，打印试装，核对串光、按键与 USB-C 开口 |
 | [扩散样片与按键试配件](enclosure/README.md) | 18 个测试用 STL 和预览图 | 先测扩散板厚度与气隙，再将按键试配结果代入整机参数 |

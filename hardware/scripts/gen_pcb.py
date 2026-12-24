@@ -448,11 +448,12 @@ def place(netlist, dsn):
     fanout_other(board, obstacles, fps, netcache)
 
     silk(board, 'BAT+', (3.2, -17.4))
-    silk(board, 'BAT-', (8.6, -17.2), size=0.8)
+    silk(board, 'BAT-', (6.4, -16.6), size=0.8)
     silk(board, 'NTC', (-1.3, -17.7), size=0.8)
-    silk(board, 'light-ring rev A', (0, 17.8), size=1.2)
-    silk(board, 'R15/R18: FIT ONE ONLY', (13.0, 18.4), size=0.8)
-    silk(board, 'BAT CELL: TABS TO THE RIGHT ->', (-9.0, 0.0))
+    silk(board, 'light-ring rev A', (0, 16.0), size=1.2)
+    silk(board, 'R15/R18: FIT ONE ONLY', (13.0, 13.5), size=0.8)
+    # B.SilkS is read from the back. J12 is on the +X side of the front view.
+    silk(board, '<- CELL TABS (J12 SIDE)', (0, 0))
 
     pcbnew.SaveBoard(BOARD, board)
     gen_sch.write_project()

@@ -55,7 +55,7 @@ usb.update({p: 'VBUS' for p in ('A4', 'A9', 'B4', 'B9')})
 usb.update({'A5': 'CC1', 'B5': 'CC2', 'A6': 'USB_DP', 'B6': 'USB_DP', 'A7': 'USB_DM', 'B7': 'USB_DM',
             'A8': None, 'B8': None})
 add('J1', 'TYPE-C-31-M-12', 'Connector:USB_C_Receptacle_USB2.0_16P',
-    'Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12', usb, (0, -34.65), lcsc='C165948')
+    'light-ring:USB_C_Receptacle_HRO_TYPE-C-31-M-12_BoardEdge', usb, (0, -34.65), lcsc='C165948')
 add('U1', 'USBLC6-2SC6', 'Power_Protection:USBLC6-2SC6', SOT236,
     {'1': 'USB_DP', '6': 'USB_DP', '3': 'USB_DM', '4': 'USB_DM', '2': 'GND', '5': 'VBUS'},
     (0, -27.2), lcsc='C2827654')
@@ -75,7 +75,7 @@ C('C2', '10uF', 'VBAT', (6.4, -25.2), fp=C0603)
 C('C3', '4.7uF', 'VSYS', (13.6, -22.8), fp=C0603)
 R('R3', '1.2k 1%', 'ILIM', 'GND', (11.4, -27.2), rot=90)
 R('R4', '2.2k 1%', 'ISET', 'GND', (9.8, -27.2), rot=90)
-R('R5', '10k 1%', 'TS', 'GND', (13.4, -25.2), dnp=True, note='fit only if no cell NTC')
+R('R5', '10k 1%', 'TS', 'GND', (13.4, -25.2), dnp=True, note='DNP: fixed resistor bypasses cell temperature sensing')
 R('R6', '100k', '+3V3', 'CHG_EN1', (8.0, -20.3))
 R('R7', '100k', 'CHG_EN2', 'GND', (10.2, -20.3))
 R('R8', '100k', '+3V3', 'CHG_STAT', (12.4, -20.3))
@@ -199,7 +199,7 @@ C('C21', '100nF', '+3V3', (-12.6, -26.2), rot=90)
 R('R30', '100k', 'I2S_SD', 'GND', (-6.9, -26.2), rot=90)
 
 # ---- IMU, magnetometer, light sensor ----
-add('U8', 'LSM6DS3TR-C', 'Sensor_Motion:LSM6DS3', 'Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y',
+add('U8', 'LSM6DS3TR-C', 'light-ring:LSM6DS3TR-C_I2C_Mode1', 'Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y',
     {'1': 'GND', '2': 'GND', '3': 'GND', '4': 'IMU_INT1', '5': '+3V3', '6': 'GND', '7': 'GND', '8': '+3V3',
      '9': 'IMU_INT2', '10': None, '11': None, '12': '+3V3', '13': 'I2C_SCL', '14': 'I2C_SDA'},
     (31.0, 0.0), lcsc='C967633')
@@ -216,7 +216,7 @@ C('C25', '100nF', '+3V3', (2.6, 28.2), side='F', rot=90, dnp=True)
 
 # ---- expansion pads ----
 exp_nets = ['+3V3', 'GND', 'I2C_SDA', 'I2C_SCL', 'EXP36', 'EXP37', 'EXP38', 'EXP47', 'EXP48', 'VSYS']
-add('J12', 'EXP 2x5', 'Connector_Generic:Conn_02x05_Odd_Even', 'light-ring:ExpPads_2x5_P2.0mm',
+add('J12', 'EXP 2x5', 'light-ring:ExpPads_2x5', 'light-ring:ExpPads_2x5_P2.0mm',
     {str(i + 1): n for i, n in enumerate(exp_nets)}, (30.0, -10.0))
 for i, n in enumerate(['36', '37', '38', '47', '48']):
     R('R%d' % (31 + i), '100', 'EXP%s_M' % n, 'EXP' + n, (27.0, -6.0 - 2.0 * i))
@@ -239,7 +239,10 @@ for radius, count, start in RINGS:
 for i, radius, ang, step in LEDS:
     din = 'LED_D%d' % i
     dout = 'LED_D%d' % (i + 1) if i < len(LEDS) - 1 else None
+    # The two LEDs over the USB shell slots need shorter silkscreen marks.
+    led_fp = ('light-ring:LED_WS2812B-2020_PLCC4_2.0x2.0mm_USB_Clearance' if 101 + i in (127, 128)
+              else 'LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm')
     add('D%d' % (101 + i), 'WS2812B-2020-V6', 'LED:WS2812B-2020',
-        'LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm', {'1': dout, '2': 'GND', '3': din, '4': 'VLED'},
+        led_fp, {'1': dout, '2': 'GND', '3': din, '4': 'VLED'},
         polar(radius, ang), side='F', rot=ang - 90, lcsc='C52917434')
     C('C%d' % (101 + i), '100nF', 'VLED', polar(radius, ang - step / 2), side='F', rot=ang - step / 2 - 180)

@@ -1463,396 +1463,6 @@
 		)
 		(embedded_fonts no)
 	)
-(symbol "Connector_Generic:Conn_02x05_Odd_Even"
-		(pin_names
-			(offset 1.016)
-			(hide yes)
-		)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(duplicate_pin_numbers_are_jumpers no)
-		(property "Reference" "J"
-			(at 1.27 7.62 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "Conn_02x05_Odd_Even"
-			(at 1.27 -7.62 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Generic connector, double row, 02x05, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "ki_keywords" "connector"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "ki_fp_filters" "Connector*:*_2x??_*"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(symbol "Conn_02x05_Odd_Even_1_1"
-			(rectangle
-				(start -1.27 6.35)
-				(end 3.81 -6.35)
-				(stroke
-					(width 0.254)
-					(type default)
-				)
-				(fill
-					(type background)
-				)
-			)
-			(rectangle
-				(start -1.27 5.207)
-				(end 0 4.953)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(rectangle
-				(start -1.27 2.667)
-				(end 0 2.413)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(rectangle
-				(start -1.27 0.127)
-				(end 0 -0.127)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(rectangle
-				(start -1.27 -2.413)
-				(end 0 -2.667)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(rectangle
-				(start -1.27 -4.953)
-				(end 0 -5.207)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(rectangle
-				(start 3.81 5.207)
-				(end 2.54 4.953)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(rectangle
-				(start 3.81 2.667)
-				(end 2.54 2.413)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(rectangle
-				(start 3.81 0.127)
-				(end 2.54 -0.127)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(rectangle
-				(start 3.81 -2.413)
-				(end 2.54 -2.667)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(rectangle
-				(start 3.81 -4.953)
-				(end 2.54 -5.207)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(pin passive line
-				(at -5.08 5.08 0)
-				(length 3.81)
-				(name "Pin_1"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "1"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 7.62 5.08 180)
-				(length 3.81)
-				(name "Pin_2"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "2"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -5.08 2.54 0)
-				(length 3.81)
-				(name "Pin_3"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "3"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 7.62 2.54 180)
-				(length 3.81)
-				(name "Pin_4"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "4"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -5.08 0 0)
-				(length 3.81)
-				(name "Pin_5"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "5"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 7.62 0 180)
-				(length 3.81)
-				(name "Pin_6"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "6"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -5.08 -2.54 0)
-				(length 3.81)
-				(name "Pin_7"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "7"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 7.62 -2.54 180)
-				(length 3.81)
-				(name "Pin_8"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "8"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -5.08 -5.08 0)
-				(length 3.81)
-				(name "Pin_9"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "9"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 7.62 -5.08 180)
-				(length 3.81)
-				(name "Pin_10"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "10"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-		)
-		(embedded_fonts no)
-	)
 (symbol "Device:C"
 		(pin_numbers
 			(hide yes)
@@ -5808,362 +5418,6 @@
 		)
 		(embedded_fonts no)
 	)
-(symbol "Sensor_Motion:LSM6DS3"
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(duplicate_pin_numbers_are_jumpers no)
-		(property "Reference" "U"
-			(at -11.43 15.24 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "LSM6DS3"
-			(at -11.43 12.7 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Footprint" "Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y"
-			(at -10.16 -17.78 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Datasheet" "https://www.st.com/resource/en/datasheet/lsm6ds3tr-c.pdf"
-			(at 2.54 -16.51 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "I2C/SPI, iNEMO inertial module: always-on 3D accelerometer and 3D gyroscope"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "ki_keywords" "Accelerometer Gyroscope MEMS"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "ki_fp_filters" "LGA*3x2.5mm*P0.5mm*LayoutBorder3x4y*"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(symbol "LSM6DS3_0_1"
-			(rectangle
-				(start -12.7 12.7)
-				(end 12.7 -12.7)
-				(stroke
-					(width 0.254)
-					(type default)
-				)
-				(fill
-					(type background)
-				)
-			)
-		)
-		(symbol "LSM6DS3_1_1"
-			(pin bidirectional line
-				(at -15.24 7.62 0)
-				(length 2.54)
-				(name "SDO/SA0"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "1"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin bidirectional line
-				(at -15.24 5.08 0)
-				(length 2.54)
-				(name "SDX"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "2"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin input line
-				(at -15.24 2.54 0)
-				(length 2.54)
-				(name "SCX"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "3"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin output line
-				(at 15.24 7.62 180)
-				(length 2.54)
-				(name "INT1"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "4"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin power_in line
-				(at 0 15.24 270)
-				(length 2.54)
-				(name "VDDIO"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "5"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin power_in line
-				(at 0 -15.24 90)
-				(length 2.54)
-				(name "GND"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "6"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 0 -15.24 90)
-				(length 2.54)
-				(hide yes)
-				(name "GND"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "7"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin power_in line
-				(at 2.54 15.24 270)
-				(length 2.54)
-				(name "VDD"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "8"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin output line
-				(at 15.24 5.08 180)
-				(length 2.54)
-				(name "INT2"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "9"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin no_connect line
-				(at 12.7 -5.08 180)
-				(length 3.81)
-				(hide yes)
-				(name "NC"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "10"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin no_connect line
-				(at 12.7 -2.54 180)
-				(length 3.81)
-				(hide yes)
-				(name "NC"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "11"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin input line
-				(at -15.24 -7.62 0)
-				(length 2.54)
-				(name "CS"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "12"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin input line
-				(at -15.24 -5.08 0)
-				(length 2.54)
-				(name "SCL"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "13"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin bidirectional line
-				(at -15.24 -2.54 0)
-				(length 2.54)
-				(name "SDA"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "14"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-		)
-		(embedded_fonts no)
-	)
 (symbol "Sensor_Optical:LTR-303ALS-01"
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -7206,6 +6460,102 @@
 		)
 		(embedded_fonts no)
 	)
+(symbol "light-ring:ExpPads_2x5"
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(in_bom no)
+		(on_board yes)
+		(property "Reference" "J"
+			(at 1.27 8.89 0)
+		)
+		(property "Value" "ExpPads_2x5"
+			(at 1.27 -8.89 0)
+		)
+		(property "Footprint" "light-ring:ExpPads_2x5_P2.0mm"
+			(at 0 0 0)
+			(hide yes)
+		)
+		(property "ki_fp_filters" "light-ring:ExpPads_2x5_P2.0mm"
+			(at 0 0 0)
+			(hide yes)
+		)
+		(symbol "ExpPads_2x5_0_1"
+			(rectangle
+				(start -2.54 6.35)
+				(end 5.08 -6.35)
+				(stroke
+					(width 0.254)
+				)
+				(fill
+					(type background)
+				)
+			)
+		)
+		(symbol "ExpPads_2x5_1_1"
+			(pin passive line
+				(at -5.08 5.08 0)
+				(length 2.54)
+				(name "Pin_1")
+				(number "1")
+			)
+			(pin passive line
+				(at 7.62 5.08 180)
+				(length 2.54)
+				(name "Pin_2")
+				(number "2")
+			)
+			(pin passive line
+				(at -5.08 2.54 0)
+				(length 2.54)
+				(name "Pin_3")
+				(number "3")
+			)
+			(pin passive line
+				(at 7.62 2.54 180)
+				(length 2.54)
+				(name "Pin_4")
+				(number "4")
+			)
+			(pin passive line
+				(at -5.08 0.00 0)
+				(length 2.54)
+				(name "Pin_5")
+				(number "5")
+			)
+			(pin passive line
+				(at 7.62 0.00 180)
+				(length 2.54)
+				(name "Pin_6")
+				(number "6")
+			)
+			(pin passive line
+				(at -5.08 -2.54 0)
+				(length 2.54)
+				(name "Pin_7")
+				(number "7")
+			)
+			(pin passive line
+				(at 7.62 -2.54 180)
+				(length 2.54)
+				(name "Pin_8")
+				(number "8")
+			)
+			(pin passive line
+				(at -5.08 -5.08 0)
+				(length 2.54)
+				(name "Pin_9")
+				(number "9")
+			)
+			(pin passive line
+				(at 7.62 -5.08 180)
+				(length 2.54)
+				(name "Pin_10")
+				(number "10")
+			)
+		)
+	)
 (symbol "light-ring:FS8205A"
 		(in_bom yes)
 		(on_board yes)
@@ -7267,6 +6617,137 @@
 				(length 2.54)
 				(name "D12")
 				(number "5")
+			)
+		)
+	)
+(symbol "light-ring:LSM6DS3TR-C_I2C_Mode1"
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U"
+			(at -11.43 15.24 0)
+		)
+		(property "Value" "LSM6DS3TR-C"
+			(at -11.43 12.7 0)
+		)
+		(property "Footprint" "Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y"
+			(at 0 0 0)
+			(hide yes)
+		)
+		(property "Datasheet" "https://www.st.com/resource/en/datasheet/lsm6ds3tr-c.pdf"
+			(at 0 0 0)
+			(hide yes)
+		)
+		(property "Description" "LSM6DS3TR-C, I2C Mode 1, no external sensor hub"
+			(at 0 0 0)
+			(hide yes)
+		)
+		(property "ki_keywords" "Accelerometer Gyroscope MEMS"
+			(at 0 0 0)
+			(hide yes)
+		)
+		(property "ki_fp_filters" "LGA*3x2.5mm*P0.5mm*LayoutBorder3x4y*"
+			(at 0 0 0)
+			(hide yes)
+		)
+		(symbol "LSM6DS3TR-C_I2C_Mode1_0_1"
+			(rectangle
+				(start -12.7 12.7)
+				(end 12.7 -12.7)
+				(stroke
+					(width 0.254)
+				)
+				(fill
+					(type background)
+				)
+			)
+		)
+		(symbol "LSM6DS3TR-C_I2C_Mode1_1_1"
+			(pin input line
+				(at -15.24 7.62 0)
+				(length 2.54)
+				(name "SDO/SA0")
+				(number "1")
+			)
+			(pin input line
+				(at -15.24 5.08 0)
+				(length 2.54)
+				(name "SDX")
+				(number "2")
+			)
+			(pin input line
+				(at -15.24 2.54 0)
+				(length 2.54)
+				(name "SCX")
+				(number "3")
+			)
+			(pin output line
+				(at 15.24 7.62 180)
+				(length 2.54)
+				(name "INT1")
+				(number "4")
+			)
+			(pin power_in line
+				(at 0 15.24 270)
+				(length 2.54)
+				(name "VDDIO")
+				(number "5")
+			)
+			(pin power_in line
+				(at 0 -15.24 90)
+				(length 2.54)
+				(name "GND")
+				(number "6")
+			)
+			(pin passive line
+				(at 0 -15.24 90)
+				(length 2.54)
+				(hide yes)
+				(name "GND")
+				(number "7")
+			)
+			(pin power_in line
+				(at 2.54 15.24 270)
+				(length 2.54)
+				(name "VDD")
+				(number "8")
+			)
+			(pin output line
+				(at 15.24 5.08 180)
+				(length 2.54)
+				(name "INT2")
+				(number "9")
+			)
+			(pin no_connect line
+				(at 12.7 -5.08 180)
+				(length 3.81)
+				(hide yes)
+				(name "NC")
+				(number "10")
+			)
+			(pin no_connect line
+				(at 12.7 -2.54 180)
+				(length 3.81)
+				(hide yes)
+				(name "NC")
+				(number "11")
+			)
+			(pin input line
+				(at -15.24 -7.62 0)
+				(length 2.54)
+				(name "CS")
+				(number "12")
+			)
+			(pin input line
+				(at -15.24 -5.08 0)
+				(length 2.54)
+				(name "SCL")
+				(number "13")
+			)
+			(pin bidirectional line
+				(at -15.24 -2.54 0)
+				(length 2.54)
+				(name "SDA")
+				(number "14")
 			)
 		)
 	)
@@ -7603,7 +7084,7 @@
 (symbol (lib_id "Connector:USB_C_Receptacle_USB2.0_16P") (at 49.53 44.45 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "16254980-862e-54f3-94e5-1934fc28f953")
 (property "Reference" "J1" (at 49.53 38.10 0) (effects (font (size 1.27 1.27))))
 (property "Value" "TYPE-C-31-M-12" (at 49.53 40.64 0) (effects (font (size 1.27 1.27))))
-(property "Footprint" "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12" (at 49.53 44.45 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Footprint" "light-ring:USB_C_Receptacle_HRO_TYPE-C-31-M-12_BoardEdge" (at 49.53 44.45 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "LCSC" "C165948" (at 49.53 44.45 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (pin "A1" (uuid "0a8fbf3d-12b1-500a-a15e-de4075049138"))
 (pin "A4" (uuid "b9d14b34-576e-58ee-bbbe-292b98fcae9f"))
@@ -7806,28 +7287,28 @@
 (instances (project "light-ring" (path "/3560d28d-5b88-5d33-a950-14d2d3a0c570" (reference "R9") (unit 1)))))
 (text "Battery, protection, fuel gauge (DNP)" (exclude_from_sim no) (at 435.61 25.40 0) (effects (font (size 2.5 2.5)) (justify left)) (uuid "5b63f009-8e92-5037-b5d3-fd8e9bb7ef97"))
 (global_label "VBAT" (shape passive) (at 454.66 44.45 270) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify right)) (uuid "d9a13f48-ad7f-5cb1-86e7-f6fbcb47e24b"))
-(symbol (lib_id "Connector:TestPoint") (at 454.66 44.45 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "06298893-658f-55a1-9f86-971d4acfc1eb")
+(symbol (lib_id "Connector:TestPoint") (at 454.66 44.45 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "06298893-658f-55a1-9f86-971d4acfc1eb")
 (property "Reference" "J2" (at 454.66 38.10 0) (effects (font (size 1.27 1.27))))
 (property "Value" "BAT+" (at 454.66 40.64 0) (effects (font (size 1.27 1.27))))
 (property "Footprint" "TestPoint:TestPoint_Pad_2.0x2.0mm" (at 454.66 44.45 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (pin "1" (uuid "c11836c6-873a-5dd5-9dc0-ce7709052dd2"))
 (instances (project "light-ring" (path "/3560d28d-5b88-5d33-a950-14d2d3a0c570" (reference "J2") (unit 1)))))
 (global_label "BATN" (shape passive) (at 505.46 44.45 270) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify right)) (uuid "5015d9fa-c8f9-5001-801b-00f1d18c5452"))
-(symbol (lib_id "Connector:TestPoint") (at 505.46 44.45 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "5bb44b12-13f4-5af2-9bcf-4f3b3668925b")
+(symbol (lib_id "Connector:TestPoint") (at 505.46 44.45 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "5bb44b12-13f4-5af2-9bcf-4f3b3668925b")
 (property "Reference" "J3" (at 505.46 38.10 0) (effects (font (size 1.27 1.27))))
 (property "Value" "BAT-" (at 505.46 40.64 0) (effects (font (size 1.27 1.27))))
 (property "Footprint" "TestPoint:TestPoint_Pad_2.0x2.0mm" (at 505.46 44.45 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (pin "1" (uuid "aa6004ce-0657-536a-8b6c-779649a9d37d"))
 (instances (project "light-ring" (path "/3560d28d-5b88-5d33-a950-14d2d3a0c570" (reference "J3") (unit 1)))))
 (global_label "TS" (shape passive) (at 554.99 44.45 270) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify right)) (uuid "c23f35de-4554-5cab-a041-c3885df103c7"))
-(symbol (lib_id "Connector:TestPoint") (at 554.99 44.45 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e2d03fd9-dfe5-5a49-bbe1-8e45f68fae76")
+(symbol (lib_id "Connector:TestPoint") (at 554.99 44.45 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "e2d03fd9-dfe5-5a49-bbe1-8e45f68fae76")
 (property "Reference" "J4" (at 554.99 38.10 0) (effects (font (size 1.27 1.27))))
 (property "Value" "NTC_A" (at 554.99 40.64 0) (effects (font (size 1.27 1.27))))
 (property "Footprint" "TestPoint:TestPoint_Pad_2.0x2.0mm" (at 554.99 44.45 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (pin "1" (uuid "5fe5260e-ea13-5860-bd56-da186ae8d23b"))
 (instances (project "light-ring" (path "/3560d28d-5b88-5d33-a950-14d2d3a0c570" (reference "J4") (unit 1)))))
 (global_label "GND" (shape passive) (at 604.52 44.45 270) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify right)) (uuid "2b422136-3e6a-5c1f-95c4-fe16889b0bc8"))
-(symbol (lib_id "Connector:TestPoint") (at 604.52 44.45 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "b8eacacc-1daa-50e6-a4a1-66ae9650fabd")
+(symbol (lib_id "Connector:TestPoint") (at 604.52 44.45 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "b8eacacc-1daa-50e6-a4a1-66ae9650fabd")
 (property "Reference" "J5" (at 604.52 38.10 0) (effects (font (size 1.27 1.27))))
 (property "Value" "NTC_B" (at 604.52 40.64 0) (effects (font (size 1.27 1.27))))
 (property "Footprint" "TestPoint:TestPoint_Pad_2.0x2.0mm" (at 604.52 44.45 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -8510,7 +7991,7 @@
 (global_label "+3V3" (shape passive) (at 434.34 302.26 180) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify right)) (uuid "3387a3a4-df09-5b14-af02-1ea1158fe04d"))
 (global_label "I2C_SCL" (shape passive) (at 434.34 299.72 180) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify right)) (uuid "d3aec38d-ab92-5375-a962-94a9a95a30bf"))
 (global_label "I2C_SDA" (shape passive) (at 434.34 297.18 180) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify right)) (uuid "2f74b69e-6a9d-5864-bafe-b4d95431452c"))
-(symbol (lib_id "Sensor_Motion:LSM6DS3") (at 449.58 294.64 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "2ac9288c-e5fd-5039-b83b-93c15550e16e")
+(symbol (lib_id "light-ring:LSM6DS3TR-C_I2C_Mode1") (at 449.58 294.64 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "2ac9288c-e5fd-5039-b83b-93c15550e16e")
 (property "Reference" "U8" (at 449.58 288.29 0) (effects (font (size 1.27 1.27))))
 (property "Value" "LSM6DS3TR-C" (at 449.58 290.83 0) (effects (font (size 1.27 1.27))))
 (property "Footprint" "Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y" (at 449.58 294.64 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -8645,14 +8126,14 @@
 (pin "2" (uuid "d92f49b5-87c6-51a8-89ed-3db8001e3a9a"))
 (instances (project "light-ring" (path "/3560d28d-5b88-5d33-a950-14d2d3a0c570" (reference "C20") (unit 1)))))
 (global_label "+3V3" (shape passive) (at 565.15 325.12 270) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify right)) (uuid "f2466600-b903-55c4-a76f-47963884ba31"))
-(symbol (lib_id "Connector:TestPoint") (at 565.15 325.12 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp yes) (uuid "5cfcadaf-a91d-57b7-8465-b28d119aa850")
+(symbol (lib_id "Connector:TestPoint") (at 565.15 325.12 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp yes) (uuid "5cfcadaf-a91d-57b7-8465-b28d119aa850")
 (property "Reference" "J6" (at 565.15 318.77 0) (effects (font (size 1.27 1.27))))
 (property "Value" "FSR_A" (at 565.15 321.31 0) (effects (font (size 1.27 1.27))))
 (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm" (at 565.15 325.12 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (pin "1" (uuid "9ec759f1-b256-5c8f-bdad-027abebd69b5"))
 (instances (project "light-ring" (path "/3560d28d-5b88-5d33-a950-14d2d3a0c570" (reference "J6") (unit 1)))))
 (global_label "FSR_ADC" (shape passive) (at 609.60 325.12 270) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify right)) (uuid "200e3e7f-26d9-5872-bee4-d920278ec6f0"))
-(symbol (lib_id "Connector:TestPoint") (at 609.60 325.12 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp yes) (uuid "a08fe697-d45b-596d-b330-622aab6bb8b4")
+(symbol (lib_id "Connector:TestPoint") (at 609.60 325.12 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp yes) (uuid "a08fe697-d45b-596d-b330-622aab6bb8b4")
 (property "Reference" "J7" (at 609.60 318.77 0) (effects (font (size 1.27 1.27))))
 (property "Value" "FSR_B" (at 609.60 321.31 0) (effects (font (size 1.27 1.27))))
 (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm" (at 609.60 325.12 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -8668,14 +8149,14 @@
 (pin "2" (uuid "af594ae8-0fe0-5bff-ab49-6bb0f9eb5e62"))
 (instances (project "light-ring" (path "/3560d28d-5b88-5d33-a950-14d2d3a0c570" (reference "R28") (unit 1)))))
 (global_label "TOUCH1" (shape passive) (at 565.15 355.60 270) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify right)) (uuid "acdceb0b-a64c-55d0-8ab7-9f64e1ef1706"))
-(symbol (lib_id "Connector:TestPoint") (at 565.15 355.60 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "24cfb4e3-ba5c-57ad-b939-d55c12ba6ca7")
+(symbol (lib_id "Connector:TestPoint") (at 565.15 355.60 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "24cfb4e3-ba5c-57ad-b939-d55c12ba6ca7")
 (property "Reference" "J8" (at 565.15 349.25 0) (effects (font (size 1.27 1.27))))
 (property "Value" "TOUCH1" (at 565.15 351.79 0) (effects (font (size 1.27 1.27))))
 (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm" (at 565.15 355.60 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (pin "1" (uuid "f4249988-92b1-5b8e-b6d2-7ac7713a1434"))
 (instances (project "light-ring" (path "/3560d28d-5b88-5d33-a950-14d2d3a0c570" (reference "J8") (unit 1)))))
 (global_label "TOUCH2" (shape passive) (at 609.60 355.60 270) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify right)) (uuid "4222516b-7871-5d3b-b920-8b8844fbefc5"))
-(symbol (lib_id "Connector:TestPoint") (at 609.60 355.60 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "eaca546e-5066-5491-bd6f-0750ba1242ad")
+(symbol (lib_id "Connector:TestPoint") (at 609.60 355.60 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "eaca546e-5066-5491-bd6f-0750ba1242ad")
 (property "Reference" "J9" (at 609.60 349.25 0) (effects (font (size 1.27 1.27))))
 (property "Value" "TOUCH2" (at 609.60 351.79 0) (effects (font (size 1.27 1.27))))
 (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm" (at 609.60 355.60 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -8712,14 +8193,14 @@
 (pin "2" (uuid "ed3d177a-35b3-50d6-97e3-b543d956e928"))
 (instances (project "light-ring" (path "/3560d28d-5b88-5d33-a950-14d2d3a0c570" (reference "R29") (unit 1)))))
 (global_label "VSYS" (shape passive) (at 519.43 415.29 270) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify right)) (uuid "9f8d5196-5b67-5ae4-9c7d-2be9c1a70701"))
-(symbol (lib_id "Connector:TestPoint") (at 519.43 415.29 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d0d2e6b4-8dff-5eb9-b6a2-1cfe9fb5829e")
+(symbol (lib_id "Connector:TestPoint") (at 519.43 415.29 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "d0d2e6b4-8dff-5eb9-b6a2-1cfe9fb5829e")
 (property "Reference" "J10" (at 519.43 408.94 0) (effects (font (size 1.27 1.27))))
 (property "Value" "MOTOR+" (at 519.43 411.48 0) (effects (font (size 1.27 1.27))))
 (property "Footprint" "TestPoint:TestPoint_Pad_2.0x2.0mm" (at 519.43 415.29 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (pin "1" (uuid "b02cd9c7-f38a-52d6-933b-3a58f6216ec5"))
 (instances (project "light-ring" (path "/3560d28d-5b88-5d33-a950-14d2d3a0c570" (reference "J10") (unit 1)))))
 (global_label "MOTOR_N" (shape passive) (at 565.15 415.29 270) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify right)) (uuid "f18f7b90-6b4c-5645-940f-49a2dc034eb7"))
-(symbol (lib_id "Connector:TestPoint") (at 565.15 415.29 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "bf7163c6-1f27-57fd-987e-17a49d808b4a")
+(symbol (lib_id "Connector:TestPoint") (at 565.15 415.29 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "bf7163c6-1f27-57fd-987e-17a49d808b4a")
 (property "Reference" "J11" (at 565.15 408.94 0) (effects (font (size 1.27 1.27))))
 (property "Value" "MOTOR-" (at 565.15 411.48 0) (effects (font (size 1.27 1.27))))
 (property "Footprint" "TestPoint:TestPoint_Pad_2.0x2.0mm" (at 565.15 415.29 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -8736,7 +8217,7 @@
 (global_label "EXP47" (shape passive) (at 678.18 46.99 0) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify left)) (uuid "8cda26a1-ea96-5a67-a129-9194924d4ee6"))
 (global_label "EXP48" (shape passive) (at 665.48 49.53 180) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify right)) (uuid "585cff65-f194-5e27-847d-3e768bc58bbf"))
 (global_label "VSYS" (shape passive) (at 678.18 49.53 0) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify left)) (uuid "7faa046e-ff1d-579a-af10-1276a45ab8e2"))
-(symbol (lib_id "Connector_Generic:Conn_02x05_Odd_Even") (at 670.56 44.45 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e53116d8-8a5a-5178-936f-9f95b5dc0fc6")
+(symbol (lib_id "light-ring:ExpPads_2x5") (at 670.56 44.45 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "e53116d8-8a5a-5178-936f-9f95b5dc0fc6")
 (property "Reference" "J12" (at 670.56 38.10 0) (effects (font (size 1.27 1.27))))
 (property "Value" "EXP 2x5" (at 670.56 40.64 0) (effects (font (size 1.27 1.27))))
 (property "Footprint" "light-ring:ExpPads_2x5_P2.0mm" (at 670.56 44.45 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -9188,7 +8669,7 @@
 (symbol (lib_id "LED:WS2812B-2020") (at 529.59 538.48 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "94648148-aefe-50e3-a589-3b2c42783e0f")
 (property "Reference" "D127" (at 529.59 532.13 0) (effects (font (size 1.27 1.27))))
 (property "Value" "WS2812B-2020-V6" (at 529.59 534.67 0) (effects (font (size 1.27 1.27))))
-(property "Footprint" "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm" (at 529.59 538.48 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Footprint" "light-ring:LED_WS2812B-2020_PLCC4_2.0x2.0mm_USB_Clearance" (at 529.59 538.48 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "LCSC" "C52917434" (at 529.59 538.48 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (pin "1" (uuid "7d93fcf4-71a9-5796-b695-e4d4c82a6ffe"))
 (pin "2" (uuid "3315dd3b-79ae-53ba-b18a-f33e227dfc80"))
@@ -9202,7 +8683,7 @@
 (symbol (lib_id "LED:WS2812B-2020") (at 577.85 538.48 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "39208b96-a7ea-5b26-8395-ef7f70aad773")
 (property "Reference" "D128" (at 577.85 532.13 0) (effects (font (size 1.27 1.27))))
 (property "Value" "WS2812B-2020-V6" (at 577.85 534.67 0) (effects (font (size 1.27 1.27))))
-(property "Footprint" "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm" (at 577.85 538.48 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Footprint" "light-ring:LED_WS2812B-2020_PLCC4_2.0x2.0mm_USB_Clearance" (at 577.85 538.48 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "LCSC" "C52917434" (at 577.85 538.48 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (pin "1" (uuid "f02ee678-adde-58ca-b4e8-b0811cd600ad"))
 (pin "2" (uuid "4b40597e-4f54-5718-aad5-0f140d889a38"))

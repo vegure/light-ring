@@ -94,6 +94,52 @@ CUSTOM = {
         ('A2', 'SCL', 'input', 'R'), ('B2', 'SDA', 'bidirectional', 'R')]),
 }
 
+LOCAL_SYMBOLS = {name: custom_symbol(name, *spec) for name, spec in CUSTOM.items()}
+
+# J12 is bare copper. Its odd/even layout matches the existing schematic labels.
+LOCAL_SYMBOLS['ExpPads_2x5'] = """(symbol "ExpPads_2x5" (pin_names (offset 1.016) (hide yes)) (in_bom no) (on_board yes)
+(property "Reference" "J" (at 1.27 8.89 0))
+(property "Value" "ExpPads_2x5" (at 1.27 -8.89 0))
+(property "Footprint" "light-ring:ExpPads_2x5_P2.0mm" (at 0 0 0) (hide yes))
+(property "ki_fp_filters" "light-ring:ExpPads_2x5_P2.0mm" (at 0 0 0) (hide yes))
+(symbol "ExpPads_2x5_0_1"
+(rectangle (start -2.54 6.35) (end 5.08 -6.35) (stroke (width 0.254)) (fill (type background))))
+(symbol "ExpPads_2x5_1_1"
+""" + '\n'.join(
+    f'(pin passive line (at {x} {5.08 - row * 2.54:.2f} {angle}) (length 2.54) (name "Pin_{row * 2 + col}") (number "{row * 2 + col}"))'
+    for row in range(5) for col, x, angle in ((1, -5.08, 0), (2, 7.62, 180))
+) + '))'
+
+# U8 uses I2C Mode 1 only (ST DocID030071 Rev 3, Tables 2, 18 and section 6.3).
+# CS is high. SA0 selects address 0x6A, and SDx/SCx are grounded inputs.
+# Keep the existing pin locations, including the stacked GND pins.
+LOCAL_SYMBOLS['LSM6DS3TR-C_I2C_Mode1'] = """(symbol "LSM6DS3TR-C_I2C_Mode1" (in_bom yes) (on_board yes)
+(property "Reference" "U" (at -11.43 15.24 0))
+(property "Value" "LSM6DS3TR-C" (at -11.43 12.7 0))
+(property "Footprint" "Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y" (at 0 0 0) (hide yes))
+(property "Datasheet" "https://www.st.com/resource/en/datasheet/lsm6ds3tr-c.pdf" (at 0 0 0) (hide yes))
+(property "Description" "LSM6DS3TR-C, I2C Mode 1, no external sensor hub" (at 0 0 0) (hide yes))
+(property "ki_keywords" "Accelerometer Gyroscope MEMS" (at 0 0 0) (hide yes))
+(property "ki_fp_filters" "LGA*3x2.5mm*P0.5mm*LayoutBorder3x4y*" (at 0 0 0) (hide yes))
+(symbol "LSM6DS3TR-C_I2C_Mode1_0_1"
+(rectangle (start -12.7 12.7) (end 12.7 -12.7) (stroke (width 0.254)) (fill (type background))))
+(symbol "LSM6DS3TR-C_I2C_Mode1_1_1"
+(pin input line (at -15.24 7.62 0) (length 2.54) (name "SDO/SA0") (number "1"))
+(pin input line (at -15.24 5.08 0) (length 2.54) (name "SDX") (number "2"))
+(pin input line (at -15.24 2.54 0) (length 2.54) (name "SCX") (number "3"))
+(pin output line (at 15.24 7.62 180) (length 2.54) (name "INT1") (number "4"))
+(pin power_in line (at 0 15.24 270) (length 2.54) (name "VDDIO") (number "5"))
+(pin power_in line (at 0 -15.24 90) (length 2.54) (name "GND") (number "6"))
+(pin passive line (at 0 -15.24 90) (length 2.54) (hide yes) (name "GND") (number "7"))
+(pin power_in line (at 2.54 15.24 270) (length 2.54) (name "VDD") (number "8"))
+(pin output line (at 15.24 5.08 180) (length 2.54) (name "INT2") (number "9"))
+(pin no_connect line (at 12.7 -5.08 180) (length 3.81) (hide yes) (name "NC") (number "10"))
+(pin no_connect line (at 12.7 -2.54 180) (length 3.81) (hide yes) (name "NC") (number "11"))
+(pin input line (at -15.24 -7.62 0) (length 2.54) (name "CS") (number "12"))
+(pin input line (at -15.24 -5.08 0) (length 2.54) (name "SCL") (number "13"))
+(pin bidirectional line (at -15.24 -2.54 0) (length 2.54) (name "SDA") (number "14"))
+))"""
+
 _libcache = {}
 
 
@@ -128,7 +174,7 @@ def load_symbol(lib, name):
 def symbol_for(lib_id):
     lib, name = lib_id.split(':')
     if lib == NAME:
-        node = parse(custom_symbol(name, *CUSTOM[name]))
+        node = parse(LOCAL_SYMBOLS[name])
     else:
         node = load_symbol(lib, name)
     return ['symbol', q(lib_id)] + node[2:]
@@ -208,8 +254,11 @@ def build():
 
     def place(ref, value, lib_id, x, y, nets, fp, lcsc, dnp, power_flag=False):
         lib(lib_id)
+        # Bare pads (including the J-series wire connections) are part of the PCB.
+        board_feature = (lib_id in ('Mechanical:MountingHole', 'Connector:TestPoint')
+                         or fp == 'light-ring:ExpPads_2x5_P2.0mm')
         out = ['(symbol (lib_id %s) (at %.2f %.2f 0) (unit 1) (exclude_from_sim no) (in_bom %s) (on_board %s) '
-               '(dnp %s) (uuid %s)' % (q(lib_id), x, y, 'no' if power_flag or ref.startswith(('H', 'TP')) else 'yes',
+               '(dnp %s) (uuid %s)' % (q(lib_id), x, y, 'no' if power_flag or board_feature else 'yes',
                                        'no' if power_flag else 'yes', 'yes' if dnp else 'no', q(uid('sym', ref)))]
         out.append(prop('Reference', ref, x, y - 6.35, hide=power_flag))
         out.append(prop('Value', value, x, y - 3.81, hide=power_flag or lib_id == 'Device:C' and ref[1] == '1'))
@@ -274,7 +323,7 @@ def build():
 def write_libs():
     with open(os.path.join(HW, 'lib', NAME + '.kicad_sym'), 'w') as f:
         f.write('(kicad_symbol_lib (version 20241209) (generator "light-ring-gen")\n')
-        f.write('\n'.join(custom_symbol(n, *CUSTOM[n]) for n in CUSTOM))
+        f.write('\n'.join(LOCAL_SYMBOLS.values()))
         f.write('\n)\n')
     def table(kind, var, ext, mine, libs):
         rows = [(NAME, mine)]
