@@ -4,3 +4,4 @@
 
 - [整机方案设计](docs/system-design.md)
 - [固件（ESP-IDF）](firmware/README.md)
+- [扩散样片与按键试配件](enclosure/README.md)
