@@ -1,0 +1,7 @@
+*.kicad_prl
+*-backups/
+_autosave-*
+~*.lck
+*.kicad_sch-bak
+*.kicad_pcb-bak
+__pycache__/
