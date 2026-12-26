@@ -1,30 +1,49 @@
 {
+  "LED_D0": {
+    "bottom_straight_segments": 2,
+    "destination": "D101.3",
+    "main_radius_mm": 35.87,
+    "min_arc_clearance_mm": 0.162608,
+    "top_trace_copper_to_board_edge_after_mm": 1.055,
+    "top_trace_copper_to_board_edge_before_mm": 0.426445,
+    "source": "R20.2",
+    "top_VLED_strip": {
+      "center_mm": [
+        100,
+        -100
+      ],
+      "clockwise_from_positive_x_deg": [
+        0,
+        66
+      ],
+      "continuous_width_verified_mm": 0.17,
+      "method": "Check containment within a single connected top VLED pour in the exported GTL, with annular boundaries sampled at 0.01 degree increments.",
+      "radius_range_mm": [
+        36.12,
+        36.29
+      ],
+      "uncovered_area_mm2": 0.0
+    },
+    "top_arcs": 4,
+    "top_straight_segments": 2,
+    "trace_length_after_mm": 45.409362,
+    "trace_length_before_mm": 46.232495,
+    "via_count": 1,
+    "width_mm": 0.15
+  },
+  "arc_sagitta_mm": 1e-06,
   "assembly": {
     "BOM_CPL_designator_differences": 0,
+    "BOM_rows_unchanged": 48,
     "CPL_rows_unchanged": 250,
     "assigned_lcsc_codes": 48,
     "bottom": 97,
-    "changed_from_baseline": {
-      "D127": [
-        98,
-        -133.9411,
-        "Top",
-        180
-      ],
-      "D128": [
-        102,
-        -133.9411,
-        "Top",
-        180
-      ]
-    },
     "eda_code_property": "LCSC",
     "fitted": 250,
     "mpns": 48,
     "native_pcb_bom_groups": 48,
     "native_sch_bom_groups": 48,
-    "newly_assigned_placements": 59,
-    "reference_commit": "70de0ad",
+    "reference_commit": "4c46509",
     "tdk_label_references": [
       "C6",
       "C18",
@@ -33,7 +52,7 @@
       "C29"
     ],
     "top": 153,
-    "unchanged_assigned_placements": 191
+    "unchanged_assigned_placements": 250
   },
   "board_diameter_mm": 74,
   "connected_nets": 150,
@@ -43,12 +62,99 @@
     "via_via": 0.325
   },
   "geometry_comparison": {
-    "gerber_and_drill_equivalent_files": 13,
-    "method": "Compare drawing commands using resolved apertures and compare drill and slot geometry. Ignore export time and unused apertures.",
-    "reference_commit": "70de0ad",
+    "drill_sizes_and_counts_unchanged": true,
+    "led_placements_unchanged": 76,
+    "placements_unchanged": 290,
+    "plated_holes_moved": 6,
+    "reference_commit": "4c46509",
     "release_stencil_matches_gerber_bytes": true,
-    "stencil_equivalent_files": 3
+    "stencil_equivalent_files": 3,
+    "unchanged_gerber_and_drill_geometry": [
+      "Drill_NPTH_Through.DRL",
+      "Gerber_BoardOutlineLayer.GKO",
+      "Gerber_BottomPasteMaskLayer.GBP",
+      "Gerber_BottomSilkscreenLayer.GBO",
+      "Gerber_BottomSolderMaskLayer.GBS",
+      "Gerber_TopPasteMaskLayer.GTP",
+      "Gerber_TopSilkscreenLayer.GTO",
+      "Gerber_TopSolderMaskLayer.GTS"
+    ],
+    "via_drill_diameter_mm": 0.3,
+    "via_pad_diameter_mm": 0.5,
+    "via_positions_mm": {
+      "EXP36": {
+        "after": [
+          124.5625,
+          -125.4375
+        ],
+        "before": [
+          125.0625,
+          -125.6875
+        ]
+      },
+      "GND": {
+        "after": [
+          130.858,
+          -117.309
+        ],
+        "before": [
+          131.8125,
+          -116.1875
+        ]
+      },
+      "HAPTIC": {
+        "after": [
+          132.8125,
+          -113.0
+        ],
+        "before": [
+          134.8125,
+          -110.75
+        ]
+      },
+      "LED_D0": {
+        "after": [
+          114.875,
+          -131.75
+        ],
+        "before": [
+          115.3125,
+          -132.8125
+        ]
+      },
+      "LED_EN": {
+        "after": [
+          119.9375,
+          -129.125
+        ],
+        "before": [
+          121.625,
+          -129.25
+        ]
+      },
+      "MOTOR_N": {
+        "after": [
+          134.4375,
+          -107.65625
+        ],
+        "before": [
+          135.0625,
+          -106.625
+        ]
+      }
+    }
   },
+  "independent_repours": {
+    "native_areas": 8,
+    "open_nets": 0,
+    "reopened_vs_live_net_copper_difference_mm2": {
+      "GBL": 0.0,
+      "GTL": 4.566e-07
+    },
+    "saved_fill_records_equal": true,
+    "shorts": 0
+  },
+  "logical_pins": 870,
   "mask": {
     "B": {
       "drill_edge_to_exposure_mm": 0.11,
@@ -61,7 +167,8 @@
       "openings": 479
     }
   },
-  "matched_lines": 2425,
+  "matched_arcs": 4,
+  "matched_lines": 2407,
   "matched_vias": 640,
   "max_endpoint_delta_mm": 7.071067814109929e-06,
   "measured_clearance_mm": {
@@ -80,7 +187,7 @@
   },
   "open_nets": 0,
   "pads": 883,
-  "pcb_sha256": "f7b119c72af0de708862250576d251e15d80f1e22e297bf3d8a15a9e89bcf7a4",
+  "pcb_sha256": "ae6235cedf461245bf53aabe191e06dbb5bf9a9f14c6510df247f717ad4ab38c",
   "plated_slots": 4,
   "pth": 644,
   "reference_ground": [
@@ -106,6 +213,7 @@
       "return_vias": 284
     }
   ],
+  "route_net_samples": 4987,
   "separate_nc": 24,
   "shorts": 0,
   "stencil": {
@@ -141,6 +249,20 @@
       "R5": 2,
       "U10": 6,
       "U11": 12
+    }
+  },
+  "track_counts": {
+    "G1": {},
+    "G2": {
+      "Track_G01": 349
+    },
+    "GBL": {
+      "Track_G01": 1208
+    },
+    "GTL": {
+      "Track_G01": 850,
+      "Track_G02": 3,
+      "Track_G03": 1
     }
   },
   "usb_reference_fraction": {
