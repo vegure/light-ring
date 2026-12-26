@@ -1,7 +1,8 @@
 {
   "assembly": {
     "BOM_CPL_designator_differences": 0,
-    "assigned_lcsc_codes": 24,
+    "CPL_rows_unchanged": 250,
+    "assigned_lcsc_codes": 48,
     "bottom": 97,
     "changed_from_baseline": {
       "D127": [
@@ -17,9 +18,22 @@
         180
       ]
     },
+    "eda_code_property": "LCSC",
     "fitted": 250,
     "mpns": 48,
-    "top": 153
+    "native_pcb_bom_groups": 48,
+    "native_sch_bom_groups": 48,
+    "newly_assigned_placements": 59,
+    "reference_commit": "70de0ad",
+    "tdk_label_references": [
+      "C6",
+      "C18",
+      "C26",
+      "C27",
+      "C29"
+    ],
+    "top": 153,
+    "unchanged_assigned_placements": 191
   },
   "board_diameter_mm": 74,
   "connected_nets": 150,
@@ -27,6 +41,13 @@
     "hole_hole": 0.805,
     "via_hole": 0.472484,
     "via_via": 0.325
+  },
+  "geometry_comparison": {
+    "gerber_and_drill_equivalent_files": 13,
+    "method": "Compare drawing commands using resolved apertures and compare drill and slot geometry. Ignore export time and unused apertures.",
+    "reference_commit": "70de0ad",
+    "release_stencil_matches_gerber_bytes": true,
+    "stencil_equivalent_files": 3
   },
   "mask": {
     "B": {
@@ -59,7 +80,7 @@
   },
   "open_nets": 0,
   "pads": 883,
-  "pcb_sha256": "a40c8e3ac2383bcf427e45ced5c022aed12b1bfde4c6f269647a82a07da745d0",
+  "pcb_sha256": "f7b119c72af0de708862250576d251e15d80f1e22e297bf3d8a15a9e89bcf7a4",
   "plated_slots": 4,
   "pth": 644,
   "reference_ground": [

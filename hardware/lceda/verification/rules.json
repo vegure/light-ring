@@ -1,6 +1,6 @@
 {
   "airwires": 0,
-  "device_records_unchanged_per_side": 290,
+  "device_records_matching_approved_per_side": 290,
   "drc": 0,
   "erc": 0,
   "failed_checks": 0,
