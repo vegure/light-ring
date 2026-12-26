@@ -1,11 +1,27 @@
 {
+  "C26_C27": {
+    "extra_exposed_trace_area_mm2": 0,
+    "gap_mm": 0.4,
+    "land_and_mask_mm": [
+      0.45,
+      0.55
+    ],
+    "land_radius_mm": 0.1125,
+    "paste_inset_mm": 0.015,
+    "paste_mm": [
+      0.42,
+      0.52
+    ],
+    "paste_radius_mm": 0.0975,
+    "paste_to_land_area_ratio": 0.88845,
+    "pitch_mm": 0.85
+  },
   "LED_D0": {
     "bottom_straight_segments": 2,
     "destination": "D101.3",
+    "historical_before_commit": "4c46509",
     "main_radius_mm": 35.87,
     "min_arc_clearance_mm": 0.162608,
-    "top_trace_copper_to_board_edge_after_mm": 1.055,
-    "top_trace_copper_to_board_edge_before_mm": 0.426445,
     "source": "R20.2",
     "top_VLED_strip": {
       "center_mm": [
@@ -26,6 +42,8 @@
     },
     "top_arcs": 4,
     "top_straight_segments": 2,
+    "top_trace_copper_to_board_edge_after_mm": 1.055,
+    "top_trace_copper_to_board_edge_before_mm": 0.426445,
     "trace_length_after_mm": 45.409362,
     "trace_length_before_mm": 46.232495,
     "via_count": 1,
@@ -43,7 +61,7 @@
     "mpns": 48,
     "native_pcb_bom_groups": 48,
     "native_sch_bom_groups": 48,
-    "reference_commit": "4c46509",
+    "reference_commit": "e312ecb",
     "tdk_label_references": [
       "C6",
       "C18",
@@ -56,105 +74,58 @@
   },
   "board_diameter_mm": 74,
   "connected_nets": 150,
+  "coordinate_system": "VBUS centers are in mm with Y positive toward J1. For all USB data in usb.json use native EDA Y negative toward J1.",
   "drill_to_drill_mm": {
     "hole_hole": 0.805,
     "via_hole": 0.472484,
     "via_via": 0.325
   },
   "geometry_comparison": {
-    "drill_sizes_and_counts_unchanged": true,
     "led_placements_unchanged": 76,
-    "placements_unchanged": 290,
-    "plated_holes_moved": 6,
-    "reference_commit": "4c46509",
-    "release_stencil_matches_gerber_bytes": true,
-    "stencil_equivalent_files": 3,
-    "unchanged_gerber_and_drill_geometry": [
-      "Drill_NPTH_Through.DRL",
-      "Gerber_BoardOutlineLayer.GKO",
-      "Gerber_BottomPasteMaskLayer.GBP",
-      "Gerber_BottomSilkscreenLayer.GBO",
-      "Gerber_BottomSolderMaskLayer.GBS",
-      "Gerber_TopPasteMaskLayer.GTP",
-      "Gerber_TopSilkscreenLayer.GTO",
-      "Gerber_TopSolderMaskLayer.GTS"
-    ],
-    "via_drill_diameter_mm": 0.3,
-    "via_pad_diameter_mm": 0.5,
-    "via_positions_mm": {
-      "EXP36": {
-        "after": [
-          124.5625,
-          -125.4375
-        ],
-        "before": [
-          125.0625,
-          -125.6875
-        ]
-      },
-      "GND": {
-        "after": [
-          130.858,
-          -117.309
-        ],
-        "before": [
-          131.8125,
-          -116.1875
-        ]
-      },
-      "HAPTIC": {
-        "after": [
-          132.8125,
-          -113.0
-        ],
-        "before": [
-          134.8125,
-          -110.75
-        ]
-      },
-      "LED_D0": {
-        "after": [
-          114.875,
-          -131.75
-        ],
-        "before": [
-          115.3125,
-          -132.8125
-        ]
-      },
-      "LED_EN": {
-        "after": [
-          119.9375,
-          -129.125
-        ],
-        "before": [
-          121.625,
-          -129.25
-        ]
-      },
-      "MOTOR_N": {
-        "after": [
-          134.4375,
-          -107.65625
-        ],
-        "before": [
-          135.0625,
-          -106.625
-        ]
-      }
-    }
-  },
-  "independent_repours": {
-    "native_areas": 8,
-    "open_nets": 0,
-    "reopened_vs_live_net_copper_difference_mm2": {
-      "GBL": 0.0,
-      "GTL": 4.566e-07
+    "numbered_pin_net_differences": 0,
+    "paste_apertures_changed": {
+      "C26": 2,
+      "C27": 2,
+      "U9": 4
     },
-    "saved_fill_records_equal": true,
-    "shorts": 0
+    "placements_unchanged": 290,
+    "plated_vias_added": {
+      "GND": 3
+    },
+    "plated_vias_moved": {
+      "CC1": 1,
+      "USB_DM": 1,
+      "USB_DP": 2
+    },
+    "pour_regions_rebuilt": 8,
+    "reference_commit": "e312ecb",
+    "release_stencil_matches_gerber_bytes": true
   },
   "logical_pins": 870,
+  "magnetometer": {
+    "L3_copper_clearance_mm": {
+      "I2C_SCL": {
+        "land_mm": 0.21669047558311894,
+        "trace_mm": 0.3916904755831103
+      },
+      "I2C_SDA": {
+        "land_mm": 0.21669047558311894,
+        "trace_mm": 0.3552802673450192
+      }
+    },
+    "body_projection_mm": [
+      0.8,
+      0.8
+    ],
+    "land_diameter_mm": 0.23,
+    "mask_diameter_mm": 0.31,
+    "mask_web_mm": 0.09,
+    "nominal_area_ratio": 0.75,
+    "paste_diameter_mm": 0.24,
+    "pitch_mm": 0.4,
+    "requested_local_stencil_mm": 0.08,
+    "stencil_thickness_approved": false
+  },
   "mask": {
     "B": {
       "drill_edge_to_exposure_mm": 0.11,
@@ -169,12 +140,12 @@
   },
   "matched_arcs": 4,
   "matched_lines": 2407,
-  "matched_vias": 640,
+  "matched_vias": 643,
   "max_endpoint_delta_mm": 7.071067814109929e-06,
   "measured_clearance_mm": {
-    "G1": 0.137379,
-    "G2": 0.137379,
-    "GBL": 0.135,
+    "G1": 0.137314,
+    "G2": 0.137314,
+    "GBL": 0.133359,
     "GTL": 0.131332
   },
   "min_edge_mm": 0.241759,
@@ -187,33 +158,33 @@
   },
   "open_nets": 0,
   "pads": 883,
-  "pcb_sha256": "ae6235cedf461245bf53aabe191e06dbb5bf9a9f14c6510df247f717ad4ab38c",
+  "pcb_sha256": "16c3e7c018f4ba5bc5abe8c32c10ef5df1c338f6ba8b5425448ee71cd6741417",
   "plated_slots": 4,
-  "pth": 644,
+  "pth": 647,
   "reference_ground": [
     {
       "area_mm2": 23.100000000000094,
       "gap_mm2": 0.0,
       "layer": "In2.Cu",
-      "min_edge_mm": 0.025936013892519916,
-      "return_vias": 18
+      "min_edge_mm": 0.045140000000003504,
+      "return_vias": 19
     },
     {
       "area_mm2": 7.144199999999897,
       "gap_mm2": 0.0,
       "layer": "B.Cu",
       "min_edge_mm": 0.12497000000000469,
-      "return_vias": 108
+      "return_vias": 110
     },
     {
       "area_mm2": 7.144199999999897,
       "gap_mm2": 0.0,
       "layer": "In1.Cu",
       "min_edge_mm": 0.12668000000000748,
-      "return_vias": 284
+      "return_vias": 287
     }
   ],
-  "route_net_samples": 4987,
+  "route_net_samples": 4999,
   "separate_nc": 24,
   "shorts": 0,
   "stencil": {
@@ -254,10 +225,10 @@
   "track_counts": {
     "G1": {},
     "G2": {
-      "Track_G01": 349
+      "Track_G01": 346
     },
     "GBL": {
-      "Track_G01": 1208
+      "Track_G01": 1211
     },
     "GTL": {
       "Track_G01": 850,
@@ -270,6 +241,7 @@
     "G2": 1.0,
     "GBL": 1.0
   },
+  "usb_reference_scope": "Projection over controlled sections only. See usb.json for transitions and per-path results. No impedance measurement.",
   "vbus_margins": [
     {
       "annulus_to_J1_SMD_mask_mm": 0.6142619654676731,

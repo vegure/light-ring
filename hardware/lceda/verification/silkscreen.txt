@@ -5,8 +5,8 @@ other drill gap>=0.400000, <0.15=0, overlap=0
 text-via gap>=0.400000, <0.15=0, overlap=0
 all-via gap=0.160001, <0.15=0, overlap=0
 B cap=1.08204, text width=0.1500, min stroke=0.1200, edge=0.2461
-Text segments 983 / all silk segments 7523
+Text segments 990 / all silk segments 7530
 mask gap=0.165000, <0.15=0, overlap=0
 other drill gap=0.191240, <0.15=0, overlap=0
 text-via gap=0.163111, <0.15=0, overlap=0
-all-via gap=0.159995, <0.15=0, overlap=0
+all-via gap=0.157000, <0.15=0, overlap=0

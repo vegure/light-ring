@@ -7,13 +7,13 @@
   "hole_to_hole_mm": 0.25,
   "native_net_length_delta_mm": {
     "MCU": 0.066642,
-    "USB": 0.100874
+    "USB": 0.038234
   },
   "native_net_length_mm": {
     "MCU_DM": 4.837148,
     "MCU_DP": 4.770506,
-    "USB_DM": 71.219908,
-    "USB_DP": 71.320782
+    "USB_DM": 71.139965,
+    "USB_DP": 71.178199
   },
   "net_count": 150,
   "pairs": [
