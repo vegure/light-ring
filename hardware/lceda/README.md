@@ -26,6 +26,8 @@ git push origin HEAD:refs/heads/eda/lceda-v0.6
 
 导入时先在临时目录转换为 KiCad 9 兼容语法，使用 KiCad 10.0.9 回读、重铺并对比制板输出，再经专业版「导入 KiCad」生成工程。保留了原有器件、布局和四层结构。在新工程中移除了被误读为全局网名的五个 KiCad 检查标记，恢复器件属性、未装件标志、内层挖空、麦克风声孔与阻焊、钢网开窗及走线锁定。原理图和 PCB 的同一封装副本已对齐。
 
+本地 LED 和 USB-C 封装分别基于 KiCad 10.0.9 库的 `LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm` 和 `Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12`。v0.6 调整了丝印和插座短槽，沿用 [KiCad 库许可](https://www.kicad.org/libraries/license/)（[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 及其例外条款）。U15 的封装和模型来自原工程。
+
 | 在专业版工作目录回读的项目 | 结果 |
 |---|---|
 | 文件及层次 | 10 个图页、10 个配置、1 个 PCB 通过格式检查。12 条跨文件引用信息由载入完整工程复核 |
@@ -33,6 +35,8 @@ git push origin HEAD:refs/heads/eda/lceda-v0.6
 | 原理图和 PCB | 原理图检查 0 项，PCB 飞线 0 条、网表差异提示 0 条。保留 [10 项 DRC 明细](verification/drc.csv)，坐标采用 KiCad 方向和毫米单位 |
 | 物理图形 | 直径 74 mm，640 个过孔、4 个镀槽、7 个非镀孔。8 个铺铜区、3 个禁铺区。实测导出的 316 片铺铜和 855 个锡膏开口已核对 |
 | 贴装 | [实装 BOM](baseline/bom-assembly.csv) 与 [原始坐标](baseline/positions.csv) 共 250 件，正面 153、背面 97。31 个裸焊盘或孔位、9 个另行不装的器件不列入实装 |
+
+网表中标记 DNP 的 11 个位号包含已计入裸焊盘的 J6、J7。两者只扣除一次，因此总计排除 40 个位置。
 
 ## 继续设计前需知
 
