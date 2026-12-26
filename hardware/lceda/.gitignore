@@ -1,0 +1,6 @@
+.DS_Store
+*.lck
+*.lock
+*.tmp
+*~
+/LightRing-v0.6/eprj3-intro.md

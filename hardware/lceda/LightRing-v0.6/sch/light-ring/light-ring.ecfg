@@ -1,0 +1,4 @@
+{"type":"DOCHEAD","ticket":725}||{"docType":"SCH","client":"chameleon-client","uuid":"1a9c373f83df62d2","updateTime":1798246108505,"version":"1798246108505","editVersion":"4.1.140","user":{"uuid":"CONFIG"}}|
+{"type":"META","ticket":725,"id":"META"}||{"title":"light-ring","source":"","board":"3e4e5d87c113e90e","zIndex":-1}|
+{"type":"NET_CLASS","ticket":726,"id":"[\"NET_CLASS\",\"Power\"]"}||{"nets":["VBUS","VSYS","VBAT","VLED","VLED_SW","BATN","PROT_D","SPK_P","SPK_N"]}|
+{"type":"NET_CLASS","ticket":727,"id":"[\"NET_CLASS\",\"Rail\"]"}||{"nets":["+3V3"]}

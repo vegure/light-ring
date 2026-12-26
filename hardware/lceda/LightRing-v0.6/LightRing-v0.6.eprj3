@@ -1,0 +1,298 @@
+{
+  "name": "LightRing-v0.6",
+  "owner_uuid": "00000000000000000000000000000000",
+  "creator_uuid": "00000000000000000000000000000000",
+  "created_at": "2026-12-26 08:48:37",
+  "updated_at": "2026-12-26 08:48:37",
+  "modifier_uuid": "00000000000000000000000000000000",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "config": {
+    "defaultSheet": "",
+    "settings": {}
+  },
+  "profile": {
+    "boards": {
+      "3e4e5d87c113e90e": {
+        "uuid": "3e4e5d87c113e90e",
+        "title": "light-ring",
+        "zIndex": -1
+      }
+    },
+    "schematics": {
+      "1a9c373f83df62d2": {
+        "uuid": "1a9c373f83df62d2",
+        "name": "light-ring",
+        "board": "3e4e5d87c113e90e",
+        "source": "",
+        "version": "1798246191879",
+        "updateTime": 1798246191879
+      },
+      "960958cbc05028ba": {
+        "uuid": "960958cbc05028ba",
+        "name": "light-ring-audio",
+        "board": "",
+        "source": "",
+        "version": "1798246108505",
+        "updateTime": 1798246108505
+      },
+      "a27357ea1b21e67b": {
+        "uuid": "a27357ea1b21e67b",
+        "name": "light-ring-inner",
+        "board": "",
+        "source": "",
+        "version": "1798246108505",
+        "updateTime": 1798246108505
+      },
+      "781b0c39fb23a086": {
+        "uuid": "781b0c39fb23a086",
+        "name": "light-ring-led-drive",
+        "board": "",
+        "source": "",
+        "version": "1798246108505",
+        "updateTime": 1798246108505
+      },
+      "3c810a1544706db5": {
+        "uuid": "3c810a1544706db5",
+        "name": "light-ring-mcu",
+        "board": "",
+        "source": "",
+        "version": "1798246108505",
+        "updateTime": 1798246108505
+      },
+      "8c564cbaeefecb7a": {
+        "uuid": "8c564cbaeefecb7a",
+        "name": "light-ring-middle",
+        "board": "",
+        "source": "",
+        "version": "1798246108505",
+        "updateTime": 1798246108505
+      },
+      "940af6262e155680": {
+        "uuid": "940af6262e155680",
+        "name": "light-ring-outer",
+        "board": "",
+        "source": "",
+        "version": "1798246108505",
+        "updateTime": 1798246108505
+      },
+      "b2a9af641cf2bf63": {
+        "uuid": "b2a9af641cf2bf63",
+        "name": "light-ring-power",
+        "board": "",
+        "source": "",
+        "version": "1798246108505",
+        "updateTime": 1798246108505
+      },
+      "be9c99ebf69a3a82": {
+        "uuid": "be9c99ebf69a3a82",
+        "name": "light-ring-sensors",
+        "board": "",
+        "source": "",
+        "version": "1798246108505",
+        "updateTime": 1798246108505
+      },
+      "240b9c508235f5e1": {
+        "uuid": "240b9c508235f5e1",
+        "name": "light-ring-usb",
+        "board": "",
+        "source": "",
+        "version": "1798246108505",
+        "updateTime": 1798246108505
+      }
+    },
+    "sheets": {
+      "35d0bca337813128": {
+        "uuid": "35d0bca337813128",
+        "title": "light-ring",
+        "schematic_uuid": "1a9c373f83df62d2",
+        "zIndex": 10,
+        "source": "",
+        "version": "1798246191879",
+        "updateTime": 1798246191879
+      },
+      "30968987fbc1647d": {
+        "uuid": "30968987fbc1647d",
+        "title": "light-ring-audio",
+        "schematic_uuid": "960958cbc05028ba",
+        "zIndex": 1,
+        "source": "",
+        "version": "1798246108505",
+        "updateTime": 1798246108505
+      },
+      "8fa31840ba825b92": {
+        "uuid": "8fa31840ba825b92",
+        "title": "light-ring-inner",
+        "schematic_uuid": "a27357ea1b21e67b",
+        "zIndex": 2,
+        "source": "",
+        "version": "1798246108505",
+        "updateTime": 1798246108505
+      },
+      "bbbca101b360e299": {
+        "uuid": "bbbca101b360e299",
+        "title": "light-ring-led-drive",
+        "schematic_uuid": "781b0c39fb23a086",
+        "zIndex": 3,
+        "source": "",
+        "version": "1798246108505",
+        "updateTime": 1798246108505
+      },
+      "9e364700c984f124": {
+        "uuid": "9e364700c984f124",
+        "title": "light-ring-mcu",
+        "schematic_uuid": "3c810a1544706db5",
+        "zIndex": 4,
+        "source": "",
+        "version": "1798246108505",
+        "updateTime": 1798246108505
+      },
+      "07dc7dde94c1bf76": {
+        "uuid": "07dc7dde94c1bf76",
+        "title": "light-ring-middle",
+        "schematic_uuid": "8c564cbaeefecb7a",
+        "zIndex": 5,
+        "source": "",
+        "version": "1798246108505",
+        "updateTime": 1798246108505
+      },
+      "e98944c2045546cf": {
+        "uuid": "e98944c2045546cf",
+        "title": "light-ring-outer",
+        "schematic_uuid": "940af6262e155680",
+        "zIndex": 6,
+        "source": "",
+        "version": "1798246108505",
+        "updateTime": 1798246108505
+      },
+      "2ef9ed7773e0c42f": {
+        "uuid": "2ef9ed7773e0c42f",
+        "title": "light-ring-power",
+        "schematic_uuid": "b2a9af641cf2bf63",
+        "zIndex": 7,
+        "source": "",
+        "version": "1798246108505",
+        "updateTime": 1798246108505
+      },
+      "3fdc6001a068d82e": {
+        "uuid": "3fdc6001a068d82e",
+        "title": "light-ring-sensors",
+        "schematic_uuid": "be9c99ebf69a3a82",
+        "zIndex": 8,
+        "source": "",
+        "version": "1798246108505",
+        "updateTime": 1798246108505
+      },
+      "e99e682aca69cae1": {
+        "uuid": "e99e682aca69cae1",
+        "title": "light-ring-usb",
+        "schematic_uuid": "240b9c508235f5e1",
+        "zIndex": 9,
+        "source": "",
+        "version": "1798246108505",
+        "updateTime": 1798246108505
+      }
+    },
+    "pcbs": {
+      "52caa9452ee66dee": {
+        "uuid": "52caa9452ee66dee",
+        "title": "light-ring",
+        "board": "3e4e5d87c113e90e",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1798246108505",
+        "updateTime": 1798246108505
+      }
+    },
+    "panels": {},
+    "blockSymbols": {
+      "814e84d93f007826": {
+        "uuid": "814e84d93f007826",
+        "title": "light-ring-usb",
+        "docType": 17,
+        "source": "",
+        "version": "1798246108505",
+        "updateTime": 1798246108505
+      },
+      "deda91d8762743f0": {
+        "uuid": "deda91d8762743f0",
+        "title": "light-ring-power",
+        "docType": 17,
+        "source": "",
+        "version": "1798246108505",
+        "updateTime": 1798246108505
+      },
+      "b8d1b5d29006c579": {
+        "uuid": "b8d1b5d29006c579",
+        "title": "light-ring-mcu",
+        "docType": 17,
+        "source": "",
+        "version": "1798246108505",
+        "updateTime": 1798246108505
+      },
+      "e082bbaf7ac6701c": {
+        "uuid": "e082bbaf7ac6701c",
+        "title": "light-ring-sensors",
+        "docType": 17,
+        "source": "",
+        "version": "1798246108505",
+        "updateTime": 1798246108505
+      },
+      "6db3eb55b30003ff": {
+        "uuid": "6db3eb55b30003ff",
+        "title": "light-ring-audio",
+        "docType": 17,
+        "source": "",
+        "version": "1798246108505",
+        "updateTime": 1798246108505
+      },
+      "2dfb8e16c6e4ce8e": {
+        "uuid": "2dfb8e16c6e4ce8e",
+        "title": "light-ring-led-drive",
+        "docType": 17,
+        "source": "",
+        "version": "1798246108505",
+        "updateTime": 1798246108505
+      },
+      "c0895323598b4458": {
+        "uuid": "c0895323598b4458",
+        "title": "light-ring-outer",
+        "docType": 17,
+        "source": "",
+        "version": "1798246108505",
+        "updateTime": 1798246108505
+      },
+      "6aa2a4b4ca0bf152": {
+        "uuid": "6aa2a4b4ca0bf152",
+        "title": "light-ring-middle",
+        "docType": 17,
+        "source": "",
+        "version": "1798246108505",
+        "updateTime": 1798246108505
+      },
+      "0357875e9d42c5ae": {
+        "uuid": "0357875e9d42c5ae",
+        "title": "light-ring-inner",
+        "docType": 17,
+        "source": "",
+        "version": "1798246108505",
+        "updateTime": 1798246108505
+      }
+    },
+    "owner": {
+      "uuid": "00000000000000000000000000000000"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  }
+}

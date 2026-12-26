@@ -1,0 +1,57 @@
+{
+  "PCB": {
+    "components": 290,
+    "connected_nets": 150,
+    "connected_pins": 846,
+    "dnp": 11,
+    "empty_numbered_pins": 24,
+    "extra_blank_keys": [
+      "H1",
+      "H2",
+      "H3",
+      "H4",
+      "J1",
+      "U7"
+    ],
+    "fitted": 250,
+    "net_classes": 2,
+    "numbered_pins": 870
+  },
+  "SCH": {
+    "components": 290,
+    "connected_nets": 150,
+    "connected_pins": 846,
+    "dnp": 11,
+    "empty_numbered_pins": 24,
+    "extra_blank_keys": [],
+    "fitted": 250,
+    "net_classes": 2,
+    "numbered_pins": 870
+  },
+  "drc_state": "failed",
+  "drc_total": 10,
+  "drc_types": {
+    "Other Spacing": 6,
+    "Safe Spacing": 4
+  },
+  "electrical_and_bom_issues": 0,
+  "erc_count": 0,
+  "kicad_classes": {
+    "Default": 164,
+    "Power": 9,
+    "Rail": 1
+  },
+  "native_review_required": true,
+  "nonidentical_pin_keys": {
+    "name": 554,
+    "props": 870
+  },
+  "nonidentical_property_keys": {
+    "3D Model": 5,
+    "3D Model Title": 5,
+    "3D Model Transform": 5,
+    "Origin 3D Model Title": 258,
+    "PCB Layer": 290,
+    "Symbol": 290
+  }
+}
