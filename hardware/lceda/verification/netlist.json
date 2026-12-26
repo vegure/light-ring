@@ -28,12 +28,9 @@
     "net_classes": 2,
     "numbered_pins": 870
   },
-  "drc_state": "failed",
-  "drc_total": 10,
-  "drc_types": {
-    "Other Spacing": 6,
-    "Safe Spacing": 4
-  },
+  "drc_state": "passed",
+  "drc_total": 0,
+  "drc_types": {},
   "electrical_and_bom_issues": 0,
   "erc_count": 0,
   "kicad_classes": {
@@ -41,7 +38,7 @@
     "Power": 9,
     "Rail": 1
   },
-  "native_review_required": true,
+  "native_review_required": false,
   "nonidentical_pin_keys": {
     "name": 554,
     "props": 870

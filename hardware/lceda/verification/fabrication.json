@@ -1,0 +1,148 @@
+{
+  "assembly": {
+    "BOM_CPL_designator_differences": 0,
+    "assigned_lcsc_codes": 24,
+    "bottom": 97,
+    "changed_from_baseline": {
+      "D127": [
+        98,
+        -133.9411,
+        "Top",
+        180
+      ],
+      "D128": [
+        102,
+        -133.9411,
+        "Top",
+        180
+      ]
+    },
+    "fitted": 250,
+    "mpns": 48,
+    "top": 153
+  },
+  "board_diameter_mm": 74,
+  "connected_nets": 150,
+  "drill_to_drill_mm": {
+    "hole_hole": 0.805,
+    "via_hole": 0.472484,
+    "via_via": 0.325
+  },
+  "mask": {
+    "B": {
+      "drill_edge_to_exposure_mm": 0.11,
+      "min_web_mm": 0.09,
+      "openings": 418
+    },
+    "T": {
+      "drill_edge_to_exposure_mm": 0.129407,
+      "min_web_mm": 0.35,
+      "openings": 479
+    }
+  },
+  "matched_lines": 2425,
+  "matched_vias": 640,
+  "max_endpoint_delta_mm": 7.071067814109929e-06,
+  "measured_clearance_mm": {
+    "G1": 0.137379,
+    "G2": 0.137379,
+    "GBL": 0.135,
+    "GTL": 0.131332
+  },
+  "min_edge_mm": 0.241759,
+  "npth": 7,
+  "npth_min_gap_mm": {
+    "G1": 0.207539,
+    "G2": 0.207539,
+    "GBL": 0.207475,
+    "GTL": 0.207539
+  },
+  "open_nets": 0,
+  "pads": 883,
+  "pcb_sha256": "a40c8e3ac2383bcf427e45ced5c022aed12b1bfde4c6f269647a82a07da745d0",
+  "plated_slots": 4,
+  "pth": 644,
+  "reference_ground": [
+    {
+      "area_mm2": 23.100000000000094,
+      "gap_mm2": 0.0,
+      "layer": "In2.Cu",
+      "min_edge_mm": 0.025936013892519916,
+      "return_vias": 18
+    },
+    {
+      "area_mm2": 7.144199999999897,
+      "gap_mm2": 0.0,
+      "layer": "B.Cu",
+      "min_edge_mm": 0.12497000000000469,
+      "return_vias": 108
+    },
+    {
+      "area_mm2": 7.144199999999897,
+      "gap_mm2": 0.0,
+      "layer": "In1.Cu",
+      "min_edge_mm": 0.12668000000000748,
+      "return_vias": 284
+    }
+  ],
+  "separate_nc": 24,
+  "shorts": 0,
+  "stencil": {
+    "B": {
+      "placements": 97,
+      "raw_features": 387,
+      "removed": 25,
+      "retained": 362,
+      "special_regions": {
+        "D3": 2,
+        "D4": 2,
+        "U15": 4,
+        "U2": 4,
+        "U7": 9
+      }
+    },
+    "F": {
+      "placements": 153,
+      "raw_features": 468,
+      "removed": 8,
+      "retained": 460,
+      "special_regions": {}
+    },
+    "max_center_delta_mm": 5.346761409693647e-06,
+    "parts": 250,
+    "removed": {
+      "C25": 2,
+      "C30": 2,
+      "C31": 2,
+      "C5": 2,
+      "D2": 2,
+      "Q4": 3,
+      "R5": 2,
+      "U10": 6,
+      "U11": 12
+    }
+  },
+  "usb_reference_fraction": {
+    "G1": 1.0,
+    "G2": 1.0,
+    "GBL": 1.0
+  },
+  "vbus_margins": [
+    {
+      "annulus_to_J1_SMD_mask_mm": 0.6142619654676731,
+      "center": [
+        101.5625,
+        132.1875
+      ],
+      "drill_to_J1_drill_mm": 0.8596073103402865
+    },
+    {
+      "annulus_to_J1_SMD_mask_mm": 0.1765282520046273,
+      "center": [
+        102.0,
+        131.725
+      ],
+      "drill_to_J1_drill_mm": 0.4724895601655028
+    }
+  ]
+}

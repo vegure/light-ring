@@ -1,0 +1,82 @@
+{
+  "airwires": 0,
+  "device_records_unchanged_per_side": 290,
+  "drc": 0,
+  "erc": 0,
+  "failed_checks": 0,
+  "hole_to_hole_mm": 0.25,
+  "native_net_length_delta_mm": {
+    "MCU": 0.066642,
+    "USB": 0.100874
+  },
+  "native_net_length_mm": {
+    "MCU_DM": 4.837148,
+    "MCU_DP": 4.770506,
+    "USB_DM": 71.219908,
+    "USB_DP": 71.320782
+  },
+  "net_count": 150,
+  "pairs": [
+    {
+      "name": "USB",
+      "negativeNet": "USB_DM",
+      "positiveNet": "USB_DP"
+    },
+    {
+      "name": "MCU",
+      "negativeNet": "MCU_DM",
+      "positiveNet": "MCU_DP"
+    }
+  ],
+  "pcb_classes": {
+    "Default": 140,
+    "Power": 9,
+    "Rail": 1
+  },
+  "pcb_width_outer_drill_mm": {
+    "Default": [
+      0.15,
+      0.5,
+      0.3
+    ],
+    "Power": [
+      0.4,
+      0.6,
+      0.3
+    ],
+    "Rail": [
+      0.3,
+      0.5,
+      0.3
+    ]
+  },
+  "reduced": 0,
+  "safe_spacing_cells": 89,
+  "scope": "EDA 4.1.140. PCB assignments read from getNetRules. Schematic class selectors export empty. getNetLength includes branches. No impedance measurement.",
+  "status": "PASS",
+  "th_to_smd_mm": 0.254,
+  "tightened_mm": {
+    "0.150 -> 0.165": 10,
+    "0.200 -> 0.210": 2
+  },
+  "usb_skew_limit_mm": 0.254,
+  "usb_width_gap_by_layer_mm": {
+    "1": [
+      0.16,
+      0.24
+    ],
+    "15": [
+      0.14,
+      0.26
+    ],
+    "16": [
+      0.14,
+      0.26
+    ],
+    "2": [
+      0.16,
+      0.24
+    ]
+  },
+  "zone_to_outline_mm": 0.2
+}
