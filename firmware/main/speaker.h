@@ -16,7 +16,7 @@ bool speaker_stream(const int16_t *mono, size_t samples);
 #ifdef CONFIG_LR_VOICE
 /* The mic task is the only producer. Only the speaker task runs the HTTPS client. */
 void speaker_capture(const int32_t *slots, size_t count);
-bool voice_configured(void);
+bool voice_init(void); /* prepare the radio lock only, no connection */
 bool voice_exchange(const uint8_t *recording, size_t length);
 void voice_disconnect(void);
 #endif

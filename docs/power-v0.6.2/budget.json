@@ -1,0 +1,208 @@
+{
+  "capacity_mah": 850.0,
+  "sleep_ua": 145.78125,
+  "ntc_ua": 25.78125,
+  "battery": {
+    "low": {
+      "rgb_ma": 95.9021,
+      "logic_ma": 15.2,
+      "total_ma": 166.1279,
+      "watts_3v7": 0.6147,
+      "first_min_mah": 2.7688,
+      "five_min_mah": 13.844,
+      "equivalent_h": 5.1165,
+      "days_15min": 18.891,
+      "days_30min": 9.828,
+      "curve": {
+        "first_low_h": 4.942,
+        "end_h": 5.7,
+        "used_pct": 94.69,
+        "switches": 1
+      },
+      "curve_bias_minus50_h": 5.538,
+      "curve_bias_plus50_h": 5.768
+    },
+    "medium": {
+      "rgb_ma": 245.8499,
+      "logic_ma": 15.2,
+      "total_ma": 316.0757,
+      "watts_3v7": 1.1695,
+      "first_min_mah": 5.2679,
+      "five_min_mah": 26.3396,
+      "equivalent_h": 2.6892,
+      "days_15min": 10.305,
+      "days_30min": 5.264,
+      "curve": {
+        "first_low_h": 2.248,
+        "end_h": 3.671,
+        "used_pct": 94.69,
+        "switches": 1
+      },
+      "curve_bias_minus50_h": 4.033,
+      "curve_bias_plus50_h": 3.376
+    },
+    "boost": {
+      "rgb_ma": 496.9957,
+      "logic_ma": 15.2,
+      "total_ma": 567.2215,
+      "watts_3v7": 2.0987,
+      "first_min_mah": 9.4537,
+      "five_min_mah": 30.5254,
+      "equivalent_h": 2.676,
+      "days_15min": 9.808,
+      "days_30min": 5.131,
+      "curve": {
+        "first_low_h": 2.235,
+        "end_h": 3.658,
+        "used_pct": 94.69,
+        "switches": 1
+      },
+      "curve_bias_minus50_h": 4.02,
+      "curve_bias_plus50_h": 3.362
+    },
+    "breath": {
+      "rgb_ma": 201.7557,
+      "logic_ma": 15.2,
+      "total_ma": 271.9814,
+      "watts_3v7": 1.0063,
+      "first_min_mah": 4.533,
+      "five_min_mah": 22.6651,
+      "equivalent_h": 3.1252,
+      "days_15min": 11.895,
+      "days_30min": 6.097,
+      "curve": {
+        "first_low_h": 2.832,
+        "end_h": 3.915,
+        "used_pct": 94.69,
+        "switches": 1
+      },
+      "curve_bias_minus50_h": 4.269,
+      "curve_bias_plus50_h": 3.753
+    },
+    "beat": {
+      "rgb_ma": 178.2589,
+      "logic_ma": 15.1578,
+      "total_ma": 258.4424,
+      "watts_3v7": 0.9562,
+      "first_min_mah": 4.3074,
+      "five_min_mah": 21.5369,
+      "equivalent_h": 3.2889,
+      "days_15min": 12.487,
+      "days_30min": 6.408,
+      "curve": {
+        "first_low_h": 2.997,
+        "end_h": 4.003,
+        "used_pct": 94.68,
+        "switches": 1
+      },
+      "curve_bias_minus50_h": 4.255,
+      "curve_bias_plus50_h": 3.881
+    },
+    "sound": {
+      "rgb_ma": 246.3659,
+      "logic_ma": 15.2,
+      "total_ma": 326.5917,
+      "watts_3v7": 1.2084,
+      "first_min_mah": 5.4432,
+      "five_min_mah": 27.216,
+      "equivalent_h": 2.6026,
+      "days_15min": 9.987,
+      "days_30min": 5.098,
+      "curve": {
+        "first_low_h": 2.157,
+        "end_h": 3.528,
+        "used_pct": 94.67,
+        "switches": 1
+      },
+      "curve_bias_minus50_h": 3.885,
+      "curve_bias_plus50_h": 3.261
+    },
+    "level": {
+      "rgb_ma": 38.4,
+      "logic_ma": 15.2,
+      "total_ma": 108.6258,
+      "watts_3v7": 0.4019,
+      "first_min_mah": 1.8104,
+      "five_min_mah": 9.0521,
+      "equivalent_h": 7.825,
+      "days_15min": 27.761,
+      "days_30min": 14.721,
+      "curve": {
+        "first_low_h": 7.586,
+        "end_h": 8.727,
+        "used_pct": 94.8,
+        "switches": 1
+      },
+      "curve_bias_minus50_h": 8.499,
+      "curve_bias_plus50_h": 8.828
+    },
+    "tilt": {
+      "rgb_ma": 43.4824,
+      "logic_ma": 15.2,
+      "total_ma": 113.7081,
+      "watts_3v7": 0.4207,
+      "first_min_mah": 1.8951,
+      "five_min_mah": 9.4757,
+      "equivalent_h": 7.4753,
+      "days_15min": 26.655,
+      "days_30min": 14.101,
+      "curve": {
+        "first_low_h": 7.245,
+        "end_h": 8.336,
+        "used_pct": 94.79,
+        "switches": 1
+      },
+      "curve_bias_minus50_h": 8.116,
+      "curve_bias_plus50_h": 8.432
+    },
+    "spin": {
+      "rgb_ma": 23.7741,
+      "logic_ma": 15.2,
+      "total_ma": 93.9999,
+      "watts_3v7": 0.3478,
+      "first_min_mah": 1.5667,
+      "five_min_mah": 7.8333,
+      "equivalent_h": 9.0426,
+      "days_15min": 31.526,
+      "days_30min": 16.856,
+      "curve": {
+        "first_low_h": 8.775,
+        "end_h": 10.088,
+        "used_pct": 94.82,
+        "switches": 1
+      },
+      "curve_bias_minus50_h": 9.829,
+      "curve_bias_plus50_h": 10.203
+    },
+    "compass": {
+      "rgb_ma": 7.9059,
+      "logic_ma": 15.2,
+      "total_ma": 78.1317,
+      "watts_3v7": 0.2891,
+      "first_min_mah": 1.3022,
+      "five_min_mah": 6.511,
+      "equivalent_h": 10.8791,
+      "days_15min": 36.964,
+      "days_30min": 20.004,
+      "curve": {
+        "first_low_h": 10.569,
+        "end_h": 12.14,
+        "used_pct": 94.85,
+        "switches": 1
+      },
+      "curve_bias_minus50_h": 11.837,
+      "curve_bias_plus50_h": 12.277
+    }
+  },
+  "usb": {
+    "rgb_ma": 95.872,
+    "control_ma": 15.200000000000001,
+    "board_ma": 166.09778125,
+    "charging_ma": 201.4,
+    "input_ma": 367.49778125,
+    "source_w": 1.83748890625,
+    "into_battery_w": 0.7653199999999999,
+    "system_and_loss_w": 1.07216890625,
+    "u2_w": 0.33931057075
+  }
+}

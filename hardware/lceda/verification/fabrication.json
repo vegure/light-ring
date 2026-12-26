@@ -58,10 +58,27 @@
     "bottom": 97,
     "eda_code_property": "LCSC",
     "fitted": 250,
+    "manual_addition": "RT2 via existing J6 and J7. Not an SMT placement.",
     "mpns": 48,
-    "native_pcb_bom_groups": 48,
-    "native_sch_bom_groups": 48,
-    "reference_commit": "e312ecb",
+    "pcb_native_bom": {
+      "distinct_mpns": 48,
+      "positions": 250,
+      "rows": 52
+    },
+    "reference_commit": "ef03957",
+    "schematic_native_bom": {
+      "distinct_mpns": 49,
+      "manual_parts": [
+        "RT2"
+      ],
+      "positions": 251,
+      "rows": 53
+    },
+    "smt_bom": {
+      "distinct_mpns": 48,
+      "positions": 250,
+      "rows": 48
+    },
     "tdk_label_references": [
       "C6",
       "C18",
@@ -82,24 +99,68 @@
   },
   "geometry_comparison": {
     "led_placements_unchanged": 76,
-    "numbered_pin_net_differences": 0,
-    "paste_apertures_changed": {
-      "C26": 2,
-      "C27": 2,
-      "U9": 4
+    "manufacturing_layers_changed": [
+      "Gerber_BottomSilkscreenLayer.GBO"
+    ],
+    "net_name_mapping": {
+      "FSR_ADC": "RT2_ADC",
+      "FSR_BIAS": "RT2_BIAS"
     },
+    "normalization": "Compare draw operations after removing export header time, resolving tool names and excluding unused apertures. Repour: all non-copper operations identical. Geometric XOR of copper below. Coordinates in mm.",
+    "numbered_pin_connectivity_differences": 0,
+    "numbered_pin_net_renames": 5,
     "placements_unchanged": 290,
-    "plated_vias_added": {
-      "GND": 3
-    },
-    "plated_vias_moved": {
-      "CC1": 1,
-      "USB_DM": 1,
-      "USB_DP": 2
-    },
-    "pour_regions_rebuilt": 8,
-    "reference_commit": "e312ecb",
+    "pour_regions_rebuilt_in_separate_copy": 8,
+    "reference_commit": "ef03957",
     "release_stencil_matches_gerber_bytes": true
+  },
+  "independent_repour": {
+    "airwires": 0,
+    "checked_pins": 870,
+    "copper": {
+      "G1": {
+        "area_mm2": 4079.46443848,
+        "equal": true,
+        "repour_area_mm2": 4079.46443848,
+        "xor_mm2": 0.0
+      },
+      "G2": {
+        "area_mm2": 3502.39541485,
+        "equal": true,
+        "repour_area_mm2": 3502.39541485,
+        "xor_mm2": 0.0
+      },
+      "GBL": {
+        "area_mm2": 3431.67684612,
+        "equal": true,
+        "repour_area_mm2": 3431.67684612,
+        "xor_mm2": 0.0
+      },
+      "GTL": {
+        "area_mm2": 3568.99954205,
+        "equal": false,
+        "repour_area_mm2": 3568.99954251,
+        "xor_mm2": 4.5659999878960855e-07
+      }
+    },
+    "drc": 0,
+    "open_nets": 0,
+    "polygon_grid_mm": 1e-06,
+    "shorts": 0,
+    "top_delta_triangle_mm": [
+      [
+        100.73358,
+        -134.1411
+      ],
+      [
+        100.72356,
+        -134.1525
+      ],
+      [
+        100.93782,
+        -133.90864
+      ]
+    ]
   },
   "logical_pins": 870,
   "magnetometer": {
@@ -158,7 +219,7 @@
   },
   "open_nets": 0,
   "pads": 883,
-  "pcb_sha256": "16c3e7c018f4ba5bc5abe8c32c10ef5df1c338f6ba8b5425448ee71cd6741417",
+  "pcb_sha256": "90cf9fbcf522c715ccf3e514f39c92ea306aad6eee95e17f7c56bcf7b275e2b6",
   "plated_slots": 4,
   "pth": 647,
   "reference_ground": [

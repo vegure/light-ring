@@ -8,7 +8,9 @@
 #include "lr/power.h"
 #include "lr/types.h"
 
-#define LR_SETTINGS_VERSION 1
+#define LR_SETTINGS_VERSION 2
+#define LR_BOOST_MS 60000u
+#define LR_COOLDOWN_MS 60000u
 #define LR_BRIGHTNESS_LEVELS 3
 #define LR_IDLE_TIMEOUT_MS (5 * 60 * 1000)
 #define LR_CONFIRM_TIMEOUT_MS 5000
@@ -17,7 +19,8 @@
 typedef struct {
     uint32_t version;
     uint8_t play;
-    uint8_t level;
+    uint8_t level; /* persistent low or medium, never boost */
+    uint8_t cooling; /* v2 uses one byte of v1 padding, never resumes a boost */
     lr_mag_cal mag;
     lr_accel_cal accel;
 } lr_settings;
@@ -46,6 +49,7 @@ typedef enum {
 
 typedef struct {
     uint32_t dt_ms;
+    uint32_t elapsed_ms; /* wall time for boost and idle, zero uses dt_ms */
     bool key_down;
     lr_vec3 accel; /* device frame, uncalibrated, g */
     lr_vec3 gyro;  /* device frame, raw, dps */
@@ -65,6 +69,8 @@ typedef struct {
     lr_audio_action audio;
     bool mag_on;
     bool save; /* settings changed and should be written */
+    bool boost_started; /* persist the cooling flag before raising the load */
+    bool boost_ended;   /* replace the high frame immediately */
 } lr_app_output;
 
 typedef struct {
@@ -79,6 +85,8 @@ typedef struct {
     lr_accel_faces faces;
     uint32_t mode_ms;
     uint32_t idle_ms;
+    bool download_idle; /* cold USB100 only, revoked for the rest of this boot */
+    uint32_t boost_ms, cooldown_ms; /* remaining, independent of animations */
     uint32_t face_down_ms;
     bool face_down;
     float ring_ma[LR_RING_COUNT]; /* of the frame currently on the LEDs */
@@ -91,7 +99,21 @@ typedef struct {
     lr_mag_cal pending;
 } lr_app;
 
+static inline uint8_t lr_app_level(const lr_app *app)
+{
+    return app->boost_ms ? 2 : app->settings.level;
+}
+
+/* Observe both startup samples, even before the first application tick. */
+static inline void lr_app_observe_pgood(lr_app *app, bool pgood)
+{
+    if (!pgood) app->download_idle = false;
+}
+
+void lr_app_end_boost(lr_app *app, lr_app_output *out);
 void lr_settings_default(lr_settings *s);
 /* saved may be NULL or stale; defaults are used in that case. */
 void lr_app_init(lr_app *app, const lr_settings *saved, lr_wake wake);
 void lr_app_step(lr_app *app, const lr_app_input *in, lr_app_output *out);
+/* First-article scanner runs after the same app and power checks as normal frames. */
+void lr_led_test_step(uint32_t *ms, lr_app *app, const lr_app_input *in, lr_app_output *out);

@@ -16,13 +16,16 @@
 #include "esp_timer.h"
 #include "esp_wifi.h"
 #include "freertos/FreeRTOS.h"
+#include "freertos/semphr.h"
 #include "freertos/task.h"
 
 static const char *TAG = "voice";
-static atomic_bool connected, radio_on;
+static atomic_bool connected;
+static SemaphoreHandle_t radio_lock;
+static bool radio_on; /* protected by radio_lock */
 static char session[17];
 
-bool voice_configured(void)
+static bool voice_configured(void)
 {
     const char *url = CONFIG_LR_VOICE_URL;
     const char *token = CONFIG_LR_DEVICE_TOKEN;
@@ -32,6 +35,13 @@ bool voice_configured(void)
            strcmp(url + strlen(url) - 8, "/v1/talk") == 0 && !strpbrk(url, "@?# \r\n") &&
            strlen(token) >= 32 && strlen(token) <= 128 &&
            strspn(token, "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_-") == strlen(token);
+}
+
+bool voice_init(void)
+{
+    if (!voice_configured()) return false;
+    radio_lock = xSemaphoreCreateMutex();
+    return radio_lock != NULL;
 }
 
 static void got_ip(void *arg, esp_event_base_t base, int32_t id, void *data)
@@ -62,12 +72,20 @@ static esp_err_t init_station(void)
 
 void voice_disconnect(void)
 {
-    if (atomic_exchange(&radio_on, false)) esp_wifi_stop();
+    /* Also callable by the main loop while the worker is blocked in TLS.
+     * The worker alone owns the HTTP handle and recording buffer. */
+    if (!radio_lock) return;
+    xSemaphoreTake(radio_lock, portMAX_DELAY);
+    esp_err_t err = radio_on ? esp_wifi_stop() : ESP_OK;
+    radio_on = err != ESP_OK && err != ESP_ERR_WIFI_NOT_INIT;
+    xSemaphoreGive(radio_lock);
+    if (err != ESP_OK) ESP_LOGW(TAG, "Wi-Fi stop: %s", esp_err_to_name(err));
 }
 
 static bool active(void)
 {
-    return speaker_state() != LR_AUDIO_STOPPING;
+    lr_audio_state state = speaker_state();
+    return state == LR_AUDIO_WAITING || state == LR_AUDIO_SPEAKING;
 }
 
 static bool connect_station(void)
@@ -78,10 +96,15 @@ static bool connect_station(void)
         attempted = true;
         ready = init_station() == ESP_OK;
     }
+    if (!ready) return false;
+    /* Serialize startup against cancellation. Never hold across IP, SNTP or HTTPS waits. */
+    xSemaphoreTake(radio_lock, portMAX_DELAY);
     connected = false;
-    if (!ready || !active() || esp_wifi_start() != ESP_OK) return false;
-    radio_on = true;
-    if (!active() || esp_wifi_connect() != ESP_OK) return false;
+    bool started = active() && !radio_on && esp_wifi_start() == ESP_OK;
+    if (started) radio_on = true;
+    bool connecting = started && active() && esp_wifi_connect() == ESP_OK;
+    xSemaphoreGive(radio_lock);
+    if (!connecting) return false;
     for (int i = 0; i < 120 && active() && !connected; ++i) {
         vTaskDelay(pdMS_TO_TICKS(100));
     }
@@ -151,7 +174,7 @@ static bool transfer(esp_http_client_handle_t client, const uint8_t *body, size_
 bool voice_exchange(const uint8_t *recording, size_t length)
 {
     bool pcm = false, ok = false;
-    if (voice_configured() && connect_station()) {
+    if (radio_lock && active() && connect_station()) {
         esp_http_client_config_t config = {
             .url = CONFIG_LR_VOICE_URL,
             .method = HTTP_METHOD_POST,

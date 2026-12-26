@@ -1,0 +1,53 @@
+{
+  "stock": {
+    "app": "v0.6.2",
+    "idf": "v6.1.1",
+    "app_size_bytes": 325472,
+    "flags": [],
+    "sha256": {
+      "light_ring.bin": "5f3401691ef9d5b651ea04a3c4a154a7fed1414125e14d60e12a62e37b93c76a",
+      "bootloader/bootloader.bin": "75bf4df3de2ffb29b5756d27b0f7c84ef2ef0efc2868945b2832d3fd01191ef0",
+      "partition_table/partition-table.bin": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+    }
+  },
+  "led-test": {
+    "app": "v0.6.2",
+    "idf": "v6.1.1",
+    "app_size_bytes": 325856,
+    "flags": [
+      "LED_TEST"
+    ],
+    "sha256": {
+      "light_ring.bin": "b23aa6fd06e9179e3c440b966605e164b34730155f0d6a4b845c213e6ac3d739",
+      "bootloader/bootloader.bin": "d1f1e57dcc243845c1faf48a74c61ef42266360b19d5492c5b724ec38be58aec",
+      "partition_table/partition-table.bin": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+    }
+  },
+  "speaker": {
+    "app": "v0.6.2",
+    "idf": "v6.1.1",
+    "app_size_bytes": 343648,
+    "flags": [
+      "SPEAKER"
+    ],
+    "sha256": {
+      "light_ring.bin": "121ffc0ce4eaca2eab3481d652b2663d3ac020bac456cbd06400868b1a4c6610",
+      "bootloader/bootloader.bin": "e18dd4d86ad4c39e264eef6107787fd229acd90548166a6dc2302db004216c87",
+      "partition_table/partition-table.bin": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+    }
+  },
+  "voice": {
+    "app": "v0.6.2",
+    "idf": "v6.1.1",
+    "app_size_bytes": 1131952,
+    "flags": [
+      "SPEAKER",
+      "VOICE"
+    ],
+    "sha256": {
+      "light_ring.bin": "e8420b4916f3f4229186979854dd79f3dbc6bc584ee4daa9fcf8d0b3fc13e15e",
+      "bootloader/bootloader.bin": "d3d8b549ee94b30bd91598c7878c0c2c9b2fb63198ccca7ec94c417f7091f110",
+      "partition_table/partition-table.bin": "5295e8c42d6fb5f95e4e8a185932c6191d27cfc5078322475347e40e71af815a"
+    }
+  }
+}

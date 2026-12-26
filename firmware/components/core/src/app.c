@@ -1,6 +1,7 @@
 #include "lr/app.h"
 
 #include <math.h>
+#include <stddef.h>
 #include <string.h>
 
 #include "lr/ring.h"
@@ -41,9 +42,17 @@ static void enter(lr_app *app, lr_mode mode)
 void lr_app_init(lr_app *app, const lr_settings *saved, lr_wake wake)
 {
     memset(app, 0, sizeof(*app));
-    if (saved && saved->version == LR_SETTINGS_VERSION && saved->play < LR_PLAY_COUNT &&
+    app->download_idle = wake == LR_WAKE_COLD;
+    _Static_assert(offsetof(lr_settings, mag) == 8, "preserve v1 calibration offsets");
+    if (saved && (saved->version == 1 || saved->version == LR_SETTINGS_VERSION) &&
+        saved->play < LR_PLAY_COUNT &&
         saved->level < LR_BRIGHTNESS_LEVELS) {
         app->settings = *saved;
+        app->settings.version = LR_SETTINGS_VERSION;
+        app->settings.cooling = (saved->version == LR_SETTINGS_VERSION && saved->cooling) ||
+                                saved->level == 2;
+        if (saved->level == 2) app->settings.level = 1;
+        if (app->settings.cooling) app->cooldown_ms = LR_COOLDOWN_MS;
     } else {
         lr_settings_default(&app->settings);
     }
@@ -73,7 +82,7 @@ static void start_mag_cal(lr_app *app)
 static bool sound_allowed(const lr_app *app, const lr_app_input *in)
 {
     return in->speaker_enabled && app->mode == LR_MODE_ACTIVE && !app->face_down &&
-           app->settings.play != LR_PLAY_COMPASS && in->power.cap_ma > LR_BUDGET_LOW_MA;
+           app->settings.play != LR_PLAY_COMPASS && lr_power_allows_audio(in->power);
 }
 
 /* The ordinary long press is never a record command. Claim only a held second tap. */
@@ -115,6 +124,50 @@ static bool voice_step(lr_app *app, const lr_app_input *in, lr_app_output *out)
     return true;
 }
 
+/* A boost is a temporary override of medium. No mode, voice task or reboot
+ * can restart it. The cooling marker is committed before the first bright frame. */
+void lr_app_end_boost(lr_app *app, lr_app_output *out)
+{
+    if (!app->boost_ms) return;
+    app->boost_ms = 0;
+    app->cooldown_ms = LR_COOLDOWN_MS;
+    out->boost_ended = true;
+}
+
+static void update_boost(lr_app *app, const lr_app_input *in, lr_app_output *out)
+{
+    uint32_t elapsed = in->elapsed_ms ? in->elapsed_ms : in->dt_ms;
+    if (app->boost_ms) {
+        if (elapsed >= app->boost_ms || in->external_power || in->power.shutdown ||
+            in->power.cap_ma < LR_BUDGET_MAX_MA || app->mode != LR_MODE_ACTIVE) {
+            lr_app_end_boost(app, out);
+        } else {
+            app->boost_ms -= elapsed;
+        }
+    } else if (app->cooldown_ms) {
+        if (elapsed >= app->cooldown_ms) {
+            app->cooldown_ms = 0;
+            app->settings.cooling = 0;
+            out->save = true;
+        } else {
+            app->cooldown_ms -= elapsed;
+        }
+    }
+}
+
+static bool idle_timeout(lr_app *app, const lr_app_input *in, bool reset)
+{
+    uint32_t dt = in->elapsed_ms ? in->elapsed_ms : in->dt_ms;
+    if (reset) {
+        app->idle_ms = 0;
+    } else if (dt >= LR_IDLE_TIMEOUT_MS - app->idle_ms) {
+        app->idle_ms = LR_IDLE_TIMEOUT_MS;
+    } else {
+        app->idle_ms += dt;
+    }
+    return app->idle_ms >= LR_IDLE_TIMEOUT_MS;
+}
+
 static void step_active(lr_app *app, const lr_app_input *in, lr_button_event ev, bool shaken, lr_vec3 gyro,
                         lr_app_output *out)
 {
@@ -126,7 +179,20 @@ static void step_active(lr_app *app, const lr_app_input *in, lr_button_event ev,
         out->save = true;
         break;
     case LR_BTN_DOUBLE:
-        s->level = (s->level + 1) % LR_BRIGHTNESS_LEVELS;
+        if (out->boost_ended) break;
+        if (app->boost_ms) {
+            lr_app_end_boost(app, out);
+            s->level = 0;
+        } else if (s->level == 1 && !app->cooldown_ms &&
+                   in->power.boost_ready && in->power.cap_ma == LR_BUDGET_MAX_MA &&
+                   !in->external_power && !app->face_down && in->accel.z >= -0.8f &&
+                   s->play != LR_PLAY_COMPASS) {
+            s->cooling = 1;
+            app->boost_ms = LR_BOOST_MS;
+            out->boost_started = true;
+        } else {
+            s->level = 1 - s->level; /* low <-> medium when boost is unavailable */
+        }
         out->save = true;
         break;
     case LR_BTN_LONG:
@@ -148,12 +214,7 @@ static void step_active(lr_app *app, const lr_app_input *in, lr_button_event ev,
 
     bool moving = fabsf(gyro.x) > 30 || fabsf(gyro.y) > 30 || fabsf(gyro.z) > 30;
     bool loud = s->play == LR_PLAY_SOUND && in->audio_level > 0.5f;
-    if (in->key_down || moving || shaken || loud) {
-        app->idle_ms = 0;
-    } else {
-        app->idle_ms += in->dt_ms;
-    }
-    if (app->idle_ms >= LR_IDLE_TIMEOUT_MS && out->sleep == LR_SLEEP_NONE) {
+    if (idle_timeout(app, in, in->key_down || moving || shaken || loud) && out->sleep == LR_SLEEP_NONE) {
         out->sleep = LR_SLEEP_STANDBY;
     }
 }
@@ -242,6 +303,11 @@ static void render_mag_leds(lr_app *app, const lr_app_input *in, lr_vec3 accel, 
 void lr_app_step(lr_app *app, const lr_app_input *in, lr_app_output *out)
 {
     memset(out, 0, sizeof(*out));
+    update_boost(app, in, out);
+    /* Neither plugging in a running board nor cycling between RILIM and
+     * thermal shutdown may restore the cold USB100 download exemption. */
+    lr_app_observe_pgood(app, in->external_power);
+    if (in->power.cap_ma || in->power.rilim_blocked) app->download_idle = false;
     app->mode_ms += in->dt_ms;
 
     lr_button_event ev = lr_button_update(&app->button, in->key_down, in->dt_ms);
@@ -267,6 +333,26 @@ void lr_app_step(lr_app *app, const lr_app_input *in, lr_app_output *out)
         return;
     }
 
+    if (in->power.cap_ma == 0) {
+        /* No visible feedback: allow power-off but never change settings or
+         * start a recording. Keep a USB-only board accessible for flashing. */
+        if (in->audio_state != LR_AUDIO_IDLE) {
+            out->audio = LR_AUDIO_CANCEL;
+        }
+        if (ev == LR_BTN_LONG || ev == LR_BTN_VERY_LONG) {
+            out->sleep = LR_SLEEP_OFF;
+        }
+        app->button.pending_click = false;
+        if (app->mode != LR_MODE_ACTIVE && app->mode != LR_MODE_CONFIRM) {
+            enter(app, LR_MODE_ACTIVE);
+        }
+        if (idle_timeout(app, in, app->download_idle) && out->sleep == LR_SLEEP_NONE) {
+            out->sleep = LR_SLEEP_OFF;
+        }
+        memset(app->ring_ma, 0, sizeof(app->ring_ma));
+        return;
+    }
+
     float ring_ma[LR_RING_COUNT];
     memcpy(ring_ma, app->ring_ma, sizeof(ring_ma));
     bool compass_ready = false;
@@ -286,6 +372,8 @@ void lr_app_step(lr_app *app, const lr_app_input *in, lr_app_output *out)
         app->face_down = false;
     }
 
+    if (app->face_down) lr_app_end_boost(app, out);
+
     /* A face-down sample cancels audio immediately, before the light's 1 s debounce. */
     bool allow_audio = accel.z >= -0.8f && sound_allowed(app, in);
     if (allow_audio && in->voice_enabled && voice_step(app, in, out)) {
@@ -294,7 +382,7 @@ void lr_app_step(lr_app *app, const lr_app_input *in, lr_app_output *out)
         return;
     }
 
-    uint8_t level = app->settings.level;
+    uint8_t level = lr_app_level(app);
     uint32_t budget = budgets[level];
     lr_play_input play_in = {
         .dt_ms = in->dt_ms,
@@ -326,7 +414,11 @@ void lr_app_step(lr_app *app, const lr_app_input *in, lr_app_output *out)
         break;
     case LR_MODE_ACTIVE:
         step_active(app, in, ev, shaken, gyro, out);
-        level = app->settings.level;
+        if (app->mode != LR_MODE_ACTIVE || app->settings.play == LR_PLAY_COMPASS ||
+            out->sleep != LR_SLEEP_NONE) {
+            lr_app_end_boost(app, out);
+        }
+        level = lr_app_level(app);
         budget = budgets[level];
         play_in.intensity = intensities[level];
         break;
@@ -390,6 +482,10 @@ void lr_app_step(lr_app *app, const lr_app_input *in, lr_app_output *out)
     if (feedback && budget > LR_BUDGET_LOW_MA) {
         budget = LR_BUDGET_LOW_MA;
     }
+    /* A cancelled HTTPS transaction may still be unwinding in the worker. */
+    if (in->audio_state != LR_AUDIO_IDLE && in->audio_state != LR_AUDIO_EFFECT && budget > 30) {
+        budget = 30;
+    }
     if (in->power.cap_ma < budget) {
         budget = in->power.cap_ma;
     }
@@ -400,4 +496,24 @@ void lr_app_step(lr_app *app, const lr_app_input *in, lr_app_output *out)
     out->mic_on = app->mode == LR_MODE_ACTIVE && app->settings.play == LR_PLAY_SOUND && !app->face_down &&
                   !feedback && out->sleep == LR_SLEEP_NONE;
     out->mag_on = calibrating || (app->settings.play == LR_PLAY_COMPASS && !in->external_power);
+}
+
+/* Replace only the displayed frame. Keep the normal input, power and sleep paths. */
+void lr_led_test_step(uint32_t *ms, lr_app *app, const lr_app_input *in, lr_app_output *out)
+{
+    static const lr_rgb colors[] = {{16, 0, 0}, {0, 16, 0}, {0, 0, 16}};
+    const uint32_t step_ms = 200;
+    out->audio = LR_AUDIO_NONE;
+    out->save = out->mag_on = out->mic_on = false;
+    lr_frame_clear(out->frame);
+    if (!lr_power_allows_audio(in->power) || (in->external_power && !in->power.rilim) ||
+        out->sleep != LR_SLEEP_NONE || app->mode != LR_MODE_ACTIVE || app->face_down) {
+        *ms = 0;
+    } else {
+        uint32_t step = *ms / step_ms;
+        out->frame[step % LR_LED_COUNT] = colors[step / LR_LED_COUNT];
+        lr_frame_limit(out->frame, in->power.cap_ma);
+        *ms = (*ms + in->dt_ms) % (3 * LR_LED_COUNT * step_ms);
+    }
+    lr_ring_current_ma(out->frame, app->ring_ma);
 }

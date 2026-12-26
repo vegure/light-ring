@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Light Ring v0.6.2 · 首板台架检查记录</title>
+<style>
+@page {size:A4 portrait;margin:0}
+* {box-sizing:border-box}
+body {margin:0;background:#e9eff1;color:#152c35;font:9pt/1.38 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
+.page {width:210mm;height:296.5mm;background:white;margin:5mm auto;padding:10mm 11mm 8mm;display:flex;flex-direction:column;gap:1.82mm;break-after:page}
+.page:last-child {break-after:auto}
+.page>* {flex:none}
+header, footer, .section, .cols, .checks {display:flex;align-items:center;justify-content:space-between;gap:2.3mm}
+header {border-bottom:.6mm solid #175a5b;padding-bottom:2mm}
+header span,footer {font-size:8pt;letter-spacing:.05em;color:#48616b}
+h1,h2,p {margin:0}
+h1 {font-weight:650;font-size:16.5pt;letter-spacing:.035em}
+header strong {font-size:11pt;letter-spacing:.04em;color:#16595b}
+header aside {text-align:right}
+.section {border-bottom:.25mm solid #829da0;margin-top:1.1mm;padding-bottom:.65mm}
+.section b {color:#12615d;font-size:10.7pt}
+.section span {font-size:8pt;color:#39545d}
+label {display:flex;gap:1mm;align-items:center;flex:1;white-space:nowrap}
+label input[type=text]{flex:1;min-width:0;height:6.4mm;width:0;padding:0 .6mm;border:none;border-bottom:.22mm solid #688490}
+input {font:inherit;color:#11232c;background:white;border-radius:0}
+input[type=checkbox] {margin:0;appearance:none;width:3.1mm;height:3.1mm;border:.27mm solid #254650;flex:none}
+input:checked:after {content:"✓";display:block;line-height:2.6mm;text-align:center;font-size:9pt}
+.checks {flex-wrap:wrap;justify-content:flex-start;gap:1.1mm 3.4mm}
+.checks label {flex:0;font-size:8.7pt}
+.note {border-left:.8mm solid #1e706c;padding:.6mm 2.3mm;background:#f3f8f7;font-size:8.5pt;line-height:1.47}
+.stop {border-color:#a14920;color:#673218;background:#fff7ed}
+.note b {font-weight:650}
+table {border-collapse:collapse;width:100%;table-layout:fixed;font-size:8.45pt;line-height:1.25}
+td, th {padding:.7mm 1.35mm;border:.2mm solid #9daeb2;vertical-align:middle;text-align:left}
+th {background:#eaf2f2;color:#21494b;font-weight:600;font-size:8.2pt;white-space:nowrap;height:6.6mm}
+td {height:7.1mm}
+td.open {padding:0}
+td input {border:0;background:transparent;width:100%;display:block;padding:.4mm 1mm;text-align:center;height:6.5mm}
+small {font-size:8.1pt;color:#37525e}
+footer {border-top:.23mm solid #738d94;padding-top:1.4mm;margin-top:auto;letter-spacing:0}
+footer b {font-size:8.8pt}
+.thin td {height:6.9mm}
+.check td:first-child {font-weight:600;color:#234e51}
+.check td:nth-child(2) {font-size:8.25pt}
+@media print {
+ body {background:white}
+ .page {margin:0}
+ * {-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="page"><header><div><span>LIGHT RING　/　v0.6.2　　首板台架检查记录</span><h1>上电与充电保护</h1></div><aside><strong>01　／　02</strong><br><span>每板一份　·　先在 25 °C 验证</span></aside></header>
+<div class="cols"><label style="flex:1">板号<input type="text" autocomplete="off"></label><label style="flex:1.3">日期 / 人员<input type="text" autocomplete="off"></label><label style="flex:1.75">固件版本 / 配置<input type="text" autocomplete="off"></label></div>
+<div class="cols"><label style="flex:1.5">仪表 / 校准记录<input type="text" autocomplete="off"></label><label style="flex:1.3">限流 5 V 源设定（mA）<input type="text" autocomplete="off"></label><label style="flex:1.05">模拟器设定（V）<input type="text" autocomplete="off"></label></div>
+<div class="cols"><label style="flex:1.3">输出 / 吸收限流（mA）<input type="text" autocomplete="off"></label><label style="flex:0.9">环境实测（°C）<input type="text" autocomplete="off"></label><label style="flex:1.2">波形 / 日志编号<input type="text" autocomplete="off"></label></div>
+<div class="note stop"><b>禁止接真电芯。</b> 使用浮地双向电池模拟器和绝缘热样块。未接板前先核验限流、吸收和急停功能。接线、改线或设置故障前，断开所有电源并验无电。禁止跨接电源端、带电搭线、绕过保护或强制全白。<br><b>停测断电</b>　过流、过压、温升不收敛、意外充电、探头脱落、保护失效，或样块、可触面达 40 °C（首轮内部门槛）。</div>
+<div class="section"><b>01　断电核线</b><span>逐项确认后才可上电　·　勾选表示已核实</span></div>
+<div class="checks"><label><input type="checkbox">未接板时验证模拟器输出与 USB、串口、仪表公共地隔离</label><label><input type="checkbox">保留保护地</label><label><input type="checkbox">浮端用额定差分或隔离探头</label></div>
+<div class="checks"><label><input type="checkbox">J2 接 VBAT+，J3 接 BATN−</label><label><input type="checkbox">J3 不接 J5、TP5、USB 地、串口地或示波器地夹</label><label><input type="checkbox">无旁路 Q1 的回线</label></div>
+<div class="checks"><label><input type="checkbox">R5 空位、R15 直通</label><label><input type="checkbox">Q5 方向及 U14 型号正确</label><label><input type="checkbox">无焊桥、压线或裸线</label><label><input type="checkbox">首轮断开扬声器</label></div>
+<div class="section"><b>02　三只外接探头与板载 RT1</b><span>外接探头焊前独立测阻　·　上电后记录节点电压和贴合状态</span></div>
+<table class=""><colgroup><col style="width:21%"><col style="width:36%"><col style="width:12%"><col style="width:13%"><col style="width:18%"></colgroup><thead><tr><th>位置 / 接点</th><th>25 °C 料号与标称阻值</th><th>实测 kΩ</th><th>节点 mV</th><th>绝缘 / 贴合</th></tr></thead><tbody>
+<tr>
+<td>电芯 A　J4 / J5</td>
+<td>103AT-2　10 kΩ ±1% · TS</td>
+<td class="open"><input type="text" aria-label="电芯 A　J4 / J5 实测 kΩ" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="电芯 A　J4 / J5 节点 mV" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="电芯 A　J4 / J5 绝缘 / 贴合" autocomplete="off"></td>
+</tr>
+<tr>
+<td>电芯 B　J13 / J14</td>
+<td>104NT-4-R025H42G　100 kΩ ±3% · INA+</td>
+<td class="open"><input type="text" aria-label="电芯 B　J13 / J14 实测 kΩ" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="电芯 B　J13 / J14 节点 mV" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="电芯 B　J13 / J14 绝缘 / 贴合" autocomplete="off"></td>
+</tr>
+<tr>
+<td>U2 顶面　J6 / J7</td>
+<td>同 B 型号，独立 RT2 · GPIO5</td>
+<td class="open"><input type="text" aria-label="U2 顶面　J6 / J7 实测 kΩ" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="U2 顶面　J6 / J7 节点 mV" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="U2 顶面　J6 / J7 绝缘 / 贴合" autocomplete="off"></td>
+</tr>
+<tr>
+<td>板载 RT1　GPIO6</td>
+<td>NCU15WF104D60RC　100 kΩ</td>
+<td>板载</td>
+<td class="open"><input type="text" aria-label="板载 RT1　GPIO6 节点 mV" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="板载 RT1　GPIO6 绝缘 / 贴合" autocomplete="off"></td>
+</tr>
+</tbody></table>
+<div class="checks"><label><input type="checkbox">三对线各自绝缘，J13 / J14 均悬离地与 BATN</label><label><input type="checkbox">两电芯探头贴样块，RT2 贴 U2，独立热电偶复核响应</label></div>
+<div class="section"><b>03　充电基线与双路禁充</b><span>I模 为流入模拟器的电流，充电记正　·　须有正常充电基线再测故障</span></div>
+<table class=""><colgroup><col style="width:13%"><col style="width:12%"><col style="width:12%"><col style="width:13%"><col style="width:13%"><col style="width:15%"><col style="width:11%"><col style="width:11%"></colgroup><thead><tr><th>VSYS / V</th><th>3V3 / V</th><th>TS / mV</th><th>INA+ / mV</th><th>INB− / mV</th><th>TEMP_OK / V</th><th>CE_N / V</th><th>I模 / mA</th></tr></thead><tbody>
+<tr>
+<td class="open"><input type="text" aria-label="基线 VSYS / V" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="基线 3V3 / V" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="基线 TS / mV" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="基线 INA+ / mV" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="基线 INB− / mV" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="基线 TEMP_OK / V" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="基线 CE_N / V" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="基线 I模 / mA" autocomplete="off"></td>
+</tr>
+</tbody></table>
+<div class="note">台架用两路独立浮置电阻箱模拟电芯探头，另一支路保持 25 °C。分别预置每根线开路、同对低阻故障，复测复位和深睡。<b>禁充须实测无持续正向 I模。</b> TS 动作时 CE_N 仍可能低，灯灭、降档或 CHG_STAT 均不能证明停充。</div>
+<table class=""><colgroup><col style="width:28%"><col style="width:12%"><col style="width:12%"><col style="width:12%"><col style="width:12%"><col style="width:12%"><col style="width:12%"></colgroup><thead><tr><th>独立扫描 / 故障</th><th>停充 kΩ</th><th>复充 kΩ</th><th>CE_N / V</th><th>I模 / mA</th><th>延迟 ms</th><th>判定</th></tr></thead><tbody>
+<tr>
+<td>A　冷端 / 回暖</td>
+<td class="open"><input type="text" aria-label="A　冷端 / 回暖 停充 kΩ" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="A　冷端 / 回暖 复充 kΩ" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="A　冷端 / 回暖 CE_N / V" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="A　冷端 / 回暖 I模 / mA" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="A　冷端 / 回暖 延迟 ms" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="A　冷端 / 回暖 判定" autocomplete="off"></td>
+</tr>
+<tr>
+<td>A　热端 / 冷却</td>
+<td class="open"><input type="text" aria-label="A　热端 / 冷却 停充 kΩ" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="A　热端 / 冷却 复充 kΩ" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="A　热端 / 冷却 CE_N / V" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="A　热端 / 冷却 I模 / mA" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="A　热端 / 冷却 延迟 ms" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="A　热端 / 冷却 判定" autocomplete="off"></td>
+</tr>
+<tr>
+<td>B　冷端 / 回暖</td>
+<td class="open"><input type="text" aria-label="B　冷端 / 回暖 停充 kΩ" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="B　冷端 / 回暖 复充 kΩ" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="B　冷端 / 回暖 CE_N / V" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="B　冷端 / 回暖 I模 / mA" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="B　冷端 / 回暖 延迟 ms" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="B　冷端 / 回暖 判定" autocomplete="off"></td>
+</tr>
+<tr>
+<td>B　热端 / 冷却</td>
+<td class="open"><input type="text" aria-label="B　热端 / 冷却 停充 kΩ" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="B　热端 / 冷却 复充 kΩ" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="B　热端 / 冷却 CE_N / V" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="B　热端 / 冷却 I模 / mA" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="B　热端 / 冷却 延迟 ms" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="B　热端 / 冷却 判定" autocomplete="off"></td>
+</tr>
+<tr>
+<td>A　逐线开路 / 低阻故障</td>
+<td>—</td>
+<td>—</td>
+<td class="open"><input type="text" aria-label="A　逐线开路 / 低阻故障 CE_N / V" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="A　逐线开路 / 低阻故障 I模 / mA" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="A　逐线开路 / 低阻故障 延迟 ms" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="A　逐线开路 / 低阻故障 判定" autocomplete="off"></td>
+</tr>
+<tr>
+<td>B　逐线开路 / 低阻故障</td>
+<td>—</td>
+<td>—</td>
+<td class="open"><input type="text" aria-label="B　逐线开路 / 低阻故障 CE_N / V" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="B　逐线开路 / 低阻故障 I模 / mA" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="B　逐线开路 / 低阻故障 延迟 ms" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="B　逐线开路 / 低阻故障 判定" autocomplete="off"></td>
+</tr>
+</tbody></table>
+<div class="checks"><label><input type="checkbox">B 置 335.3、43.12 kΩ 均停充</label><label><input type="checkbox">U13 / U14 经 Q5 禁充时 CE_N ≥1.4 V，许可时 ≤0.4 V</label><label><input type="checkbox">分项波形已存</label></div>
+<div class="cols"><label style="flex:1.35">U14 跌落 / 释放（V）<input type="text" autocomplete="off"></label><label style="flex:0.8">延时（ms）<input type="text" autocomplete="off"></label><label style="flex:0.9">实测终压（V）<input type="text" autocomplete="off"></label><label style="flex:0.9">快充（mA）<input type="text" autocomplete="off"></label></div>
+<div class="note">仅在可隔离 U4 输出的夹具上扫 3V3，禁止反灌。记录慢启动、掉电、复充及超时。快充设定约 178.5–222.8 mA。<br>终压设计范围 4.16–4.23 V。上限与参考保护板下限 4.225 V 有重叠，须另行解决。</div>
+<div class="checks"><label><input type="checkbox">CHIP_PU 上升后 5 ms 内 GPIO1、2、4、5、6 均 ≤1.4 V</label><label><input type="checkbox">复位 / 唤醒复测</label><label><input type="checkbox">充电定时、终止、复充已记录</label></div>
+<div class="cols"><label style="flex:2">异常 / 停测记录<input type="text" autocomplete="off"></label><label style="flex:1">25 °C 电气复核签名<input type="text" autocomplete="off"></label></div>
+<footer><span>核对依据　assembly/charge.md　·　assembly/rt2.md　　未测填“未测”，异常先断电排查。</span><b>LR 0.6.2　·　1 / 2</b></footer></div>
+<div class="page"><header><div><span>LIGHT RING　/　v0.6.2　　首板台架检查记录</span><h1>负载、温升与复归</h1></div><aside><strong>02　／　02</strong><br><span>每板每温区一份　·　仅用模拟器</span></aside></header>
+<div class="cols"><label style="flex:0.8">板号<input type="text" autocomplete="off"></label><label style="flex:1.2">日期 / 人员<input type="text" autocomplete="off"></label><label style="flex:1">环境实测（°C）<input type="text" autocomplete="off"></label><label style="flex:1.25">波形 / 日志编号<input type="text" autocomplete="off"></label></div>
+<div class="checks"><label><input type="checkbox">25 °C 首轮</label><label><input type="checkbox">35 °C 复测，已核实 25 °C 全部通过</label><label><input type="checkbox">实装探头和独立测温已复核</label><label><input type="checkbox">壳体 / 样块到位</label></div>
+<div class="note stop"><b>立即停测并断电</b>　电芯样块或可触外壳任一点达到 40 °C，或出现温升异常或不收敛、过流、过压、意外充电、保护失效或探头脱落。40 °C 为本项目首轮内部门槛，非规范限值。高温逻辑用隔离夹具模拟，不加热样块越限。</div>
+<div class="section"><b>04　整机电流与合盖温升</b><span>从低负载逐项升级　·　每项冷却回基线　·　不满足条件时记“未触发”</span></div>
+<small>电流单位 mA，I模 充正放负。记录各点最高温度（°C），注明测温误差。每项留存 5 min、30 min 或提前停测时刻的轨迹。<br>低 / 中 / 临时高亮的 RGB 估算上限为 100 / 250 / 500 mA，仅限发光部分。禁止以此设置整机限流或解除保护。</small>
+<table class=""><colgroup><col style="width:22%"><col style="width:8%"><col style="width:12%"><col style="width:13%"><col style="width:7%"><col style="width:7%"><col style="width:7%"><col style="width:8%"><col style="width:8%"><col style="width:8%"></colgroup><thead><tr><th>工况</th><th>时长 s</th><th>I模 均/峰</th><th>USB 均/峰</th><th>RT1</th><th>RT2</th><th>U2</th><th>灯区</th><th>样块</th><th>外壳</th></tr></thead><tbody>
+<tr>
+<td>模拟电池 · 低档</td>
+<td class="open"><input type="text" aria-label="模拟电池 · 低档 时长 s" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="模拟电池 · 低档 I模 均/峰" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="模拟电池 · 低档 USB 均/峰" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="模拟电池 · 低档 RT1" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="模拟电池 · 低档 RT2" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="模拟电池 · 低档 U2" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="模拟电池 · 低档 灯区" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="模拟电池 · 低档 样块" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="模拟电池 · 低档 外壳" autocomplete="off"></td>
+</tr>
+<tr>
+<td>模拟电池 · 中档</td>
+<td class="open"><input type="text" aria-label="模拟电池 · 中档 时长 s" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="模拟电池 · 中档 I模 均/峰" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="模拟电池 · 中档 USB 均/峰" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="模拟电池 · 中档 RT1" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="模拟电池 · 中档 RT2" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="模拟电池 · 中档 U2" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="模拟电池 · 中档 灯区" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="模拟电池 · 中档 样块" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="模拟电池 · 中档 外壳" autocomplete="off"></td>
+</tr>
+<tr>
+<td>高亮单次及回落</td>
+<td class="open"><input type="text" aria-label="高亮单次及回落 时长 s" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="高亮单次及回落 I模 均/峰" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="高亮单次及回落 USB 均/峰" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="高亮单次及回落 RT1" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="高亮单次及回落 RT2" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="高亮单次及回落 U2" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="高亮单次及回落 灯区" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="高亮单次及回落 样块" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="高亮单次及回落 外壳" autocomplete="off"></td>
+</tr>
+<tr>
+<td>冷却后再次申请</td>
+<td class="open"><input type="text" aria-label="冷却后再次申请 时长 s" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="冷却后再次申请 I模 均/峰" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="冷却后再次申请 USB 均/峰" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="冷却后再次申请 RT1" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="冷却后再次申请 RT2" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="冷却后再次申请 U2" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="冷却后再次申请 灯区" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="冷却后再次申请 样块" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="冷却后再次申请 外壳" autocomplete="off"></td>
+</tr>
+<tr>
+<td>USB100 待机</td>
+<td class="open"><input type="text" aria-label="USB100 待机 时长 s" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="USB100 待机 I模 均/峰" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="USB100 待机 USB 均/峰" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="USB100 待机 RT1" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="USB100 待机 RT2" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="USB100 待机 U2" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="USB100 待机 灯区" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="USB100 待机 样块" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="USB100 待机 外壳" autocomplete="off"></td>
+</tr>
+<tr>
+<td>RILIM 充电叠加灯效</td>
+<td class="open"><input type="text" aria-label="RILIM 充电叠加灯效 时长 s" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="RILIM 充电叠加灯效 I模 均/峰" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="RILIM 充电叠加灯效 USB 均/峰" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="RILIM 充电叠加灯效 RT1" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="RILIM 充电叠加灯效 RT2" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="RILIM 充电叠加灯效 U2" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="RILIM 充电叠加灯效 灯区" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="RILIM 充电叠加灯效 样块" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="RILIM 充电叠加灯效 外壳" autocomplete="off"></td>
+</tr>
+<tr>
+<td>RILIM 充满模拟</td>
+<td class="open"><input type="text" aria-label="RILIM 充满模拟 时长 s" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="RILIM 充满模拟 I模 均/峰" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="RILIM 充满模拟 USB 均/峰" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="RILIM 充满模拟 RT1" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="RILIM 充满模拟 RT2" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="RILIM 充满模拟 U2" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="RILIM 充满模拟 灯区" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="RILIM 充满模拟 样块" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="RILIM 充满模拟 外壳" autocomplete="off"></td>
+</tr>
+<tr>
+<td>选配音频 / 其他</td>
+<td class="open"><input type="text" aria-label="选配音频 / 其他 时长 s" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="选配音频 / 其他 I模 均/峰" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="选配音频 / 其他 USB 均/峰" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="选配音频 / 其他 RT1" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="选配音频 / 其他 RT2" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="选配音频 / 其他 U2" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="选配音频 / 其他 灯区" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="选配音频 / 其他 样块" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="选配音频 / 其他 外壳" autocomplete="off"></td>
+</tr>
+</tbody></table>
+<div class="cols"><label style="flex:1.25">最低 3V3 / VLED（V）<input type="text" autocomplete="off"></label><label style="flex:1.12">温度不确定度（°C）<input type="text" autocomplete="off"></label><label style="flex:1.1">最热点 / 时刻<input type="text" autocomplete="off"></label></div>
+<div class="section"><b>05　供电、时序与保护回差</b><span>以实测切换与日志共同判定　·　数值和波形编号写右栏</span></div>
+<table class="check"><colgroup><col style="width:17%"><col style="width:62%"><col style="width:21%"></colgroup><thead><tr><th>测试项</th><th>预期动作与复核要点</th><th>实测 / 判定</th></tr></thead><tbody>
+<tr>
+<td>USB 正反插</td>
+<td>默认 USB100，EN1/2 = 0/0。PGOOD 有效、CC 合格持续 200 ms 后才可 0/1。两档输入限流上界约 100 / 1441 mA。</td>
+<td class="open"><input type="text" aria-label="USB 正反插 实测 / 判定" autocomplete="off"></td>
+</tr>
+<tr>
+<td>外供负载</td>
+<td>RILIM 发光 ≤100 mA。USB100 禁音，已确认模拟电池 ≤30 mA，否则 0。外供禁高亮。失去 PGOOD 先熄灯禁音，拔线确认 ≥500 ms。</td>
+<td class="open"><input type="text" aria-label="外供负载 实测 / 判定" autocomplete="off"></td>
+</tr>
+<tr>
+<td>低压 / 恢复</td>
+<td>VBAT &lt;3.65 V 限 100 mA，&gt;3.75 V 满 5 s 恢复。&lt;3.55 V 熄灯禁音，≥3.65 V 满 500 ms 解锁。无 USB 锁满 2 s 关机。</td>
+<td class="open"><input type="text" aria-label="低压 / 恢复 实测 / 判定" autocomplete="off"></td>
+</tr>
+<tr>
+<td>临时高亮</td>
+<td>仅正常模拟电池、双温 &lt;40 °C 允许。首帧起 ≤60 s，切玩法不续时。退出后冷却 60 s 再双击，冷却中重启或唤醒重新计满。</td>
+<td class="open"><input type="text" aria-label="临时高亮 实测 / 判定" autocomplete="off"></td>
+</tr>
+<tr>
+<td>双板温升降</td>
+<td>逐路模拟，取较高值。40 °C 拒开，43 °C 退出高亮，45 °C 限 100 mA、禁音、退 USB100，50 °C 熄灯。回落 &lt;45 °C 解熄灯，&lt;40 °C 解降额。</td>
+<td class="open"><input type="text" aria-label="双板温升降 实测 / 判定" autocomplete="off"></td>
+</tr>
+<tr>
+<td>USB 热锁</td>
+<td>≥45 °C 后两路有效且均 &lt;40 °C 连续 60 s，再确认 CC 200 ms。采样间隔 &gt;150 ms 重计，插拔不解锁。复位及深睡唤醒不保留热锁。</td>
+<td class="open"><input type="text" aria-label="USB 热锁 实测 / 判定" autocomplete="off"></td>
+</tr>
+<tr>
+<td>测温异常</td>
+<td>RT1、RT2 各自开路、低阻和校准失败均须停灯停音、退 USB100。双路有效 ≥500 ms 且满足回差才可恢复。</td>
+<td class="open"><input type="text" aria-label="测温异常 实测 / 判定" autocomplete="off"></td>
+</tr>
+<tr>
+<td>静置 / 睡眠</td>
+<td>5 min 静置按预算待机或关机，热循环不续时。单独验 USB100 冷启动下载豁免。复核按键、拿起唤醒及保护关机后仅按键唤醒。</td>
+<td class="open"><input type="text" aria-label="静置 / 睡眠 实测 / 判定" autocomplete="off"></td>
+</tr>
+</tbody></table>
+<table class=""><colgroup><col style="width:22%"><col style="width:13%"><col style="width:13%"><col style="width:12%"><col style="width:11%"><col style="width:14%"><col style="width:15%"></colgroup><thead><tr><th>实测动作点 mV</th><th>拒开高亮</th><th>退出高亮</th><th>热降额</th><th>熄灯</th><th>解除熄灯</th><th>解除降额</th></tr></thead><tbody>
+<tr>
+<td>RT1 / GPIO6</td>
+<td class="open"><input type="text" aria-label="RT1 / GPIO6 拒开高亮" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="RT1 / GPIO6 退出高亮" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="RT1 / GPIO6 热降额" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="RT1 / GPIO6 熄灯" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="RT1 / GPIO6 解除熄灯" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="RT1 / GPIO6 解除降额" autocomplete="off"></td>
+</tr>
+<tr>
+<td>RT2 / GPIO5</td>
+<td class="open"><input type="text" aria-label="RT2 / GPIO5 拒开高亮" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="RT2 / GPIO5 退出高亮" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="RT2 / GPIO5 热降额" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="RT2 / GPIO5 熄灯" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="RT2 / GPIO5 解除熄灯" autocomplete="off"></td>
+<td class="open"><input type="text" aria-label="RT2 / GPIO5 解除降额" autocomplete="off"></td>
+</tr>
+</tbody></table>
+<div class="cols"><label style="flex:0.85">待机（µA）<input type="text" autocomplete="off"></label><label style="flex:0.85">关机（µA）<input type="text" autocomplete="off"></label><label style="flex:1.05">高亮 / 冷却（s）<input type="text" autocomplete="off"></label><label style="flex:1.05">热锁实测（s）<input type="text" autocomplete="off"></label></div>
+<div class="cols"><label style="flex:2.2">异常 / 停测时刻 / 复测单号<input type="text" autocomplete="off"></label><label style="flex:0.8">复核人<input type="text" autocomplete="off"></label></div>
+<div class="checks"><label><input type="checkbox">本温区通过</label><label><input type="checkbox">暂停排查</label><label><input type="checkbox">待补测</label><label><input type="checkbox">另附测量数据</label><label><input type="checkbox">本表只记录台架结果，不授权接入真电芯</label></div>
+<footer><span>核对依据　firmware/README.md　·　docs/power-v0.6.2/　　模型结果不得代填实测。</span><b>LR 0.6.2　·　2 / 2</b></footer></div>
+</body></html>

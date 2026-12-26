@@ -3,10 +3,9 @@
 #include <math.h>
 #include <string.h>
 
-/* The design fixes only the 5 deg offset of the outer ring. The start angle of the other rings and the
- * CCW chain direction are assumptions that the PCB layout has to confirm. */
+/* hardware/scripts/design.py RINGS, counter-clockwise as seen from the LED side. */
 const lr_ring_def lr_rings[LR_RING_COUNT] = {
-    {.first = 0, .count = 36, .radius_mm = 33.0f, .start_deg = 5.0f, .direction = 1},
+    {.first = 0, .count = 36, .radius_mm = 34.0f, .start_deg = 5.0f, .direction = 1},
     {.first = 36, .count = 24, .radius_mm = 24.0f, .start_deg = 0.0f, .direction = 1},
     {.first = 60, .count = 16, .radius_mm = 15.0f, .start_deg = 0.0f, .direction = 1},
 };

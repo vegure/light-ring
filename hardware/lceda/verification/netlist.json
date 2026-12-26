@@ -3,7 +3,7 @@
     "components": 290,
     "connected_nets": 150,
     "connected_pins": 846,
-    "dnp": 11,
+    "dnp": 9,
     "empty_numbered_pins": 24,
     "extra_blank_keys": [
       "H1",
@@ -21,23 +21,41 @@
     "components": 290,
     "connected_nets": 150,
     "connected_pins": 846,
-    "dnp": 11,
+    "dnp": 9,
     "empty_numbered_pins": 24,
     "extra_blank_keys": [],
     "fitted": 250,
     "net_classes": 2,
     "numbered_pins": 870
   },
+  "baseline": "KiCad v0.6 bare-board pins, with FSR_BIAS -> RT2_BIAS and FSR_ADC -> RT2_ADC, J6 and J7 now used for assembly.",
   "drc_state": "passed",
   "drc_total": 0,
   "drc_types": {},
   "electrical_and_bom_issues": 0,
   "erc_count": 0,
+  "external_component": {
+    "add_into_bom": true,
+    "convert_to_pcb": false,
+    "designator": "RT2",
+    "footprint_on_board": false,
+    "part": "104NT-4-R025H42G",
+    "pins": {
+      "1": "RT2_BIAS",
+      "2": "RT2_ADC"
+    },
+    "sense": "U6.9 / GPIO5",
+    "terminations": {
+      "1": "J6.1",
+      "2": "J7.1"
+    }
+  },
   "kicad_classes": {
     "Default": 164,
     "Power": 9,
     "Rail": 1
   },
+  "native_netlist_scope": "Only devices converted to PCB. RT2 is a required manual assembly item. J6/J7 pads are not two additional fitted parts.",
   "native_review_required": false,
   "nonidentical_pin_keys": {
     "name": 554,
@@ -50,5 +68,7 @@
     "Origin 3D Model Title": 258,
     "PCB Layer": 290,
     "Symbol": 290
-  }
+  },
+  "pcb_bom_positions": 250,
+  "schematic_bom_positions": 251
 }

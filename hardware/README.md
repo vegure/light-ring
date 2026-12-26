@@ -1,5 +1,7 @@
 # Light Ring 硬件
 
+> **本文保留早期版本记录。** 请用 [v0.6.2 嘉立创 EDA 工程和首件要求](lceda/README.md) 装配。J6/J7 现为 U2 温度探头专用，主板已集成功放。下文的旧版电路、选件和生产文件不适用于本版。
+
 用 KiCad 10 打开 [light-ring.kicad_pro](light-ring.kicad_pro)。[原理图](light-ring.kicad_sch)、[四层 PCB](light-ring.kicad_pcb)、项目库表和 [本地符号与封装](lib/) 已随工程保存，无需先运行生成脚本。
 
 板径 74 mm，三圈灯的半径从外到内为 34、24、15 mm。按正面视角，外圈起点为 5°，中圈和内圈起点为 0°，各圈沿逆时针串联。尺寸、电源和传感器朝向见[整机方案 v0.4](../docs/system-design.md)。

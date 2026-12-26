@@ -18,14 +18,16 @@ static void input(gpio_num_t pin, gpio_pull_mode_t pull)
 
 void board_init(void)
 {
+    /* U15 runs from VSYS. Assert shutdown before touching any I2S pin. */
+    output(PIN_SPK_SD, 0);
+    output(PIN_SPK_BCLK, 0);
+    output(PIN_SPK_WS, 0);
+    output(PIN_SPK_DOUT, 0);
     output(PIN_LED_EN, 0);
     output(PIN_LED_DATA, 0);
-    output(PIN_CHG_EN1, 1);
+    output(PIN_CHG_EN1, 0);
     output(PIN_CHG_EN2, 0);
     output(PIN_HAPTIC, 0);
-#ifdef CONFIG_LR_SPEAKER
-    output(PIN_SPK_SD, 0);
-#endif
     input(PIN_KEY, GPIO_FLOATING);
     input(PIN_IMU_INT1, GPIO_FLOATING);
     input(PIN_PGOOD, GPIO_PULLUP_ONLY);

@@ -1,9 +1,16 @@
 #include "lr/power.h"
 
+#include <math.h>
+
 #include "lr/ring.h"
 
 #define LOW_EXIT_HOLD_MS 5000
 #define CRITICAL_HOLD_MS 2000
+#define POWER_STABLE_MS 500 /* about 7 x the VBAT divider time constant */
+#define MAX_POWER_GAP_MS 150 /* 100 ms nominal plus scheduling margin */
+#define CC_QUIET_MV 150
+#define CC_ENTER_MV 760
+#define CC_RELEASE_MV 710
 
 static uint32_t channel_sum(const lr_rgb *px, int count)
 {
@@ -44,6 +51,35 @@ void lr_frame_limit(lr_rgb frame[LR_LED_COUNT], uint32_t budget_ma)
     }
 }
 
+/* Credit only intervals bracketed by two good samples. */
+static bool stable(lr_power_hold *hold, bool good, uint32_t dt_ms, uint32_t required_ms)
+{
+    if (!good || !hold->active || dt_ms > MAX_POWER_GAP_MS) {
+        hold->ms = 0;
+    } else if (hold->ms < required_ms) {
+        hold->ms += dt_ms;
+    }
+    hold->active = good;
+    return hold->ms >= required_ms;
+}
+
+static bool thermal_trip(const lr_power_input *in)
+{
+    return (in->rt1_valid && isfinite(in->rt1_c) && in->rt1_c >= LR_TEMP_HOT_C) ||
+           (in->rt2_valid && isfinite(in->rt2_c) && in->rt2_c >= LR_TEMP_HOT_C);
+}
+
+void lr_power_startup_temperatures(lr_power_state *s, const lr_power_input *first, lr_power_input *second)
+{
+    /* Latch real heat before merging validity. A single failed conversion by
+     * itself still takes the normal fault path, not a minute-long USB lock. */
+    s->rilim_blocked |= thermal_trip(first) || thermal_trip(second);
+    second->rt1_valid &= first->rt1_valid && isfinite(first->rt1_c) && isfinite(second->rt1_c);
+    second->rt2_valid &= first->rt2_valid && isfinite(first->rt2_c) && isfinite(second->rt2_c);
+    second->rt1_c = fmaxf(first->rt1_c, second->rt1_c);
+    second->rt2_c = fmaxf(first->rt2_c, second->rt2_c);
+}
+
 lr_power_limit lr_power_update(lr_power_state *s, const lr_power_input *in)
 {
     lr_power_limit out = {.cap_ma = LR_BUDGET_MAX_MA, .shutdown = false};
@@ -54,7 +90,7 @@ lr_power_limit lr_power_update(lr_power_state *s, const lr_power_input *in)
         if (in->vbat_mv < LR_VBAT_LOW_MV) {
             s->low_voltage = true;
             s->low_exit_ms = 0;
-        } else if (s->low_voltage && in->vbat_mv > LR_VBAT_LOW_EXIT_MV) {
+        } else if (s->low_voltage && in->vbat_mv > LR_VBAT_LOW_EXIT_MV && in->dt_ms <= MAX_POWER_GAP_MS) {
             s->low_exit_ms += in->dt_ms;
             if (s->low_exit_ms >= LOW_EXIT_HOLD_MS) {
                 s->low_voltage = false;
@@ -62,63 +98,149 @@ lr_power_limit lr_power_update(lr_power_state *s, const lr_power_input *in)
         } else {
             s->low_exit_ms = 0;
         }
-
-        if (in->vbat_mv < LR_VBAT_CRITICAL_MV && !in->external_power) {
-            s->critical_ms += in->dt_ms;
-            /* A flat battery at boot must not light the ring at all. */
-            if (first || s->critical_ms >= CRITICAL_HOLD_MS) {
-                out.shutdown = true;
-            }
-        } else {
-            s->critical_ms = 0;
-        }
+    } else {
+        s->low_exit_ms = 0;
+    }
+    bool fault = !in->vbat_valid || in->vbat_mv < LR_VBAT_CRITICAL_MV;
+    if (fault) {
+        s->critical = true;
+        s->battery_seen = false;
+    }
+    /* A small rebound after shedding the LEDs must not restart them. */
+    if (stable(&s->recovery, in->vbat_valid && in->vbat_mv >= LR_VBAT_LOW_MV, in->dt_ms, POWER_STABLE_MS)) {
+        s->critical = false;
     }
 
-    if (in->temp_valid) {
-        if (in->temp_c > LR_TEMP_HOT_C) {
+    /* A PGOOD dropout can leave an apparently healthy voltage on C19.
+     * A cold start already has a settled, double-checked battery reading. */
+    bool battery_only = !in->external_power && !in->usb_conflict && !fault;
+    if (first && battery_only) {
+        s->battery_only = (lr_power_hold){.active = true, .ms = POWER_STABLE_MS};
+    }
+    bool confirmed = stable(&s->battery_only, battery_only, in->dt_ms, POWER_STABLE_MS);
+    if (confirmed && !s->critical) {
+        s->battery_seen = true;
+    }
+    if (s->critical && !in->external_power) {
+        s->critical_ms += in->dt_ms;
+        if ((first && in->vbat_valid) || s->critical_ms >= CRITICAL_HOLD_MS) {
+            out.shutdown = true;
+        }
+    } else {
+        s->critical_ms = 0;
+    }
+
+    bool valid = in->rt1_valid && in->rt2_valid && isfinite(in->rt1_c) && isfinite(in->rt2_c);
+    /* Unplugging must neither forget the trip nor change battery thresholds.
+     * CC qualification can start only after a full, uninterrupted cool minute. */
+    s->rilim_blocked |= thermal_trip(in);
+    bool cool = valid && in->rt1_c < LR_TEMP_HOT_EXIT_C && in->rt2_c < LR_TEMP_HOT_EXIT_C;
+    if (s->rilim_blocked && stable(&s->rilim_cool, cool, in->dt_ms, LR_RILIM_COOL_MS)) {
+        s->rilim_blocked = false;
+    }
+    out.rilim_blocked = s->rilim_blocked;
+    if (!valid) {
+        /* A missing probe could itself be the hottest point. Recover through
+         * both thermal hysteresis bands even if the other probe cooled first. */
+        s->sensor_fault = s->hot = s->overheat = true;
+    }
+    if (stable(&s->sensors_good, valid, in->dt_ms, POWER_STABLE_MS)) {
+        s->sensor_fault = false;
+    }
+    if (valid) {
+        float hotter = fmaxf(in->rt1_c, in->rt2_c);
+        if (hotter >= LR_TEMP_HOT_C) {
             s->hot = true;
-        } else if (in->temp_c < LR_TEMP_HOT_EXIT_C) {
+        } else if (!s->sensor_fault && hotter < LR_TEMP_HOT_EXIT_C) {
             s->hot = false;
         }
-        if (in->temp_c > LR_TEMP_OFF_C) {
+        if (hotter >= LR_TEMP_OFF_C) {
             s->overheat = true;
-        } else if (in->temp_c < LR_TEMP_OFF_EXIT_C) {
+        } else if (!s->sensor_fault && hotter < LR_TEMP_OFF_EXIT_C) {
             s->overheat = false;
         }
+        if (hotter >= LR_BOOST_EXIT_C) {
+            out.cap_ma = LR_BUDGET_DEFAULT_MA;
+        }
+        out.boost_ready = hotter < LR_BOOST_START_C;
     }
-
-    if (s->low_voltage || s->hot || !in->vbat_valid || !in->temp_valid) {
+    if (s->low_voltage || s->hot) {
         out.cap_ma = LR_BUDGET_LOW_MA;
     }
-    if (s->overheat || out.shutdown) {
+    if (s->overheat || s->critical || (!in->external_power && !confirmed) || s->sensor_fault || out.shutdown) {
         out.cap_ma = 0;
     }
+    out.boost_ready &= !in->external_power && out.cap_ma == LR_BUDGET_MAX_MA;
     return out;
+}
+
+lr_power_limit lr_source_limit(lr_power_limit power, bool external, bool high, bool battery_seen)
+{
+    power.rilim = external && high && lr_power_allows_rilim(power);
+    if (external) {
+        power.boost_ready = false;
+        uint32_t ceiling = power.rilim ? LR_USB_LED_MA : (battery_seen ? LR_USB100_LED_MA : 0);
+        if (power.cap_ma > ceiling) {
+            power.cap_ma = ceiling;
+        }
+    }
+    return power;
+}
+
+static lr_cc_level classify(int cc1_mv, int cc2_mv, int threshold)
+{
+    if (cc1_mv < 0 || cc2_mv < 0) {
+        return LR_CC_INVALID;
+    }
+    int hi = cc1_mv > cc2_mv ? cc1_mv : cc2_mv;
+    int lo = cc1_mv > cc2_mv ? cc2_mv : cc1_mv;
+    /* 612 mV default maximum + divider tolerance + 2 x ADC error leaves
+     * margin to both thresholds. Reject two active pins and excessive voltage. */
+    if (lo > CC_QUIET_MV || hi > 2100) {
+        return LR_CC_INVALID;
+    }
+    if (hi >= 1300) {
+        return LR_CC_3A0;
+    }
+    return hi >= threshold ? LR_CC_1A5 : LR_CC_DEFAULT;
 }
 
 lr_cc_level lr_cc_classify(int cc1_mv, int cc2_mv)
 {
-    int hi = cc1_mv > cc2_mv ? cc1_mv : cc2_mv;
-    int lo = cc1_mv > cc2_mv ? cc2_mv : cc1_mv;
-    /* A normal source drives one CC pin only, and never above about 2.04 V. */
-    if (lo > 200 || hi > 2180) {
-        return LR_CC_DEFAULT;
-    }
-    if (hi > 1230) {
-        return LR_CC_3A0;
-    }
-    return hi > 660 ? LR_CC_1A5 : LR_CC_DEFAULT;
+    return classify(cc1_mv, cc2_mv, CC_ENTER_MV);
 }
 
 lr_charger_pins lr_usb_update(lr_usb_state *s, bool power_good, int cc1_mv, int cc2_mv, uint32_t dt_ms)
 {
-    if (!power_good || lr_cc_classify(cc1_mv, cc2_mv) == LR_CC_DEFAULT) {
-        s->high = false;
-        s->stable_ms = 0;
+    lr_cc_level level = classify(cc1_mv, cc2_mv, s->high ? CC_RELEASE_MV : CC_ENTER_MV);
+    bool cc2 = cc2_mv > cc1_mv;
+    if (!power_good || level == LR_CC_DEFAULT || level == LR_CC_INVALID) {
+        *s = (lr_usb_state){0};
+    } else if (s->level != level || s->cc2 != cc2 || dt_ms > 100) {
+        /* Never credit elapsed time before the first matching sample. */
+        *s = (lr_usb_state){.cc2 = cc2, .level = level};
     } else if (!s->high) {
         s->stable_ms += dt_ms;
         s->high = s->stable_ms >= LR_CC_STABLE_MS;
     }
-    return s->high ? (lr_charger_pins){.en1 = false, .en2 = true}
-                   : (lr_charger_pins){.en1 = true, .en2 = false};
+    return (lr_charger_pins){.en1 = false, .en2 = s->high};
+}
+
+bool lr_usb_present(bool pgood, bool charging, int cc1_mv, int cc2_mv)
+{
+    return pgood || charging || cc1_mv < 0 || cc2_mv < 0 ||
+           cc1_mv > CC_QUIET_MV || cc2_mv > CC_QUIET_MV;
+}
+
+lr_power_limit lr_supply_update(lr_usb_state *usb, lr_charger_pins *charger, lr_power_limit raw,
+                                bool pgood, bool charging, bool battery_seen, int cc1_mv, int cc2_mv,
+                                uint32_t elapsed_ms)
+{
+    bool possible_usb = lr_usb_present(pgood, charging, cc1_mv, cc2_mv);
+    *charger = lr_usb_update(usb, pgood && lr_power_allows_rilim(raw), cc1_mv, cc2_mv, elapsed_ms);
+    lr_power_limit power = lr_source_limit(raw, possible_usb, usb->high, battery_seen);
+    if ((!pgood && possible_usb) || cc1_mv < 0 || cc2_mv < 0) {
+        power.cap_ma = 0;
+    }
+    return power;
 }

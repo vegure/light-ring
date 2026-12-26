@@ -1,5 +1,7 @@
 # light-ring 整机方案设计（v0.4）
 
+> **本文保留早期版本记录。** 请用 [v0.6.2 嘉立创 EDA 工程和首件要求](../hardware/lceda/README.md) 装配。J6/J7 现为 U2 温度探头专用，主板已集成功放。下文的旧版电路、选件和生产文件不适用于本版。
+
 手掌大的圆盘形 EDC 灯效玩具：磨砂透光外壳 + 同心 RGB 灯环 + 声音、按压与运动输入，ESP32 主控，内置电池。
 本文记录 v0.4 主板和整机方案。新增的[单扬声器选件](../hardware/speaker/README.md)复用主板 J12，配套[后盖](../enclosure/product/speaker.md)、[固件](../firmware/README.md#扬声器与按键对话)和[语音网关](../voice-gateway/README.md)独立于基础配置。
 

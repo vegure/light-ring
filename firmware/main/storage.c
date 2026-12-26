@@ -41,10 +41,10 @@ bool storage_load(lr_settings *s)
     return ok;
 }
 
-void storage_save(const lr_settings *s)
+bool storage_save(const lr_settings *s)
 {
     if (memcmp(&stored, s, sizeof(*s)) == 0) {
-        return;
+        return true;
     }
     nvs_handle_t nvs;
     esp_err_t err = nvs_open(NAMESPACE, NVS_READWRITE, &nvs);
@@ -60,4 +60,5 @@ void storage_save(const lr_settings *s)
     } else {
         ESP_LOGE(TAG, "save: %s", esp_err_to_name(err));
     }
+    return err == ESP_OK;
 }

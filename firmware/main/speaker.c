@@ -81,12 +81,14 @@ static bool start_playback(void)
     /* Flush the full DMA ring with SD low, including data from an interrupted turn. */
     if (!silence(DMA_COUNT + 1)) return false;
     portENTER_CRITICAL(&gate);
-    if (state != LR_AUDIO_STOPPING) {
+    /* A cancel during priming must win, including when issued by the sleep path. */
+    bool enable = state == LR_AUDIO_EFFECT || state == LR_AUDIO_WAITING;
+    if (enable) {
         if (state == LR_AUDIO_WAITING) state = LR_AUDIO_SPEAKING;
-        gpio_set_level(PIN_SPK_SD, 1);
+        enable = gpio_set_level(PIN_SPK_SD, 1) == ESP_OK;
     }
     portEXIT_CRITICAL(&gate);
-    return silence(3); /* amplifier turn-on time */
+    return enable && silence(3); /* amplifier turn-on time */
 }
 
 bool speaker_stream(const int16_t *mono, size_t samples)

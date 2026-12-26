@@ -1,8 +1,5 @@
 menu "Light ring optional parts"
 
-    config LR_HAS_FSR
-        bool "Press force sensor (FSR) on GPIO5"
-
     config LR_HAS_TOUCH
         bool "Touch pads on GPIO8/GPIO9"
 
@@ -17,12 +14,23 @@ menu "Light ring optional parts"
 
 endmenu
 
+config LR_LED_TEST
+    bool "First-article low-brightness LED chain test"
+    default n
+    help
+        Scan D101 through D176 in red, green and blue. For bench use only.
+        This mode disables the speaker and push-to-talk.
+
 menu "Light Ring speaker and voice"
 
     config LR_SPEAKER
-        bool "MAX98357A speaker board on J12"
+        bool "Enable onboard MAX98357A playback (requires verified speaker load)"
+        default n
+        depends on !LR_LED_TEST
         help
-            Reserves GPIO36/37/38/47. Enables offline UI feedback.
+            Enables offline UI feedback on the v0.6 board. Leave disabled
+            until the floating speaker load on J15/J16 has been checked.
+            GPIO36/37/38/47 are reserved even when playback is disabled.
 
     config LR_VOICE
         bool "Push-to-talk via a trusted HTTPS gateway"

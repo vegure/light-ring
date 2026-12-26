@@ -34,7 +34,8 @@ bool mag_read(lr_vec3 *ut);
 /* WS2812B chain plus its power switch. */
 esp_err_t leds_init(void);
 /* Powers the LEDs only while the frame has something to show. */
-void leds_show(const lr_rgb frame[LR_LED_COUNT]);
+bool leds_show(const lr_rgb frame[LR_LED_COUNT], lr_power_limit limit);
+void leds_cut(void); /* urgent load shedding, skip the normal black frame */
 void leds_off(void);
 
 /* ICS-43434. The microphone clock runs only while enabled. */
@@ -46,7 +47,6 @@ float mic_rms(void); /* latest block, 0 while off */
 /* Optional parts, compiled according to Kconfig. None is used by the plays yet. */
 void optional_init(void);
 void optional_log(void);
-int fsr_read_mv(void);
 bool touch_read(int pad, uint32_t *raw); /* pad 0 or 1 */
 bool ltr303_read(uint16_t *visible_ir, uint16_t *ir);
 bool max17048_read(int *cell_mv, float *soc_percent);
@@ -55,7 +55,7 @@ void haptic_set(bool on);
 /* Settings in NVS. */
 void storage_init(void);
 bool storage_load(lr_settings *s);
-void storage_save(const lr_settings *s); /* writes only if something changed */
+bool storage_save(const lr_settings *s); /* writes only if something changed */
 
 /* Deep sleep and wake up. */
 lr_wake power_wake_reason(void); /* may go straight back to sleep */
