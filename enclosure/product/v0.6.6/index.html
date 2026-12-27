@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>首件与装配 · Light Ring v0.6.6</title>
+<style>
+:root{--navy:#0c1e2c;--navy2:#163246;--ink:#142f41;--muted:#516979;--aqua:#79ead3;--deep:#03685c;--gold:#ffca76;--paper:#f1f5f5;--hair:#d5e1e3}
+*{box-sizing:border-box}
+html{scroll-padding-top:18px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.68 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+a{color:var(--deep);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #e28725;outline-offset:4px}
+.bound{width:min(1170px,calc(100% - 70px));margin-inline:auto}
+.intro{background:var(--navy);color:#f9fafc;padding-bottom:36px}
+.top,.brand,nav,.actions,.factline,footer .bound{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+.top{justify-content:space-between;padding:20px 0 17px;border-bottom:1px solid #ffffff30}
+.brand{font-weight:700;letter-spacing:.04em;font-size:18px;gap:12px}
+.brand span{color:#b8ccda;font:13px ui-monospace,monospace;letter-spacing:.03em}
+.brand i{width:24px;height:24px;border:2px solid var(--aqua);display:grid;place-items:center;border-radius:50%}
+.brand i:after{content:"";width:10px;height:10px;border:2px solid var(--gold);border-radius:50%}
+nav{gap:22px}
+nav a,.intro a{color:#e5f1f5}nav a{font-size:14px;text-decoration:none}
+nav a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:1.1fr 2.2fr;align-items:center;gap:30px;margin:33px 0}
+.kicker,small,.label{font-size:13px;letter-spacing:.05em}
+.kicker{color:var(--gold);font-weight:bold;letter-spacing:.09em}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(31px,3.0vw,43px);line-height:1.3;margin:14px 0 16px;letter-spacing:-.015em}
+.hero p{color:#c5d6e1;max-width:41ch;line-height:1.8}
+.actions{gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.75em;border-radius:9px;background:var(--deep);color:white;font-weight:650;text-decoration:none;padding:11px 18px;font-size:15px;min-height:46px}
+.intro .btn{background:var(--aqua);color:var(--navy)}
+.intro .alt{background:none;border:1px solid #829aaa;color:#edf5f7}
+.btn:hover{filter:brightness(1.09);text-decoration:underline}
+img{max-width:100%;width:100%;display:block;height:auto}
+.hero figure{min-width:0;border:1px solid #ffffff26;border-radius:14px;overflow:hidden}
+.hero figcaption{padding:8px 15px;border-top:1px solid #ffffff24;color:#bfd2df;font-size:13px;background:#10283a}
+.factline{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid #ffffff30;padding-top:22px}
+.factline div+div{border-left:1px solid #ffffff35;padding-left:25px}
+.factline strong{display:block;font-size:clamp(20px,2.14vw,28px);font-variant-numeric:tabular-nums;font-weight:560;color:#f0fbfb}
+.factline small{color:#b4ccd9}
+main{padding-block:35px}
+.head{display:flex;align-items:baseline;justify-content:space-between;gap:10px 25px;flex-wrap:wrap;margin:32px 0 15px}
+h2{font-size:clamp(24px,2.8vw,30px);line-height:1.4}h3{font-size:21px;line-height:1.4;margin-bottom:13px}
+.head p, .soft{color:var(--muted);font-size:15px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr))}
+article,.feature{padding:25px;background:white;border:1px solid var(--hair);border-radius:16px}
+article p, .feature p{color:var(--muted);margin-bottom:14px}
+.label{display:block;font-weight:700;color:var(--deep);margin-bottom:8px}
+.links{display:flex;gap:10px 17px;flex-wrap:wrap;align-items:center;font-size:15px;font-weight:550}
+.files{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));margin:16px 0}
+.files a,.compact{border-radius:8px;border:1px solid var(--hair);padding:9px 13px;background:#f6f9f9;font-weight:550;text-decoration:none;font-size:15px}
+.files a{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.files a:hover,.compact:hover{border-color:#409c8e;color:#005346;background:#edf9f5}
+code{font:13px/1.6 ui-monospace,SFMono-Regular,monospace;color:#506877}
+.message{padding:16px 20px;background:#fff4dd;border-radius:12px;border:1px solid #f2d5a6;color:#724220;font-size:15px}
+.feature{display:grid;grid-template-columns:1.4fr 1fr;gap:26px;align-items:center}
+.feature img{border-radius:9px}
+.article-end{margin:16px 0 0;color:#526675;font-size:15px}
+article>:last-child,.feature p:last-child{margin-bottom:0}
+.val{color:var(--ink);font-weight:650}
+footer{background:var(--navy);color:#ccdce4;padding:23px 0;font-size:14px}
+footer .bound{justify-content:space-between}footer a{color:var(--aqua)}
+@media(max-width:1080px){
+ .hero{grid-template-columns:1fr;gap:18px;margin:24px 0}.hero h1 br{display:none}.hero p{max-width:none}
+ .hero figure{max-width:850px;justify-self:center}.actions{margin-top:16px}
+ .feature{grid-template-columns:1fr}.files{grid-template-columns:1fr}.factline div+div{padding-left:14px}}
+@media(max-width:760px){
+ .bound{width:calc(100% - 32px)}.top{gap:12px;padding:15px 0}nav{gap:8px 16px}
+ .grid,.feature{grid-template-columns:1fr;gap:14px}.factline{grid-template-columns:1fr 1fr;row-gap:16px}
+ .factline div:nth-child(3){border:0;padding:0}.factline small{font-size:12px}
+ .intro{padding-bottom:22px}.hero{gap:19px}.hero h1 br{display:initial}
+ .hero figcaption{font-size:12px;padding:7px 10px}.files{grid-template-columns:repeat(2,minmax(0,1fr))}
+ main{padding:20px 0 30px}article,.feature{padding:19px}.head{margin-top:25px}
+ .btn{font-size:14px;padding:10px 13px}.message{padding:14px}.links{gap:11px 17px}}
+@media(max-width:540px){.files{grid-template-columns:1fr}.brand{font-size:16px}.brand span{font-size:12px}nav a{font-size:13px}}
+@media(max-width:359px){.btn{padding:9px 10px}.factline strong{font-size:18px}.brand{gap:9px}}
+@media print{.intro,footer{background:white;color:var(--ink)}.intro *,.intro a,footer *,footer a{color:var(--ink)!important}.top nav,.actions{display:none}.bound{width:100%}.hero{grid-template-columns:1fr 1.5fr}.factline{grid-template-columns:repeat(4,1fr)}.feature,article,figure{break-inside:avoid}.grid{display:block}article{margin-top:12px}}
+</style>
+</head>
+<body id="top">
+<header class="intro">
+<div class="bound">
+<div class="top"><div class="brand"><i aria-hidden="true"></i>LIGHT RING <span>ME 0.6.6</span></div>
+<nav aria-label="本页"><a href="#parts">备料与试打</a><a href="#model">模型</a><a href="#test">装配</a><a href="#light">发光</a><a href="manual.html">完整手册 ↗</a></nav></div>
+<div class="hero">
+<div><div class="kicker">普通通风版　/　首件试装</div>
+<h1>原长螺钉锁紧，<br>软垫独立支承</h1>
+<p>四颗市售 M2×12 黄铜半圆头内六角螺钉从灯面锁住下架和主板。四片软垫错开圆头，压在独立平座上。上盖保留三处可拆暗扣。</p>
+<div class="actions"><a class="btn" href="preview/assembly.html">三维装拆 ↗</a><a class="btn alt" href="film/index.html">装配视频</a><a class="btn alt" href="measure.html">实测选配</a></div>
+</div>
+<figure><a href="preview/overview.png"><img src="preview/overview.png" alt="通风底座、PCB 与拆开的两层隔光环。右侧是螺母和软垫的径向剖面"></a>
+<figcaption>点图放大。配色用于区分零件，实物两层隔光件均选白色不透光材料。</figcaption></figure>
+</div>
+<div class="factline">
+<div><small>外径 × 壳厚　mm</small><strong>80 × 19.34</strong></div>
+<div><small>穿出螺母　mm</small><strong>1.20</strong></div>
+<div><small>螺尾到平膜　mm</small><strong>1.30</strong></div>
+<div><small>压垫名义压缩率</small><strong>16%</strong></div>
+</div>
+</div>
+</header>
+<main class="bound">
+<div class="message"><strong>先做一套断电试装。</strong> 外底向外加厚 1.40 mm，主板 v0.6.2 与 603450 电池包络及位置不变。长螺钉请配新底座、新下架和上环。打印公差、预压力、热后防松和光效仍需实物确认。</div>
+<section id="parts">
+<div class="head"><h2>准备首件</h2><p>先试五金和试片，再决定余下四套</p></div>
+<div class="grid">
+<article>
+<span class="label">01　/　五套采购</span><h3>七项装配辅料约 ¥45.18</h3>
+<p>按建议整包和余量估算。含 25 颗螺钉、25 颗螺母和一包 PA66 硬垫。软垫是待测样料，脚垫按页面展示价暂列。未计打印、电子件、电池、工具和税运。</p>
+<div class="files"><a href="procurement/LightRing-v0.6.6-purchase.xlsx" download>可调采购表 <code>XLSX</code></a><a href="procurement/LightRing-v0.6.6-purchase.pdf">四页采购单 <code>PDF</code></a></div>
+<div class="links"><a href="manual.html#procurement">规格与商品链接</a><a href="procurement/purchase.csv" download>明细 CSV</a></div>
+</article>
+<article>
+<span class="label">02　/　普通 FDM</span><h3>从 9 件局部试片开始</h3>
+<p>0.40 mm 喷嘴。底座及对应试片首层 0.24 mm，其他首层 0.20 mm，后续 0.10 mm。核四孔、螺母窝、卡扣、整套叠高与桥垂。打印方向已排好，使用毫米和 100% 比例。</p>
+<div class="files"><a href="print.txt">试打及装配卡 <code>TXT</code></a><a href="trial.csv" download>五套首件记录 <code>CSV</code></a></div>
+<div class="links"><a href="output/stl/">试片与零件目录</a><a href="preview/tools.png">工装图</a></div>
+</article>
+</div>
+</section>
+<section id="model">
+<div class="head"><h2>选一个底座</h2><p>五个正式件每台各一件，试片、工装和备选型号单列</p></div>
+<div class="grid">
+<article>
+<span class="label">03　/　三份总装 STEP</span><h3>含主板、元件包络、电池和五金</h3>
+<p>三维预览采用普通通风版。总装显示扣合状态，单件与打印件显示暗扣的自由状态。</p>
+<div class="files">
+<a href="output/step/light-ring-vent.step" download>普通通风 <code>STEP</code></a>
+<a href="output/step/light-ring-closed.step" download>无侧槽 <code>STEP</code></a>
+<a href="output/step/light-ring-speaker.step" download>扬声器版 <code>STEP</code></a>
+<a href="output/step/pcb-v0.6.2.step" download>主板参考 <code>STEP</code></a>
+</div><div class="links"><a href="output/step/">单件与试片</a><a href="manual.html#viewer">三维操作说明</a></div>
+</article>
+<article>
+<span class="label">04　/　普通通风版 STL</span><h3>一台打印这五件</h3>
+<div class="files">
+<a href="output/stl/rear-vent.stl" download>底座 <code>rear-vent</code></a>
+<a href="output/stl/baffle.stl" download>下架 <code>baffle</code></a>
+<a href="output/stl/upper.stl" download>上环 <code>upper</code></a>
+<a href="output/stl/front.stl" download>前盖 <code>front</code></a>
+<a href="output/stl/button.stl" download>键帽 <code>button</code></a>
+<a href="manual.html#build">备选底座及调节件 ↗</a>
+</div>
+<p class="soft">一批共用 <a href="output/tools/cradle.stl" download>四孔托具 ×1</a> 和 <a href="output/tools/lift.stl" download>起盖片 ×3</a>。实装请用外购 PA66 平垫。spacer 只作量规。</p>
+</article>
+</div>
+</section>
+<section id="test">
+<div class="head"><h2>逐孔检查装配</h2><p>名义模型的 2,527 组静态配对与 1,734 组路径配对均未见冲突</p></div>
+<div class="feature">
+<a href="preview/mount.png"><img src="preview/mount.png" loading="lazy" alt="四个安装孔的锁紧顺序及螺钉沿轴剖面"></a>
+<div><span class="label">05　/　定位与预压</span><h3>四孔先起牙，再对角交替收紧</h3>
+<p><a href="film/index.html">4 分 23 秒分步装配</a> · <a href="film/assembly.mp4">直接播放 MP4</a> · <a href="preview/assembly.html" download>下载单文件三维预览</a></p>
+<p>托住螺母，灯面朝上装入原长螺钉。检查头底贴平与板弯，撤托后验螺尾，再贴膜和脚垫。</p>
+<p>四处压缩目标 <span class="val">10%–25%</span>。推荐分层下预计约 20%。量实际间隙与含胶厚度，比较五种下架，另验软垫和导音管反力。</p>
+<div class="links"><a class="btn" href="measure.html">计算四点压缩</a><a href="manual.html#fit">看核查报告</a><a href="preview/pads.png">看垫座</a></div>
+</div>
+</div>
+</section>
+<section id="light">
+<div class="head"><h2>比较两版发光</h2><p>76 个灯位 · 同一曝光 · 材料参数待实测</p></div>
+<div class="feature">
+<a href="optics/images/compare.png"><img src="optics/images/compare.png" loading="lazy" alt="对照两版彩虹、分圈、白光和单灯光场"></a>
+<div><span class="label">06　/　光线追迹</span><h3>重点看导音管内缘和中圈</h3>
+<p>四颗螺钉和四个垫座对应方位的外圈主带亮度约为全周平均的 99.17% 和 98.51%。导音管附近的外圈内缘约为 79.58%。</p>
+<p>按每灯等量发光估算，正面出光率从 35.83% 变为 35.45%。可在试验台切换单灯、整圈、实际固件预设，并放大局部。</p>
+<div class="links"><a class="btn" href="optics/bench.html">打开试验台 ↗</a><a href="optics/light.mp4">32 秒视频</a><a href="manual.html#optics">光学报告</a></div>
+</div>
+</div>
+</section>
+<p class="article-end">默认页面和三维装拆均可离线查看。完整解压后打开 index.html。采购外链需联网。所有估算只供首件准备，未发起订单。</p>
+</main>
+<footer><div class="bound"><span>LIGHT RING　/　结构 v0.6.6　 ·　主板 v0.6.2</span><a href="#top">返回顶部 ↑</a></div></footer>
+</body>
+</html>

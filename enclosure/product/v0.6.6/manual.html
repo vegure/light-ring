@@ -1,0 +1,843 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="input-sha256" content="c8baf59ff2be39957afbc9ab5385364848e09fcf10cf06c80c38b556a03a1ac2">
+<title>首件手册 · Light Ring 0.6.6</title>
+<style>
+html{scroll-padding-top:74px}
+body{margin:0;font:16px/1.8 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#172f40;overflow-wrap:anywhere}
+a{color:#006b61;text-underline-offset:3px} a:hover{text-decoration-thickness:2px}
+header{background:#0d2031;color:white;position:sticky;top:0;z-index:2}
+header div,main{max-width:1090px;margin:auto;padding:0 28px}
+nav{display:flex;align-items:center;gap:25px;white-space:nowrap;min-height:60px;overflow:auto}
+nav a{color:#ddecef;text-decoration:none;font-size:15px}nav a:first-child{color:#6ee5d1;font-weight:bold}
+h1,h2,h3{line-height:1.36}h1{font-size:clamp(27px,4vw,40px);margin-top:0}h2{font-size:25px;margin-top:44px}
+article{padding:48px 0;border-bottom:1px solid #cfdee3}img{display:block;width:100%;border-radius:10px}
+p,ol,ul{margin:15px 0}li{margin:10px 0}ul,ol{padding-left:25px}code{font-size:.9em;background:#eef4f5;padding:2px 5px;border-radius:4px}
+pre{padding:14px;background:#f2f6f7;overflow:auto;line-height:1.45}pre code{background:transparent;padding:0}
+.scroll{overflow:auto}table{border-collapse:collapse;font-size:15px;width:100%;min-width:620px}td,th{text-align:left;vertical-align:top;border-bottom:1px solid #d3dfe4;padding:9px 12px}th{background:#edf4f5}
+aside{font-size:14px;color:#536d7e}aside a{display:inline-block;margin-top:16px}
+@media(max-width:600px){header div,main{padding:0 17px}nav{gap:20px}article{padding:28px 0}h2{font-size:21px}body{font-size:15px}}
+@media print{header{display:none}article{break-before:page;padding:0}article:first-child{break-before:avoid}body{font-size:11pt}h2{break-after:avoid}li,img,tr{break-inside:avoid}.scroll,pre{overflow:visible}pre{white-space:pre-wrap}table{font-size:9pt;min-width:0}a{color:#123c46}img{max-height:155mm;object-fit:contain}}
+</style></head>
+<body id="top"><header><div><nav><a href="index.html">← LIGHT RING</a><a href="#build">首件组装</a><a href="#fit">公差核查</a><a href="#viewer">三维操作</a><a href="#procurement">五套采购</a><a href="#optics">光学仿真</a><a href="measure.html">四孔选配 ↗</a></nav></div></header>
+<main><article id="build"><h1 id="build-light-ring--结构-v066">Light Ring · 结构 v0.6.6</h1>
+<p><a href="https://github.com/vegure/light-ring/releases/download/v0.6.6/LightRing-ME-v0.6.6-kit.zip">结构整包</a> · <a href="https://github.com/vegure/light-ring/releases/download/v0.6.6/LightRing-ME-v0.6.6-3D.zip">离线 3D</a> · <a href="film/README.md">播放装配影片</a> · <a href="#build">首件手册</a> · <a href="#fit">公差与干涉</a> · <a href="measure.html">实测选配</a> · <a href="#procurement">五套采购</a> · <a href="optics/bench.html">发光试验台</a></p>
+<p><strong>按原长安装市售 M2×12 黄铜半圆头内六角全牙螺钉。</strong> 四颗螺钉从灯面穿过隔光架小耳、绝缘垫圈和主板，拧入底座的普通六角螺母。上盖仍用三只暗扣。上环的四个压垫支承在下架独立平座上，避开弧形头及其内六角孔。</p>
+<p>当前状态为 <strong>可以试打首件，尚未完成实物验证</strong>。先试配五金与局部试片，再印一套整圈，确认夹紧、合盖、按键、声道及光效后再印其余四套。未做电商下单或询价。</p>
+<p><img loading="lazy" src="preview/overview.png" alt="整机分层与两种真实径向剖面" /></p>
+<h2 id="build-选对版本">选对版本</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>本版用法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>可复用</td>
+<td>v0.6.2 主板、76 颗灯坐标、603450 参考电池含保护板包络和安装位置保持。v0.6.5 前盖与标准键帽的 STEP 和 STL 可直接沿用</td>
+</tr>
+<tr>
+<td>必须配套更换</td>
+<td>v0.6.6 底座、四耳下架、连续上环、2.5 × 5 × 0.50 PA66 平垫和四孔托具。旧版短螺钉、薄硬垫和低头压垫方案不混装</td>
+</tr>
+<tr>
+<td>外形</td>
+<td>外径 80，壳厚由 17.94 增至 19.34，含键帽 20.34，含未压脚垫 22.84。底座高 12.00，底板向外增加 1.40，内部电池托面仍为 Z −8.60。尺寸均为 mm</td>
+</tr>
+<tr>
+<td>参照系</td>
+<td>灯面朝人，USB-C 向下，原点为板中心灯面。+Z 朝前盖，角度从右侧逆时针计。顶部为 90°，导音管在左下 250°</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="build-准备文件">准备文件</h2>
+<p><a href="https://github.com/vegure/light-ring/releases/download/v0.6.6/LightRing-ME-v0.6.6-step.zip">下载 STEP</a> · <a href="https://github.com/vegure/light-ring/releases/download/v0.6.6/LightRing-ME-v0.6.6-print.zip">下载 STL 和工装</a> · <a href="https://github.com/vegure/light-ring/releases/download/v0.6.6/Light-Ring-v0.6.6-exploded-4K.png">4K 爆炸图</a> · <a href="https://github.com/vegure/light-ring/releases/download/v0.6.6/LightRing-ME-v0.6.6-assembly.mp4">下载装配视频</a></p>
+<p>在 GitHub 上查看三维模型时，请先下载离线 3D 包，解压后用浏览器打开 HTML。分步影片、选配工具、首件手册和光学演示请完整解压结构整包，从 <a href="index.html">index.html</a> 进入。</p>
+<p>复现时请使用 <a href="https://github.com/vegure/light-ring/tree/v0.6.6">v0.6.6 完整工程</a>，其中包含生成脚本、电子工程和基准数据。 装配记录里的 <code>hardware/light-ring.kicad_pcb</code> 是历史标识。建模时从 <code>hardware/lceda/baseline/LightRing-v0.6-KiCad.zip</code> 读取经过 SHA-256 校验的板文件，另用 v0.6.2 生产资料核对。无需替换工作区的 PCB。</p>
+<p>普通通风版是默认首件。所有 STL 已按打印方向导出，使用 mm 和 100% 比例。单件 STEP 用于加工与量测，三份总装 STEP 都含元件包络、LED、PCB、导音管、电池及装配五金。按键帽为未按下状态，暗扣处于合拢位置，软垫按压缩厚度显示。PCB 是装配校核模型，电子生产仍以嘉立创工程及生产文件为准。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>装配选择</th>
+<th>总装 STEP</th>
+<th>底座打印件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>普通通风版 · 推荐</td>
+<td><a href="output/step/light-ring-vent.step">整机</a></td>
+<td><a href="output/stl/rear-vent.stl">rear-vent.stl</a></td>
+</tr>
+<tr>
+<td>取消侧面通风槽</td>
+<td><a href="output/step/light-ring-closed.step">整机</a></td>
+<td><a href="output/stl/rear-closed.stl">rear-closed.stl</a></td>
+</tr>
+<tr>
+<td>选装扬声器</td>
+<td><a href="output/step/light-ring-speaker.step">整机</a></td>
+<td><a href="output/stl/rear-speaker.stl">rear-speaker.stl</a> · 另备扬声器与线束</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>各版共用，一台各一件</th>
+<th>打印 STL</th>
+<th>单件 STEP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>前盖</td>
+<td><a href="output/stl/front.stl">front</a></td>
+<td><a href="output/step/front.step">自由状态</a></td>
+</tr>
+<tr>
+<td>默认键帽</td>
+<td><a href="output/stl/button.stl">button</a></td>
+<td><a href="output/step/button.step">键帽</a></td>
+</tr>
+<tr>
+<td>下架</td>
+<td><a href="output/stl/baffle.stl">baffle</a></td>
+<td><a href="output/step/baffle.step">四耳下架</a></td>
+</tr>
+<tr>
+<td>上环</td>
+<td><a href="output/stl/upper.stl">upper</a></td>
+<td><a href="output/step/upper.step">连续上环</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>另有 <a href="output/step/pcb-v0.6.2.step">PCB 参考 STEP</a>、<a href="print.txt">试打卡</a>、<a href="output/tools/cradle.stl">四孔托具</a>和<a href="output/tools/lift.stl">塑料起盖片</a>。托具印一只，起盖片印三片，一批共用。spacer 模型只作尺寸样片，五套实装采用外购硬质绝缘件。</p>
+<h2 id="build-首次装配">首次装配</h2>
+<p><a href="film/README.md">在线播放装配与拆盖</a> · <a href="film/index.html">离线分步播放</a> · <a href="film/assembly.mp4">本地 MP4</a> · <a href="film/assembly.zh-CN.srt">中文字幕</a>。4 分 23 秒，分 8 章。可打开「逐镜暂停」，每做完一步再继续。整包请完整解压后打开网页。独立三维预览只要 <a href="preview/assembly.html">assembly.html</a> 一个文件。</p>
+<ol type="1">
+<li><strong>先试片</strong>。建议 0.40 mm 喷嘴，底座及其对应试片首层 0.24，其他件首层 0.20，后续统一 0.10。按各自正式件的材料、打印方向和切片参数打印螺母窝、卡扣对、四孔样框和带压垫座的叠层截段。实测窝、孔、上下环高度、桥接和首层外扩。按试打卡检查 0.45 厚的托圈薄边是否有连续路径，不得有缺线或裂缝。</li>
+<li><strong>先托住螺母</strong>。底座外底向上，放入四枚黄铜螺母。将托具四个中空六角凸台朝向螺母，缺口对 USB-C。平放到底，握住两件一起翻正。先不贴封贴或脚垫。</li>
+<li><strong>先用惰性样块</strong>。检查保护板、引线、探头和绝缘的空间。PCB 灯面向上，沿 USB-C 缺口垂直落板。四孔各放一片白色 PA66 硬垫。下架声管座对准左下的 Ø0.50 板孔。下架反转半圈也能上螺钉，须目视对光确认，不能把针探入声孔。</li>
+<li><strong>从灯面拧入四颗 M2×12</strong>。先取下上环。试配平头直杆内六角，伸入下架的杆身外径 ≤4。四颗全部手动起牙后，按右上、左下、左上、右下对角交替收紧到贴合。头下圆角或凸肩须能进入耳孔，头底平整贴实。若未贴合就顶住，退出查同心、毛刺、螺纹和托具，禁止硬拧。标记螺头位置，检查耳面压痕及板弯。</li>
+<li><strong>撤托再封底</strong>。实测尾端穿出及膜距，核对<a href="measure.html">四孔计算</a>。穿出宜至少一牙距 0.40，低于 0.20 拒用，0.20–0.40 单独复核全牙与倒角。扣除膜内凹后距膜 ≥0.25。螺尾到平贴内面名义 1.30。通过后把四片 Ø8 防掉贴直接居中贴在外底，覆盖六角窝，再贴四个平底脚垫，检查不摇晃。</li>
+<li><strong>干装并量压垫</strong>。不贴软垫，托住上环使其入盖槽贴到底，测四对平座的实际闭合空隙。标准 0.84 配含胶 1.00 的软垫，名义压缩 16%。用<a href="measure.html">实测选配页</a>检查四处，目标 10%–25%。再将四片 Ø3 单面背胶软垫贴在上环底面对应位置，居中贴平，胶面朝上环。</li>
+<li><strong>导音与按键</strong>。装好上环，将外径 3、内径 1.5 的柔软黑色管对准左下声道。按实测密封面净高配管，名义 5.84。推荐分层时约 5.80，实际以合盖测量为准。将键帽从盖内放入，支住帽顶，USB-C 舌边对正。沿轴向轻压三点，确认同时扣合，检查全周接缝、按键常开与回弹。软垫、导音管的反力和实际遮光、声学表现仍需测量。</li>
+</ol>
+<p><img loading="lazy" src="preview/mount.png" alt="锁紧顺序与右下孔实剖" /></p>
+<h2 id="build-装配偏差怎么处理">装配偏差怎么处理</h2>
+<ul>
+<li>压垫过紧时降低四个平座，试 <a href="output/adjust/baffle-down10.stl">down10</a> 或 <a href="output/adjust/baffle-down20.stl">down20</a>。过松时升高，试 <a href="output/adjust/baffle-up10.stl">up10</a> 或 <a href="output/adjust/baffle-up20.stl">up20</a>。10、20 分别代表 0.10、0.20 mm。每台只用一件下架，先看实测选配建议，换件后再测。不要靠垫螺钉头、强压上盖或叠胶补差。</li>
+<li>若压杆过长，按测得的空程改用 <a href="output/tools/button-minus-10.stl">短 0.10 键帽</a> 或 <a href="output/tools/button-minus-20.stl">短 0.20 键帽</a>。不要同时加厚法兰。检查常开、到底、回弹和晃动。</li>
+<li><strong>拆盖</strong>时断电、拔线，3 片起盖片由 91°、233°、334° 的浅口进入。斜面向上，分小步交替推至止挡，沿轴向取盖。取下键帽、软管和上环后可接触螺钉。拆卸螺钉前先托住底面，留意螺母掉落与旧贴失粘，重装时恢复托具，重新检查膜距。不要从 USB-C、通风槽或声孔撬动。</li>
+<li>暗扣、预压和六角窝止转都不能证明长时间无松动。按<a href="trial.csv">首件记录表</a>记录初装、10 次和 30 次拆装、静置 24 小时、正常工作温升及冷却后的变化。出现螺头移位、层裂、掉粉、板弯、接缝翘起、声道堵塞、电池压痕或异常温升时先停用。</li>
+</ul>
+<p><img loading="lazy" src="preview/tools.png" alt="试装工装与三片起盖过程" /></p>
+<h2 id="build-其余核查">其余核查</h2>
+<p><a href="#fit">设计界限与检查数据</a> · <a href="procurement/LightRing-v0.6.6-purchase.pdf">五套清单 PDF</a> · <a href="procurement/LightRing-v0.6.6-purchase.xlsx">可编辑采购表</a> · <a href="#optics">光学核查</a> · <a href="optics/light.mp4">发光视频</a> · <a href="#viewer">三维操作</a></p>
+<p>电池按工程参考最大包络处理，尚未用已购电芯标定。首件电气测试沿用<a href="https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/assembly/charge.md">电芯接线与验收</a>和 <a href="https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/assembly/rt2.md">RT2 安装要求</a>。机械版号与主板版号分别管理。加厚后的散热性能需要重新验证。</p><aside><a href="#top">回到开头 ↑</a>　·　<a href="README.md">查看原始说明</a></aside></article>
+<article id="fit"><h1 id="fit-v066-机械核查与首件判定">v0.6.6 机械核查与首件判定</h1>
+<p><a href="#build">首件步骤</a> · <a href="preview/assembly.html">三维剖面</a> · <a href="measure.html">实测计算</a> · <a href="trial.csv">空白记录</a> · <a href="#procurement">采购</a></p>
+<p><strong>结论为可用原长 M2×12 做一套断电试装。</strong> 三种名义装配和规定的装拆路径均通过几何核查。尚未拿到这批黄铜件、泡棉和打印件。压垫反力、螺钉承力与防松、真实电池和线束、温升、声音和光效须实测，先通过一套再复制其余四套。尺寸均为 mm。</p>
+<h2 id="fit-1-基准和回读">1　基准和回读</h2>
+<ul>
+<li><a href="output/checks.json">输入及装配检查</a>重新核对嘉立创 PCB 源、Gerber 包、贴装坐标表和 KiCad 参考板四份 SHA-256。按上版坐标重建 250 位贴片参考包络，正面 153、背面 97，正面灯位 76。D127 与 D128 使用生产坐标。EDA、固件、电池资料均未改动。</li>
+<li><a href="output/interfaces.json">逐组网格比对</a>中通风版和无侧槽版各 35 组，其中 23 组与 v0.6.5 字节相同。扬声器版 40 组，28 组相同。不变项含电池、两颗电池探头、U2 旁 RT2、主板、灯、导音管、按键帽和前盖。主板参考 STEP、前盖与标准键帽 STEP/STL 直接校验后沿用。</li>
+<li><a href="output/proof.json">独立重读 STEP</a>确认三版每一组的螺钉、螺母、绝缘垫、软垫和封贴各为 4 份，中心、体积及高度一致。Z 高于两版螺母承面的位置，底座双向布尔差为零。Z −7.90 到 −7.50 新增的 16.459611 mm³ 与四个六角承肩从旧深度回填后的解析体积相符。半径 37 内，从电池托面 Z −8.60 向上、扣除四个柱区，内腔双向布尔差为零。</li>
+<li>保留 603450 最大参考包络 53 × 34 × 6，中心 (−1.25, 0.40)，极耳朝 +X。板背至托面 7.00，参考电池上下名义各余 0.50，共用于绝缘、固定和膨胀。Z 方向预留偏移 0.10，XY 各 0.50。没有实测带保护板电芯、胶带、焊锡或膨胀后的外形。</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>总装</th>
+<th style="text-align: right;">导回实体</th>
+<th style="text-align: right;">实体配对初筛</th>
+<th style="text-align: right;">进入精确求交</th>
+<th style="text-align: right;">体积冲突</th>
+<th style="text-align: right;">轴向扫掠配对</th>
+<th style="text-align: right;">阻挡</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="output/step/light-ring-vent.step">普通通风</a></td>
+<td style="text-align: right;">867</td>
+<td style="text-align: right;">765</td>
+<td style="text-align: right;">144</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">545</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><a href="output/step/light-ring-closed.step">无侧槽</a></td>
+<td style="text-align: right;">867</td>
+<td style="text-align: right;">765</td>
+<td style="text-align: right;">144</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">545</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><a href="output/step/light-ring-speaker.step">扬声器</a></td>
+<td style="text-align: right;">873</td>
+<td style="text-align: right;">997</td>
+<td style="text-align: right;">156</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">644</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>合计</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">2,527</td>
+<td style="text-align: right;">444</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1,734</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>以上分别对结构件及其与 PCB 部件的配对做包围盒筛选、精确实体交集和<a href="output/motion.json">装拆方向上的三角形连续投影</a>。求交阈值 0.00001 mm³，扫掠反向量阈值 0.005 mm。允许平面贴合。路径检查涵盖上下装入的相对运动，闭合变形和导向另查。名义无碰撞不能推出所有误差极限都可装入。未复做电子 DRC、实际螺纹接触、导线自由弯曲、粘胶剥离、密封或机械强度认证。</p>
+<h2 id="fit-2-长螺钉如何落座">2　长螺钉如何落座</h2>
+<p>以 PCB 灯面为 Z=0。上盖高度 7.34，底座外底由 −10.60 移至 −12.00，底板厚 3.40，后盖的外径、USB 开口、脚垫平面位置和板托不变。原 Ø8 脚垫窝深 0.50，余底厚 2.90。三种底座的脚垫承面随外底向外移，防掉贴直接贴在外底。</p>
+<p><img loading="lazy" src="preview/mount.png" alt="四孔位置、锁紧次序与螺钉剖面" /></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>从头到尾</th>
+<th>采用值</th>
+<th>核查结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全牙普通黄铜半圆头内六角</td>
+<td>M2×12，P0.40，头径 3.50–3.80，高 1.50–1.80，内六角对边 1.25–1.37</td>
+<td>图纸范围来自<a href="https://detail.1688.com/offer/630032893140.html">主选商品</a>的单批图。STEP 取 3.65 × 1.65、对边 1.30。弧面用圆滑曲线、驱动孔深 0.75 仅作显示，检查另用实心圆柱覆盖整颗头</td>
+</tr>
+<tr>
+<td>绝缘垫与小耳</td>
+<td>PA66 内 2.50、外 5.00、厚 0.50。小耳外径 6、孔 2.64、厚 0.80</td>
+<td>头底坐在 Z 1.30，最大头顶 3.10。上环底面 3.84，最大头圆柱仍余 0.74，计入下列宽范围极限后余 0.38。头与任一压垫实体相距至少 6.53</td>
+</tr>
+<tr>
+<td>板与底座</td>
+<td>PCB 厚 1.60，四孔 Ø2.20，支柱上端 Ø5，通孔 Ø2.70</td>
+<td>理想径向净空依次为主板 0.10、垫圈 0.25、耳孔 0.32、柱孔 0.35。主板孔最紧，禁止靠硬拧纠正错位</td>
+</tr>
+<tr>
+<td>底装黄铜螺母</td>
+<td>对边 4.00、厚 1.60。窝对边 4.30、深 4.10</td>
+<td>顶面 −7.90，底面 −9.50，名义单边浮动 0.15。最深角至 Ø7 柱外侧名义 1.017。理想六角可转约 8.59° 才受阻。止转不等于螺钉不会松</td>
+</tr>
+<tr>
+<td>端部及封贴</td>
+<td>螺尾 −10.70。封贴直径 8、厚 0.15，平贴外底，不开沉台</td>
+<td>穿出 1.20，末端距封贴内侧 −12.00 为 1.30，贴后外面 −12.15，名义离桌 2.35。到最近脚垫窝入口 2.852。封贴只防脱落</td>
+</tr>
+</tbody>
+</table></div>
+<p>以外底量到板支承面为 A，螺母窝深 P，板厚 T，垫厚 W，耳厚 E，母厚 N，头下长 L，贴面相对 A 的局部内移 D（向外记负）。总叠高 U = A + T + W + E。螺尾穿出为 L − U + P − N。膜距为 U − D − L，再扣向内塌陷。长度不包括头高。螺钉与螺母在 STEP 中用 Ø2 外包络和 Ø2.02 可视通孔代替咬合螺纹，模型内 0.01 径向间隙不作为牙型公差。</p>
+<p>外底直接承贴，移除了原试案在六角窝口的 Ø8.50 封贴浅槽。这使第二层不用跨约 2 mm 的环形台阶。六角导入口最外面对边 4.70，单片理论贴合面积 31.135 mm²。每个窝的外底接触及深 0.01 的承贴面截面均已读回验证。若冲片 Ø8、中心偏移 0.25，最近角处仍约有 1.036 宽的胶边。贴面应光洁无油。胶对打印纹理、热后翘起和擦碰的耐受性须试验。不将其计入预紧力。</p>
+<h3 id="fit-端部极限与承力">端部极限与承力</h3>
+<p><a href="output/tolerances.json">尺寸链</a>将 A 10.40±0.10、P 4.10±0.10、T 1.60±0.10、W 0.50±0.05、E 0.80±0.08、N 1.60±0.06、L 12.00±0.35、D 0±0.05 独立取上下限。均为本项目的筛选假设，不代表商家保证或普通 FDM 可无条件达到。板弯、压陷、翘曲与实际胶厚需放进现场测量。</p>
+<ul>
+<li>256 种组合，毛穿出 0.36–2.04，平膜净距 0.57–2.03。另假设封贴向内塌陷 0.10 后仍余 0.47–1.93。几何筛查线为穿出 0.20、净膜距 0.25。最小净距高于筛查线 0.22。过度内凹、翘曲、用力按膜时需重新测量。</li>
+<li>有 2 组毛穿出不足一牙距 0.40。若端部倒角占 0.10，最差全径段仅越过螺母外面 0.26。首件优先取穿出 ≥0.40 且首尾完整的螺钉。核实螺母倒角和有效牙长，过短、过长、滑牙或顶膜均换件。</li>
+<li>名义单孔承压投影分别为头压耳 4.990、耳压垫 14.161、垫压板 14.726、板背支柱 13.909、螺母压底座 8.131 mm²。最小头 Ø3.50 同心理论承压面 4.147 mm²。假定头缘再退 0.10、实际耳孔不大于 2.74、轴偏 0.20、头下圆角避让直径 ≤2.40，保守内接承压环最窄 0.08，面积下界 0.809 mm²。承力受实际头底平面影响很大。检查偏心压痕、裂层、回松与电路板翘曲，未以理论投影指定锁紧扭矩。</li>
+<li>批杆按对边 1.25 插入名义孔深 0.50 检查。伸入下架的 Ø4 圆柱包络余量 0.50。Ø6.35 套筒若下探到同一深度会交叠约 54.00 mm³。取下上环再操作，实际刀头必须按到货螺孔选配。</li>
+</ul>
+<h3 id="fit-首牙与托具">首牙与托具</h3>
+<p>螺母能在底面贴膜之前滑落。即便先贴膜，若螺母沉到膜边，螺钉初始可达量为 −0.49 至 1.09，256 个极限中 78 个无法接触。首装用<a href="output/tools/cradle.step">四窝托具</a>，托台高 2.10±0.10，六角对边 3.90，内孔 3.00。增加托高公差后共 512 组，托面到拧紧后螺母底面 0.14–0.66，螺钉伸过未锁螺母入口 1.56–3.24。该值含伸到螺母之外的部分，不等于啮合长度。</p>
+<p><a href="output/aids.json">工装回读</a>和<a href="output/proof.json">偏心复验</a>中，沿 X 将托具偏 +0.20，螺钉与螺母偏 −0.12，PCB 偏 −0.04，及相反方向组合，托孔与螺杆仍余 0.18，杆与 PCB 孔仅余 0.02。托具偏到 +0.23、钉偏 −0.14、板偏 −0.06 时，托具与底座会交叠 0.278 mm³。验证包含此失败对照。先试托具本身能平落，四孔须同时找正，不能硬压。贴膜和脚垫须在撤去托具后安装。</p>
+<h3 id="fit-头是否坐平要单独查">头是否坐平要单独查</h3>
+<p>承压投影的前提是螺头<strong>已贴平</strong>。取凸肩、螺纹外径和头下圆角影响区的最大有效直径 d，耳孔实际最小直径 u，中心偏移 e。有效径向隙 (u − d)/2 − e 必须为正。比如 u=2.64、d=2.40、e=0.20，会差 0.08，螺头有可能骑在孔缘。把偏心减至 0.10 后也只剩 0.02。到货先用截段试配，检查螺头平面全周着力、压痕均匀。出现翘起、单边触底或孔口翻边，先换合格件并重新定位。选配页按 d 不小于 2.00 计算。</p>
+<p>运动报告的零件顺序用于分组核查遮挡。膜和脚垫作为可能的遮挡物提前放入计算，实际操作按装配说明，先托住螺母，底座连托具翻正，灯面朝上拧入。取下托具并验过螺尾后，最后封底贴脚。</p>
+<h2 id="fit-3-板面卡扣和干涉">3　板面、卡扣和干涉</h2>
+<p><a href="output/registration.json">从 STL、顶层阻焊和钻孔回读</a>保留 479 个顶层开口中的 475 个，仅排除四个安装孔开口，保留声孔。对 76 个 2×2 灯体和 76 个 1×0.5 灯旁电容使用实际旋转角。以下距离含模型的多边形近似，微米小数仅供复核。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>检查面</th>
+<th>名义值</th>
+<th>试装边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>下架及耳底至开口</td>
+<td>0.69862</td>
+<td>扣除双轴各 0.20 的合成偏移、形状误差 0.08 和开口外扩 0.02，余 0.31578。绝缘硬垫至开口 1.19839</td>
+</tr>
+<tr>
+<td>下架至 D140 / C141</td>
+<td>0.702 / 1.094</td>
+<td>加入器件轮廓余量后，平面余 0.239 / 0.631。下架底至板面名义 0.50，扣 0.10 高差和 0.04 阻焊后余 0.36</td>
+</tr>
+<tr>
+<td>垫圈覆盖过孔</td>
+<td>2 处投影</td>
+<td>(−18.9375, 24.3125)、(16.1875, −21.8125)。垫圈用绝缘硬质 PA66，核平面与爬移，勿换金属</td>
+</tr>
+<tr>
+<td>连筋及上檐</td>
+<td>连筋投影距开口 0.325，悬空段约 6.515</td>
+<td>Z 1.50，扣 0.20 桥垂、0.10 安装及 0.15 器件高度误差，对灯和电容余 0.21 / 0.45。短檐投影覆盖 U10、C25 预留区共 6 个开口，当前不装。改贴必须重核</td>
+</tr>
+<tr>
+<td>平座与上环</td>
+<td>平座至开口 1.590。上下均有 Ø4.20 支承面</td>
+<td>Ø3 压垫居中后边缘名义余 0.60。实体用 Ø4.00 通规核连续接触。实装还须扣偏贴、偏心、裁切和泡棉侧胀</td>
+</tr>
+<tr>
+<td>两层隔光件</td>
+<td>名义最小三维间隙 0.400，主接缝 0.54，有唇处垂直错叠 1.31</td>
+<td>低环沿 12 个方向各移 0.30 未碰。沿 X 偏到 0.42 有 0.263 mm³ 交叠。此项单验上下环，不代表导管和整机允许这样错位</td>
+</tr>
+<tr>
+<td>上盖槽</td>
+<td>宽 1.50，墙厚 0.80，深 0.70。打印网格最窄径向 0.346</td>
+<td>假定相对净偏 0.12、缩放差 0.15%、转角 0.12°、局部误差 0.06，总需求约 0.284，只余 0.062。盖与架反向错开 (0.35,−0.35) 会卡。应按四孔样框、整圈槽和真实板试配</td>
+</tr>
+<tr>
+<td>导音</td>
+<td>轴 (−9.7476, −26.7812)。管外径 3、内径 1.5，板孔 Ø0.50</td>
+<td>下导向及上檐径向余 0.25 / 0.45。板孔 Ø0.45 通道模型和上方声路通过。下架反向 180° 四孔仍可套入却堵声道，硬管包络交叠 11.07 mm³。上环偏转 1° 也会碰管和盖</td>
+</tr>
+<tr>
+<td>板背和接口</td>
+<td>R51.1 至柱顶余 0.41，电池包络至 R9.2 投影余 0.22，到电子件 0.318，至功放 3.40</td>
+<td>RT2 线束至壳扣预算后余 0.605。USB-C 插拔包络按横向 ±0.30、高度 ±0.10，余 0.156。真实焊锡、线弯、插头尺寸及晃动需验</td>
+</tr>
+</tbody>
+</table></div>
+<p>光学偏移测试中把盖与上环一起在 X 或 Y 单轴平移 ±0.20，或单独绕圆心转 ±0.12°。六个位置逐个用实体检查隔光架、垫座、上檐、头部、管路和盖槽。没有将独立误差全部相加，未把单项偏移当作暗扣的许可位置。</p>
+<p>两条侧槽投影总开口 13.782 mm²，挡片距板 ≥1，脚垫未压离桌 2.50。三种外壳都按左上侧壁 R38、约 116°–154° 的 25 × 6 × 0.20 天线加 0.10 胶层查过贴面，距 PCB 圆柱约 0.707，未核同轴线弯折及射频性能。装好黄铜件后需用实际 U9 复测磁干扰。</p>
+<h2 id="fit-4-预压与拆装">4　预压与拆装</h2>
+<p><img loading="lazy" src="preview/pads.png" alt="软垫座实剖及下架选择" /></p>
+<p><strong>标准件不依赖螺钉头高度调预压。</strong> 上环底面高度等于板面到盖槽底的实测高度 F 减上环高度 H。下架平座面高度等于 W 加上从下架底面量得的平座高度 R。压垫空隙 g = F − H − W − R。名义 6.54 − 2.70 − 0.50 − 2.50 = 0.84。含胶 1.00 时压缩率为 (1 − g / 1.00) × 100% = 16%。如果压垫贴歪、胶层叠加或螺头硬顶，公式不再适用。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>独立尺寸敏感性</th>
+<th style="text-align: right;">标准空隙</th>
+<th style="text-align: right;">压缩范围</th>
+<th style="text-align: right;">硬件相交</th>
+<th style="text-align: right;">位于 10%–25%</th>
+<th style="text-align: right;">同一垫位可用五种高度之一</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CAD 名义</td>
+<td style="text-align: right;">0.84</td>
+<td style="text-align: right;">16%</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1 / 1</td>
+<td style="text-align: right;">1 / 1</td>
+</tr>
+<tr>
+<td>其余公差减半、螺头仍取两端</td>
+<td style="text-align: right;">0.66–1.02</td>
+<td style="text-align: right;">−5.2% 至 35.9%</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">256 / 512</td>
+<td style="text-align: right;">512 / 512</td>
+</tr>
+<tr>
+<td>宽范围全部取端点</td>
+<td style="text-align: right;">0.48–1.20</td>
+<td style="text-align: right;">−27.7% 至 54.7%</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">144 / 512</td>
+<td style="text-align: right;">416 / 512</td>
+</tr>
+</tbody>
+</table></div>
+<p>范围取 F±0.15、H±0.08、W±0.05、耳厚±0.08、下架低墙高 2.80±0.08、内环高 5.70±0.08、R±0.08、含胶厚±0.06 和头高 1.50 / 1.80。每个头高下，压缩上下界完全相同。负压缩表示离座，宽范围内 128 组无正预压、160 组超过 30%。低墙接缝下限 0.18，内环顶隙下限 0.06。<strong>这些比例是人为组合的极限，不代表良率。最后一列按单一垫位评估，同一台四处必须有共同可用的下架。</strong></p>
+<p><a href="output/adjust.json">四种修正件回读</a>与基准相比，只在以四个座中心为轴、半径 2.401 范围内改变平座高度。各自配最大头实心圆柱、上环、盖体重查，平面接触通过，硬间隙仍 0.40。标准件先打，实测后用<a href="measure.html">选配计算</a>选一件。若四处不能同时达标，先查翘曲、局部高度和胶厚，再单点选厚。换下架后试压，不能把前一次反力套用到新厚度。主光场用标准件，四款备用件另有配对敏感性检查。</p>
+<ul>
+<li>对四片 Ø3 压垫，总投影 28.27 mm²。取实际压力 ≤2 kPa 筛选，即每片 ≤14.1 mN。导音管另限 20 mN。公开商品页没有证明该反力，必须连胶实测。压垫只负责轻压上环，不能代替螺钉防松。</li>
+<li><a href="output/proof.json">平座挠度敏感性</a>将两螺钉之间的环壁展开成 0.8 × 2.5 的简支条，以单点 14.1 mN 施力。弹性模量 1.70 GPa 时得 0.006–0.014，降到 0.60 GPa 时为 0.017–0.041。没有模拟弧形扭转、连筋、内环、接触和材料松弛，需要复测闭合后的接触印迹。</li>
+<li>默认键帽名义零压杆间隙，模型行程 0.25。若盖低 0.15，剩约 0.10。备用键帽按压杆短 0.10 / 0.20 重查，确认常开及到底。管端不可把上盖顶开。将管假定为均匀 2 MPa 弹性体，若额外压 0.04，估算约 73 mN，在同一不利组合下可能抵消预紧。该值仅提示风险，不能作为真实管材特性。</li>
+</ul>
+<p><img loading="lazy" src="preview/fit.png" alt="卡扣开启位置与二维弹性试算" /></p>
+<p>三只暗扣越峰需向内 0.43，锁住后回至 0.26。沿轴向抬升 1.28 后越过锁肩，仍需继续提起。3,001 个剖面位置比对接触行程，26 个几何位置检查三只弹臂、PCB 与 RT2，采样最小板边余量 0.384。19 个起盖片位置验至抬升 0.32，三点均匀推进，挡肩到位即停止。禁止把刚性自由臂当成可直接贯穿的几何体。负例中自由臂与底座相交 1.253 mm³，上环倒装与盖相交 90.70 mm³，前盖转 180° 相交 52.69 mm³。</p>
+<p><a href="output/spring.json">弹臂计算</a>用二维四节点平面应力单元，根部固定，假定均匀线弹性 1.7 GPa、泊松比 0.36，五级网格，最细 30,576 单元。单臂锁定、越峰、压入时径向反力估计 0.256 / 0.506 / 0.554 N，根部最大拉应变 0.368% / 0.675% / 0.685%。偏紧至 0.58 时约 0.91%。没有验证层间强度、摩擦、疲劳或真实拆盖力。</p>
+<p>三臂近似 45° 无摩擦弹簧，自由平移求平衡，轴向保持力估算名义 0.743 N。上盖组件倒置自重估算 0.140 N。中等组取刚度 ±15%、径向 ±0.08、轴向 ±0.05，512 个组合最小保持 0.316 N，扣除自重、2 kPa 压垫和 20 mN 管端偏心载荷最少余 0.084 N。按两倍重力筛查有 5 个未通过。宽松组取 ±25%、±0.15、±0.10，在一倍重力筛查也有 138 / 512 未通过。不能依赖上盖吊起整机，未经实物试验不承诺防跌落、无异响或耐久。</p>
+<h2 id="fit-5-分层对装配的影响">5　分层对装配的影响</h2>
+<p><a href="output/layers.json">分层核查</a>从按打印方向摆放的 STL 逐层取中面，半层按向上取整试算。三只暗扣各比较了 19 组统一参数，另算一组底座单独调首层的组合。<strong>首件选喷嘴 0.40，底座首层 0.24，其他件首层 0.20，后续均 0.10。</strong> 三种底座以及 test-nut-fit、test-latch-rear、test-stack-rear 用同一套参数。固定层高，导出后复核切片器实际层位。</p>
+<p>17 个基本件、4 个工装及备用键帽、<a href="output/adjust.json">4 个备用下架</a>分别有 1,219、206 和 224 个闭合截层，合计 1,649 层。上盖在打印时暗扣自由，在总装 STEP 中暗扣闭合。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>首层底座 / 其他，后续层高</th>
+<th style="text-align: right;">压垫空隙</th>
+<th style="text-align: right;">以 1.00 泡棉估计</th>
+<th style="text-align: right;">盖内净高</th>
+<th style="text-align: right;">标准 / 短 0.10 / 短 0.20 键帽的开关间隙</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>0.24 / 0.20，0.10</strong></td>
+<td style="text-align: right;"><strong>0.80</strong></td>
+<td style="text-align: right;"><strong>20%</strong></td>
+<td style="text-align: right;"><strong>5.80</strong></td>
+<td style="text-align: right;"><strong>0.00 / 0.10 / 0.20</strong></td>
+</tr>
+<tr>
+<td>0.20 / 0.20，0.10</td>
+<td style="text-align: right;">0.80</td>
+<td style="text-align: right;">20%</td>
+<td style="text-align: right;">5.80</td>
+<td style="text-align: right;">0.00 / 0.10 / 0.20</td>
+</tr>
+<tr>
+<td>0.20 / 0.20，0.15</td>
+<td style="text-align: right;">0.95</td>
+<td style="text-align: right;">5%</td>
+<td style="text-align: right;">5.90</td>
+<td style="text-align: right;">0.05 / 0.05 / 0.20</td>
+</tr>
+<tr>
+<td>0.20 / 0.20，0.20</td>
+<td style="text-align: right;">0.70</td>
+<td style="text-align: right;">30%</td>
+<td style="text-align: right;">5.80</td>
+<td style="text-align: right;">0.10 / 0.10 / 0.30</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><a href="output/fdm.json">打印方向上的网格回读</a>覆盖三版九处暗扣及试片。理想阶梯断面锁定内收 0.26，开始移动 0.34，越峰 0.42，抬至约 1.30 脱开。按相同 45° 斜面代理估算中等偏差，最低保持 0.316 N，一倍重力 0 / 512 不足，两倍重力 5 / 512 不足。若所有件都首层 0.20、后续 0.10，锁定内收降至 0.22。相同极限组合最低仅 0.219 N，分别有 2 和 34 组不足。实际阶梯接触及摩擦不同，不能将模型当做开盖力。半层取整、首层压扁、流量与缩放会影响结果，须实测卡扣试片。</li>
+<li>推荐分层时，前盖合缝高度 7.30、底座 12.04，板支承面 10.44、螺母窝 4.14、脚垫窝 0.54。底板厚约 3.44，电池腔仍为 7.00。最大螺钉头距上环仍余 0.70，螺尾穿出 1.20，到平膜 1.34，扣内凹后 1.24。托具起牙可达 2.36，落座隙 0.44。挡唇落半层时，错叠约 1.30–1.40。未压脚垫落桌高度约 22.80，CAD 名义 22.84。</li>
+<li>盖和键帽采用相同首层时，帽顶至杆尖 6.84 舍入为 6.80，帽顶到法兰上沿 2.50。杆长 4.30，开关顶高 1.50，故理论开关间隙仍为 0。旧件请填实测值。0.20 首层搭 0.12 后续层高时，7.34 合缝高度正好在半层，可能落到 7.28 或 7.40，0.10 调节档也可能被舍入抵消。</li>
+<li>底座由外底 R38.477 起，增加高约 0.762 的 45° 面，与其上方 R2.60 相切。首两层中心高 0.12 和 0.29，旧半径理论外伸约 0.413，通风与无侧槽版各扫 72 个方向后最大为 0.171。假设外圈线宽 0.42，水平搭接下界约 0.249。扬声器版另外逐一验证五个出声槽，口宽 1.70。可复用的前盖 R2.0 圆角前两层外伸约 0.344，建议外侧做紧贴防翘边，逐层看路径。实查脚窝桥面、六角窝顶肩、0.45 托圈、隔光架连筋、卡扣与扣槽的搭桥和支撑残留。</li>
+<li>改小 0.10 的设计尺寸可能被粗层高抵消。压垫上下座应同一朝向和同一套分层参数试打。实际切片的首层补偿、桥垂、孔收缩、缝线、支撑、圆角和平面翘曲无法从闭合截线推断。须查看所用切片器预览并做局部试件。</li>
+</ul>
+<h2 id="fit-6-发光和首件判断">6　发光和首件判断</h2>
+<p><a href="#optics">光学报告</a>依据 76 颗灯的位置和整机几何，算出分灯出光图，对两版、两种极端螺头及六种位置偏差做配对复算。新版基础组 30,768,000 个、十组配对 72,960,000 个、五个下架补充组 36,480,000 个，合计 <strong>140,208,000 个光包</strong>，未计入旧版存档参考与重复验收。试验台与影片采用统一曝光。以下相对亮度按每版同一半径带的全周平均归一，角窗口宽 5°。</p>
+<p><img loading="lazy" src="optics/images/outer.png" alt="外圈主带和内缘对照" /></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>单圈白光核对</th>
+<th style="text-align: right;">v0.6.5</th>
+<th style="text-align: right;">v0.6.6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>外圈主带 R32.5–35.5，四个螺钉方位合并</td>
+<td style="text-align: right;">99.01%</td>
+<td style="text-align: right;">99.17%</td>
+</tr>
+<tr>
+<td>同一主带，四个新平座对应方位合并</td>
+<td style="text-align: right;">98.08%</td>
+<td style="text-align: right;">98.51%</td>
+</tr>
+<tr>
+<td>外圈内缘 R30–32，四个新平座方位</td>
+<td style="text-align: right;">100.97%</td>
+<td style="text-align: right;">98.66%</td>
+</tr>
+<tr>
+<td>外圈内缘，导音管 250°</td>
+<td style="text-align: right;">77.39%</td>
+<td style="text-align: right;">79.58%</td>
+</tr>
+<tr>
+<td>外圈、中圈、内圈固定分区相邻串光</td>
+<td style="text-align: right;">2.54% / 8.09% / 5.36%</td>
+<td style="text-align: right;">2.49% / 8.12% / 5.36%</td>
+</tr>
+</tbody>
+</table></div>
+<p>按所有灯等量发光，正面出光率 35.83% → 35.45%，其中单亮中圈时为 35.97% → 34.81%。标准件没有显示由螺头造成的大段主带缺口。两种头部极值对四孔或四座合并亮度的影响在配对计算中小于 0.02 个百分点。导音管内缘仍有局部暗区，盖组向 −Y 偏 0.20 时约再降 5 个百分点。材料透射、镜面反射、粗糙度、压垫颜色和真实灯强度尚未标定。建议首件锁定相机曝光，逐圈白光及逐灯比对，留意导音处、USB-C 方位、中圈、螺钉和垫座。另测充电和发光温升，底板厚度变化不沿用旧版温升结论。</p>
+<p><a href="optics/data/trim.csv">备用件对照</a>用同一批发射光线分别计算标准件和四种垫座。四垫座方向的外圈主带为带均值的 98.21%–98.47%，三圈主带出光占发射量的比例最大变化 0.0142 个百分点，固定分区串光最大变化约 0.0190 个百分点。五个算例的外圈内缘最暗窗口均在 250°。压垫按对应间隙建模，例如 down20 的 1.04 已大于名义 1.00 的自由厚度，不能据此认定装配时一定接触。</p>
+<h2 id="fit-7-复算和复核">7　复算和复核</h2>
+<p>可离线读现有数据。下列命令供在<strong>完整仓库的独立副本</strong>内重建，重建会更新本版同名输出。需 Python 3.11 或 3.12、uv、C++17 编译器及所列依赖。几何复用历史参考和工程中的生产坐标与光绘。归档中单独的结构目录可查阅和打印，不能替代上述输入。</p>
+<pre class="sh"><code>cd enclosure/product/v0.6.6
+W=&quot;$(mktemp -d)&quot;
+uv run generate.py --meshes &quot;$W/scene&quot;
+uv run mount.py &quot;$W/corners&quot; --fasteners
+uv run aids.py --fixtures &quot;$W/fixtures&quot;
+uv run motion.py &quot;$W/scene&quot;
+uv run interfaces.py
+uv run spring.py --mesh &quot;$W/fea.npz&quot;
+uv run registration.py
+uv run layercheck.py
+uv run fdm.py
+uv run tolerances.py
+uv run adjust.py
+uv run proof.py
+uv run fit_plot.py &quot;$W/scene&quot; &quot;$W/fea.npz&quot;
+python3 records.py
+python3 viewer/check_preview.py &quot;$W/scene&quot; preview/assembly.html --fixtures &quot;$W/fixtures&quot;</code></pre>
+<ul>
+<li>制图默认使用 macOS 冬青黑体。其他系统通过 LR_FONT 指定本地中文字体。三维预览再生成详见<a href="#viewer">三维说明</a>，光线重算和抽样核查详见<a href="#optics">光学说明</a>。</li>
+<li>在新目录重复构建了通风、无侧槽和扬声器三组场景。场景网格逐文件匹配，三份 STEP 的实体和颜色分组相同。忽略时间戳与显示顺序后，三版几何数据各有六个近零坐标值在浮点尾数上不同，最大绝对差小于 10⁻¹⁵。归档使用已复核的正式版本。</li>
+<li>安装了 Pandoc 后运行 <code>python3 guide.py</code> 可生成离线手册。使用带 Playwright 的 Node.js 和本机 Chrome 运行 <code>node check_ui.cjs "$W/qa"</code> 可复核窄屏、长度限制、肩部落座、不同盖高与键帽、垫座选型、反力和 CSV 导出。</li>
+</ul>
+<h3 id="fit-复核出版文件">复核出版文件</h3>
+<p>在完整仓库中重新生成网页和图表后，可用以下命令验证制造文件清单、板源哈希、网页链接、三维网格、预算公式与 PDF 外链、光场计数及整段视频。需要本地 FFmpeg、ffprobe、pdfinfo、pdftotext 和 openpyxl。首次运行 uv 时需备好依赖。未传 --out 时只验证。压缩包附各自的 SHA256SUMS.txt。</p>
+<pre class="sh"><code>uv run release.py --scene &quot;$W/scene&quot; --fixtures &quot;$W/fixtures&quot; --out &quot;$W/delivery&quot;</code></pre><aside><a href="#top">回到开头 ↑</a>　·　<a href="fit.md">查看原始说明</a></aside></article>
+<article id="viewer"><h1 id="viewer-light-ring-v066-离线装配预览">Light Ring v0.6.6 离线装配预览</h1>
+<p><a href="preview/assembly.html">打开三维预览</a> · <a href="preview/overview.png">查看锁紧及软垫剖面</a></p>
+<p>把 <a href="preview/assembly.html">assembly.html</a> 存在本机，用 Safari 或 Chrome 打开。若应用内预览或代码页仅显示文本，先下载原文件，再用浏览器打开。普通通风版的装配网格、工具、剖面和程序均在文件内。无需服务器或网络。优先使用 WebGL 2，无法建立该上下文时改用 Canvas 软件绘制。</p>
+<h2 id="viewer-看清两组支承">看清两组支承</h2>
+<ol type="1">
+<li>打开「隔光架」。橙色上环下方贴有四片蓝色软垫，青色下架由四颗螺钉固定。拖动滑杆可上下移动上环。配色用于辨识结构。展开「显示零件」可切换模型色、自由组合或单看零件。</li>
+<li>从灯面看，USB-C 在下，角度从右侧向上逆时针量。点小圆图上的四个黄点检查螺钉剖面，四个蓝点检查软垫剖面。这两组中心都在半径约 28.5 mm 处，周向错开。剖面取自对应方位的装配网格，未穿过所选部位的其他器件和线束会隐藏。</li>
+<li>「四耳锁紧」内可分层查看 M2 × 12 黄铜半圆头螺钉、下架耳位、白色 PA66 硬垫、主板和底座。硬垫内径 2.5、外径 5、厚 0.50 mm。螺钉模型头径 3.65、高 1.65、内六角对边 1.30 mm。来料头径 3.5–3.8、高 1.5–1.8、对边 1.25–1.37 mm 需分选并逐颗试配直杆工具。名义装配下，螺尾穿出螺母 1.20 mm，距平贴在底面上的防掉贴内面 1.30 mm。</li>
+<li>在「软垫剖面」拖动滑杆，查看上盖最后 0.16 mm 行程。软垫粘在上环垫台的下表面，压在下架平座上，与螺钉头错开。含胶自由厚 1.00 mm，名义合盖厚 0.84 mm，压缩 16%。总览图左侧按取下上盖、移开导音管后的自由厚绘制，右侧按合盖厚度绘制。</li>
+<li>「PCB 灯面」和「PCB 背面」都保持 USB-C 朝下，左右互为镜像。「透视」会在分界线右侧隐藏指定零件。拖动旋转，滚轮缩放，按住 Shift 拖动平移。触屏可双指缩放或平移。双击或按 R 复位，画布聚焦时也可使用方向键和加减键。</li>
+</ol>
+<h2 id="viewer-装配和开盖">装配和开盖</h2>
+<p>「装配步骤」分 16 步展示装拆顺序，爆炸图仅示意层次。操作前断电，先用绝缘样块试装。</p>
+<ul>
+<li>首装用紫色四孔托具临时托住螺母。底座翻正后，托圈将螺母下沉量限在名义 0.40 mm。对角锁紧四颗螺钉后必须撤下托具，再贴防掉贴和脚垫。未托住的螺母可能下滑，导致螺钉无法起牙。托具不留在机内。</li>
+<li>三处暗扣可单独查看挂钩与扣肩的配合。点「查看起盖口」可查看 91°、233°、334° 的三片塑料楔以及整体位置。沿三个浅口小步轮流前推，保持上盖平行。每片最多伸入 0.92 mm，到止挡时仅抬盖 0.32 mm，仍未完全脱扣。扶稳上盖沿轴向取下，不要撬压主板。</li>
+<li>软垫按轴向变厚，暗扣按简化位移显示，工具按同步平移演示。分层距离只用于辨识顺序。螺纹、装拆力、摩擦、疲劳、走线弯曲、光学和声学表现均需另行核实。电子件为 v0.6.2 主板装配外形，未绘制铜线和丝印。</li>
+</ul>
+<h2 id="viewer-重建和核对">重建和核对</h2>
+<p>复现时请使用 <a href="https://github.com/vegure/light-ring/tree/v0.6.6">v0.6.6 完整工程</a>，其中包含生成脚本、电子工程和基准数据。</p>
+<p>在仓库根目录开始。若已有本版装配坐标下的场景和工具网格，直接指定对应路径，跳过第一组命令。第一组会重新生成 CAD 与工装输出，不能用已为打印而翻转的网格替代装配场景。</p>
+<pre class="sh"><code>cd enclosure/product/v0.6.6
+W=&quot;$(mktemp -d)&quot;
+uv run generate.py --meshes &quot;$W/scene&quot;
+uv run aids.py --fixtures &quot;$W/fixtures&quot;</code></pre>
+<p>构建网页和核对装配数据仅依赖 Python 3.10 以上版本的标准库。本次交付使用 <code>--plain</code>，即使浏览器没有 DecompressionStream 解压接口也能读入网格。去掉这个参数可生成较小的压缩版。</p>
+<pre class="sh"><code>python3 -B viewer/build_viewer.py &quot;$W/scene&quot; preview/assembly.html --fixtures &quot;$W/fixtures&quot; --plain
+python3 -B viewer/check_preview.py &quot;$W/scene&quot; preview/assembly.html --fixtures &quot;$W/fixtures&quot;</code></pre>
+<p>核对程序比对每一个 STL 三角形的顶点顺序与坐标，检查工具旋转、三处暗扣位置、螺母座深、螺尾余量和四组独立垫座。剖面沿切向偏移 0.00012 mm，避开三角网格重合边。</p>
+<p>生成总览图及浏览器回归测试另需本机 Chrome、Node.js、Playwright 和中文字体。两条命令以离线模式打开生成的 HTML。总览图使用同一份三维渲染和剖面数据，右侧两幅局部剖面各自等比例放大。测试命令可再传一个截图目录作为末尾参数。</p>
+<pre class="sh"><code>node viewer/overview.cjs preview/assembly.html preview/overview.png
+node viewer/check_ui.cjs preview/assembly.html</code></pre><aside><a href="#top">回到开头 ↑</a>　·　<a href="viewer/README.md">查看原始说明</a></aside></article>
+<article id="procurement"><h1 id="procurement-五套机械辅料与标准件">五套机械辅料与标准件</h1>
+<p><a href="procurement/LightRing-v0.6.6-purchase.xlsx">采购工作簿</a> · <a href="procurement/LightRing-v0.6.6-purchase.pdf">四页 PDF</a> · <a href="procurement/purchase.csv">采购 CSV</a> · <a href="procurement/catalog.json">规格和来源</a> · <a href="#build">返回装配</a></p>
+<p>按普通通风版 <strong>5 套</strong> 计算。2026-12-27 的公开页面、规格图或平台检索结果用于试购预算。以人民币计，整批暂估 <strong>¥45.18</strong>，折合每套约 <strong>¥9.04</strong>，含余量和整包剩料。尚未确认实付、运费、税费、优惠及可售数量。未下单。</p>
+<h2 id="procurement-建议备料">建议备料</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>物料与参考链接</th>
+<th style="text-align: right;">五套净用</th>
+<th style="text-align: right;">建议采购</th>
+<th style="text-align: right;">参考金额</th>
+<th>选项与检查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://detail.1688.com/offer/630032893140.html">勤文黄铜内六角</a></td>
+<td style="text-align: right;">20 颗</td>
+<td style="text-align: right;">25 颗</td>
+<td style="text-align: right;">¥2.25</td>
+<td>M2×12 黄铜半圆头，全牙，螺距 0.40，¥0.09/颗。12 是头下长</td>
+</tr>
+<tr>
+<td><a href="https://detail.1688.com/offer/951005196431.html">岙威黄铜螺母</a></td>
+<td style="text-align: right;">20 只</td>
+<td style="text-align: right;">25 只</td>
+<td style="text-align: right;">¥1.75</td>
+<td>黄铜 M2，0.40 牙距，对边 4.00，厚 1.60。¥0.07/只</td>
+</tr>
+<tr>
+<td><a href="https://detail.1688.com/offer/1035311590639.html">朗思明白色尼龙平垫</a></td>
+<td style="text-align: right;">20 个</td>
+<td style="text-align: right;">100 个</td>
+<td style="text-align: right;">约 ¥1.00</td>
+<td>选白色 2.5×5×0.5。表列内径、外径和厚度，尼龙 PA66。约 ¥0.01/个，按分销档 100 个起</td>
+</tr>
+<tr>
+<td><a href="https://detail.1688.com/offer/616143302264.html">誉创弘背胶 PU 泡棉</a></td>
+<td style="text-align: right;">20 粒</td>
+<td style="text-align: right;">5 张试料</td>
+<td style="text-align: right;">¥25.00</td>
+<td>F30 / B-001，冲 Ø3，含试贴备 30 粒。核单面胶、实际面积和含胶厚度。<strong>反力未核</strong></td>
+</tr>
+<tr>
+<td><a href="https://detail.1688.com/offer/927878788760.html">革方黑色硅胶管</a></td>
+<td style="text-align: right;">5 段</td>
+<td style="text-align: right;">10 m 装 1 包</td>
+<td style="text-align: right;">¥5.88</td>
+<td>内 1.5，外 3。名义成品合计 29.20 mm。备 10 段毛坯，按各机净高平切</td>
+</tr>
+<tr>
+<td><a href="https://detail.1688.com/offer/725093993699.html">飞斯达黑色 PVC 胶带</a></td>
+<td style="text-align: right;">20 片</td>
+<td style="text-align: right;">1 卷</td>
+<td style="text-align: right;">¥5.30</td>
+<td>160 黑，18 mm × 20 m，厚 0.15。冲成 Ø8，核实贴附和向内挠曲</td>
+</tr>
+<tr>
+<td><a href="https://www.taobao.com/list/item/Q0ZxUGFiUzI2YkZFdXowWUVCVFB2dz09.htm">硕德圆柱脚垫</a></td>
+<td style="text-align: right;">20 只</td>
+<td style="text-align: right;">100 粒装 1 包</td>
+<td style="text-align: right;">暂列 ¥4.00</td>
+<td>评价见平面 8×3、100 粒。页面展示价尚未绑定确切选项，核含胶总高 3、平底和材质</td>
+</tr>
+</tbody>
+</table></div>
+<p>螺钉、螺母及绝缘垫约 <strong>¥5.00</strong>。再加试料和导音管为 <strong>¥35.88</strong>，其余 ¥9.30 为封贴和脚垫。螺钉无需截短、重新攻牙或定制。软垫、封贴由通用片材冲圆，管材按实际高度截取。价格未计 PCB、电子元件、电池、打印、工具、运输、扬声器与装配费。</p>
+<ul>
+<li><strong>螺钉替代</strong>。<a href="https://detail.1688.com/offer/1045225279095.html">朗思明 100 颗装</a>约 ¥9.60，与白垫同店。相对 25 颗散装多 ¥7.35，先核运费和全牙、孔型。仅替换此项时合计约 ¥52.53。</li>
+<li><strong>脚垫替代</strong>。<a href="https://detail.1688.com/offer/1078186904137.html">承峰 1688 圆柱 8×3</a>商品索引 ¥0.04/个，500 个起售，最低 ¥20。替换淘宝展示价后合计约 ¥61.18。尚待确认 3 mm 是否含胶。</li>
+<li><strong>试料风险</strong>。若手中有经实测合格的同规格超软泡棉，省去这一笔 ¥25，余项暂估 ¥20.18。单片可用 25×25 mm、5 mm 节距出 25 粒为估算。未找到能直接证明 1 mm 含胶成品在 16%–20% 压缩时 ≤2 kPa 的小单候选。泡棉厚度、密度、硬度、其他厚度的 25% 数据都不能替代实测。参见 <a href="https://www.rogerscorp.com/-/media/project/rogerscorp/documents/elastomeric-material-solutions/poron/english/data-sheets/17-203-poron-4701-15-soft-seal-series-data-sheet.pdf">Rogers 4701-15 规格表</a>与<a href="https://www.seconrubber.com/wp-content/uploads/data-sheets/poron-4701-15-data-sheet.pdf">分栏版本</a>。其中 1.00 mm 规格在压缩 25% 时的典型值为 4.62 kPa，2.00 kPa 属于另一厚度。该资料仅用于说明核对方法。</li>
+</ul>
+<h2 id="procurement-收货卡">收货卡</h2>
+<ol type="1">
+<li><a href="https://cbu01.alicdn.com/img/ibank/O1CN01gABWmR28fHKr9G2hn_!!2114287959-0-cib.jpg_.webp">勤文尺寸图</a>注明单批实测。螺钉参考头径 3.50–3.80，头高 1.50–1.80，内六角对边 1.25–1.37。项目将头下长 11.65–12.35 作为筛选范围，供应商没有承诺这项公差。验黄铜材质、非磁性、头底倒角、完整 M2 螺纹及与<a href="https://cbu01.alicdn.com/img/ibank/O1CN01nBbv2W1S6HEF42ES1_!!2200643872197-0-cib.jpg_.webp">螺母</a>的旋合。不得把 M2 当作内六角扳手对边。</li>
+<li>选<a href="https://www.taobao.com/list/item/cld0VC9FdE9lTkUrRUhTOWNRZ1JOQT09.htm">平头直杆</a>，1.25、1.27、1.30 按实物试配，伸入段外径 ≤4。1.27 可能进不了对边 1.25 的孔。不要用球头或旧 1.5 批头强拧。工具商品仅作查找线索。</li>
+<li>实测白色 PA66 垫圈孔、外径和压后厚度，检查绝缘、毛边和蠕变。垫圈下面有过孔投影，不可改金属。用<a href="measure.html">测量页</a>检查四孔落座、起牙、穿出和封贴距离。</li>
+<li>同卷泡棉分别测自由厚度与压到装配厚度的力，目标每片 ≤14.1 mN，四片约 ≤56.5 mN。可将等厚试样平行夹在硬平板间，用限位控制间距，扣除夹具自重并避免限位块分担测力。建议用低量程测力计，复测冷却和静置后的回弹。管端反力目标 ≤20 mN，另验声道、密封、按键和合缝。</li>
+</ol>
+<h3 id="procurement-小量程反力怎么测">小量程反力怎么测</h3>
+<p>用低量程测力计或已核对 1–2 g 小砝码和回零的秤。若用小秤，宜有 0.01 g 分度。分度不代表准确度。只测一片含胶的软垫或一段导音管。将试样放在硬平秤盘上归零。独立支架固定平行压板，只让试样受力。用位移表将压板降至装配净空，不让限位块、螺柱、导向架或手碰秤台。切断自动归零影响，重复三次，记录初压、30 秒和静置后复测的读数。压板和托架变形须小于待辨别的厚差。</p>
+<ul>
+<li>净读数 g × 9.80665 得反力 mN。<a href="measure.html">选配页</a>可单独换算。14.1 mN 约为 1.44 g 的重力，20 mN 约为 2.04 g 的重力。以未舍入的 mN 值筛选。零读数要查未接触或仪器失灵。接近界限时改用校准过的测力计。</li>
+<li>试样与实际胶层、直径、压缩速度和温度保持一致。四个垫位分别测。合力很小也要排除一边过硬、一边离座。换下架或调整管长都要重测。若反力过高，先换更柔软的同尺寸试料，或在压缩率仍合格的前提下选低一档平座。</li>
+</ul>
+<h2 id="procurement-需打印的件数">需打印的件数</h2>
+<p>先打<a href="print.txt">试片和工具</a>。通风版底座、上盖、按键帽、下架和上环各 5 件，共 25 件。四孔托具 1 个，起盖片 3 个，全批共用。v0.6.5 上盖和标准按键帽可按库存扣除。以材料密度 1.27 g/cm³ 估算实心正式件总重约 217.45 g，试片、工装、填充与废料另计。采购表的蓝色输入可修改套数、独立备量、包装、起订和单价。</p><aside><a href="#top">回到开头 ↑</a>　·　<a href="procurement/README.md">查看原始说明</a></aside></article>
+<article id="optics"><h1 id="optics-light-ring-v066-光学验证">Light Ring v0.6.6 光学验证</h1>
+<p><a href="optics/bench.html">离线试验台</a> · <a href="optics/light.mp4">32 秒灯效对照</a> · <a href="optics/images/screws.png">局部放大及偏差表</a> · <a href="optics/images/transfer.png">全周曲线</a></p>
+<p><strong>四个独立垫座处的外圈主亮带接近全周平均，较明显的暗部仍在导音管附近。</strong> 按 76 颗灯等量发光计算，正面出光率从 v0.6.5 的 35.83% 降至 35.45%。降幅主要在中圈。材料尚未实测，这些数值用于比较两种结构，不能换算成实物照度、色度或人眼可见差别。</p>
+<p><img loading="lazy" src="optics/images/compare.png" alt="两版中亮彩虹、分圈三色、中圈白光与单点绿光的固定曝光对照" /></p>
+<p>下载试验台的单个 HTML 即可离线打开。选「外圈」再点角度可 4 倍放大。选「单灯白光」可切换 D101–D176。各预设共用相同曝光，统计表采用全部正面出光。</p>
+<h2 id="optics-螺钉垫座与导音管">螺钉、垫座与导音管</h2>
+<p>只点亮外圈，比较相同角度和半径的窗口。每格表示该窗口的单位面积出光量，除以该版同一半径带的平均值。最后一列更换随机种子和每灯样本量复算，检查抽样波动。表中半径和下文尺寸均为 mm。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>窗口</th>
+<th style="text-align: right;">内缘 30–32，v0.6.5 → v0.6.6</th>
+<th style="text-align: right;">主带 32.5–35.5，v0.6.5 → v0.6.6</th>
+<th style="text-align: right;">新版复算，内缘 / 主带</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>四个安装孔</td>
+<td style="text-align: right;">93.76% → 94.30%</td>
+<td style="text-align: right;">99.01% → 99.17%</td>
+<td style="text-align: right;">95.12% / 100.25%</td>
+</tr>
+<tr>
+<td>四个新垫座对应方位</td>
+<td style="text-align: right;">100.97% → 98.66%</td>
+<td style="text-align: right;">98.08% → 98.51%</td>
+<td style="text-align: right;">99.11% / 98.42%</td>
+</tr>
+<tr>
+<td>顶部 90°</td>
+<td style="text-align: right;">82.78% → 91.28%</td>
+<td style="text-align: right;">101.62% → 100.52%</td>
+<td style="text-align: right;">91.13% / 100.98%</td>
+</tr>
+<tr>
+<td>导音管 250°</td>
+<td style="text-align: right;">77.39% → 79.58%</td>
+<td style="text-align: right;">98.50% → 96.48%</td>
+<td style="text-align: right;">75.94% / 96.68%</td>
+</tr>
+</tbody>
+</table></div>
+<p>灯面朝上，USB-C 在下方。以右侧为 0°，逆时针递增。安装孔取 50°、130°、230°、310°，新垫座取 20°、110°、200°、290°，各 ±2.5° 后合并。垫座实际中心比窗口中心小 0.07°。旧版软垫压在螺钉头上，表中第二行对旧版取相同空间位置。</p>
+<p>顶部内缘的暗部在两次采样中都有改善。新垫座方位的内缘略暗，四窗合计占外圈发射量的份额从 0.328% 变为 0.321%。主亮带在这些方位的合计份额从 0.633% 变为 0.637%。四窗合并会掩盖局部起伏，单个方向见<a href="optics/data/regions.csv">各方位原始结果</a>。</p>
+<p><img loading="lazy" src="optics/images/outer.png" alt="外圈白光及安装孔、软垫、顶部和导音管的相对亮度" /></p>
+<h2 id="optics-三圈均匀度与串光">三圈均匀度与串光</h2>
+<p>每次只点亮一圈。正面出光率以该圈发射量为分母。串光用该圈落在相邻圈的正面出光除以该圈全部正面出光。外圈或内圈点亮时只统计落入中圈的光，中圈点亮时统计落入内、外两圈之和。中心按键区单列。全周变异系数按主带的 72 个窗口计算，数值越小，周向起伏越小。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>光源与主带半径</th>
+<th style="text-align: right;">正面出光率</th>
+<th style="text-align: right;">固定分区相邻圈占比</th>
+<th style="text-align: right;">主带变异系数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>外圈 32.5–35.5</td>
+<td style="text-align: right;">35.89% → 35.88%</td>
+<td style="text-align: right;">2.54% → 2.49%</td>
+<td style="text-align: right;">2.93% → 2.94%</td>
+</tr>
+<tr>
+<td>中圈 22.5–25.5</td>
+<td style="text-align: right;">35.97% → 34.81%</td>
+<td style="text-align: right;">8.09% → 8.12%</td>
+<td style="text-align: right;">2.48% → 2.71%</td>
+</tr>
+<tr>
+<td>内圈 13.5–16.5</td>
+<td style="text-align: right;">35.49% → 35.46%</td>
+<td style="text-align: right;">5.36% → 5.36%</td>
+<td style="text-align: right;">1.80% → 1.94%</td>
+</tr>
+</tbody>
+</table></div>
+<p>固定接收界线为半径 28.5、19.5、10.5。若按上环连续壁中心线投影，外圈界线避开导音管中心半径 2.35 的区域，新版三圈相邻占比为 2.62%、8.04%、5.36%。两套分区共用同一批出射点。串光包含盖内横向散射，无法单独推断隔光架的遮光率。</p>
+<p>新版只亮中圈时，落入外圈的份额为 4.19%，落入内圈为 3.93%。相邻占比的分母也随出光率变化。按发射量计，两圈合计从约 2.91% 降到 2.83%。只看四个新垫座方向，中圈光在这些方位的相邻圈占比从 8.02% 变为 7.96%，外圈光从 2.59% 变为 2.59%。三圈的全周串光变化都很小。</p>
+<p>外圈内缘的全周变异系数从 5.41% 降至 4.38%，异种子复算为 5.58% → 4.89%。主亮带最亮的窗口仍在 270°，两版均约为该带平均值的 114%。靠近 USB-C 的 D127、D128 位置沿用原板。首件宜同曝光拍摄白光三圈和单灯，优先核对导音管、USB-C、四孔和四处垫座，再判断是否需要调整。</p>
+<p><img loading="lazy" src="optics/images/transfer.png" alt="两版按固定分区计算的圈间串光和外圈全周亮度" /></p>
+<h2 id="optics-对装配偏差有多敏感">对装配偏差有多敏感</h2>
+<p>另跑十组配对追迹，每组每灯 96,000 包，分成 20 批，共 72,960,000 包。各组使用相同的发射点和初始方向，利于辨别小变化。此组与上面的主光场独立抽样，所以两处的名义值会稍有不同。下表各行只改一项。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>外圈窗口</th>
+<th style="text-align: right;">新版名义</th>
+<th style="text-align: right;">小螺钉头</th>
+<th style="text-align: right;">大螺钉头</th>
+<th style="text-align: right;">六种单项偏移的范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>安装孔内缘</td>
+<td style="text-align: right;">95.11%</td>
+<td style="text-align: right;">95.10%</td>
+<td style="text-align: right;">95.11%</td>
+<td style="text-align: right;">94.81%–95.42%</td>
+</tr>
+<tr>
+<td>垫座内缘</td>
+<td style="text-align: right;">98.13%</td>
+<td style="text-align: right;">98.11%</td>
+<td style="text-align: right;">98.12%</td>
+<td style="text-align: right;">97.98%–98.49%</td>
+</tr>
+<tr>
+<td>安装孔主带</td>
+<td style="text-align: right;">99.36%</td>
+<td style="text-align: right;">99.36%</td>
+<td style="text-align: right;">99.37%</td>
+<td style="text-align: right;">99.36%–99.64%</td>
+</tr>
+<tr>
+<td>垫座主带</td>
+<td style="text-align: right;">98.32%</td>
+<td style="text-align: right;">98.32%</td>
+<td style="text-align: right;">98.34%</td>
+<td style="text-align: right;">98.16%–98.42%</td>
+</tr>
+<tr>
+<td>导音管内缘</td>
+<td style="text-align: right;">77.04%</td>
+<td style="text-align: right;">77.05%</td>
+<td style="text-align: right;">77.08%</td>
+<td style="text-align: right;">71.98%–81.92%</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>两版名义装配的配对比较显示，顶部内缘提高 8.00 ± 0.87 个百分点，新垫座方位内缘降低 2.79 ± 0.30 个百分点，垫座主带仅变化 +0.04 ± 0.27 个百分点。误差为配对抽样标准误。四孔内缘变化 −0.58 ± 0.45 个百分点，独立主组与复算给出的方向并不一致，不宜断言变亮或变暗。</li>
+<li>四颗螺钉同时换成头径 × 头高 3.50 × 1.50 或 3.80 × 1.80，内六角对边均为 1.30。四孔或四垫座合并后的外圈内缘、主带与名义差值均小于 0.02 个百分点。中圈串光分别为 8.157%、8.125%，名义为 8.139%。这只评估两组端点，冠部曲线和槽深按装配模型近似。</li>
+<li>其余六种情况移动前盖、按键帽、上环及压垫，沿 X、Y 各向正负方向平移 0.20，或绕板心旋转 ±0.12°。下架、导音管、主板、螺钉及统计窗口保持固定。<strong>最值得复测的是导音管方向的外圈内缘。</strong> 沿 −Y 移动时下降 5.06 ± 0.83 个百分点，沿 +Y 移动时提高 4.88 ± 0.62 个百分点。两者的主带变化均小于 0.3 个百分点。全周相邻圈占比中变化最大的是 +X 时内圈向中圈增加 0.118 ± 0.025 个百分点。</li>
+<li>偏移量用于考察光学敏感性，不能据此放宽装配公差。未组合偏移、翘曲、转角和头部尺寸，也未重新求解弹臂或密封管受力。所列范围仅覆盖这些单项算例，机械可行性请另核对<a href="output/checks.json">装配检查</a>与<a href="output/registration.json">定位检验</a>。</li>
+</ul>
+<p><img loading="lazy" src="optics/images/screws.png" alt="安装孔与垫座的局部光场，以及各项偏差对外圈亮度与三圈串光的影响" /></p>
+<h2 id="optics-可调下架补充验证">可调下架补充验证</h2>
+<p><strong>四种垫座高度对全周串光的影响都很小，选件应以实测配合为准。</strong> <a href="https://github.com/vegure/light-ring/blob/v0.6.6/enclosure/product/v0.6.6/optics/trim.py">补充程序</a>读取<a href="output/stl/baffle.stl">标准下架</a>和<a href="output/adjust">四个选件</a>的打印 STL，沿 Z 抬高 0.50 恢复到装配坐标。只让四个 Ø3 垫块的下表面跟随平座，上表面保持 Z=3.84。五组共用同一组随机起点和发射方向，每灯 96,000 包，分 20 批，共 36,480,000 包。标准打印件与上文配对组的名义装配逐灯、逐批计数和角度分箱完全一致。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>下架</th>
+<th style="text-align: right;">平座 Z / 垫位净高</th>
+<th style="text-align: right;">四垫座方位外圈主带</th>
+<th style="text-align: right;">四垫座方位中圈主带</th>
+<th style="text-align: right;">中圈入相邻圈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>down20</td>
+<td style="text-align: right;">2.80 / 1.04</td>
+<td style="text-align: right;">98.21%</td>
+<td style="text-align: right;">100.93%</td>
+<td style="text-align: right;">8.155%</td>
+</tr>
+<tr>
+<td>down10</td>
+<td style="text-align: right;">2.90 / 0.94</td>
+<td style="text-align: right;">98.25%</td>
+<td style="text-align: right;">101.02%</td>
+<td style="text-align: right;">8.146%</td>
+</tr>
+<tr>
+<td>标准</td>
+<td style="text-align: right;">3.00 / 0.84</td>
+<td style="text-align: right;">98.32%</td>
+<td style="text-align: right;">101.15%</td>
+<td style="text-align: right;">8.139%</td>
+</tr>
+<tr>
+<td>up10</td>
+<td style="text-align: right;">3.10 / 0.74</td>
+<td style="text-align: right;">98.39%</td>
+<td style="text-align: right;">101.29%</td>
+<td style="text-align: right;">8.129%</td>
+</tr>
+<tr>
+<td>up20</td>
+<td style="text-align: right;">3.20 / 0.64</td>
+<td style="text-align: right;">98.47%</td>
+<td style="text-align: right;">101.50%</td>
+<td style="text-align: right;">8.120%</td>
+</tr>
+</tbody>
+</table></div>
+<p>外圈内缘最暗的 5° 窗口一直在导音管方向 250°，为带均值的 77.00%–77.07%。相对同种子标准件，三圈各自主带的全周出光占本圈发射量的比例最多变化 0.0142 个百分点。各圈串光变化最大的是 up20 的中圈，下降 0.0190 ± 0.0018 个百分点。见<a href="optics/data/trim.csv">逐项结果</a>、<a href="optics/data/trim.json">网格指纹</a>和<a href="optics/data/trim.npz">分批计数</a>。表中 <code>fixed_deg</code> 固定在本组标准件的最低亮度方向，<code>min_deg</code> 单独选取每款最低亮度方向。个别主带最低点可能随抽样改变。</p>
+<p>这些算例假设垫块恰好填满净高，忽略侧向鼓胀、脱离接触和受力翘曲。例如 1.00 厚的自由垫在 down20 的名义 1.04 间隙中不能同时贴合两面。结果只说明几何对出光的影响，不证明任何一档的预压、密封或合盖可靠性。</p>
+<h2 id="optics-实际输入与模型边界">实际输入与模型边界</h2>
+<ul>
+<li>两版共用 <a href="https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/verification/placements.csv">v0.6.2 贴装坐标</a>。新版读取<a href="https://github.com/vegure/light-ring/blob/v0.6.6/enclosure/product/v0.6.6/mount.py">普通通风版装配</a>扣合后的网格。四颗 M2 × 12 半圆头螺钉的名义头径 3.65、高 1.65、内六角对边 1.30。四个 Ø3 软垫位于半径 28.50，压缩后从 Z=3.00 到 3.84。下架低墙从 Z=0.50 到 3.30，内侧挡唇到 5.15，内环到 6.20。上环底面 Z=3.84，短檐裁至半径 31.10，槽底 Z=6.54。前盖透光区内外表面名义 Z=5.84 和 7.34。</li>
+<li><a href="https://github.com/vegure/light-ring/blob/v0.6.6/enclosure/product/v0.6.6/optics/trace.cpp">追迹器</a>按灯心在 Z≈0.84、半径 0.82 的圆面上均匀取样，发光强度随 cos θ 变化。透光前盖及按键帽按折射率 1.55、吸收系数 0.045 mm⁻¹、散射系数 1.8 mm⁻¹ 和 Henyey–Greenstein 前向因子 0.58 追踪，考虑 Fresnel 反射、全反射、折射、体散射与吸收。正面计数要求出射点在朝前表面，出射方向指向前方，且后续没有遮挡。</li>
+<li>上下隔光件假设为哑光白色、不透光，漫反射率 0.83。螺钉和绝缘垫片取 0.45，压垫与后盖取 0.15，PCB 取 0.18。键帽、上下架求交时各向板面偏移 0.00005，以处理共面接触。后盖采用外底 45° 相切、封膜贴面 Z=−12.00 的通风版。后盖边缘参与追迹，整片低于 Z=−0.001 的不透明三角面略去。板下螺母、平贴封膜、背面电路及腔内返光未精细建模。未测黄铜镜面反射、白色薄壁透射、打印纹理和装配缝漏光。三色共用同一传输响应。</li>
+<li>仅把隔光件反射率改为 0.15，正面出光率变为 29.63%。仅把体散射系数改为 0.9 或 3.6 mm⁻¹，正面出光率分别为 42.38%、28.58%。仅改为 cos² θ 配光则为 39.40%。材料和灯珠的影响可能大于两版的几何差异。</li>
+<li><a href="optics/data/frames.csv">静态输入</a>由<a href="https://github.com/vegure/light-ring/blob/v0.6.6/enclosure/product/v0.6.4/optics/frames.c">固件主机程序</a>生成。中亮彩虹取电池 3.9 V、两路板温 25 °C 时第 1 秒的帧。中圈白光取指北针校准显示，D137 绿光取逐灯测试。三色分圈和各单圈等码白光用于诊断。短片先用外圈白光 4 秒，再用<a href="https://github.com/vegure/light-ring/blob/v0.6.6/enclosure/product/v0.6.4/optics/sequence.c">固件序列</a>播放彩虹、旋转拖尾和水平仪。电流按 RGB 码值总和 × 12 / 255 估算，单位 mA，只含发光通道。</li>
+<li>图像显示法线半角 30° 内的出射点，按 RGB 码值叠加后用标准差 0.60 mm 的高斯核平滑。两版固定使用 <code>max(0, 1 − exp(−235 × 加权密度) − 0.002)</code> 映射并转为 sRGB。所有定量结论使用未平滑、未经显示映射的全部正面原始计数。</li>
+<li>每次生成光场都检查法向反射、全反射及最近交点。旧版异种子组 10,944,000 个光子包重跑后，76 × 14 个计数及两张逐灯光场与归档一致。新版主组 12,528,000 包，19 包无法可靠分类，单列为 <code>lost</code>，占比低于 0.0002%。</li>
+</ul>
+<h2 id="optics-复现">复现</h2>
+<p>复现时请使用 <a href="https://github.com/vegure/light-ring/tree/v0.6.6">v0.6.6 完整工程</a>，其中包含生成脚本、电子工程和基准数据。</p>
+<p>已有数据可以独立重画。需要完整仓库中 <a href="https://github.com/vegure/light-ring/tree/v0.6.6/enclosure/product/v0.6.5/optics/data">v0.6.5 光场</a>和本目录 <code>data/</code>，小端主机、Python 3.10 以上、NumPy、SciPy、Pillow 以及中文字体。若找不到系统字体，设置 <code>CJK_FONT</code>。下列命令从本目录运行，只写临时目录。重新合成短片还需要 C11 编译器、FFmpeg 和 ffprobe。</p>
+<pre class="sh"><code>work=&quot;$(mktemp -d)&quot;
+cp -R data &quot;$work/data&quot;
+uv run report.py --data &quot;$work/data&quot; --out &quot;$work/images&quot;
+uv run sweep.py --data &quot;$work/data&quot; --out &quot;$work/images&quot;
+uv run trim.py --out &quot;$work/data&quot;
+uv run bench.py --data &quot;$work/data&quot; --output &quot;$work/bench.html&quot;
+uv run movie.py --data &quot;$work/data&quot; --output &quot;$work/light.mp4&quot;</code></pre>
+<p>若要从头追光，先另外生成已扣合的普通通风版几何，不能用为打印翻转过的导出件。下列命令需要 C++17 编译器、项目 CAD 依赖及固件源码。不同几何内核、编译器和数学库可能影响三角网格和光子轨迹。程序检查场景版本、灯心、压垫位置、旧版回归和逐灯收支。若哈希不符，应核查生成环境和输入版本。</p>
+<pre class="sh"><code>work=&quot;$(mktemp -d)&quot;
+cad() {
+  uv run --python 3.12 --with cadquery==2.5.2 --with &#39;numpy&lt;2.3&#39; --with trimesh==5.2.6 --with scipy &quot;$@&quot;
+}
+cad ../../v0.6.5/mount.py &quot;$work/ref&quot;
+cad ../mount.py &quot;$work/current&quot;
+cad ../mount.py &quot;$work/corners&quot; --fasteners
+uv run simulate.py --reference &quot;$work/ref&quot; --scene &quot;$work/current&quot; --out &quot;$work/data&quot; --jobs 4
+uv run report.py --data &quot;$work/data&quot; --out &quot;$work/images&quot;
+uv run sweep.py --scene &quot;$work/current&quot; --reference &quot;$work/ref&quot; \
+  --small &quot;$work/corners/small/screws.stl&quot; --large &quot;$work/corners/large/screws.stl&quot; \
+  --data &quot;$work/data&quot; --out &quot;$work/images&quot; --jobs 4
+uv run trim.py --scene &quot;$work/current&quot; --out &quot;$work/data&quot; --jobs 4
+uv run bench.py --data &quot;$work/data&quot; --output &quot;$work/bench.html&quot;
+uv run movie.py --data &quot;$work/data&quot; --output &quot;$work/light.mp4&quot;</code></pre>
+<h2 id="optics-文件与计算口径">文件与计算口径</h2>
+<ul>
+<li><a href="optics/data/new.json">名义几何及材料</a>记录场景、15 个 STL、参考输入、程序和结果摘要。<a href="optics/data/new.csv">逐灯计数</a>按 D101–D176 排列。<a href="optics/data/new.npz">主光场</a>和<a href="optics/data/repeat.npz">异种子复算</a>的 <code>face</code>、<code>cone</code> 是 76 × 320 × 320 原始计数，另存各灯样本量和坐标。像素边长 0.25 mm，第 0 行朝 +Y。主组每灯 144,000 包，D137 为 10 倍，D127、D128 为 2 倍。第二组每灯 144,000 包，四组单因素试算各为每灯 24,000 包。六组共 30,768,000 包。</li>
+<li><a href="optics/data/accounting.csv">收支表</a>前四个正面分区沿用旧计数器的半径 29、19.5、10.5 mm。展示时用 <code>nominal_outer</code> 把第一条界线改为 28.5 mm，或用 <code>contour_outer</code> 按绕行轮廓分区。两列是重复统计，不参与收支相加。每灯十项互斥去向之和等于发射量，光场积分与正面、接收锥计数分别一致。各灯先除以本灯样本数再混合，避免增采的灯珠权重过高。</li>
+<li><a href="optics/data/transfer.csv">全局串光</a>按光子的实际出射坐标精确分区。<a href="optics/data/directional.csv">方位串光</a>用保存图的像素中心近似分区，分母只包括该方位窗口的全部正面出光。光源仍为整圈。<a href="optics/data/regions.csv">窗口亮度</a>同时列出占发射量的绝对份额及相对于同带平均密度的数值。<code>se_pp</code> 按各灯独立抽样并计入分子、分母相关性，采用一阶方差估计，单位为百分点。</li>
+<li><a href="optics/data/profile.csv">全周曲线</a>和<a href="optics/data/uniformity.csv">均匀度</a>使用 72 个等角窗口，按每窗命中像素数校正面积。变异系数为各窗密度的标准差除以平均值，包含采样波动。低亮区或差别较小时要同时查看异种子复算。</li>
+<li><a href="optics/data/sweep.json">偏差设置</a>与<a href="optics/data/sweep.npz">分批计数</a>配套。<code>counts</code> 保存每组、每批、每灯的 14 个计数，<code>profiles</code> 保存四个半径带各 72 个窗口的计数。每个算例按相同的灯号和样本序号初始化随机流，光路分叉后不改变后续样本的起点。<a href="optics/data/sensitivity.csv">灵敏度表</a>把名义新版与名义旧版比较，其余偏移组与名义新版比较。删去同编号的一批后重新计算差值，用配对删组法估计标准误，避免把两次模拟当成独立采样。抽样误差不包含材料、尺寸或实物不确定性。</li>
+</ul><aside><a href="#top">回到开头 ↑</a>　·　<a href="optics/README.md">查看原始说明</a></aside></article></main></body></html>

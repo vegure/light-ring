@@ -1,0 +1,150 @@
+{
+  "samples_per_led": 96000,
+  "blocks": 20,
+  "seed": 908223945,
+  "groups": [
+    "reference",
+    "nominal",
+    "small",
+    "large",
+    "left",
+    "right",
+    "down",
+    "up",
+    "cw",
+    "ccw"
+  ],
+  "counts": [
+    "outer",
+    "middle",
+    "inner",
+    "centre",
+    "stray",
+    "polymer",
+    "baffle",
+    "other",
+    "limit",
+    "lost",
+    "cone",
+    "reflected",
+    "nominal_outer",
+    "contour_outer"
+  ],
+  "bands_mm": {
+    "edge": [
+      30.0,
+      32.0
+    ],
+    "main": [
+      32.5,
+      35.5
+    ],
+    "middle": [
+      22.5,
+      25.5
+    ],
+    "inner": [
+      13.5,
+      16.5
+    ]
+  },
+  "translation_mm_yaw_deg": {
+    "left": [
+      -0.2,
+      0,
+      0
+    ],
+    "right": [
+      0.2,
+      0,
+      0
+    ],
+    "down": [
+      0,
+      -0.2,
+      0
+    ],
+    "up": [
+      0,
+      0.2,
+      0
+    ],
+    "cw": [
+      0,
+      0,
+      -0.12
+    ],
+    "ccw": [
+      0,
+      0,
+      0.12
+    ]
+  },
+  "moved": [
+    "front",
+    "button",
+    "upper",
+    "cushions"
+  ],
+  "head_diameter_height_mm": {
+    "small": [
+      3.5,
+      1.5
+    ],
+    "large": [
+      3.8,
+      1.8
+    ]
+  },
+  "changes": {
+    "reference": {},
+    "nominal": {},
+    "small": {
+      "screws": "a8e960721e885609da007ba26dd3dec60b5e2030d34ecb37d5ab8f34205be792"
+    },
+    "large": {
+      "screws": "4ef49057610793a72d028f7fc314eab34916972355a52c89b8be48e1ee5cc678"
+    },
+    "left": {
+      "front": "f287cea67e52882c8b05ddc070c7796de8fe60545a688869ea2403461b93e744",
+      "button": "16f54995c7a027a786fef21224b123757a6c5ab66d7573155602c7edb4ef1f9d",
+      "upper": "f190d93bbfafeb1bed34932f3a232f3c90231e5c813dcddaf4d40dfc4d9e3a79",
+      "cushions": "9cc3fb151a3bf63e0614edffa78bb34815eed3fd74f985932a9fdc3fe5b80a5f"
+    },
+    "right": {
+      "front": "06d8e2d592a64682d446f8388c0342bcea9ab7f587c1c2a95136e9c702de8cac",
+      "button": "34cd8d8a7c5e175d3611a2c4f36b6efda53828ee940d6af3c302e8d26be2c867",
+      "upper": "a21ee469a3d09229f93a43f523a8d98c9f131e882319e0fdbd30c1b94fe2d333",
+      "cushions": "a0991c17d5fee981c42fb7d43b4d0668acc8735035d2844179354cf850056340"
+    },
+    "down": {
+      "front": "825e44ae462b18b2ddfeb7a47680d0d7d9cf1f8873c3cfee961f8bd3b5f6ac47",
+      "button": "7f13c6fbff30a6ed569760585d25e5326c302ccb2b3f6d532b5acb69e522b0ea",
+      "upper": "e0dba236345a77165ca122f4a7f5cb6233e6da5f69d7560e450de50a40dee7da",
+      "cushions": "c14fd7619c11e4a8ceb3c6ebc83a58269d4806847519b6fc6c52976c966f4894"
+    },
+    "up": {
+      "front": "a41b20ddfda7b7ec8fdcadf473881afbee4ec262ffbe7d714fe1d16bd2ae9689",
+      "button": "24f5054a1719a0151522e7445bee3b77392705267194ceb302896371c961b8b0",
+      "upper": "98326dd84678546c0154e8c0b50cdc766e287403a1a16f3005fa8ecc117eb2db",
+      "cushions": "f699e226c7ebda91928e97d8883f767731dacf09a3811a118bae98f0c9df8786"
+    },
+    "cw": {
+      "front": "5e004647269ce0a2b7561bf6dc8a219402c73e4df021ee7e9da5ea5e2c1c9f4a",
+      "button": "7e3575df4da35cdfae6bb2340ad7b63b6a36891330c282106725f5ac8367834f",
+      "upper": "374e244ce9c8234efc414d7e59a27b39d243415faa570cb0d0e4a17a9a3377a4",
+      "cushions": "c5a8ce4eace4743314f094888b83b9cedc930a3ffbe402d8beed32c4d250ac53"
+    },
+    "ccw": {
+      "front": "0b002d59387f15d0affc114f2d018a18af8628516097de92eda06871af5eddb0",
+      "button": "19c30d73972d7174e08a936fd79e816c073e41c3548ab77e197842ac42409cc9",
+      "upper": "a346487dfd92e717e70ef1a46b69b32101ad632acc0fcad1ebc2e4f8517283d3",
+      "cushions": "243645652a3e7770fcacbde04699ffe4c1cab642a89951ead120a26052c3f015"
+    }
+  },
+  "sweep": "6ca21490aa8650c87f2d6eb112aa9371082c78aa82f42ae3ac4de36f76de0720",
+  "transport": "23af3e601b93051cc4aa56f9dfd3bccf60c1ec470196a4f413206f270b4730f5",
+  "ref": "81c6b9203a867ddcb416fb5f38e96bab238c4e8e6e67e50c8e919c798a04ef87",
+  "base": "692ac8f244f3f042f6afb79226ac23ea0a10c0b92ce7f3ed78d321cbf82dc65a",
+  "raw": "15a35cb2464eda83451e57bf030b7344cbcedee46dc38d8fa3d28ac709a61608"
+}

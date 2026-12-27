@@ -1,0 +1,238 @@
+{
+  "datum": "Front view, USB-C down. XY projections, mm, not 3D solder heights.",
+  "board": {
+    "top_openings": 479,
+    "mounting_apertures": 4,
+    "leds": 76,
+    "caps": 76,
+    "mounts": [
+      [
+        18.3194,
+        21.832300000000004
+      ],
+      [
+        -18.3194,
+        21.832300000000004
+      ],
+      [
+        -18.3194,
+        -21.832300000000004
+      ],
+      [
+        18.3194,
+        -21.832300000000004
+      ]
+    ],
+    "mic": [
+      -9.747600000000006,
+      -26.7812
+    ]
+  },
+  "planar": {
+    "lower_with_ears": {
+      "nearest_mask_mm": 0.69862,
+      "other_mask_overlaps": 0,
+      "nearest_led": [
+        0.70231,
+        "D140"
+      ],
+      "nearest_cap": [
+        1.09417,
+        "C141"
+      ],
+      "plated_drill_projections": 48
+    },
+    "insulators": {
+      "nearest_mask_mm": 1.19839,
+      "other_mask_overlaps": 0,
+      "nearest_led": [
+        1.20204,
+        "D140"
+      ],
+      "nearest_cap": [
+        1.59416,
+        "C141"
+      ],
+      "plated_drill_projections": 2
+    },
+    "tie_bottom": {
+      "nearest_mask_mm": 0.32482,
+      "other_mask_overlaps": 0,
+      "nearest_led": [
+        0.58024,
+        "D138"
+      ],
+      "nearest_cap": [
+        0.39974,
+        "C139"
+      ],
+      "plated_drill_projections": 12
+    },
+    "upper_shelves": {
+      "nearest_mask_mm": 0.0,
+      "other_mask_overlaps": 6,
+      "nearest_led": [
+        1.57889,
+        "D140"
+      ],
+      "nearest_cap": [
+        2.00152,
+        "C139"
+      ],
+      "plated_drill_projections": 43
+    },
+    "guide_lips": {
+      "nearest_mask_mm": 1.96412,
+      "other_mask_overlaps": 0,
+      "nearest_led": [
+        1.87622,
+        "D137"
+      ],
+      "nearest_cap": [
+        2.39304,
+        "C148"
+      ],
+      "plated_drill_projections": 13
+    },
+    "pad_lands": {
+      "nearest_mask_mm": 1.58977,
+      "other_mask_overlaps": 0,
+      "nearest_led": [
+        1.59098,
+        "D138"
+      ],
+      "nearest_cap": [
+        2.00152,
+        "C139"
+      ],
+      "plated_drill_projections": 14
+    }
+  },
+  "foam_seat_surround_mm": [
+    0.59958,
+    0.59958,
+    0.59958,
+    0.59958
+  ],
+  "lower_solder_budget_mm": 0.31578,
+  "closest_mask_centres_mm": [
+    [
+      -16.7125,
+      -18.0065
+    ],
+    [
+      -16.7125,
+      18.0065
+    ],
+    [
+      16.7125,
+      -18.0065
+    ],
+    [
+      16.7125,
+      18.0065
+    ]
+  ],
+  "upper_overlap_centres_mm": [
+    [
+      2.6,
+      27.72
+    ],
+    [
+      2.6,
+      28.68
+    ],
+    [
+      -0.9,
+      28.85
+    ],
+    [
+      -0.9,
+      28.2
+    ],
+    [
+      0.9,
+      28.2
+    ],
+    [
+      0.9,
+      28.85
+    ]
+  ],
+  "shim_plated_hole_centres_mm": [
+    [
+      -18.9375,
+      24.3125
+    ],
+    [
+      16.1875,
+      -21.8125
+    ]
+  ],
+  "bridge_span_mm": 6.51467,
+  "trial_z_limits_mm": {
+    "total_z_allowance": 0.1,
+    "bridge_sag": 0.2,
+    "component_extra": 0.15,
+    "led_height": 0.84,
+    "capacitor_height": 0.6,
+    "mask_top": 0.04
+  },
+  "trial_body_xy_extra_mm": 0.1,
+  "conditional_remaining_mm": {
+    "low_to_board": 0.36,
+    "led_to_tie": 0.21,
+    "capacitor_to_tie": 0.45,
+    "low_to_led_xy": 0.23947,
+    "low_to_cap_xy": 0.63133
+  },
+  "lower_solder_allowances_mm": {
+    "x": 0.2,
+    "y": 0.2,
+    "edge": 0.08,
+    "mask": 0.02
+  },
+  "shim_to_shank_mm": 0.24975,
+  "ear_to_shank_mm": 0.31974,
+  "bare_metal_head_via_projections": 0,
+  "sound": {
+    "lower_radial_mm": 0.249653,
+    "upper_radial_mm": 0.449613
+  },
+  "registration": {
+    "both_top_edges_to_slot_mm": 0.346001,
+    "joint_budget": {
+      "radial_offset_mm": 0.12,
+      "relative_scale_percent": 0.15,
+      "yaw_deg": 0.12,
+      "local_pair_error_mm": 0.06,
+      "outer_radius_mm": 28.9,
+      "maximum_displacement_mm": 0.28388,
+      "remaining_mm": 0.06212,
+      "opposing_offset_mm": [
+        0.35,
+        -0.35
+      ],
+      "opposing_inner_fits": false
+    },
+    "lower_lip_top_to_upper_projection_mm": 0.546074,
+    "angular_limit_deg": [
+      -0.90359,
+      0.90359
+    ],
+    "x_limit_mm": [
+      -0.34603,
+      0.34653
+    ],
+    "y_limit_mm": [
+      -0.34615,
+      0.34599
+    ],
+    "scale_limit_pct": [
+      -1.23146,
+      1.19743
+    ]
+  },
+  "bridge_bottom_z_mm": 1.5,
+  "tie_count": 4
+}

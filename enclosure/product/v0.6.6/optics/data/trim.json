@@ -1,0 +1,45 @@
+{
+  "land_z_mm": {
+    "nominal": 3.0,
+    "down20": 2.8,
+    "down10": 2.9,
+    "up10": 3.1,
+    "up20": 3.2
+  },
+  "top_mm": 3.84,
+  "samples_per_led": 96000,
+  "blocks": 20,
+  "seed": 908223945,
+  "inputs": {
+    "nominal": {
+      "print": "17093fc82492f854d1514aacee00c2d48010a144a58d433757c5282d4a5bcc9a",
+      "baffle": "d37ca6f3f5f316ab5979e870641f3d469d2c631a3524d32f87f2433336c5b18d",
+      "cushions": "c73379050d7c1f8f8b82f89caaacba9d240c471450cd700462053f29b7ffef54"
+    },
+    "down20": {
+      "print": "ad86172a98d96a7868ef543a20f679ca94438d9980a80a42589bbd3067e5f984",
+      "baffle": "46623412b0d9913a9dc398c5d1f1ee0265ecf64862ac74f400ed348a95daf5f8",
+      "cushions": "aa06105d0b5c013578a4ac8c21b77108127679dbd03fe71a0bd7f4b56d53375d"
+    },
+    "down10": {
+      "print": "e44d03e4b4a94d50d678bbc986247b141a7c1af0374977ffe6436642aa58172f",
+      "baffle": "4bb1fc012da3fb3e7be830f4f94623be0e2c203079e3d1de2ba8c68e311b1b01",
+      "cushions": "af8149058295db413dba0f1a5b764ec2a69f2dcaa11d87c321ec7083ef36e7ce"
+    },
+    "up10": {
+      "print": "0bd4995e8b33b3b36ee56516462133fd2124d7322d0d1a788ef8ff08db28bfb8",
+      "baffle": "22e2789dc0213bcdd91ce3ed6061700353825718b6328821d2a9ac07645afac5",
+      "cushions": "4e14b29fdd37afcc89cb7fd346b1f5a10d27a378f59eb653c6a46a4f69089230"
+    },
+    "up20": {
+      "print": "2f609e8c80d5225b237acf17182d23e5f0fea2004c5fb00589b414f37b2bc2fb",
+      "baffle": "b3dba4852839a74a4d33e20465b03496952763856e743d52e430d6723a6e4bcf",
+      "cushions": "94cb342a6eaef12fe1ba67136cd3bbcf5b7c3e612fc4bab4837922548a115f4b"
+    }
+  },
+  "nominal": "692ac8f244f3f042f6afb79226ac23ea0a10c0b92ce7f3ed78d321cbf82dc65a",
+  "transport": "23af3e601b93051cc4aa56f9dfd3bccf60c1ec470196a4f413206f270b4730f5",
+  "raw": "50e491cb0901e57a1b59a07dcf89466efa3b580712d788827933d51ca835e100",
+  "driver": "94dc7088e4d4184020e9ab500d8557ad1e6b778a751c86b2e90a50a3d31ee269",
+  "baseline": "0c99392827d2450790571d0e4c3c9868b6d7b1cefa0e485468d46ba0c23758c4"
+}

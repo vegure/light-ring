@@ -1,0 +1,214 @@
+[
+  {
+    "title": "认识主板",
+    "description": "辨认灯面、充电接口和背面的温度探头。",
+    "start": 0,
+    "steps": [
+      {
+        "start": 0,
+        "title": "分层装配"
+      },
+      {
+        "start": 7,
+        "title": "认准灯面"
+      },
+      {
+        "start": 13,
+        "title": "检查板背"
+      }
+    ]
+  },
+  {
+    "title": "螺母与四孔托具",
+    "description": "四枚螺母从底部放入，托具和底座一起翻正。",
+    "start": 19,
+    "steps": [
+      {
+        "start": 19,
+        "title": "底装螺母"
+      },
+      {
+        "start": 26,
+        "title": "认准托具"
+      },
+      {
+        "start": 32,
+        "title": "放好托具"
+      },
+      {
+        "start": 38,
+        "title": "凸台如何入窝"
+      },
+      {
+        "start": 43,
+        "title": "一起翻正"
+      },
+      {
+        "start": 49,
+        "title": "托住螺母"
+      }
+    ]
+  },
+  {
+    "title": "落板与下隔光架",
+    "description": "对正 USB-C、四片硬垫和麦克风声孔。",
+    "start": 55,
+    "steps": [
+      {
+        "start": 55,
+        "title": "试放样块"
+      },
+      {
+        "start": 60,
+        "title": "垂直落板"
+      },
+      {
+        "start": 66,
+        "title": "放硬垫圈"
+      },
+      {
+        "start": 72,
+        "title": "落下隔光架"
+      },
+      {
+        "start": 79,
+        "title": "对光查孔"
+      }
+    ]
+  },
+  {
+    "title": "起牙与对角锁紧",
+    "description": "四孔全部起牙，再分轮对角收紧，检查贴合。",
+    "start": 84,
+    "steps": [
+      {
+        "start": 84,
+        "title": "从灯面穿入"
+      },
+      {
+        "start": 91,
+        "title": "试配批头"
+      },
+      {
+        "start": 97,
+        "title": "四颗先起牙"
+      },
+      {
+        "start": 106,
+        "title": "对角分轮锁紧"
+      },
+      {
+        "start": 120,
+        "title": "螺母回贴"
+      }
+    ]
+  },
+  {
+    "title": "撤托与封底",
+    "description": "锁紧后撤托，核对螺尾尺寸，再贴封贴和脚垫。",
+    "start": 128,
+    "steps": [
+      {
+        "start": 128,
+        "title": "锁好再撤托"
+      },
+      {
+        "start": 134,
+        "title": "量螺尾余量"
+      },
+      {
+        "start": 141,
+        "title": "先贴膜再贴脚"
+      }
+    ]
+  },
+  {
+    "title": "上环与软垫",
+    "description": "先量闭合空隙，四片软垫贴在上环底面，另装导音管。",
+    "start": 147,
+    "steps": [
+      {
+        "start": 147,
+        "title": "先量闭合空隙"
+      },
+      {
+        "start": 154,
+        "title": "软垫贴上环"
+      },
+      {
+        "start": 162,
+        "title": "对准四个平座"
+      },
+      {
+        "start": 170,
+        "title": "装导音管"
+      }
+    ]
+  },
+  {
+    "title": "装盖与暗扣",
+    "description": "从内侧放键帽，对正舌边，观察弹臂和压垫。",
+    "start": 177,
+    "steps": [
+      {
+        "start": 177,
+        "title": "由内放键帽"
+      },
+      {
+        "start": 183,
+        "title": "对正上盖"
+      },
+      {
+        "start": 190,
+        "title": "看暗扣入位"
+      },
+      {
+        "start": 197,
+        "title": "看软垫压缩"
+      },
+      {
+        "start": 204,
+        "title": "检查装配"
+      }
+    ]
+  },
+  {
+    "title": "三片起盖与复装",
+    "description": "找准三处浅口，均匀起缝，直提上盖后取出上环。",
+    "start": 209,
+    "steps": [
+      {
+        "start": 209,
+        "title": "找三个浅口"
+      },
+      {
+        "start": 216,
+        "title": "认清起盖片"
+      },
+      {
+        "start": 221,
+        "title": "三片一起用"
+      },
+      {
+        "start": 228,
+        "title": "推到止挡"
+      },
+      {
+        "start": 236,
+        "title": "直提越过台肩"
+      },
+      {
+        "start": 243,
+        "title": "取盖并接帽"
+      },
+      {
+        "start": 250,
+        "title": "取出上环"
+      },
+      {
+        "start": 257,
+        "title": "复装前检查"
+      }
+    ]
+  }
+]

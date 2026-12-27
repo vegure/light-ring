@@ -1,45 +1,36 @@
-# light-ring
+# Light Ring
 
-手掌大的圆盘形 EDC 灯效玩具。ESP32-S3 驱动三圈共 76 颗 RGB 灯，响应声音、按压与运动，内置锂电池。
+三圈光，五种玩法。直径 80 mm 的掌上灯盘由 ESP32-S3 驱动 76 颗 RGB 灯珠，能随音乐起伏，也能当水平仪、转盘和指南针。
 
-## 扬声器版演示
+**结构 v0.6.6** · **主板与固件 v0.6.2**　 [下载本版](https://github.com/vegure/light-ring/releases/tag/v0.6.6) · [结构与装配](enclosure/product/v0.6.6/README.md) · [完整工程](https://github.com/vegure/light-ring/tree/v0.6.6) · [历史版本](video/history/README.md)
 
-打开声音，听听单击和双击的区别，再让光环出个谜语、接着讲故事，或给聚会里的下一位玩家出道挑战题。
+## 宣传片 · 84 秒
 
-https://github.com/user-attachments/assets/bb5c0fc1-d2a4-476e-82e3-f879853cdb23
+https://github.com/user-attachments/assets/04adb70e-717a-49e1-a3dc-62dfa1c2a855
 
-**00:20** 扬声器与功放 · **00:26** 离线提示音 · **00:28** 五种原有玩法 · **00:52** 按键对话 · **00:56** 三个 AI 互动示例
+打开声音可听提示音和对话。**00:09** 看整机分解，**00:16** 看主板正反面，**00:28** 开始演示呼吸灯、音乐律动、水平仪、转盘和指南针，**00:52** 进入选装语音互动。
 
-这段 84 秒的 3D 动画使用固件中的两种提示音。对话采用预设问题和 AI 生成的中文配音，实机效果仍待验证。[查看 4K 封面](video/Light-Ring-Voice-Cover-4K.png)
+[播放 30 秒竖版](video/v0.6.6/README.md#竖屏短片) · [下载 1080p](https://github.com/vegure/light-ring/releases/download/v0.6.6/Light-Ring-v0.6.6.mp4) · [下载 4K 母片](https://github.com/vegure/light-ring/releases/download/v0.6.6/Light-Ring-v0.6.6-4K.mp4) · [中文字幕](video/v0.6.6/Light-Ring-v0.6.6.zh-CN.srt) · [影片与制作说明](video/v0.6.6/README.md)
 
-## 扬声器与 AI 对话
+## 通风版结构 · v0.6.6
 
-在 v0.4 主板的 J12 接一块 [MAX98357A 功放板](hardware/speaker/README.md)，配一只 8 Ω、1 W 微型扬声器和[带出音槽的后盖](enclosure/product/speaker.md)。原有麦克风和前盖继续使用，整机厚度不变。
+[![Light Ring v0.6.6 通风版爆炸图。从灯面到背面依次为暗扣上盖、透光键帽、导音管、隔光上环、四耳下架、主板、电池和底座，图中拉大了装配间距。](video/v0.6.6/Light-Ring-v0.6.6-exploded-4K.png)](https://github.com/vegure/light-ring/releases/download/v0.6.6/Light-Ring-v0.6.6-exploded-4K.png)
 
-- **离线音效**。切换玩法和亮度时有两种不同的提示音。
-- **按键对话**。启用[语音固件](firmware/README.md#扬声器与按键对话)后，点一下，再按住中心键。青灯亮起后说话，松手发送，蓝灯亮起时播放 AI 回答。需要 Wi-Fi 和[自建 HTTPS 网关](voice-gateway/README.md)，默认关闭。
+[下载 4K 爆炸图](https://github.com/vegure/light-ring/releases/download/v0.6.6/Light-Ring-v0.6.6-exploded-4K.png) · [播放装配与拆盖视频（4 分 23 秒）](enclosure/product/v0.6.6/film/README.md) · [下载可旋转的三维装配图](https://github.com/vegure/light-ring/releases/download/v0.6.6/LightRing-ME-v0.6.6-3D.zip)
 
-[扬声器版整机 STEP](enclosure/product/output/step/light-ring-speaker.step) · [替换后盖 STL](enclosure/product/output/stl/rear-speaker.stl) · [接线和安装图](enclosure/product/preview/speaker.svg)
+四颗 **M2×12 黄铜半圆头内六角螺钉**从灯面穿过下架小耳、绝缘垫圈和主板，拧入底座背面的六角螺母，无需截短。连续隔光上环由四片软垫支承。用三片起盖片松开暗扣，即可拆盖，主板仍固定在底座上。
 
-## v0.4 设计演示
+| 想做什么 | 从这里开始 |
+| --- | --- |
+| 看装配与剖面 | 解压 [3D 预览](https://github.com/vegure/light-ring/releases/download/v0.6.6/LightRing-ME-v0.6.6-3D.zip)，用浏览器打开其中的 HTML。也可解压[结构整包](https://github.com/vegure/light-ring/releases/download/v0.6.6/LightRing-ME-v0.6.6-kit.zip)，从 `index.html` 进入分步影片、四孔选配和光学演示 |
+| 量尺寸、改结构 | [STEP 包](https://github.com/vegure/light-ring/releases/download/v0.6.6/LightRing-ME-v0.6.6-step.zip)含通风、封闭和扬声器三种总装及单件。[装配公差与干涉](enclosure/product/v0.6.6/fit.md) · [参数化源文件](https://github.com/vegure/light-ring/tree/v0.6.6/enclosure/product/v0.6.6) |
+| 打印首件 | [STL 包](https://github.com/vegure/light-ring/releases/download/v0.6.6/LightRing-ME-v0.6.6-print.zip)含试片、四孔托具和起盖片。[试打卡](enclosure/product/v0.6.6/print.txt) · [五套采购表](enclosure/product/v0.6.6/procurement/README.md) · [首件记录表](enclosure/product/v0.6.6/trial.csv) |
+| 核对电路和程序 | [嘉立创 EDA 与生产文件](https://github.com/vegure/light-ring/tree/v0.6.6/hardware/lceda) · [ESP-IDF 固件与测试](https://github.com/vegure/light-ring/tree/v0.6.6/firmware) · [功耗与温升估算](https://github.com/vegure/light-ring/tree/v0.6.6/docs/power-v0.6.2) |
 
-原版 48 秒的 3D 动画展示了整机拆解、三圈灯阵和五种玩法。
+## 样机状态
 
-https://github.com/user-attachments/assets/15e311f3-0c2f-47d4-be48-a42e74c8d121
+影片使用本版装配模型、固件灯效和[光学仿真](enclosure/product/v0.6.6/optics/README.md)。三段对话是预设演示。实机语音需要扬声器、语音固件、Wi-Fi 和[自建网关](https://github.com/vegure/light-ring/tree/v0.6.6/voice-gateway)。实际发光、装拆寿命、录放音和温升仍待首件验证。
 
-[![Light Ring 整机灯效示意，未经光学仿真](enclosure/product/preview/assembled.png)](enclosure/product/README.md)
-
-[原版整机 STEP](enclosure/product/output/step/light-ring.step) · [原版打印清单](enclosure/product/README.md#打印清单) · [爆炸装配图](enclosure/product/preview/exploded.png) · [背面视图](enclosure/product/preview/back.png)
-
-## 项目进展
-
-| 模块 | 当前进展 | 下一步 |
-|---|---|---|
-| [整机方案设计](docs/system-design.md) | v0.4 已记录 PCB 布局带来的尺寸和电路调整 | 用实物核对电池尺寸与整机空间 |
-| [硬件](hardware/README.md) | [KiCad 四层板](hardware/light-ring.kicad_pro) DRC、ERC 均为零错误、零警告，默认贴装 219 位 | [首板评审](hardware/reports/prototype-review.md)建议先做工程样板，复核 USB、充电温度和贴装工艺 |
-| [固件（ESP-IDF）](firmware/README.md) | 已实现五种玩法、传感器驱动、电源管理和主机测试 | 上板核对灯链、传感器轴向、功耗与唤醒 |
-| [音效与语音](hardware/speaker/README.md) | 功放板电气和布线检查、后盖装配检查、固件构建及网关模拟测试通过 | 打样前确认扬声器电感，实测音量、温升、指南针偏差和联网对话 |
-| [整机结构](enclosure/product/README.md) | 已按 v0.4 与现有 PCB 建立参数化模型，前后盖、按键帽和隔光架已通过几何检查 | 实测电池和紧固件，打印试装，核对串光、按键与 USB-C 开口 |
-| [扩散样片与按键试配件](enclosure/README.md) | 18 个测试用 STL 和预览图 | 先测扩散板厚度与气隙，再将按键试配结果代入整机参数 |
-
-固件和结构样件由 v0.3 起步。v0.4 将外圈灯半径改为 **34 mm**，[固件坐标函数 `lr_led_xy()`](firmware/components/core/src/ring.c) 仍按 **33 mm** 计算。灯珠角度和链序未变，使用毫米坐标前需同步半径。
+- **拿对版本。** `main` 汇集新版结构和影像，早期 KiCad 与固件目录保留作历史参考。复现本版请检出 [v0.6.6 标签](https://github.com/vegure/light-ring/tree/v0.6.6)，后续电子工程在 [eda/lceda-v0.6](https://github.com/vegure/light-ring/tree/eda/lceda-v0.6)。先试打一套通风版，不要给旧底座换装长螺钉。
+- **首次通电。** 使用浮地双向电池模拟器。603450 电池采用参考包络，实物保护板与充电终压仍要核对。[电池接线与验收](https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/assembly/charge.md)要求 J3 与 J5 分开。板载功放已占用 J12 的部分引脚，勿再接旧功放板或压力片。
+- **温控。** J6/J7 接 U2 顶面的 [100 kΩ 探头 RT2](https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/assembly/rt2.md)。高亮最多 60 秒，随后回到中档或更低。外供时 RGB 发光预算上限为 100 mA。

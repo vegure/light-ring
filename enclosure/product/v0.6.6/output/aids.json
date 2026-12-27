@@ -1,0 +1,287 @@
+{
+  "variants": {
+    "vent": {
+      "collar_af_mm": 3.9,
+      "relief_d_mm": 3.0,
+      "thinnest_collar_mm": 0.45,
+      "opposed_test_fixture_screw_gap_mm": [
+        [
+          -0.2,
+          0.12,
+          0.18
+        ],
+        [
+          0.2,
+          -0.12,
+          0.18
+        ]
+      ],
+      "projection_mm": 2.1,
+      "seated_nut_end_gap_mm": 0.4,
+      "radial_to_shank_mm": 0.5,
+      "forced_past_stop_mm3": 1.2836,
+      "holder_vs_film_mm3": 25.91814
+    },
+    "closed": {
+      "collar_af_mm": 3.9,
+      "relief_d_mm": 3.0,
+      "thinnest_collar_mm": 0.45,
+      "opposed_test_fixture_screw_gap_mm": [
+        [
+          -0.2,
+          0.12,
+          0.18
+        ],
+        [
+          0.2,
+          -0.12,
+          0.18
+        ]
+      ],
+      "projection_mm": 2.1,
+      "seated_nut_end_gap_mm": 0.4,
+      "radial_to_shank_mm": 0.5,
+      "forced_past_stop_mm3": 1.2836,
+      "holder_vs_film_mm3": 25.91814
+    },
+    "speaker": {
+      "collar_af_mm": 3.9,
+      "relief_d_mm": 3.0,
+      "thinnest_collar_mm": 0.45,
+      "opposed_test_fixture_screw_gap_mm": [
+        [
+          -0.2,
+          0.12,
+          0.18
+        ],
+        [
+          0.2,
+          -0.12,
+          0.18
+        ]
+      ],
+      "projection_mm": 2.1,
+      "seated_nut_end_gap_mm": 0.4,
+      "radial_to_shank_mm": 0.5,
+      "forced_past_stop_mm3": 1.2836,
+      "holder_vs_film_mm3": 25.91814
+    }
+  },
+  "strokes": [
+    {
+      "radial_in_mm": -0.18,
+      "lift_mm": 0.0,
+      "cam_mm": 0.26
+    },
+    {
+      "radial_in_mm": 0.0,
+      "lift_mm": 0.0,
+      "cam_mm": 0.26
+    },
+    {
+      "radial_in_mm": 0.12,
+      "lift_mm": 0.0,
+      "cam_mm": 0.26
+    },
+    {
+      "radial_in_mm": 0.22,
+      "lift_mm": 0.0,
+      "cam_mm": 0.26
+    },
+    {
+      "radial_in_mm": 0.32,
+      "lift_mm": 0.0,
+      "cam_mm": 0.26
+    },
+    {
+      "radial_in_mm": 0.39,
+      "lift_mm": 0.0,
+      "cam_mm": 0.26
+    },
+    {
+      "radial_in_mm": 0.4,
+      "lift_mm": 0.0,
+      "cam_mm": 0.26
+    },
+    {
+      "radial_in_mm": 0.42,
+      "lift_mm": 0.016,
+      "cam_mm": 0.276
+    },
+    {
+      "radial_in_mm": 0.47,
+      "lift_mm": 0.056,
+      "cam_mm": 0.316
+    },
+    {
+      "radial_in_mm": 0.52,
+      "lift_mm": 0.096,
+      "cam_mm": 0.356
+    },
+    {
+      "radial_in_mm": 0.57,
+      "lift_mm": 0.136,
+      "cam_mm": 0.396
+    },
+    {
+      "radial_in_mm": 0.62,
+      "lift_mm": 0.176,
+      "cam_mm": 0.43
+    },
+    {
+      "radial_in_mm": 0.67,
+      "lift_mm": 0.216,
+      "cam_mm": 0.43
+    },
+    {
+      "radial_in_mm": 0.72,
+      "lift_mm": 0.256,
+      "cam_mm": 0.43
+    },
+    {
+      "radial_in_mm": 0.77,
+      "lift_mm": 0.296,
+      "cam_mm": 0.43
+    },
+    {
+      "radial_in_mm": 0.8,
+      "lift_mm": 0.32,
+      "cam_mm": 0.43
+    },
+    {
+      "radial_in_mm": 0.82,
+      "lift_mm": 0.32,
+      "cam_mm": 0.43
+    },
+    {
+      "radial_in_mm": 0.87,
+      "lift_mm": 0.32,
+      "cam_mm": 0.43
+    },
+    {
+      "radial_in_mm": 0.92,
+      "lift_mm": 0.32,
+      "cam_mm": 0.43
+    }
+  ],
+  "full_travel_against_seated_lid_mm3": 1.05925,
+  "tip_mm": [
+    3.6,
+    0.48
+  ],
+  "max_reach_mm": 0.92,
+  "nominal_raise_mm": 0.32,
+  "limit": "Parallel manual operation only. Three pieces. Fillet, pressure, damage and sliding friction are not modeled.",
+  "pieces": {
+    "lift": {
+      "step": {
+        "solids": 1,
+        "size_mm": [
+          15.32,
+          3.6,
+          5.6
+        ],
+        "valid": true
+      },
+      "stl": {
+        "size_mm": [
+          15.32,
+          5.6,
+          3.6
+        ],
+        "volume_mm3": 268.378,
+        "faces": 48,
+        "watertight": true,
+        "bodies": 1,
+        "print_rotate_x_deg": 90
+      }
+    },
+    "cradle": {
+      "step": {
+        "solids": 1,
+        "size_mm": [
+          65.5,
+          65.1161,
+          4.1
+        ],
+        "valid": true
+      },
+      "stl": {
+        "size_mm": [
+          65.5,
+          65.1161,
+          4.1
+        ],
+        "volume_mm3": 3008.479,
+        "faces": 4112,
+        "watertight": true,
+        "bodies": 1,
+        "print_rotate_x_deg": 0
+      }
+    }
+  },
+  "optional_buttons": {
+    "button-minus-10": {
+      "step": {
+        "solids": 1,
+        "size_mm": [
+          21.0,
+          21.0,
+          6.74
+        ],
+        "valid": true
+      },
+      "stl": {
+        "size_mm": [
+          21.0,
+          21.0,
+          6.74
+        ],
+        "volume_mm3": 1069.63,
+        "faces": 14848,
+        "watertight": true,
+        "bodies": 1,
+        "print_rotate_x_deg": 180
+      },
+      "shorter_stem_mm": 0.1,
+      "nominal_travel_with_gap_mm": 0.35,
+      "offset_check_mm": 0.15
+    },
+    "button-minus-20": {
+      "step": {
+        "solids": 1,
+        "size_mm": [
+          21.0,
+          21.0,
+          6.64
+        ],
+        "valid": true
+      },
+      "stl": {
+        "size_mm": [
+          21.0,
+          21.0,
+          6.64
+        ],
+        "volume_mm3": 1066.802,
+        "faces": 14848,
+        "watertight": true,
+        "bodies": 1,
+        "print_rotate_x_deg": 180
+      },
+      "shorter_stem_mm": 0.2,
+      "nominal_travel_with_gap_mm": 0.45,
+      "offset_check_mm": 0.15
+    }
+  },
+  "files_sha256": {
+    "button-minus-10.step": "c0d77e880ca9bd680e8ef924fdf5498415f46e05304429dcd50b7f545d729438",
+    "button-minus-10.stl": "8e09ea599c8edbe5c27f87ba59aecf75f918bbedf403492ff46d28a9e3323613",
+    "button-minus-20.step": "604f34b3dc3663544bf9bfe9f562318e1cdef7072914a499a39b529901a0492e",
+    "button-minus-20.stl": "c9c491e4919c211f036cf1774c7f8107226ff829377af66d4c47d096bf7b8511",
+    "cradle.step": "c07fc1809ae66a8499099b9da39132c112382ddf663f261fc846a8b8e1ea2f9b",
+    "cradle.stl": "2e2e146755b7a0aca6f5fa9e7aeb05ae01855f14a53732fed0f1f4c0d0b1b236",
+    "lift.step": "cc91aa9085b824b5654d6d07430157d9e5da69ae02753e69fe26b4dcbc13a17d",
+    "lift.stl": "88c1157cc5c44b2b5324045f076f6d56369c367154b6b3742ed7e39268a98e3b"
+  }
+}
