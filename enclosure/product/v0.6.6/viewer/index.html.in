@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'">
+<title>Light Ring · 结构装配 v0.6.6</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<header>
+  <h1><svg id="mark" aria-hidden="true" viewBox="-23 -23 46 46"></svg>Light Ring <span>结构装配</span></h1>
+  <nav aria-label="切换装配视图" id="views"></nav>
+  <button id="walk" aria-pressed="false">装配步骤</button>
+</header>
+<main>
+  <section id="stage" aria-label="三维视图">
+    <div id="shadow"></div>
+    <canvas id="view" tabindex="0" aria-label="拖动旋转，按住 Shift 拖动平移。也可使用方向键旋转、加减键缩放、R 键复位。"></canvas>
+    <div id="load" role="status">正在读取离线模型…<noscript>需启用 JavaScript 才能查看模型。</noscript></div>
+    <svg id="cutArtwork" aria-hidden="true"></svg>
+    <svg id="notes" aria-hidden="true"></svg><div id="hotspots"></div>
+    <div id="caption"><b id="angle"></b><span id="colorKey"><i></i>下架<i></i>上环</span></div>
+    <div id="switches">
+      <button id="xray" aria-pressed="false" title="拖动分界线对照内部结构">透视</button>
+      <button id="toggle" aria-pressed="true">标注</button>
+    </div>
+    <div id="split" hidden>
+      <input id="sweep" type="range" min="5" max="95" value="45" aria-label="拖动透视分界线">
+      <div id="compare" aria-hidden="true"><span>‹　›</span></div>
+      <small id="revealed"></small>
+    </div>
+    <div id="scale"><span></span><i></i></div>
+    <div id="hint"><span>拖动旋转　滚轮缩放　Shift + 拖动平移</span><span>单指旋转　双指缩放或平移</span></div>
+    <div id="tools">
+      <button id="less" aria-label="缩小" title="缩小"></button><span id="zoom">100%</span>
+      <button id="more" aria-label="放大" title="放大"></button><button id="reset" title="复位当前视图（R）">复位</button>
+    </div>
+  </section>
+  <aside>
+    <section id="info" aria-live="polite" aria-atomic="true">
+      <div id="progress" hidden></div>
+      <h2 id="title">双层隔光架</h2>
+      <p id="desc"></p>
+      <div id="sub"></div>
+      <div id="locations" hidden>
+        <svg id="sites" viewBox="-45 -45 90 90" role="group" aria-label="从灯面看，USB 向下。选择任一剖切位置"></svg>
+        <div>
+          <b>径向剖面</b>
+          <span id="radial"></span>
+          <p><i></i>螺钉<i></i>软垫</p>
+          <small>点选圆点切换位置</small>
+        </div>
+      </div>
+      <div id="separate" hidden><label for="gap" id="gapLabel">分层距离</label><output id="gauge" for="gap"></output>
+        <button id="play" aria-pressed="false" title="沿滑杆方向演示">演示</button>
+        <input type="range" id="gap" min="0" max="100" step="1" value="0">
+      </div>
+      <div id="mechanism" hidden>
+        <div id="sliceTitle"><b>径向剖面</b><output id="delta"></output></div>
+        <svg id="section" viewBox="34.6 1.35 8.75 6.6" role="img" aria-label="暗扣的径向剖面。左侧朝向圆心，右侧朝向外壳。">
+          <g transform="scale(1,-1)" fill-rule="evenodd" stroke-width=".029" stroke-linejoin="round">
+            <path id="sectBack" fill="#536c82" stroke="#213d53"/>
+            <path id="sectLid" fill="#e99f53" stroke="#a44a13"/>
+          </g>
+          <path d="M35 7v.16h1V7" fill="none" stroke="#14374b" stroke-width=".04"/>
+          <g font-size=".39" text-anchor="middle" fill="#173348">
+            <text x="35.5" y="7.62">1 mm</text>
+            <text x="35.8" y="2.07">← 圆心</text>
+            <text x="42" y="2.07">外侧 →</text>
+          </g>
+        </svg>
+        <div id="sectionKey"><i></i>上盖弹臂<i></i>底座扣位</div>
+      </div>
+      <p id="origin" hidden>角度从灯面右方逆时针量，USB 在下。弹臂位移为几何示意。</p>
+      <div id="steps" hidden><button id="prev">上一步</button><button id="next">下一步</button></div>
+    </section>
+    <section id="locks"><h3>三处暗扣<button id="openPry" data-mode="pry">查看起盖口 →</button></h3><div id="clips"></div></section>
+    <section id="details"><h3>局部检查</h3><div id="closeups"></div></section>
+    <details id="layers"><summary>显示零件 <span id="tally"></span></summary>
+      <div id="layerList"></div>
+      <div class="toolbar"><button id="all">全部显示</button><button id="plain" aria-pressed="false">还原模型色</button></div>
+    </details>
+    <footer><strong>结构 v0.6.6　主板 v0.6.2</strong><p>普通通风版，尺寸单位为 mm。分层距离仅示意。电子件、探头和胶层简化，走线与实际压缩量需试装确认。</p></footer>
+  </aside>
+</main>
+<script>
+"use strict";
+const archive = @@SCENE@@;
+@@RENDER@@
+@@LOGIC@@
+</script>
+</body>
+</html>

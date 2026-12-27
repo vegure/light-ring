@@ -1,0 +1,258 @@
+{
+  "variants": {
+    "vent": {
+      "solids": 867,
+      "groups": {
+        "screws": {
+          "bodies": 4,
+          "z_endpoints_mm": [
+            -10.7,
+            2.95
+          ],
+          "one_volume_mm3": 51.56408
+        },
+        "spacers": {
+          "bodies": 4,
+          "z_endpoints_mm": [
+            0.0,
+            0.5
+          ],
+          "one_volume_mm3": 7.36311
+        },
+        "nuts": {
+          "bodies": 4,
+          "z_endpoints_mm": [
+            -9.5,
+            -7.9
+          ],
+          "one_volume_mm3": 17.04267
+        },
+        "retainers": {
+          "bodies": 4,
+          "z_endpoints_mm": [
+            -12.15,
+            -12.0
+          ],
+          "one_volume_mm3": 7.53982
+        },
+        "cushions": {
+          "bodies": 4,
+          "z_endpoints_mm": [
+            3.0,
+            3.84
+          ],
+          "one_volume_mm3": 5.93761
+        }
+      },
+      "tip_to_seal_mm": 1.3,
+      "nominal_gross_extension_mm": 1.2,
+      "symmetric_difference_vs_065_mm3": {
+        "nut_shoulder_added_removed": [
+          16.459611,
+          0
+        ],
+        "above_both_nut_stops": [
+          0,
+          0
+        ],
+        "internal_to_cell_floor_except_bosses": [
+          0,
+          0
+        ]
+      }
+    },
+    "closed": {
+      "solids": 867,
+      "groups": {
+        "screws": {
+          "bodies": 4,
+          "z_endpoints_mm": [
+            -10.7,
+            2.95
+          ],
+          "one_volume_mm3": 51.56408
+        },
+        "spacers": {
+          "bodies": 4,
+          "z_endpoints_mm": [
+            0.0,
+            0.5
+          ],
+          "one_volume_mm3": 7.36311
+        },
+        "nuts": {
+          "bodies": 4,
+          "z_endpoints_mm": [
+            -9.5,
+            -7.9
+          ],
+          "one_volume_mm3": 17.04267
+        },
+        "retainers": {
+          "bodies": 4,
+          "z_endpoints_mm": [
+            -12.15,
+            -12.0
+          ],
+          "one_volume_mm3": 7.53982
+        },
+        "cushions": {
+          "bodies": 4,
+          "z_endpoints_mm": [
+            3.0,
+            3.84
+          ],
+          "one_volume_mm3": 5.93761
+        }
+      },
+      "tip_to_seal_mm": 1.3,
+      "nominal_gross_extension_mm": 1.2,
+      "symmetric_difference_vs_065_mm3": {
+        "nut_shoulder_added_removed": [
+          16.459611,
+          0
+        ],
+        "above_both_nut_stops": [
+          0,
+          0
+        ],
+        "internal_to_cell_floor_except_bosses": [
+          0,
+          0
+        ]
+      }
+    },
+    "speaker": {
+      "solids": 873,
+      "groups": {
+        "screws": {
+          "bodies": 4,
+          "z_endpoints_mm": [
+            -10.7,
+            2.95
+          ],
+          "one_volume_mm3": 51.56408
+        },
+        "spacers": {
+          "bodies": 4,
+          "z_endpoints_mm": [
+            0.0,
+            0.5
+          ],
+          "one_volume_mm3": 7.36311
+        },
+        "nuts": {
+          "bodies": 4,
+          "z_endpoints_mm": [
+            -9.5,
+            -7.9
+          ],
+          "one_volume_mm3": 17.04267
+        },
+        "retainers": {
+          "bodies": 4,
+          "z_endpoints_mm": [
+            -12.15,
+            -12.0
+          ],
+          "one_volume_mm3": 7.53982
+        },
+        "cushions": {
+          "bodies": 4,
+          "z_endpoints_mm": [
+            3.0,
+            3.84
+          ],
+          "one_volume_mm3": 5.93761
+        }
+      },
+      "tip_to_seal_mm": 1.3,
+      "nominal_gross_extension_mm": 1.2,
+      "symmetric_difference_vs_065_mm3": {
+        "nut_shoulder_added_removed": [
+          16.459611,
+          0
+        ],
+        "above_both_nut_stops": [
+          0,
+          0
+        ],
+        "internal_to_cell_floor_except_bosses": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "cradle": [
+    {
+      "shift_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tool_to_shank_mm": 0.5,
+      "board_to_shank_mm": 0.1,
+      "holder_tray_clash_mm3": 0
+    },
+    {
+      "shift_mm": [
+        0.2,
+        -0.12,
+        -0.04
+      ],
+      "tool_to_shank_mm": 0.18,
+      "board_to_shank_mm": 0.02,
+      "holder_tray_clash_mm3": 0
+    },
+    {
+      "shift_mm": [
+        -0.2,
+        0.12,
+        0.04
+      ],
+      "tool_to_shank_mm": 0.18,
+      "board_to_shank_mm": 0.02,
+      "holder_tray_clash_mm3": 0
+    },
+    {
+      "shift_mm": [
+        0.23,
+        -0.14,
+        -0.06
+      ],
+      "tool_to_shank_mm": 0.13,
+      "board_to_shank_mm": 0.02,
+      "holder_tray_clash_mm3": 0.2783289
+    }
+  ],
+  "pad_sag": {
+    "model": "Simply supported unwrapped strips 0.8 by 2.5 at constant 14.1 mN per pad. Sensitivity only, ignores torsion, frame, adhesive and nonlinear foam.",
+    "cases": [
+      {
+        "at_deg": 19.93,
+        "span_mm": 49.74188,
+        "sag_1700_MPa_mm": 0.014444,
+        "sag_600_MPa_mm": 0.040924
+      },
+      {
+        "at_deg": 109.93,
+        "span_mm": 39.79351,
+        "sag_1700_MPa_mm": 0.005907,
+        "sag_600_MPa_mm": 0.016737
+      },
+      {
+        "at_deg": 199.93,
+        "span_mm": 49.74188,
+        "sag_1700_MPa_mm": 0.014444,
+        "sag_600_MPa_mm": 0.040924
+      },
+      {
+        "at_deg": 289.93,
+        "span_mm": 39.79351,
+        "sag_1700_MPa_mm": 0.005907,
+        "sag_600_MPa_mm": 0.016737
+      }
+    ]
+  }
+}

@@ -2,7 +2,7 @@
 # requires-python = ">=3.10,<3.13"
 # dependencies = ["cadquery==2.5.2", "trimesh", "numpy<2.3", "scipy"]
 # ///
-"""Generate the speaker rear shell and its assembly using the original PCB and stack."""
+"""Light Ring v0.6 rear grille and the two direct BTL leads from U15."""
 
 import argparse
 from math import dist
@@ -17,17 +17,17 @@ import parts
 from parts import _box, _group
 
 DRIVER = (32.2, 0)
-AMP = (5, -26.5)
+WIRE_RADIUS = .35
+WIRES = ("spk_positive", "spk_negative")
 SLOTS = (-5, -2.5, 0, 2.5, 5)
 NAME = "rear-speaker"
 ASSEMBLY = "light-ring-speaker"
 ENVELOPES = {
     "speaker": ("CMS-160903-18SP-X8_envelope", "DEA470"),
-    "amp": ("MAX98357A_board_envelope", "046E69"),
     "spk_pads": ("speaker_terminations_envelope", "FFD681"),
-    "j12_pads": ("J12_terminations_envelope", "88B3E0"),
-    "j12_route": ("J12_bundle_envelope", "2270BE"),
-    "spk_route": ("BTL_pair_envelope", "D66C26"),
+    "spk_joints": ("J15_J16_terminations_envelope", "B4BEC7"),
+    "spk_positive": ("J15_SPK_P_envelope", "E05133"),
+    "spk_negative": ("J16_SPK_N_envelope", "2169A2"),
 }
 
 
@@ -35,10 +35,9 @@ def rear(tray, p):
     bottom = -p.rear_h
     floor = bottom + p.floor
     x, y = DRIVER
-    ax, ay = AMP
 
-    # Short locating ribs leave room for wires above them. The thin +X cell
-    # stop is also the inner speaker stop. Retention is by tape, not preload.
+    # Short locating ribs leave room for wires above them. The shifted cell
+    # stop leaves space for the insulated battery pair. Retention is by tape.
     def rib(w, d, cx, cy, h):
         return _box(w, d, floor, floor + h, (cx, cy)).edges("|Z").fillet(0.3)
 
@@ -46,8 +45,6 @@ def rear(tray, p):
         rib(7, 1, x - 0.6, y + 8.9, 1.4),
         rib(7, 1, x - 0.6, y - 8.9, 1.4),
         rib(1.4, 6, x + 5.6, y, 1.4),
-        rib(1, 5, ax - 8.9, ay, 0.8), rib(1, 5, ax + 8.9, ay, 0.8),
-        rib(8, 1, ax, ay - 6.9, 0.8), rib(4, 1, ax + 4, ay + 6.9, 0.8),
     ]))
 
     # The acoustic window is 6.6 × 13.6 mm. Shallow grooves across the
@@ -71,17 +68,17 @@ def route(points, radius):
     return cq.Workplane(obj=tubes[0].fuse(*tubes[1:]))
 
 
-def check_amp_board():
-    """The amplifier pocket assumes a rectangular single-sided daughterboard."""
-    tree = board._read(board.PCB.parent / "speaker" / "speaker.kicad_pcb")
-    lines = [line for line in board._many(tree, "gr_line")
-             if board._one(line, "layer") == ["Edge.Cuts"]]
-    corners = {board._xy(line, end) for line in lines for end in ("start", "end")}
-    thickness = float(board._one(board._one(tree, "general"), "thickness")[0])
-    top = all(board._one(fp, "layer") == ["F.Cu"] for fp in board._many(tree, "footprint"))
-    build.require(len(lines) == len(corners) == 4 and top, "检查功放板板框以及贴装面")
-    w, d = (max(axis) - min(axis) for axis in zip(*corners))
-    build.require((w, d, thickness) == (16, 12, 1), "功放 PCB 尺寸变化，请复核后盖")
+def lead_paths(p, b):
+    """Separate Ø0.7 insulated leads, from the joints to the terminal fanout."""
+    start = -b.thickness - .04 - board.TERMINATION_HEIGHT
+    floor = p.floor - p.rear_h
+    paths = {}
+    for name, offset, (_, x, y, _, _) in zip(WIRES, (-.55, .55), b.speaker_lands(), strict=True):
+        paths[name] = [(x, y, start), (x, y, -4.4),
+                       (30.5 + offset, -15.4, -5.4), (32.2 + offset, -12.0, -5.6),
+                       (DRIVER[0] + offset, -9.6, floor + 4.1),
+                       (DRIVER[0] + offset, -8.1, floor + 4.1)]
+    return paths
 
 
 def assembly(p, b):
@@ -89,21 +86,14 @@ def assembly(p, b):
     mech["rear"] = rear(mech["rear"], p)
     floor = p.floor - p.rear_h
     # The maximum driver envelope includes 0.5 mm compressed face gasket.
-    # Include the amplifier's bottom insulator and top-side wire termination.
     mech["speaker"] = _box(9.2, 16.2, floor, floor + 3.7, DRIVER)
     mech["spk_pads"] = _box(9.2, 1.5, floor + 3.7, floor + 4.5, (DRIVER[0], -7.35))
-    mech["amp"] = _box(16, 12, floor, floor + 2.6, AMP)
-    j = b.footprints["J12"]
-    mech["j12_pads"] = _box(3.8, 9.8, -b.thickness - 1.54, -b.thickness - 0.04, (j.x, j.y))
-    # Use separate depths around H4 for the J12 bundle and tightly paired BTL leads.
-    mech["j12_route"] = route([
-        (j.x - 1, j.y - 1, -4.55), (29.5, -15.5, -4.6), (24.5, -21, -4.6),
-        (23, -24, -4.6), (20, -27, -4.6), (16, -27, -4.6), (14.5, -26.5, -5.5),
-    ], 1.0)
-    mech["spk_route"] = route([
-        (-5.2, -26.5, -6.7), (-5, -34.7, -7), (12, -34.8, -7), (21, -28.5, -7),
-        (24, -24, -7), (27, -18, -7), (31, -13, -6.8), (32.2, -9.2, -5.8),
-    ], 0.7)
+    z = -b.thickness - .04
+    mech["spk_joints"] = _group(
+        _box(2 * dx, 2 * dy, z - board.TERMINATION_HEIGHT, z, (x, y))
+        for _, x, y, dx, dy in b.speaker_lands())
+    for name, path in lead_paths(p, b).items():
+        mech[name] = route(path, WIRE_RADIUS)
     return mech
 
 
@@ -129,34 +119,55 @@ def export_assembly(path, items):
                                  colors=build.COLORS | colors, write_pcurves=True)
 
 
+def check_assembly(items, mech, p, b):
+    for name, obj in items.items():
+        build.require(obj.isValid() and obj.Volume() > 0, f"{name} 实体无效")
+    tray = items["rear"]
+    build.require(len(tray.Solids()) == 1 and build.size(tray) == [2 * p.radius, 2 * p.radius, p.rear_h],
+                  "后盖尺寸或实体数错误")
+    check_grille(tray, p)
+    fit = build.check_fit(items, mech, p, b)
+    gaps = {}
+    for a, other in (("speaker", "battery"), ("speaker", "electronics"),
+                     ("spk_joints", "rear"), ("spk_joints", "power_amp")):
+        gap = items[a].distance(items[other])
+        build.require(gap >= 0.4 - 1e-6, f"{a} 与 {other} 设计间隙不足 0.4 mm")
+        gaps[f"{a}_to_{other}"] = round(gap, 3)
+    wiring = [build.shape(v) for v in parts.cable_space().values()]
+    for name in WIRES:
+        lead = items[name]
+        for end in ("spk_joints", "spk_pads"):
+            build.require(lead.distance(items[end]) < 1e-5, f"{name} 未到达 {end}")
+        gap = min(lead.distance(o) for o in wiring + [tray, items["power_amp"], items["electronics"]])
+        build.require(gap >= .4, f"{name} 与后盖、器件或电池引线过近")
+        gaps[f"{name}_to_wiring_case_or_parts"] = round(gap, 3)
+    gaps["lead_to_lead"] = round(items[WIRES[0]].distance(items[WIRES[1]]), 3)
+    build.require(gaps["lead_to_lead"] > 0, "两条输出引线重叠")
+    mag = b.footprints["U9"]
+    fit.update(clear_grille_channels=len(SLOTS), driver_centre_mm=DRIVER,
+               speaker_to_u9_xy_mm=round(dist(DRIVER, (mag.x, mag.y)), 2),
+               speaker_max_with_gasket_mm=build.size(items["speaker"]),
+               speaker_wire_d_mm=WIRE_RADIUS * 2, nominal_gaps_mm=gaps,
+               wire_centrelines_mm={k: [[round(t, 4) for t in xyz] for xyz in path]
+                                    for k, path in lead_paths(p, b).items()})
+    return fit
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--out", type=Path, default=build.HERE / "output")
     cli.add_argument("--check-only", action="store_true")
+    cli.add_argument("--meshes", type=Path, help="另存扬声器版装配坐标网格及 scene.json")
     args = cli.parse_args()
     p, b = parts.Params(), board.load_board()
-    check_amp_board()
     mech = assembly(p, b)
     items = {name: build.shape(wp) for name, wp in (mech | b.parts()).items()}
-    for name, obj in items.items():
-        build.require(obj.isValid() and obj.Volume() > 0, f"{name} 实体无效")
+    fit = check_assembly(items, mech, p, b)
     tray = items["rear"]
-    build.require(len(tray.Solids()) == 1 and build.size(tray) == [80, 80, 10.6], "后盖尺寸或实体数错误")
-    check_grille(tray, p)
-    fit = build.check_fit(items, mech, p, b)
-    gaps = {}
-    for a, other in (("speaker", "battery"), ("speaker", "electronics"), ("amp", "usb"),
-                     ("j12_pads", "spk_pads"), ("j12_route", "battery"),
-                     ("spk_route", "battery"), ("spk_route", "j12_route")):
-        gap = items[a].distance(items[other])
-        build.require(gap >= 0.4 - 1e-6, f"{a} 与 {other} 设计间隙不足 0.4 mm")
-        gaps[f"{a}_to_{other}"] = round(gap, 3)
-    mag = b.footprints["U9"]
-    fit.update(clear_grille_channels=len(SLOTS), driver_centre_mm=DRIVER, amp_centre_mm=AMP,
-               speaker_to_u9_xy_mm=round(dist(DRIVER, (mag.x, mag.y)), 2),
-               speaker_max_with_gasket_mm=build.size(items["speaker"]),
-               amp_with_tape_and_wires_mm=build.size(items["amp"]),
-               j12_bundle_d_mm=2.0, speaker_pair_d_mm=1.4, nominal_gaps_mm=gaps)
+    if args.meshes:
+        if args.meshes.resolve() == (args.out / "stl").resolve():
+            cli.error("渲染坐标和打印坐标不可共用 STL 目录")
+        build.render_inputs(args.meshes, items, p, b)
     print("扬声器后盖装配检查通过", fit, flush=True)
     if args.check_only:
         return

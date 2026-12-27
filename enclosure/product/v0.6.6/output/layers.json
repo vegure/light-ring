@@ -1,0 +1,1304 @@
+{
+  "method": "Mid-layer centres, free geometry, constant pitch, unsmoothed contours. Half layers round up; top-face ties use the inward 1 nm limit. No simulation of flow or print errors.",
+  "recommended_trial": {
+    "layer": 0.1,
+    "first": 0.2,
+    "rear_first": 0.24,
+    "printed_seam_height": 7.3,
+    "printed_tray_height": 12.04,
+    "latched": 0.26,
+    "initial_motion": 0.34,
+    "peak": 0.42,
+    "seat_to_peak": 0.16,
+    "front_floor_above_pcb": 6.5,
+    "foam_stack": 0.8
+  },
+  "trial_meridians": {
+    "100.0": {
+      "layer": 0.1,
+      "first": 0.2,
+      "rear_first": 0.24,
+      "printed_seam_height": 7.3,
+      "printed_tray_height": 12.04,
+      "latched": 0.26,
+      "initial_motion": 0.34,
+      "peak": 0.42,
+      "seat_to_peak": 0.16,
+      "front_floor_above_pcb": 6.5,
+      "foam_stack": 0.8
+    },
+    "242.0": {
+      "layer": 0.1,
+      "first": 0.2,
+      "rear_first": 0.24,
+      "printed_seam_height": 7.3,
+      "printed_tray_height": 12.04,
+      "latched": 0.26,
+      "initial_motion": 0.34,
+      "peak": 0.42,
+      "seat_to_peak": 0.16,
+      "front_floor_above_pcb": 6.5,
+      "foam_stack": 0.8
+    },
+    "343.0": {
+      "layer": 0.1,
+      "first": 0.2,
+      "rear_first": 0.24,
+      "printed_seam_height": 7.3,
+      "printed_tray_height": 12.04,
+      "latched": 0.26,
+      "initial_motion": 0.34,
+      "peak": 0.42,
+      "seat_to_peak": 0.16,
+      "front_floor_above_pcb": 6.5,
+      "foam_stack": 0.8
+    }
+  },
+  "trial_button": {
+    "first": 0.2,
+    "layer": 0.1,
+    "rear_first": 0.24,
+    "clear_height": 5.8,
+    "stems": {
+      "button": 4.3,
+      "button-minus-10": 4.2,
+      "button-minus-20": 4.1
+    },
+    "switch_gaps": {
+      "button": -0.0,
+      "button-minus-10": 0.1,
+      "button-minus-20": 0.2
+    }
+  },
+  "trial_z_mm": {
+    "front": 7.3,
+    "rear": 12.04,
+    "body": 19.34,
+    "deck": 3.44,
+    "post": 10.44,
+    "pocket": 4.14,
+    "cradle": 2.1,
+    "recess": 0.0,
+    "pcb_to_cell_floor": 7.0,
+    "pcb_to_case_joint": -0.0,
+    "screw_past_nut": 1.2,
+    "screw_to_flat_film": 1.34,
+    "start_above_supported_nut": 2.36,
+    "cradle_drop": 0.44,
+    "head_clearance_max_crown": 0.7,
+    "low_wall_seam": 0.5,
+    "inner_gap": 0.3,
+    "wall_plateau_overlap": 1.4,
+    "ear": 0.8,
+    "land": 2.5,
+    "upper": 2.7,
+    "inner": 5.7,
+    "foot_pocket": 0.54
+  },
+  "meridians": {
+    "100.0": [
+      {
+        "layer": 0.08,
+        "first": 0.08,
+        "rear_first": 0.08,
+        "printed_seam_height": 7.36,
+        "printed_tray_height": 12.0,
+        "latched": 0.28,
+        "initial_motion": 0.36,
+        "peak": 0.41,
+        "seat_to_peak": 0.13,
+        "front_floor_above_pcb": 6.56,
+        "foam_stack": 0.86
+      },
+      {
+        "layer": 0.08,
+        "first": 0.16,
+        "rear_first": 0.16,
+        "printed_seam_height": 7.36,
+        "printed_tray_height": 12.0,
+        "latched": 0.28,
+        "initial_motion": 0.36,
+        "peak": 0.41,
+        "seat_to_peak": 0.13,
+        "front_floor_above_pcb": 6.56,
+        "foam_stack": 0.86
+      },
+      {
+        "layer": 0.08,
+        "first": 0.2,
+        "rear_first": 0.2,
+        "printed_seam_height": 7.32,
+        "printed_tray_height": 12.04,
+        "latched": 0.28,
+        "initial_motion": 0.36,
+        "peak": 0.41,
+        "seat_to_peak": 0.13,
+        "front_floor_above_pcb": 6.48,
+        "foam_stack": 0.78
+      },
+      {
+        "layer": 0.1,
+        "first": 0.1,
+        "rear_first": 0.1,
+        "printed_seam_height": 7.3,
+        "printed_tray_height": 12.0,
+        "latched": 0.22,
+        "initial_motion": 0.32,
+        "peak": 0.42,
+        "seat_to_peak": 0.2,
+        "front_floor_above_pcb": 6.5,
+        "foam_stack": 0.8
+      },
+      {
+        "layer": 0.1,
+        "first": 0.16,
+        "rear_first": 0.16,
+        "printed_seam_height": 7.36,
+        "printed_tray_height": 11.96,
+        "latched": 0.24,
+        "initial_motion": 0.34,
+        "peak": 0.4,
+        "seat_to_peak": 0.16,
+        "front_floor_above_pcb": 6.6,
+        "foam_stack": 0.98
+      },
+      {
+        "layer": 0.1,
+        "first": 0.2,
+        "rear_first": 0.2,
+        "printed_seam_height": 7.3,
+        "printed_tray_height": 12.0,
+        "latched": 0.22,
+        "initial_motion": 0.32,
+        "peak": 0.42,
+        "seat_to_peak": 0.2,
+        "front_floor_above_pcb": 6.5,
+        "foam_stack": 0.8
+      },
+      {
+        "layer": 0.12,
+        "first": 0.12,
+        "rear_first": 0.12,
+        "printed_seam_height": 7.32,
+        "printed_tray_height": 12.0,
+        "latched": 0.24,
+        "initial_motion": 0.35,
+        "peak": 0.39,
+        "seat_to_peak": 0.15,
+        "front_floor_above_pcb": 6.44,
+        "foam_stack": 0.66
+      },
+      {
+        "layer": 0.12,
+        "first": 0.16,
+        "rear_first": 0.16,
+        "printed_seam_height": 7.36,
+        "printed_tray_height": 12.04,
+        "latched": 0.32,
+        "initial_motion": 0.39,
+        "peak": 0.39,
+        "seat_to_peak": 0.07,
+        "front_floor_above_pcb": 6.68,
+        "foam_stack": 0.94
+      },
+      {
+        "layer": 0.12,
+        "first": 0.2,
+        "rear_first": 0.2,
+        "printed_seam_height": 7.4,
+        "printed_tray_height": 11.96,
+        "latched": 0.28,
+        "initial_motion": 0.4,
+        "peak": 0.43,
+        "seat_to_peak": 0.15,
+        "front_floor_above_pcb": 6.56,
+        "foam_stack": 0.86
+      },
+      {
+        "layer": 0.15,
+        "first": 0.15,
+        "rear_first": 0.15,
+        "printed_seam_height": 7.35,
+        "printed_tray_height": 12.0,
+        "latched": 0.27,
+        "initial_motion": 0.365,
+        "peak": 0.365,
+        "seat_to_peak": 0.095,
+        "front_floor_above_pcb": 6.65,
+        "foam_stack": 0.9
+      },
+      {
+        "layer": 0.15,
+        "first": 0.16,
+        "rear_first": 0.16,
+        "printed_seam_height": 7.36,
+        "printed_tray_height": 12.01,
+        "latched": 0.29,
+        "initial_motion": 0.375,
+        "peak": 0.375,
+        "seat_to_peak": 0.085,
+        "front_floor_above_pcb": 6.65,
+        "foam_stack": 0.88
+      },
+      {
+        "layer": 0.15,
+        "first": 0.2,
+        "rear_first": 0.2,
+        "printed_seam_height": 7.4,
+        "printed_tray_height": 12.05,
+        "latched": 0.37,
+        "initial_motion": 0.415,
+        "peak": 0.415,
+        "seat_to_peak": 0.045,
+        "front_floor_above_pcb": 6.65,
+        "foam_stack": 0.95
+      },
+      {
+        "layer": 0.16,
+        "first": 0.16,
+        "rear_first": 0.16,
+        "printed_seam_height": 7.36,
+        "printed_tray_height": 12.0,
+        "latched": 0.28,
+        "initial_motion": 0.37,
+        "peak": 0.37,
+        "seat_to_peak": 0.09,
+        "front_floor_above_pcb": 6.56,
+        "foam_stack": 0.78
+      },
+      {
+        "layer": 0.16,
+        "first": 0.2,
+        "rear_first": 0.2,
+        "printed_seam_height": 7.4,
+        "printed_tray_height": 12.04,
+        "latched": 0.36,
+        "initial_motion": 0.41,
+        "peak": 0.41,
+        "seat_to_peak": 0.05,
+        "front_floor_above_pcb": 6.56,
+        "foam_stack": 0.86
+      },
+      {
+        "layer": 0.18,
+        "first": 0.16,
+        "rear_first": 0.16,
+        "printed_seam_height": 7.36,
+        "printed_tray_height": 12.04,
+        "latched": 0.32,
+        "initial_motion": 0.42,
+        "peak": 0.42,
+        "seat_to_peak": 0.1,
+        "front_floor_above_pcb": 6.5,
+        "foam_stack": 0.82
+      },
+      {
+        "layer": 0.18,
+        "first": 0.18,
+        "rear_first": 0.18,
+        "printed_seam_height": 7.38,
+        "printed_tray_height": 12.06,
+        "latched": 0.34,
+        "initial_motion": 0.42,
+        "peak": 0.42,
+        "seat_to_peak": 0.08,
+        "front_floor_above_pcb": 6.68,
+        "foam_stack": 0.96
+      },
+      {
+        "layer": 0.18,
+        "first": 0.2,
+        "rear_first": 0.2,
+        "printed_seam_height": 7.4,
+        "printed_tray_height": 12.08,
+        "latched": 0.34,
+        "initial_motion": 0.4,
+        "peak": 0.4,
+        "seat_to_peak": 0.06,
+        "front_floor_above_pcb": 6.68,
+        "foam_stack": 0.92
+      },
+      {
+        "layer": 0.2,
+        "first": 0.16,
+        "rear_first": 0.16,
+        "printed_seam_height": 7.36,
+        "printed_tray_height": 11.96,
+        "latched": 0.24,
+        "initial_motion": 0.35,
+        "peak": 0.35,
+        "seat_to_peak": 0.11,
+        "front_floor_above_pcb": 6.6,
+        "foam_stack": 0.78
+      },
+      {
+        "layer": 0.2,
+        "first": 0.2,
+        "rear_first": 0.2,
+        "printed_seam_height": 7.4,
+        "printed_tray_height": 12.0,
+        "latched": 0.32,
+        "initial_motion": 0.39,
+        "peak": 0.39,
+        "seat_to_peak": 0.07,
+        "front_floor_above_pcb": 6.6,
+        "foam_stack": 0.7
+      }
+    ],
+    "242.0": [
+      {
+        "layer": 0.08,
+        "first": 0.08,
+        "rear_first": 0.08,
+        "printed_seam_height": 7.36,
+        "printed_tray_height": 12.0,
+        "latched": 0.28,
+        "initial_motion": 0.36,
+        "peak": 0.41,
+        "seat_to_peak": 0.13,
+        "front_floor_above_pcb": 6.56,
+        "foam_stack": 0.86
+      },
+      {
+        "layer": 0.08,
+        "first": 0.16,
+        "rear_first": 0.16,
+        "printed_seam_height": 7.36,
+        "printed_tray_height": 12.0,
+        "latched": 0.28,
+        "initial_motion": 0.36,
+        "peak": 0.41,
+        "seat_to_peak": 0.13,
+        "front_floor_above_pcb": 6.56,
+        "foam_stack": 0.86
+      },
+      {
+        "layer": 0.08,
+        "first": 0.2,
+        "rear_first": 0.2,
+        "printed_seam_height": 7.32,
+        "printed_tray_height": 12.04,
+        "latched": 0.28,
+        "initial_motion": 0.36,
+        "peak": 0.41,
+        "seat_to_peak": 0.13,
+        "front_floor_above_pcb": 6.48,
+        "foam_stack": 0.78
+      },
+      {
+        "layer": 0.1,
+        "first": 0.1,
+        "rear_first": 0.1,
+        "printed_seam_height": 7.3,
+        "printed_tray_height": 12.0,
+        "latched": 0.22,
+        "initial_motion": 0.32,
+        "peak": 0.42,
+        "seat_to_peak": 0.2,
+        "front_floor_above_pcb": 6.5,
+        "foam_stack": 0.8
+      },
+      {
+        "layer": 0.1,
+        "first": 0.16,
+        "rear_first": 0.16,
+        "printed_seam_height": 7.36,
+        "printed_tray_height": 11.96,
+        "latched": 0.24,
+        "initial_motion": 0.34,
+        "peak": 0.4,
+        "seat_to_peak": 0.16,
+        "front_floor_above_pcb": 6.6,
+        "foam_stack": 0.98
+      },
+      {
+        "layer": 0.1,
+        "first": 0.2,
+        "rear_first": 0.2,
+        "printed_seam_height": 7.3,
+        "printed_tray_height": 12.0,
+        "latched": 0.22,
+        "initial_motion": 0.32,
+        "peak": 0.42,
+        "seat_to_peak": 0.2,
+        "front_floor_above_pcb": 6.5,
+        "foam_stack": 0.8
+      },
+      {
+        "layer": 0.12,
+        "first": 0.12,
+        "rear_first": 0.12,
+        "printed_seam_height": 7.32,
+        "printed_tray_height": 12.0,
+        "latched": 0.24,
+        "initial_motion": 0.35,
+        "peak": 0.39,
+        "seat_to_peak": 0.15,
+        "front_floor_above_pcb": 6.44,
+        "foam_stack": 0.66
+      },
+      {
+        "layer": 0.12,
+        "first": 0.16,
+        "rear_first": 0.16,
+        "printed_seam_height": 7.36,
+        "printed_tray_height": 12.04,
+        "latched": 0.32,
+        "initial_motion": 0.39,
+        "peak": 0.39,
+        "seat_to_peak": 0.07,
+        "front_floor_above_pcb": 6.68,
+        "foam_stack": 0.94
+      },
+      {
+        "layer": 0.12,
+        "first": 0.2,
+        "rear_first": 0.2,
+        "printed_seam_height": 7.4,
+        "printed_tray_height": 11.96,
+        "latched": 0.28,
+        "initial_motion": 0.4,
+        "peak": 0.43,
+        "seat_to_peak": 0.15,
+        "front_floor_above_pcb": 6.56,
+        "foam_stack": 0.86
+      },
+      {
+        "layer": 0.15,
+        "first": 0.15,
+        "rear_first": 0.15,
+        "printed_seam_height": 7.35,
+        "printed_tray_height": 12.0,
+        "latched": 0.27,
+        "initial_motion": 0.365,
+        "peak": 0.365,
+        "seat_to_peak": 0.095,
+        "front_floor_above_pcb": 6.65,
+        "foam_stack": 0.9
+      },
+      {
+        "layer": 0.15,
+        "first": 0.16,
+        "rear_first": 0.16,
+        "printed_seam_height": 7.36,
+        "printed_tray_height": 12.01,
+        "latched": 0.29,
+        "initial_motion": 0.375,
+        "peak": 0.375,
+        "seat_to_peak": 0.085,
+        "front_floor_above_pcb": 6.65,
+        "foam_stack": 0.88
+      },
+      {
+        "layer": 0.15,
+        "first": 0.2,
+        "rear_first": 0.2,
+        "printed_seam_height": 7.4,
+        "printed_tray_height": 12.05,
+        "latched": 0.37,
+        "initial_motion": 0.415,
+        "peak": 0.415,
+        "seat_to_peak": 0.045,
+        "front_floor_above_pcb": 6.65,
+        "foam_stack": 0.95
+      },
+      {
+        "layer": 0.16,
+        "first": 0.16,
+        "rear_first": 0.16,
+        "printed_seam_height": 7.36,
+        "printed_tray_height": 12.0,
+        "latched": 0.28,
+        "initial_motion": 0.37,
+        "peak": 0.37,
+        "seat_to_peak": 0.09,
+        "front_floor_above_pcb": 6.56,
+        "foam_stack": 0.78
+      },
+      {
+        "layer": 0.16,
+        "first": 0.2,
+        "rear_first": 0.2,
+        "printed_seam_height": 7.4,
+        "printed_tray_height": 12.04,
+        "latched": 0.36,
+        "initial_motion": 0.41,
+        "peak": 0.41,
+        "seat_to_peak": 0.05,
+        "front_floor_above_pcb": 6.56,
+        "foam_stack": 0.86
+      },
+      {
+        "layer": 0.18,
+        "first": 0.16,
+        "rear_first": 0.16,
+        "printed_seam_height": 7.36,
+        "printed_tray_height": 12.04,
+        "latched": 0.32,
+        "initial_motion": 0.42,
+        "peak": 0.42,
+        "seat_to_peak": 0.1,
+        "front_floor_above_pcb": 6.5,
+        "foam_stack": 0.82
+      },
+      {
+        "layer": 0.18,
+        "first": 0.18,
+        "rear_first": 0.18,
+        "printed_seam_height": 7.38,
+        "printed_tray_height": 12.06,
+        "latched": 0.34,
+        "initial_motion": 0.42,
+        "peak": 0.42,
+        "seat_to_peak": 0.08,
+        "front_floor_above_pcb": 6.68,
+        "foam_stack": 0.96
+      },
+      {
+        "layer": 0.18,
+        "first": 0.2,
+        "rear_first": 0.2,
+        "printed_seam_height": 7.4,
+        "printed_tray_height": 12.08,
+        "latched": 0.34,
+        "initial_motion": 0.4,
+        "peak": 0.4,
+        "seat_to_peak": 0.06,
+        "front_floor_above_pcb": 6.68,
+        "foam_stack": 0.92
+      },
+      {
+        "layer": 0.2,
+        "first": 0.16,
+        "rear_first": 0.16,
+        "printed_seam_height": 7.36,
+        "printed_tray_height": 11.96,
+        "latched": 0.24,
+        "initial_motion": 0.35,
+        "peak": 0.35,
+        "seat_to_peak": 0.11,
+        "front_floor_above_pcb": 6.6,
+        "foam_stack": 0.78
+      },
+      {
+        "layer": 0.2,
+        "first": 0.2,
+        "rear_first": 0.2,
+        "printed_seam_height": 7.4,
+        "printed_tray_height": 12.0,
+        "latched": 0.32,
+        "initial_motion": 0.39,
+        "peak": 0.39,
+        "seat_to_peak": 0.07,
+        "front_floor_above_pcb": 6.6,
+        "foam_stack": 0.7
+      }
+    ],
+    "343.0": [
+      {
+        "layer": 0.08,
+        "first": 0.08,
+        "rear_first": 0.08,
+        "printed_seam_height": 7.36,
+        "printed_tray_height": 12.0,
+        "latched": 0.28,
+        "initial_motion": 0.36,
+        "peak": 0.41,
+        "seat_to_peak": 0.13,
+        "front_floor_above_pcb": 6.56,
+        "foam_stack": 0.86
+      },
+      {
+        "layer": 0.08,
+        "first": 0.16,
+        "rear_first": 0.16,
+        "printed_seam_height": 7.36,
+        "printed_tray_height": 12.0,
+        "latched": 0.28,
+        "initial_motion": 0.36,
+        "peak": 0.41,
+        "seat_to_peak": 0.13,
+        "front_floor_above_pcb": 6.56,
+        "foam_stack": 0.86
+      },
+      {
+        "layer": 0.08,
+        "first": 0.2,
+        "rear_first": 0.2,
+        "printed_seam_height": 7.32,
+        "printed_tray_height": 12.04,
+        "latched": 0.28,
+        "initial_motion": 0.36,
+        "peak": 0.41,
+        "seat_to_peak": 0.13,
+        "front_floor_above_pcb": 6.48,
+        "foam_stack": 0.78
+      },
+      {
+        "layer": 0.1,
+        "first": 0.1,
+        "rear_first": 0.1,
+        "printed_seam_height": 7.3,
+        "printed_tray_height": 12.0,
+        "latched": 0.22,
+        "initial_motion": 0.32,
+        "peak": 0.42,
+        "seat_to_peak": 0.2,
+        "front_floor_above_pcb": 6.5,
+        "foam_stack": 0.8
+      },
+      {
+        "layer": 0.1,
+        "first": 0.16,
+        "rear_first": 0.16,
+        "printed_seam_height": 7.36,
+        "printed_tray_height": 11.96,
+        "latched": 0.24,
+        "initial_motion": 0.34,
+        "peak": 0.4,
+        "seat_to_peak": 0.16,
+        "front_floor_above_pcb": 6.6,
+        "foam_stack": 0.98
+      },
+      {
+        "layer": 0.1,
+        "first": 0.2,
+        "rear_first": 0.2,
+        "printed_seam_height": 7.3,
+        "printed_tray_height": 12.0,
+        "latched": 0.22,
+        "initial_motion": 0.32,
+        "peak": 0.42,
+        "seat_to_peak": 0.2,
+        "front_floor_above_pcb": 6.5,
+        "foam_stack": 0.8
+      },
+      {
+        "layer": 0.12,
+        "first": 0.12,
+        "rear_first": 0.12,
+        "printed_seam_height": 7.32,
+        "printed_tray_height": 12.0,
+        "latched": 0.24,
+        "initial_motion": 0.35,
+        "peak": 0.39,
+        "seat_to_peak": 0.15,
+        "front_floor_above_pcb": 6.44,
+        "foam_stack": 0.66
+      },
+      {
+        "layer": 0.12,
+        "first": 0.16,
+        "rear_first": 0.16,
+        "printed_seam_height": 7.36,
+        "printed_tray_height": 12.04,
+        "latched": 0.32,
+        "initial_motion": 0.39,
+        "peak": 0.39,
+        "seat_to_peak": 0.07,
+        "front_floor_above_pcb": 6.68,
+        "foam_stack": 0.94
+      },
+      {
+        "layer": 0.12,
+        "first": 0.2,
+        "rear_first": 0.2,
+        "printed_seam_height": 7.4,
+        "printed_tray_height": 11.96,
+        "latched": 0.28,
+        "initial_motion": 0.4,
+        "peak": 0.43,
+        "seat_to_peak": 0.15,
+        "front_floor_above_pcb": 6.56,
+        "foam_stack": 0.86
+      },
+      {
+        "layer": 0.15,
+        "first": 0.15,
+        "rear_first": 0.15,
+        "printed_seam_height": 7.35,
+        "printed_tray_height": 12.0,
+        "latched": 0.27,
+        "initial_motion": 0.365,
+        "peak": 0.365,
+        "seat_to_peak": 0.095,
+        "front_floor_above_pcb": 6.65,
+        "foam_stack": 0.9
+      },
+      {
+        "layer": 0.15,
+        "first": 0.16,
+        "rear_first": 0.16,
+        "printed_seam_height": 7.36,
+        "printed_tray_height": 12.01,
+        "latched": 0.29,
+        "initial_motion": 0.375,
+        "peak": 0.375,
+        "seat_to_peak": 0.085,
+        "front_floor_above_pcb": 6.65,
+        "foam_stack": 0.88
+      },
+      {
+        "layer": 0.15,
+        "first": 0.2,
+        "rear_first": 0.2,
+        "printed_seam_height": 7.4,
+        "printed_tray_height": 12.05,
+        "latched": 0.37,
+        "initial_motion": 0.415,
+        "peak": 0.415,
+        "seat_to_peak": 0.045,
+        "front_floor_above_pcb": 6.65,
+        "foam_stack": 0.95
+      },
+      {
+        "layer": 0.16,
+        "first": 0.16,
+        "rear_first": 0.16,
+        "printed_seam_height": 7.36,
+        "printed_tray_height": 12.0,
+        "latched": 0.28,
+        "initial_motion": 0.37,
+        "peak": 0.37,
+        "seat_to_peak": 0.09,
+        "front_floor_above_pcb": 6.56,
+        "foam_stack": 0.78
+      },
+      {
+        "layer": 0.16,
+        "first": 0.2,
+        "rear_first": 0.2,
+        "printed_seam_height": 7.4,
+        "printed_tray_height": 12.04,
+        "latched": 0.36,
+        "initial_motion": 0.41,
+        "peak": 0.41,
+        "seat_to_peak": 0.05,
+        "front_floor_above_pcb": 6.56,
+        "foam_stack": 0.86
+      },
+      {
+        "layer": 0.18,
+        "first": 0.16,
+        "rear_first": 0.16,
+        "printed_seam_height": 7.36,
+        "printed_tray_height": 12.04,
+        "latched": 0.32,
+        "initial_motion": 0.42,
+        "peak": 0.42,
+        "seat_to_peak": 0.1,
+        "front_floor_above_pcb": 6.5,
+        "foam_stack": 0.82
+      },
+      {
+        "layer": 0.18,
+        "first": 0.18,
+        "rear_first": 0.18,
+        "printed_seam_height": 7.38,
+        "printed_tray_height": 12.06,
+        "latched": 0.34,
+        "initial_motion": 0.42,
+        "peak": 0.42,
+        "seat_to_peak": 0.08,
+        "front_floor_above_pcb": 6.68,
+        "foam_stack": 0.96
+      },
+      {
+        "layer": 0.18,
+        "first": 0.2,
+        "rear_first": 0.2,
+        "printed_seam_height": 7.4,
+        "printed_tray_height": 12.08,
+        "latched": 0.34,
+        "initial_motion": 0.4,
+        "peak": 0.4,
+        "seat_to_peak": 0.06,
+        "front_floor_above_pcb": 6.68,
+        "foam_stack": 0.92
+      },
+      {
+        "layer": 0.2,
+        "first": 0.16,
+        "rear_first": 0.16,
+        "printed_seam_height": 7.36,
+        "printed_tray_height": 11.96,
+        "latched": 0.24,
+        "initial_motion": 0.35,
+        "peak": 0.35,
+        "seat_to_peak": 0.11,
+        "front_floor_above_pcb": 6.6,
+        "foam_stack": 0.78
+      },
+      {
+        "layer": 0.2,
+        "first": 0.2,
+        "rear_first": 0.2,
+        "printed_seam_height": 7.4,
+        "printed_tray_height": 12.0,
+        "latched": 0.32,
+        "initial_motion": 0.39,
+        "peak": 0.39,
+        "seat_to_peak": 0.07,
+        "front_floor_above_pcb": 6.6,
+        "foam_stack": 0.7
+      }
+    ]
+  },
+  "button_trials": [
+    {
+      "first": 0.08,
+      "layer": 0.08,
+      "rear_first": 0.08,
+      "clear_height": 5.84,
+      "stems": {
+        "button": 4.4,
+        "button-minus-10": 4.24,
+        "button-minus-20": 4.16
+      },
+      "switch_gaps": {
+        "button": -0.06,
+        "button-minus-10": 0.1,
+        "button-minus-20": 0.18
+      }
+    },
+    {
+      "first": 0.16,
+      "layer": 0.08,
+      "rear_first": 0.16,
+      "clear_height": 5.84,
+      "stems": {
+        "button": 4.4,
+        "button-minus-10": 4.24,
+        "button-minus-20": 4.16
+      },
+      "switch_gaps": {
+        "button": -0.06,
+        "button-minus-10": 0.1,
+        "button-minus-20": 0.18
+      }
+    },
+    {
+      "first": 0.2,
+      "layer": 0.08,
+      "rear_first": 0.2,
+      "clear_height": 5.84,
+      "stems": {
+        "button": 4.32,
+        "button-minus-10": 4.24,
+        "button-minus-20": 4.16
+      },
+      "switch_gaps": {
+        "button": 0.02,
+        "button-minus-10": 0.1,
+        "button-minus-20": 0.18
+      }
+    },
+    {
+      "first": 0.1,
+      "layer": 0.1,
+      "rear_first": 0.1,
+      "clear_height": 5.8,
+      "stems": {
+        "button": 4.3,
+        "button-minus-10": 4.2,
+        "button-minus-20": 4.1
+      },
+      "switch_gaps": {
+        "button": 0.0,
+        "button-minus-10": 0.1,
+        "button-minus-20": 0.2
+      }
+    },
+    {
+      "first": 0.16,
+      "layer": 0.1,
+      "rear_first": 0.16,
+      "clear_height": 5.9,
+      "stems": {
+        "button": 4.4,
+        "button-minus-10": 4.3,
+        "button-minus-20": 4.2
+      },
+      "switch_gaps": {
+        "button": -0.0,
+        "button-minus-10": 0.1,
+        "button-minus-20": 0.2
+      }
+    },
+    {
+      "first": 0.2,
+      "layer": 0.1,
+      "rear_first": 0.2,
+      "clear_height": 5.8,
+      "stems": {
+        "button": 4.3,
+        "button-minus-10": 4.2,
+        "button-minus-20": 4.1
+      },
+      "switch_gaps": {
+        "button": 0.0,
+        "button-minus-10": 0.1,
+        "button-minus-20": 0.2
+      }
+    },
+    {
+      "first": 0.12,
+      "layer": 0.12,
+      "rear_first": 0.12,
+      "clear_height": 5.72,
+      "stems": {
+        "button": 4.32,
+        "button-minus-10": 4.2,
+        "button-minus-20": 4.08
+      },
+      "switch_gaps": {
+        "button": -0.1,
+        "button-minus-10": 0.02,
+        "button-minus-20": 0.14
+      }
+    },
+    {
+      "first": 0.16,
+      "layer": 0.12,
+      "rear_first": 0.16,
+      "clear_height": 5.96,
+      "stems": {
+        "button": 4.32,
+        "button-minus-10": 4.2,
+        "button-minus-20": 4.08
+      },
+      "switch_gaps": {
+        "button": 0.14,
+        "button-minus-10": 0.26,
+        "button-minus-20": 0.38
+      }
+    },
+    {
+      "first": 0.2,
+      "layer": 0.12,
+      "rear_first": 0.2,
+      "clear_height": 5.84,
+      "stems": {
+        "button": 4.32,
+        "button-minus-10": 4.32,
+        "button-minus-20": 4.2
+      },
+      "switch_gaps": {
+        "button": 0.02,
+        "button-minus-10": 0.02,
+        "button-minus-20": 0.14
+      }
+    },
+    {
+      "first": 0.15,
+      "layer": 0.15,
+      "rear_first": 0.15,
+      "clear_height": 5.9,
+      "stems": {
+        "button": 4.35,
+        "button-minus-10": 4.2,
+        "button-minus-20": 4.05
+      },
+      "switch_gaps": {
+        "button": 0.05,
+        "button-minus-10": 0.2,
+        "button-minus-20": 0.35
+      }
+    },
+    {
+      "first": 0.16,
+      "layer": 0.15,
+      "rear_first": 0.16,
+      "clear_height": 5.9,
+      "stems": {
+        "button": 4.35,
+        "button-minus-10": 4.2,
+        "button-minus-20": 4.05
+      },
+      "switch_gaps": {
+        "button": 0.05,
+        "button-minus-10": 0.2,
+        "button-minus-20": 0.35
+      }
+    },
+    {
+      "first": 0.2,
+      "layer": 0.15,
+      "rear_first": 0.2,
+      "clear_height": 5.9,
+      "stems": {
+        "button": 4.35,
+        "button-minus-10": 4.35,
+        "button-minus-20": 4.2
+      },
+      "switch_gaps": {
+        "button": 0.05,
+        "button-minus-10": 0.05,
+        "button-minus-20": 0.2
+      }
+    },
+    {
+      "first": 0.16,
+      "layer": 0.16,
+      "rear_first": 0.16,
+      "clear_height": 5.92,
+      "stems": {
+        "button": 4.32,
+        "button-minus-10": 4.16,
+        "button-minus-20": 4.16
+      },
+      "switch_gaps": {
+        "button": 0.1,
+        "button-minus-10": 0.26,
+        "button-minus-20": 0.26
+      }
+    },
+    {
+      "first": 0.2,
+      "layer": 0.16,
+      "rear_first": 0.2,
+      "clear_height": 5.92,
+      "stems": {
+        "button": 4.48,
+        "button-minus-10": 4.32,
+        "button-minus-20": 4.16
+      },
+      "switch_gaps": {
+        "button": -0.06,
+        "button-minus-10": 0.1,
+        "button-minus-20": 0.26
+      }
+    },
+    {
+      "first": 0.16,
+      "layer": 0.18,
+      "rear_first": 0.16,
+      "clear_height": 5.96,
+      "stems": {
+        "button": 4.32,
+        "button-minus-10": 4.32,
+        "button-minus-20": 4.14
+      },
+      "switch_gaps": {
+        "button": 0.14,
+        "button-minus-10": 0.14,
+        "button-minus-20": 0.32
+      }
+    },
+    {
+      "first": 0.18,
+      "layer": 0.18,
+      "rear_first": 0.18,
+      "clear_height": 5.96,
+      "stems": {
+        "button": 4.32,
+        "button-minus-10": 4.14,
+        "button-minus-20": 4.14
+      },
+      "switch_gaps": {
+        "button": 0.14,
+        "button-minus-10": 0.32,
+        "button-minus-20": 0.32
+      }
+    },
+    {
+      "first": 0.2,
+      "layer": 0.18,
+      "rear_first": 0.2,
+      "clear_height": 5.96,
+      "stems": {
+        "button": 4.32,
+        "button-minus-10": 4.14,
+        "button-minus-20": 4.14
+      },
+      "switch_gaps": {
+        "button": 0.14,
+        "button-minus-10": 0.32,
+        "button-minus-20": 0.32
+      }
+    },
+    {
+      "first": 0.16,
+      "layer": 0.2,
+      "rear_first": 0.16,
+      "clear_height": 5.8,
+      "stems": {
+        "button": 4.2,
+        "button-minus-10": 4.2,
+        "button-minus-20": 4.0
+      },
+      "switch_gaps": {
+        "button": 0.1,
+        "button-minus-10": 0.1,
+        "button-minus-20": 0.3
+      }
+    },
+    {
+      "first": 0.2,
+      "layer": 0.2,
+      "rear_first": 0.2,
+      "clear_height": 5.8,
+      "stems": {
+        "button": 4.2,
+        "button-minus-10": 4.2,
+        "button-minus-20": 4.0
+      },
+      "switch_gaps": {
+        "button": 0.1,
+        "button-minus-10": 0.1,
+        "button-minus-20": 0.3
+      }
+    }
+  ],
+  "contours": {
+    "front": {
+      "layer": 0.1,
+      "first": 0.2,
+      "closed_sections": 129,
+      "faces": 37032,
+      "one_body": true
+    },
+    "button": {
+      "layer": 0.1,
+      "first": 0.2,
+      "closed_sections": 67,
+      "faces": 14848,
+      "one_body": true
+    },
+    "baffle": {
+      "layer": 0.1,
+      "first": 0.2,
+      "closed_sections": 56,
+      "faces": 14878,
+      "one_body": true
+    },
+    "upper": {
+      "layer": 0.1,
+      "first": 0.2,
+      "closed_sections": 26,
+      "faces": 5878,
+      "one_body": true
+    },
+    "spacer": {
+      "layer": 0.1,
+      "first": 0.2,
+      "closed_sections": 4,
+      "faces": 1264,
+      "one_body": true
+    },
+    "test-latch-front": {
+      "layer": 0.1,
+      "first": 0.2,
+      "closed_sections": 129,
+      "faces": 2666,
+      "one_body": true
+    },
+    "test-latch-rear": {
+      "layer": 0.1,
+      "first": 0.24,
+      "closed_sections": 119,
+      "faces": 1374,
+      "one_body": true
+    },
+    "test-stack-front": {
+      "layer": 0.1,
+      "first": 0.2,
+      "closed_sections": 14,
+      "faces": 656,
+      "one_body": true
+    },
+    "test-stack-rear": {
+      "layer": 0.1,
+      "first": 0.24,
+      "closed_sections": 103,
+      "faces": 8578,
+      "one_body": true
+    },
+    "test-stack-baffle": {
+      "layer": 0.1,
+      "first": 0.2,
+      "closed_sections": 56,
+      "faces": 2870,
+      "one_body": true
+    },
+    "test-stack-upper": {
+      "layer": 0.1,
+      "first": 0.2,
+      "closed_sections": 26,
+      "faces": 1100,
+      "one_body": true
+    },
+    "test-stack-witness": {
+      "layer": 0.1,
+      "first": 0.2,
+      "closed_sections": 15,
+      "faces": 860,
+      "one_body": true
+    },
+    "test-nut-fit": {
+      "layer": 0.1,
+      "first": 0.24,
+      "closed_sections": 103,
+      "faces": 10276,
+      "one_body": true
+    },
+    "test-four-holes": {
+      "layer": 0.1,
+      "first": 0.2,
+      "closed_sections": 15,
+      "faces": 4656,
+      "one_body": true
+    },
+    "rear-vent": {
+      "layer": 0.1,
+      "first": 0.24,
+      "closed_sections": 119,
+      "faces": 112404,
+      "one_body": true
+    },
+    "rear-closed": {
+      "layer": 0.1,
+      "first": 0.24,
+      "closed_sections": 119,
+      "faces": 81156,
+      "one_body": true
+    },
+    "rear-speaker": {
+      "layer": 0.1,
+      "first": 0.24,
+      "closed_sections": 119,
+      "faces": 86202,
+      "one_body": true
+    }
+  },
+  "additional": {
+    "cradle": {
+      "layer": 0.1,
+      "first": 0.2,
+      "closed_sections": 40,
+      "faces": 4112,
+      "one_body": true
+    },
+    "lift": {
+      "layer": 0.1,
+      "first": 0.2,
+      "closed_sections": 35,
+      "faces": 48,
+      "one_body": true
+    },
+    "button-minus-10": {
+      "layer": 0.1,
+      "first": 0.2,
+      "closed_sections": 66,
+      "faces": 14848,
+      "one_body": true
+    },
+    "button-minus-20": {
+      "layer": 0.1,
+      "first": 0.2,
+      "closed_sections": 65,
+      "faces": 14848,
+      "one_body": true
+    }
+  }
+}

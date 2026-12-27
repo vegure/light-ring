@@ -6,6 +6,7 @@ The proxies cover package envelopes, selected lands and drilled mechanical
 features. Solder fillets, traces, vias, cables and DNP bodies are omitted.
 """
 from dataclasses import dataclass, field
+from hashlib import sha256
 import math
 from pathlib import Path
 import re
@@ -15,13 +16,18 @@ import cadquery as cq
 
 PCB = Path(__file__).resolve().parents[2] / "hardware" / "light-ring.kicad_pcb"
 LED_IDS = range(101, 177)
+PASSIVE_HEIGHTS = {"0402": .60, "0603": .90, "0805": 1.45}
+CELL_LANDS = ("J2", "J3", "J4", "J5", "J13", "J14")
+TERMINATION_HEIGHT = 1.50  # Trial limit above the battery and sensor pads
+SPEAKER_OUTPUTS = (("J15", "9", "SPK_P"), ("J16", "10", "SPK_N"))
+AMP_HEIGHT = .80  # ADI 21-0136, T1633-4 maximum package height
 
 
-def _read(path):
+def _read(data, name):
     # Same S-expression grammar as hardware/scripts/gen_sch.py, without
     # importing that script's generator or changing sys.path.
     stack = [[]]
-    for token in re.findall(r'"(?:\\.|[^"\\])*"|\(|\)|[^\s()"]+', path.read_text(encoding="utf8")):
+    for token in re.findall(r'"(?:\\.|[^"\\])*"|\(|\)|[^\s()"]+', data.decode("utf8")):
         if token == "(":
             stack.append([])
         elif token == ")":
@@ -30,8 +36,8 @@ def _read(path):
         else:
             stack[-1].append(token.strip('"'))
     if len(stack) != 1 or not stack[0] or not stack[0][0] or stack[0][0][0] != "kicad_pcb":
-        raise ValueError(f"Invalid KiCad board: {path}")
-    return stack[0][0]
+        raise ValueError(f"Invalid KiCad board: {name}")
+    return stack[0][0], sha256(data).hexdigest()
 
 
 def _many(node, tag):
@@ -84,6 +90,25 @@ class Footprint:
             raise ValueError(f"Missing B.Fab outline for {self.data[0]}")
         return tuple(max(a) - min(a) for a in zip(*points))
 
+    def pad_bounds(self):
+        """Axis-aligned pad extents. KiCad stores pad angles in board coordinates."""
+        for pad in _many(self.data, "pad"):
+            x, y = self.pad_xy(pad)
+            w, h = _xy(pad, "size")
+            angle = _one(pad, "at")[2:]
+            a = math.radians(float(angle[0]) if angle else 0)
+            c, s = abs(math.cos(a)), abs(math.sin(a))
+            yield pad[0], x, y, (c * w + s * h) / 2, (s * w + c * h) / 2
+
+    def height(self, ref, depth):
+        """Body height before solder. Use estimates for unidentified packages."""
+        for code, max_h in PASSIVE_HEIGHTS.items():
+            if f"_{code}_" in self.data[0]:
+                return max_h
+        if self.data[0].endswith(":D_SOD-882"):
+            return .50
+        return {"U7": .98, "U9": .55}.get(ref, 1.5 if ref[0] in "UQD" else min(depth, 1.3))
+
 
 @dataclass
 class Board:
@@ -96,6 +121,44 @@ class Board:
     usb: tuple
     leds: list
     footprints: dict = field(repr=False)
+    sha256: str
+
+    def rear_land_gaps(self, area):
+        """Conservative XY clearance to fitted parts, test points and wire lands."""
+        for ref, fp in self.footprints.items():
+            if _one(fp.data, "layer") != ["B.Cu"] or "dnp" in _one(fp.data, "attr"):
+                continue
+            for pin, x, y, dx, dy in fp.pad_bounds():
+                gap_x = max(x - dx - area.xmax, area.xmin - x - dx, 0)
+                gap_y = max(y - dy - area.ymax, area.ymin - y - dy, 0)
+                yield math.hypot(gap_x, gap_y), f"{ref}.{pin}"
+
+    def cell_lands(self):
+        for ref in CELL_LANDS:
+            fp = self.footprints.get(ref)
+            if not fp or _one(fp.data, "layer") != ["B.Cu"]:
+                raise ValueError(f"Expected rear {ref} for the battery and two cell probes")
+            (_, x, y, dx, dy), = fp.pad_bounds()
+            yield ref, x, y, dx, dy
+
+    def speaker_lands(self):
+        """Locate the rear wire terminations and verify their polarity against U15."""
+        amp = self.footprints.get("U15")
+        if (not amp or _one(amp.data, "layer") != ["B.Cu"] or "dnp" in _one(amp.data, "attr")
+                or amp.fab_size() != (3, 3)):
+            raise ValueError("Expected fitted rear 3 × 3 mm U15 on the integrated board")
+        nets = {p[0]: _one(p, "net") for p in _many(amp.data, "pad") if p[0]}
+        for ref, pin, net in SPEAKER_OUTPUTS:
+            fp = self.footprints.get(ref)
+            if not fp or _one(fp.data, "layer") != ["B.Cu"]:
+                raise ValueError(f"Expected rear {ref} for the speaker pair")
+            pad, = _many(fp.data, "pad")
+            if (nets.get(pin) != [net] or _one(pad, "net") != [net]
+                    or set(_one(pad, "layers")) != {"B.Cu", "B.Mask"}
+                    or pad[1:3] != ["smd", "rect"] or _xy(pad, "size") != (2, 2)):
+                raise ValueError(f"Review {ref} wire pad and polarity against U15.{pin} ({net})")
+            (_, x, y, dx, dy), = fp.pad_bounds()
+            yield ref, x, y, dx, dy
 
     def substrate(self):
         plate = cq.Workplane("XY").circle(self.radius).extrude(-self.thickness)
@@ -125,7 +188,7 @@ class Board:
 
     def connector(self):
         # At Y=-34.65 the Fab outline reaches -38.30. Extend to -38.50
-        # to also cover the v0.4 front face. The tongue is illustrative.
+        # to also cover the nominal front face. The tongue is illustrative.
         jack = self.footprints["J1"]
         z = -self.thickness - 1.63
         shell = cq.Workplane("XY").box(8.94, 7.5, 3.26).edges("|Y").fillet(1.5)
@@ -139,7 +202,7 @@ class Board:
         fp = self.footprints
         led = _box(2, 2, .78, 0).edges("|Z").fillet(.10)
         lens = cq.Workplane("XY", origin=(0, 0, .78)).circle(.82).extrude(.06)
-        cap = _box(1.0, .50, .55, 0)
+        cap = _box(1.0, .50, PASSIVE_HEIGHTS["0402"], 0)
         usb, tongue = self.connector()
         # The exposed portions of LED and capacitor lands clear the bodies.
         pads, back = [], []
@@ -159,16 +222,19 @@ class Board:
                         exposed = abs(x) + w / 2 - half
                         tip = math.copysign(half + exposed / 2, x)
                         pads.append(part.place(_box(exposed, h, .04, 0).translate((tip, -y, 0))))
-            elif ref not in ("J1", "U6") and "dnp" not in _one(part.data, "attr"):
+            elif ref not in ("J1", "U6", "U15") and "dnp" not in _one(part.data, "attr"):
                 w, h = part.fab_size()
-                # Estimated heights, with the microphone at its documented height.
-                height = {"U7": .98, "U9": .55}.get(ref, 1.5 if ref[0] in "UQD" else min(h, 1.3))
+                height = part.height(ref, h)
                 body = part.place(_box(w, h, height, -self.thickness - height))
                 if ref == "U7":
                     port = cq.Workplane("XY").center(*self.mic).circle(self.mic_d / 2)
                     body = body.cut(port.extrude(-self.thickness - .3))
                 back.append(body)
         module = _box(*fp["U6"].fab_size(), 3.3, -self.thickness - 3.3).edges("<Z").fillet(.3)
+        amp = _box(*fp["U15"].fab_size(), AMP_HEIGHT, -self.thickness - AMP_HEIGHT)
+        joint_z = -self.thickness - .04 - TERMINATION_HEIGHT
+        joints = _group(_box(2 * dx, 2 * dy, TERMINATION_HEIGHT, joint_z).translate((x, y, 0))
+                        for _, x, y, dx, dy in self.cell_lands())
         return {
             "pcb": self.substrate(),
             "leds": _group(fp[f"D{i}"].place(led) for i in LED_IDS),
@@ -176,11 +242,18 @@ class Board:
             "capacitors": _group(fp[f"C{i}"].place(cap) for i in LED_IDS),
             "switch": self.switch(press), "usb": usb, "usb_tongue": tongue,
             "module": fp["U6"].place(module), "electronics": _group(back), "pads": _group(pads),
+            "power_amp": fp["U15"].place(amp),
+            "cell_terminations": joints,
         }
 
 
 def load_board(path=PCB):
-    tree = _read(Path(path))
+    return board_from_bytes(Path(path).read_bytes(), str(path))
+
+
+def board_from_bytes(data, name="light-ring.kicad_pcb"):
+    """Parse an in-memory board, including a verified member of a ZIP archive."""
+    tree, digest = _read(data, name)
     edges = [e for e in _many(tree, "gr_circle") if _one(e, "layer") == ["Edge.Cuts"]]
     if len(edges) != 1:
         raise ValueError("Expected one circular PCB outline")
@@ -211,6 +284,9 @@ def load_board(path=PCB):
     leds = [(fp[f"D{i}"].x, fp[f"D{i}"].y) for i in LED_IDS]
     for point, ring in zip(leds, [34] * 36 + [24] * 24 + [15] * 16):
         if abs(math.hypot(*point) - ring) > .01:
-            raise ValueError("LED rings changed since v0.4, review baffle positions")
-    return Board(radius, thickness, holes, diameters.pop(), mic.pad_xy(bore),
-                 float(_one(bore, "drill")[0]), (fp["J1"].x, fp["J1"].y), leds, fp)
+            raise ValueError("Review baffle positions after a change to the LED rings")
+    board = Board(radius, thickness, holes, diameters.pop(), mic.pad_xy(bore),
+                  float(_one(bore, "drill")[0]), (fp["J1"].x, fp["J1"].y), leds, fp,
+                  digest)
+    list(board.speaker_lands())
+    return board

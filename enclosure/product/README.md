@@ -1,6 +1,14 @@
 # Light Ring 整机结构
 
-外壳 **Ø80 × 17.94 mm**，含中心按键总高 **18.94 mm**。这是依据[整机方案 v0.4](../../docs/system-design.md) 和[当前 PCB](../../hardware/light-ring.kicad_pcb) 制作的首版试装模型。默认尺寸已通过数字装配检查，尚未实物试装。
+**[v0.6.6 结构、首件试打与装配](v0.6.6/README.md)** · [4K 爆炸图](../../video/v0.6.6/Light-Ring-v0.6.6-exploded-4K.png) · [在线装配影片](v0.6.6/film/README.md) · [离线 3D](https://github.com/vegure/light-ring/releases/download/v0.6.6/LightRing-ME-v0.6.6-3D.zip) · [STEP](https://github.com/vegure/light-ring/releases/download/v0.6.6/LightRing-ME-v0.6.6-step.zip) · [STL](https://github.com/vegure/light-ring/releases/download/v0.6.6/LightRing-ME-v0.6.6-print.zip)
+
+本版配 v0.6.2 主板和 603450 参考电池。底座高 12.00 mm，使用底装六角螺母和四颗原长 M2×12 黄铜半圆头内六角螺钉。可复用 v0.6.5 上盖和标准按键帽。请从 `v0.6.6/` 取配套的底座、上下隔光件、四孔托具和试片。根目录的 `output/` 与 `preview/` 保留早期模型，切勿混装。
+
+[首件公差检查](v0.6.6/fit.md) · [五套采购清单](v0.6.6/procurement/README.md) · [光学仿真](v0.6.6/optics/README.md) · [完整工程与基准数据](https://github.com/vegure/light-ring/tree/v0.6.6)
+
+## 历史结构 · v0.4
+
+外壳 **Ø80 × 17.94 mm**，含中心按键总高 **18.94 mm**。这是依据[整机方案 v0.4](../../docs/system-design.md) 和[早期 PCB](../../hardware/light-ring.kicad_pcb) 制作的首版试装模型。默认尺寸已通过数字装配检查，尚未实物试装。
 
 [整机 STEP](output/step/light-ring.step) · [爆炸装配图](preview/exploded.png) · [前后盖内侧](preview/inside.png) · [背面视图](preview/back.png) · [几何检查记录](output/checks.json)
 

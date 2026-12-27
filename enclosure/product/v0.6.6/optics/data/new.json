@@ -1,0 +1,285 @@
+{
+  "geometry": {
+    "mechanical_version": "0.6.6",
+    "pcb_version": "0.6.2",
+    "variant": "vent",
+    "holes": [
+      [
+        18.3194,
+        21.832300000000004
+      ],
+      [
+        -18.3194,
+        21.832300000000004
+      ],
+      [
+        -18.3194,
+        -21.832300000000004
+      ],
+      [
+        18.3194,
+        -21.832300000000004
+      ]
+    ],
+    "mic": [
+      -9.747600000000006,
+      -26.781200000000005
+    ],
+    "chamber": 5.84,
+    "front_h": 7.34,
+    "lock": {
+      "angles_deg": [
+        100.0,
+        242.0,
+        343.0
+      ],
+      "heads_xyz_mm": [
+        [
+          -6.720184475710203,
+          38.112060041572455,
+          -4.8
+        ],
+        [
+          -18.168549479813972,
+          -34.17007184364048,
+          -4.8
+        ],
+        [
+          37.00899405576947,
+          -11.314784972769928,
+          -4.8
+        ]
+      ],
+      "clip_set_mm": 0.26,
+      "clip_peak_mm": 0.43,
+      "clip_clear_lift_mm": 1.28,
+      "arm_thickness_mm": 0.9,
+      "arm_root_z_mm": 5.34,
+      "arm_neck_z_mm": -3.8,
+      "clip_width_mm": 4.4,
+      "clip_root_r_mm": 0.5,
+      "pry_angles_deg": [
+        91.0,
+        233.0,
+        334.0
+      ],
+      "guide_angles_deg": [
+        39.0,
+        189.0,
+        297.0
+      ],
+      "groove_depth_mm": 0.7,
+      "groove_width_mm": 1.5,
+      "wall_mm": 0.8,
+      "seat_z_mm": 6.54,
+      "base_z_mm": 0.5,
+      "tie_z_mm": 1.5,
+      "tie_angles_deg": [
+        19.93,
+        109.93,
+        199.93,
+        289.93
+      ],
+      "nominal_radii_mm": [
+        19.5,
+        28.5
+      ],
+      "sound_bypass_mm": 2.35,
+      "tube_guide_id_mm": 3.5,
+      "tube_guide_od_mm": 5.2,
+      "mic_flat_radius_mm": 3.5,
+      "mic_wall_top_mm": 5.54,
+      "lower_bypass_mm": 2.9,
+      "ear_top_mm": 1.3,
+      "lower_top_mm": 3.3,
+      "inner_top_mm": 6.2,
+      "upper_base_mm": 3.84,
+      "upper_ledge_top_mm": 4.64,
+      "foam_thickness_mm": 1.0,
+      "foam_compressed_mm": 0.84,
+      "foam_centers_mm": [
+        [
+          26.793128610589864,
+          9.714847361456119
+        ],
+        [
+          -9.714847361456119,
+          26.793128610589864
+        ],
+        [
+          -26.793128610589864,
+          -9.714847361456117
+        ],
+        [
+          9.714847361456128,
+          -26.79312861058986
+        ]
+      ],
+      "foam_land_z_mm": 3.0,
+      "foam_land_d_mm": 4.2,
+      "foam_d_mm": 3.0,
+      "screw_head_d_mm": 3.65,
+      "screw_head_h_mm": 1.65,
+      "screw_d_h_limits_mm": [
+        [
+          3.5,
+          1.5
+        ],
+        [
+          3.8,
+          1.8
+        ]
+      ],
+      "screw_tip_z_mm": -10.7,
+      "screw_af_mm": 1.3,
+      "screw_pitch_mm": 0.4,
+      "washer_od_id_t_mm": [
+        5.0,
+        2.5,
+        0.5
+      ],
+      "shell_floor_z_mm": -12.0,
+      "film_face_z_mm": -12.0,
+      "cradle_projection_mm": 2.1,
+      "lip_top_mm": 5.15,
+      "light_hood_limit_r_mm": 31.1,
+      "screw_length_mm": 12.0,
+      "nut_z_mm": -7.9,
+      "hex_af_mm": 4.3,
+      "screw_bore_d_mm": 2.7,
+      "lip_radius_mm": [
+        26.9,
+        27.7
+      ]
+    }
+  },
+  "cpl": "64f6ef88dbd7ba76fc0df1167cdb71b36684f0d2d31fef0d646b72a31e586671",
+  "mesh": {
+    "front": "ad62fb28daa2b637b20ea3fa374b9959f39231c5a395203da2278cd2f79f6166",
+    "button": "ca771337fb1c0484475b6a247011e0da90aa49b3f510c45d046e824d107f93a5",
+    "baffle": "69054e66e8a8381624fd865f864999b0b26876620a402515438f5907d398cf08",
+    "upper": "9753656bf5c3c0c15528685df9d5cb6f244df7cc8c6c92e4decbcc38b9089716",
+    "pcb": "7e414073d9d65dd9a27bb8da3c4b6a8313ca412e0540eb7b33f6f84c631106e5",
+    "leds": "fc0043a6417ce7dcc4d08d942042230ba4fb2a0a2c21739754d32fde73b0257e",
+    "lenses": "047d5731dd98a1fd632db6c3ad53cfb26c0ddb9412f555e455e273c3d50f5728",
+    "pads": "9bf9e3e088ab168ca025e881b00c054d0f8aa77fbe7cd32b5d085d45bf6f050a",
+    "capacitors": "0595920eaed4ab1de9c74d2197306029476282db6cfb47b2dc3e3886e03e64b6",
+    "switch": "e01a26137fd44085f91792ff18a284d7b4d88479a0ffb32f784b191b807b5867",
+    "screws": "8df77db7114a49b2ca17ad20c81bd0d0180f5f1ada7444f7c6ebde1dda06008b",
+    "tube": "8f87fe8b8b839accd3218fab2ebd3333b6a5c3fc0a313c2f5fd438001007b9ca",
+    "spacers": "630f493dc208f30764bb7e1c6c10be372c3c03a0a090f1a78b353a11c9ac9f3e",
+    "cushions": "c73379050d7c1f8f8b82f89caaacba9d240c471450cd700462053f29b7ffef54",
+    "rear": "7a5bc7357677a0f757c9152c5b94a8d7f5245bd42164ef7542a924af0b64cda2"
+  },
+  "scene": "52adcb11c37c3ad043cc148e206de341195b5ce807c821e2037b4034c915bd4b",
+  "baseline": {
+    "index": 1.55,
+    "mus": 1.8,
+    "mua": 0.045,
+    "g": 0.58,
+    "beam": 1.0,
+    "rho": 0.83,
+    "sound_bypass_mm": 2.35
+  },
+  "surfaces": {
+    "front": 0.0,
+    "button": 0.0,
+    "baffle": 0.83,
+    "upper": 0.83,
+    "pcb": 0.18,
+    "leds": 0.65,
+    "lenses": 0.2,
+    "pads": 0.45,
+    "capacitors": 0.35,
+    "switch": 0.15,
+    "screws": 0.45,
+    "tube": 0.35,
+    "spacers": 0.45,
+    "cushions": 0.15,
+    "rear": 0.15
+  },
+  "dz_mm": {
+    "button": -5e-05,
+    "upper": -5e-05,
+    "baffle": -5e-05
+  },
+  "cases": {
+    "main": {
+      "index": 1.55,
+      "mus": 1.8,
+      "mua": 0.045,
+      "g": 0.58,
+      "beam": 1.0,
+      "rho": 0.83,
+      "sound_bypass_mm": 2.35,
+      "seed": 628371
+    },
+    "repeat": {
+      "index": 1.55,
+      "mus": 1.8,
+      "mua": 0.045,
+      "g": 0.58,
+      "beam": 1.0,
+      "rho": 0.83,
+      "sound_bypass_mm": 2.35,
+      "seed": 628372
+    },
+    "dark": {
+      "index": 1.55,
+      "mus": 1.8,
+      "mua": 0.045,
+      "g": 0.58,
+      "beam": 1.0,
+      "rho": 0.15,
+      "sound_bypass_mm": 2.35,
+      "seed": 628371
+    },
+    "low_scatter": {
+      "index": 1.55,
+      "mus": 0.9,
+      "mua": 0.045,
+      "g": 0.58,
+      "beam": 1.0,
+      "rho": 0.83,
+      "sound_bypass_mm": 2.35,
+      "seed": 628371
+    },
+    "high_scatter": {
+      "index": 1.55,
+      "mus": 3.6,
+      "mua": 0.045,
+      "g": 0.58,
+      "beam": 1.0,
+      "rho": 0.83,
+      "sound_bypass_mm": 2.35,
+      "seed": 628371
+    },
+    "narrow": {
+      "index": 1.55,
+      "mus": 1.8,
+      "mua": 0.045,
+      "g": 0.58,
+      "beam": 2.0,
+      "rho": 0.83,
+      "sound_bypass_mm": 2.35,
+      "seed": 628371
+    }
+  },
+  "rays_per_led": 144000,
+  "driver": "ccf5b1428d01b251e9eec58862909ed6d67f317b1a2b432daec673f8c6dc32ab",
+  "reference": {
+    "new.json": "81c6b9203a867ddcb416fb5f38e96bab238c4e8e6e67e50c8e919c798a04ef87",
+    "new.csv": "a7fb7c3ca4596179aa8e621f3ed12885a17478ac9e409581b8f28b180ba8086b",
+    "new.npz": "221f1094ac108954e094f215ed6d5afaeecd6811f9fe753f61fd297d4caba57b",
+    "repeat.npz": "8039a797660ae411da846c806747a900e2833caa0f13743498dd083a41e5417b",
+    "frames.csv": "2d597efb7b115c49f39ed29415ef5e15c9f795247e86079c9eedf1667250ab6b"
+  },
+  "transport": "23af3e601b93051cc4aa56f9dfd3bccf60c1ec470196a4f413206f270b4730f5",
+  "frames": "e695fe405616d6af97fd5babc7270e59767eb37ef72490f0118894187582ad7b",
+  "results": {
+    "new.csv": "1a9a9c432cf838a8d5fc9b4f6ed60a966fc200abc36cd16145600ab328b24879",
+    "new.npz": "44d8a833d39cab6b1c5493df53d36436ae7510581868ade47d409fe32787deb7",
+    "repeat.npz": "404ff3c889ba8c8d0b8a85822f3b2ea625838b979dd6aacf349fbd2ccb40cefb",
+    "frames.csv": "2d597efb7b115c49f39ed29415ef5e15c9f795247e86079c9eedf1667250ab6b"
+  }
+}

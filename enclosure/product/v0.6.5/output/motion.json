@@ -1,0 +1,554 @@
+{
+  "method": "Continuous overlap of projected triangles, separate cam profile and exact solids.",
+  "excluded": "Threads, torque, adhesive peel, real wiring flex and acoustic seals. Speaker leads checked in final pose only.",
+  "tolerance_mm": 0.005,
+  "minimum_projected_area_mm2": 1e-10,
+  "variants": {
+    "vent": {
+      "pairs": 545,
+      "blocks": 0,
+      "steps": {
+        "bottom_nuts": {
+          "pairs": 1,
+          "mesh_blocks": 0,
+          "max_reversal_mm": 0.0
+        },
+        "adhesive_film": {
+          "pairs": 2,
+          "mesh_blocks": 0,
+          "max_reversal_mm": 0.0
+        },
+        "feet": {
+          "pairs": 12,
+          "mesh_blocks": 0,
+          "max_reversal_mm": 0.0
+        },
+        "dummy_pack": {
+          "pairs": 21,
+          "mesh_blocks": 0,
+          "max_reversal_mm": 0.0
+        },
+        "board": {
+          "pairs": 170,
+          "mesh_blocks": 0,
+          "max_reversal_mm": 0.0
+        },
+        "insulators": {
+          "pairs": 27,
+          "mesh_blocks": 0,
+          "max_reversal_mm": 0.0
+        },
+        "lower": {
+          "pairs": 28,
+          "mesh_blocks": 0,
+          "max_reversal_mm": 0.0
+        },
+        "screws": {
+          "pairs": 29,
+          "mesh_blocks": 0,
+          "max_reversal_mm": 0.0
+        },
+        "tool": {
+          "pairs": 30,
+          "mesh_blocks": 0,
+          "max_reversal_mm": 0.0
+        },
+        "top_and_pads": {
+          "pairs": 60,
+          "mesh_blocks": 0,
+          "max_reversal_mm": 0.0
+        },
+        "duct": {
+          "pairs": 32,
+          "mesh_blocks": 0,
+          "max_reversal_mm": 0.0
+        },
+        "cap_button": {
+          "pairs": 33,
+          "mesh_blocks": 0,
+          "max_reversal_mm": 0.0
+        },
+        "skin": {
+          "pairs": 34,
+          "mesh_blocks": 0,
+          "max_reversal_mm": 0.0
+        },
+        "armed": {
+          "pairs": 66,
+          "mesh_blocks": 0,
+          "max_reversal_mm": 0.0
+        },
+        "unflexed_withdrawal_mm": {
+          "front": 1.020001,
+          "free": 1.280001
+        }
+      }
+    },
+    "closed": {
+      "pairs": 545,
+      "blocks": 0,
+      "steps": {
+        "bottom_nuts": {
+          "pairs": 1,
+          "mesh_blocks": 0,
+          "max_reversal_mm": 0.0
+        },
+        "adhesive_film": {
+          "pairs": 2,
+          "mesh_blocks": 0,
+          "max_reversal_mm": 0.0
+        },
+        "feet": {
+          "pairs": 12,
+          "mesh_blocks": 0,
+          "max_reversal_mm": 0.0
+        },
+        "dummy_pack": {
+          "pairs": 21,
+          "mesh_blocks": 0,
+          "max_reversal_mm": 0.0
+        },
+        "board": {
+          "pairs": 170,
+          "mesh_blocks": 0,
+          "max_reversal_mm": 0.0
+        },
+        "insulators": {
+          "pairs": 27,
+          "mesh_blocks": 0,
+          "max_reversal_mm": 0.0
+        },
+        "lower": {
+          "pairs": 28,
+          "mesh_blocks": 0,
+          "max_reversal_mm": 0.0
+        },
+        "screws": {
+          "pairs": 29,
+          "mesh_blocks": 0,
+          "max_reversal_mm": 0.0
+        },
+        "tool": {
+          "pairs": 30,
+          "mesh_blocks": 0,
+          "max_reversal_mm": 0.0
+        },
+        "top_and_pads": {
+          "pairs": 60,
+          "mesh_blocks": 0,
+          "max_reversal_mm": 0.0
+        },
+        "duct": {
+          "pairs": 32,
+          "mesh_blocks": 0,
+          "max_reversal_mm": 0.0
+        },
+        "cap_button": {
+          "pairs": 33,
+          "mesh_blocks": 0,
+          "max_reversal_mm": 0.0
+        },
+        "skin": {
+          "pairs": 34,
+          "mesh_blocks": 0,
+          "max_reversal_mm": 0.0
+        },
+        "armed": {
+          "pairs": 66,
+          "mesh_blocks": 0,
+          "max_reversal_mm": 0.0
+        },
+        "unflexed_withdrawal_mm": {
+          "front": 1.020001,
+          "free": 1.280001
+        }
+      }
+    },
+    "speaker": {
+      "pairs": 644,
+      "blocks": 0,
+      "steps": {
+        "bottom_nuts": {
+          "pairs": 1,
+          "mesh_blocks": 0,
+          "max_reversal_mm": 0.0
+        },
+        "adhesive_film": {
+          "pairs": 2,
+          "mesh_blocks": 0,
+          "max_reversal_mm": 0.0
+        },
+        "feet": {
+          "pairs": 12,
+          "mesh_blocks": 0,
+          "max_reversal_mm": 0.0
+        },
+        "speaker": {
+          "pairs": 14,
+          "mesh_blocks": 0,
+          "max_reversal_mm": 0.0
+        },
+        "dummy_pack": {
+          "pairs": 27,
+          "mesh_blocks": 0,
+          "max_reversal_mm": 0.0
+        },
+        "board": {
+          "pairs": 216,
+          "mesh_blocks": 0,
+          "max_reversal_mm": 0.0
+        },
+        "insulators": {
+          "pairs": 30,
+          "mesh_blocks": 0,
+          "max_reversal_mm": 0.0
+        },
+        "lower": {
+          "pairs": 31,
+          "mesh_blocks": 0,
+          "max_reversal_mm": 0.0
+        },
+        "screws": {
+          "pairs": 32,
+          "mesh_blocks": 0,
+          "max_reversal_mm": 0.0
+        },
+        "tool": {
+          "pairs": 33,
+          "mesh_blocks": 0,
+          "max_reversal_mm": 0.0
+        },
+        "top_and_pads": {
+          "pairs": 66,
+          "mesh_blocks": 0,
+          "max_reversal_mm": 0.0
+        },
+        "duct": {
+          "pairs": 35,
+          "mesh_blocks": 0,
+          "max_reversal_mm": 0.0
+        },
+        "cap_button": {
+          "pairs": 36,
+          "mesh_blocks": 0,
+          "max_reversal_mm": 0.0
+        },
+        "skin": {
+          "pairs": 37,
+          "mesh_blocks": 0,
+          "max_reversal_mm": 0.0
+        },
+        "armed": {
+          "pairs": 72,
+          "mesh_blocks": 0,
+          "max_reversal_mm": 0.0
+        },
+        "unflexed_withdrawal_mm": {
+          "front": 1.020001,
+          "free": 1.280001
+        }
+      }
+    }
+  },
+  "scene_hashes": {
+    "vent": {
+      "baffle": "685c85f6fd2efef46494f9fc267f5df4c21f07b94035ca076f8a0f3b43d780a6",
+      "battery": "a763bc4754ff296b22ebd75a3ffcb513df49d13fdcb7e3265a1a8d0b86b723a9",
+      "button": "ca771337fb1c0484475b6a247011e0da90aa49b3f510c45d046e824d107f93a5",
+      "capacitors": "0595920eaed4ab1de9c74d2197306029476282db6cfb47b2dc3e3886e03e64b6",
+      "cell_terminations": "a5551bdbebfbd4f0ff935886eaa486e98aaf535553cca879fb3577af289c3c18",
+      "cushions": "f1f2d433212439bb833c715402f2baf28a403b7211736c090fc8761863227ef5",
+      "electronics": "21b172fec21e760fc33baf37febe8f29b50542627024656642b0c18906ee67ab",
+      "foot_1": "4bf54f88362ae1a5ce31c5a14c3da0830bea7df3ec36d7e8ac65c7b60470ba1f",
+      "foot_2": "478617667f9d1b60cbe046ad2a696d9c6cdde71fbb28d08d5d4d7ac26c4e7245",
+      "foot_3": "aaed1c6ae4bed6ca37a8f53d01e7e122d6c61c8664a9a0bb56cfa24dae4ae1d3",
+      "foot_4": "84af88faa0555d9b41c634fdf35b6dae4e884b495f65a592321d785029f68549",
+      "front": "ad62fb28daa2b637b20ea3fa374b9959f39231c5a395203da2278cd2f79f6166",
+      "leds": "fc0043a6417ce7dcc4d08d942042230ba4fb2a0a2c21739754d32fde73b0257e",
+      "lenses": "047d5731dd98a1fd632db6c3ad53cfb26c0ddb9412f555e455e273c3d50f5728",
+      "module": "7f487999af0f5062059087f55193c800131fbc4e62747a684ed5bd0e60047526",
+      "ntc_100k": "c96f8f9627481ee4f8f64bb99fa582505f89dafa63fdcdeaf43b1f1bec2f7466",
+      "ntc_10k": "114017deef03aee8de15aff49b889c910a22b282890bf8ff0c718cb7967cc26a",
+      "nuts": "90eb2225afc7cf5869713f5005f631dcc23198b491a2bacc170a0edca10549bc",
+      "pads": "9bf9e3e088ab168ca025e881b00c054d0f8aa77fbe7cd32b5d085d45bf6f050a",
+      "pcb": "7e414073d9d65dd9a27bb8da3c4b6a8313ca412e0540eb7b33f6f84c631106e5",
+      "power_amp": "3d6524ea1062740dd683d7023efef3ee0d054694acd587e202a0905d973ba4e2",
+      "rear": "3d5eec838b2ed06fd5d3681912c13a7b43968e7ef276507ea12d62f33e5f756c",
+      "retainers": "e55af51f171c2bcc7ae365620767d17f667c79d550d0058debc75afab544b924",
+      "rt2": "4a7f87dc731b184964ddd63b0fed09a8fb53707ff4ad4672b72d9e6629d24a99",
+      "rt2_bond": "2b26dba3d8d4a28b61562d2106e1e627c3bea9bfa7a65b5a0f9c6c8418194fe6",
+      "rt2_j6": "9a52fa075e479c376b81cb1ff02bc96e0b764b6b98185ae3d6ee9f868c746e48",
+      "rt2_j7": "3fbccd237a3d6e0235bb8a1ee5058470b62ae63b9006525c43b0e7af1ed58934",
+      "rt2_supports": "72a900922600f0f6bc0822ae972182cc95883f8ef178abbb952cdeecb2636bbd",
+      "screws": "8176cabb876f086bb21a614ba973f7c227d5c28e385ce390830f23f243915c13",
+      "spacers": "74325646dad20d321a47c5a3026691394bb55132ce4c068d97532bebdb277920",
+      "switch": "e01a26137fd44085f91792ff18a284d7b4d88479a0ffb32f784b191b807b5867",
+      "tube": "8f87fe8b8b839accd3218fab2ebd3333b6a5c3fc0a313c2f5fd438001007b9ca",
+      "upper": "187d69bff8528b0d5653c90d3abecda0be0f56eef46906a74a699d3c5a815b81",
+      "usb": "501980438be425ad35b2c485d2e88c4d2e408129bd07fff04a37e4af3374ffb6",
+      "usb_tongue": "b379dde5a99ac981a84cece106e3b24f7a2406963b50775eb5ebb790125edf67"
+    },
+    "closed": {
+      "baffle": "685c85f6fd2efef46494f9fc267f5df4c21f07b94035ca076f8a0f3b43d780a6",
+      "battery": "a763bc4754ff296b22ebd75a3ffcb513df49d13fdcb7e3265a1a8d0b86b723a9",
+      "button": "ca771337fb1c0484475b6a247011e0da90aa49b3f510c45d046e824d107f93a5",
+      "capacitors": "0595920eaed4ab1de9c74d2197306029476282db6cfb47b2dc3e3886e03e64b6",
+      "cell_terminations": "a5551bdbebfbd4f0ff935886eaa486e98aaf535553cca879fb3577af289c3c18",
+      "cushions": "f1f2d433212439bb833c715402f2baf28a403b7211736c090fc8761863227ef5",
+      "electronics": "21b172fec21e760fc33baf37febe8f29b50542627024656642b0c18906ee67ab",
+      "foot_1": "4bf54f88362ae1a5ce31c5a14c3da0830bea7df3ec36d7e8ac65c7b60470ba1f",
+      "foot_2": "478617667f9d1b60cbe046ad2a696d9c6cdde71fbb28d08d5d4d7ac26c4e7245",
+      "foot_3": "aaed1c6ae4bed6ca37a8f53d01e7e122d6c61c8664a9a0bb56cfa24dae4ae1d3",
+      "foot_4": "84af88faa0555d9b41c634fdf35b6dae4e884b495f65a592321d785029f68549",
+      "front": "ad62fb28daa2b637b20ea3fa374b9959f39231c5a395203da2278cd2f79f6166",
+      "leds": "fc0043a6417ce7dcc4d08d942042230ba4fb2a0a2c21739754d32fde73b0257e",
+      "lenses": "047d5731dd98a1fd632db6c3ad53cfb26c0ddb9412f555e455e273c3d50f5728",
+      "module": "7f487999af0f5062059087f55193c800131fbc4e62747a684ed5bd0e60047526",
+      "ntc_100k": "c96f8f9627481ee4f8f64bb99fa582505f89dafa63fdcdeaf43b1f1bec2f7466",
+      "ntc_10k": "114017deef03aee8de15aff49b889c910a22b282890bf8ff0c718cb7967cc26a",
+      "nuts": "90eb2225afc7cf5869713f5005f631dcc23198b491a2bacc170a0edca10549bc",
+      "pads": "9bf9e3e088ab168ca025e881b00c054d0f8aa77fbe7cd32b5d085d45bf6f050a",
+      "pcb": "7e414073d9d65dd9a27bb8da3c4b6a8313ca412e0540eb7b33f6f84c631106e5",
+      "power_amp": "3d6524ea1062740dd683d7023efef3ee0d054694acd587e202a0905d973ba4e2",
+      "rear": "2b06c1ef2f3f6b5c221cdee4a1495058f4e9d184fbd748e98fe9c77aa9c27ef7",
+      "retainers": "e55af51f171c2bcc7ae365620767d17f667c79d550d0058debc75afab544b924",
+      "rt2": "4a7f87dc731b184964ddd63b0fed09a8fb53707ff4ad4672b72d9e6629d24a99",
+      "rt2_bond": "2b26dba3d8d4a28b61562d2106e1e627c3bea9bfa7a65b5a0f9c6c8418194fe6",
+      "rt2_j6": "9a52fa075e479c376b81cb1ff02bc96e0b764b6b98185ae3d6ee9f868c746e48",
+      "rt2_j7": "3fbccd237a3d6e0235bb8a1ee5058470b62ae63b9006525c43b0e7af1ed58934",
+      "rt2_supports": "72a900922600f0f6bc0822ae972182cc95883f8ef178abbb952cdeecb2636bbd",
+      "screws": "8176cabb876f086bb21a614ba973f7c227d5c28e385ce390830f23f243915c13",
+      "spacers": "74325646dad20d321a47c5a3026691394bb55132ce4c068d97532bebdb277920",
+      "switch": "e01a26137fd44085f91792ff18a284d7b4d88479a0ffb32f784b191b807b5867",
+      "tube": "8f87fe8b8b839accd3218fab2ebd3333b6a5c3fc0a313c2f5fd438001007b9ca",
+      "upper": "187d69bff8528b0d5653c90d3abecda0be0f56eef46906a74a699d3c5a815b81",
+      "usb": "501980438be425ad35b2c485d2e88c4d2e408129bd07fff04a37e4af3374ffb6",
+      "usb_tongue": "b379dde5a99ac981a84cece106e3b24f7a2406963b50775eb5ebb790125edf67"
+    },
+    "speaker": {
+      "baffle": "685c85f6fd2efef46494f9fc267f5df4c21f07b94035ca076f8a0f3b43d780a6",
+      "battery": "a763bc4754ff296b22ebd75a3ffcb513df49d13fdcb7e3265a1a8d0b86b723a9",
+      "button": "ca771337fb1c0484475b6a247011e0da90aa49b3f510c45d046e824d107f93a5",
+      "capacitors": "0595920eaed4ab1de9c74d2197306029476282db6cfb47b2dc3e3886e03e64b6",
+      "cell_terminations": "a5551bdbebfbd4f0ff935886eaa486e98aaf535553cca879fb3577af289c3c18",
+      "cushions": "f1f2d433212439bb833c715402f2baf28a403b7211736c090fc8761863227ef5",
+      "electronics": "21b172fec21e760fc33baf37febe8f29b50542627024656642b0c18906ee67ab",
+      "foot_1": "4bf54f88362ae1a5ce31c5a14c3da0830bea7df3ec36d7e8ac65c7b60470ba1f",
+      "foot_2": "478617667f9d1b60cbe046ad2a696d9c6cdde71fbb28d08d5d4d7ac26c4e7245",
+      "foot_3": "aaed1c6ae4bed6ca37a8f53d01e7e122d6c61c8664a9a0bb56cfa24dae4ae1d3",
+      "foot_4": "84af88faa0555d9b41c634fdf35b6dae4e884b495f65a592321d785029f68549",
+      "front": "ad62fb28daa2b637b20ea3fa374b9959f39231c5a395203da2278cd2f79f6166",
+      "leds": "fc0043a6417ce7dcc4d08d942042230ba4fb2a0a2c21739754d32fde73b0257e",
+      "lenses": "047d5731dd98a1fd632db6c3ad53cfb26c0ddb9412f555e455e273c3d50f5728",
+      "module": "7f487999af0f5062059087f55193c800131fbc4e62747a684ed5bd0e60047526",
+      "ntc_100k": "c96f8f9627481ee4f8f64bb99fa582505f89dafa63fdcdeaf43b1f1bec2f7466",
+      "ntc_10k": "114017deef03aee8de15aff49b889c910a22b282890bf8ff0c718cb7967cc26a",
+      "nuts": "90eb2225afc7cf5869713f5005f631dcc23198b491a2bacc170a0edca10549bc",
+      "pads": "9bf9e3e088ab168ca025e881b00c054d0f8aa77fbe7cd32b5d085d45bf6f050a",
+      "pcb": "7e414073d9d65dd9a27bb8da3c4b6a8313ca412e0540eb7b33f6f84c631106e5",
+      "power_amp": "3d6524ea1062740dd683d7023efef3ee0d054694acd587e202a0905d973ba4e2",
+      "rear": "4dd9765c441117e8c4a7a704227e169de327c5494fdcf0a65b96c711d2ddb892",
+      "retainers": "e55af51f171c2bcc7ae365620767d17f667c79d550d0058debc75afab544b924",
+      "rt2": "4a7f87dc731b184964ddd63b0fed09a8fb53707ff4ad4672b72d9e6629d24a99",
+      "rt2_bond": "2b26dba3d8d4a28b61562d2106e1e627c3bea9bfa7a65b5a0f9c6c8418194fe6",
+      "rt2_j6": "9a52fa075e479c376b81cb1ff02bc96e0b764b6b98185ae3d6ee9f868c746e48",
+      "rt2_j7": "3fbccd237a3d6e0235bb8a1ee5058470b62ae63b9006525c43b0e7af1ed58934",
+      "rt2_supports": "72a900922600f0f6bc0822ae972182cc95883f8ef178abbb952cdeecb2636bbd",
+      "screws": "8176cabb876f086bb21a614ba973f7c227d5c28e385ce390830f23f243915c13",
+      "spacers": "74325646dad20d321a47c5a3026691394bb55132ce4c068d97532bebdb277920",
+      "speaker": "df4aa2b128d34e8d451eb4a5088c67db0cd3c8e27cff56f288ee3e28952f0130",
+      "spk_joints": "85422779d3cdc92b0aa5547561c350b4547baa6f20388a452b9f40e1cd9f0276",
+      "spk_negative": "a85185e4b58f31d10edadc6a1d8885b15a504cac8e6f257858bd41a0be175c77",
+      "spk_pads": "ddfccbbd52cac92d705962ed369ccdbcf8f043cd3149bbfc9c259650a6a5a83b",
+      "spk_positive": "ab1876c8086dc6972eec64281d16c9d045232115b917d34b4ca68884c3a1a0d8",
+      "switch": "e01a26137fd44085f91792ff18a284d7b4d88479a0ffb32f784b191b807b5867",
+      "tube": "8f87fe8b8b839accd3218fab2ebd3333b6a5c3fc0a313c2f5fd438001007b9ca",
+      "upper": "187d69bff8528b0d5653c90d3abecda0be0f56eef46906a74a699d3c5a815b81",
+      "usb": "501980438be425ad35b2c485d2e88c4d2e408129bd07fff04a37e4af3374ffb6",
+      "usb_tongue": "b379dde5a99ac981a84cece106e3b24f7a2406963b50775eb5ebb790125edf67"
+    }
+  },
+  "contact": {
+    "law_max_error_mm": 4.551914400963142e-15,
+    "section_samples": 3001,
+    "states": [
+      {
+        "cover_lift_mm": 0,
+        "deflection_mm": 0.26,
+        "socket_gap_mm": 0.0,
+        "edge_gap_mm": 0.551553
+      },
+      {
+        "cover_lift_mm": 0.02,
+        "deflection_mm": 0.28,
+        "socket_gap_mm": 0.0,
+        "edge_gap_mm": 0.537711
+      },
+      {
+        "cover_lift_mm": 0.1,
+        "deflection_mm": 0.36,
+        "socket_gap_mm": 0.0,
+        "edge_gap_mm": 0.481102
+      },
+      {
+        "cover_lift_mm": 0.159,
+        "deflection_mm": 0.419,
+        "socket_gap_mm": 0.0,
+        "edge_gap_mm": 0.438064
+      },
+      {
+        "cover_lift_mm": 0.16,
+        "deflection_mm": 0.42,
+        "socket_gap_mm": 0.0,
+        "edge_gap_mm": 0.437325
+      },
+      {
+        "cover_lift_mm": 0.17,
+        "deflection_mm": 0.43,
+        "socket_gap_mm": 0.0,
+        "edge_gap_mm": 0.429909
+      },
+      {
+        "cover_lift_mm": 0.18,
+        "deflection_mm": 0.43,
+        "socket_gap_mm": 0.0,
+        "edge_gap_mm": 0.429232
+      },
+      {
+        "cover_lift_mm": 0.25,
+        "deflection_mm": 0.43,
+        "socket_gap_mm": 0.0,
+        "edge_gap_mm": 0.424491
+      },
+      {
+        "cover_lift_mm": 0.26,
+        "deflection_mm": 0.43,
+        "socket_gap_mm": 0.0,
+        "edge_gap_mm": 0.423814
+      },
+      {
+        "cover_lift_mm": 0.45,
+        "deflection_mm": 0.43,
+        "socket_gap_mm": 0.0,
+        "edge_gap_mm": 0.410946
+      },
+      {
+        "cover_lift_mm": 0.66,
+        "deflection_mm": 0.43,
+        "socket_gap_mm": 0.0,
+        "edge_gap_mm": 0.396709
+      },
+      {
+        "cover_lift_mm": 0.8,
+        "deflection_mm": 0.43,
+        "socket_gap_mm": 0.0,
+        "edge_gap_mm": 0.387046
+      },
+      {
+        "cover_lift_mm": 0.85,
+        "deflection_mm": 0.43,
+        "socket_gap_mm": 0.0,
+        "edge_gap_mm": 0.383595
+      },
+      {
+        "cover_lift_mm": 0.88,
+        "deflection_mm": 0.4,
+        "socket_gap_mm": 0.0,
+        "edge_gap_mm": 0.405149
+      },
+      {
+        "cover_lift_mm": 0.98,
+        "deflection_mm": 0.3,
+        "socket_gap_mm": 0.0,
+        "edge_gap_mm": 0.479105
+      },
+      {
+        "cover_lift_mm": 1.13,
+        "deflection_mm": 0.15,
+        "socket_gap_mm": 0.0,
+        "edge_gap_mm": 0.596038
+      },
+      {
+        "cover_lift_mm": 1.23,
+        "deflection_mm": 0.05,
+        "socket_gap_mm": 0.0,
+        "edge_gap_mm": 0.677907
+      },
+      {
+        "cover_lift_mm": 1.28,
+        "deflection_mm": 0.0,
+        "socket_gap_mm": 0.0,
+        "edge_gap_mm": 0.710769
+      },
+      {
+        "cover_lift_mm": 1.3,
+        "deflection_mm": 0.0,
+        "socket_gap_mm": 0.014142,
+        "edge_gap_mm": 0.703077
+      },
+      {
+        "cover_lift_mm": 1.5,
+        "deflection_mm": 0.0,
+        "socket_gap_mm": 0.14,
+        "edge_gap_mm": 0.626154
+      },
+      {
+        "cover_lift_mm": 2.0,
+        "deflection_mm": 0.0,
+        "socket_gap_mm": 0.14,
+        "edge_gap_mm": 0.47
+      },
+      {
+        "cover_lift_mm": 2.8,
+        "deflection_mm": 0.0,
+        "socket_gap_mm": 0.14,
+        "edge_gap_mm": 0.47
+      },
+      {
+        "cover_lift_mm": 3.2,
+        "deflection_mm": 0.0,
+        "socket_gap_mm": 0.14,
+        "edge_gap_mm": 0.47
+      },
+      {
+        "cover_lift_mm": 4.5,
+        "deflection_mm": 0.0,
+        "socket_gap_mm": 0.14,
+        "edge_gap_mm": 0.47
+      },
+      {
+        "cover_lift_mm": 5.62,
+        "deflection_mm": 0.0,
+        "socket_gap_mm": 0.45,
+        "edge_gap_mm": 0.47
+      },
+      {
+        "cover_lift_mm": 6.0,
+        "deflection_mm": 0.0,
+        "socket_gap_mm": 0.588982,
+        "edge_gap_mm": 0.604401
+      }
+    ],
+    "flexures": 3,
+    "rigid_intersection_mm3": 1.25268,
+    "no_flex_partial_lift_mm3": 2.33376,
+    "min_sampled_pcb_clearance_mm": 0.383595,
+    "upper_travel_mm": 0.16,
+    "pad_compression_pct": 16.0,
+    "pick_size_mm": [
+      0.5,
+      3.6
+    ],
+    "pick_nearest_radius_mm": 39.08,
+    "upside_down_upper_clash_mm3": 79.5943,
+    "wrong_azimuth_cover_clash_mm3": 52.6906,
+    "mic_witness_d_mm": 0.45,
+    "mic_extra_radius_mm": 0.2,
+    "driver": {
+      "head_and_shaft_d_mm": 4.0,
+      "gap_to_baffle_mm": 0.5,
+      "wide_control_d_mm": 6.35,
+      "wide_clash_mm3": 37.7966
+    }
+  }
+}

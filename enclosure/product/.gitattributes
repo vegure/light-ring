@@ -1,0 +1,7 @@
+# Keep the mechanical evidence and all its source digests byte-exact on checkout.
+v0.6.[3-6]/** -text
+v0.6.[3-6]/**/*.step -diff linguist-generated=true
+v0.6.[3-6]/**/*.stl -diff linguist-generated=true
+v0.6.6/preview/assembly.html -diff linguist-generated=true
+v0.6.6/optics/bench.html -diff linguist-generated=true
+v0.6.6/manual.html linguist-generated=true

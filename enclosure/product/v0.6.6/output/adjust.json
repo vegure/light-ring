@@ -1,0 +1,163 @@
+{
+  "variants": {
+    "baffle-down20": {
+      "delta_mm": -0.2,
+      "land_z_mm": 2.8,
+      "height_from_bed_mm": 2.3,
+      "step": {
+        "solids": 1,
+        "size_mm": [
+          57.8,
+          61.9312,
+          5.7
+        ],
+        "valid": true
+      },
+      "stl": {
+        "size_mm": [
+          57.8,
+          61.9312,
+          5.7
+        ],
+        "volume_mm3": 1435.992,
+        "faces": 14878,
+        "watertight": true,
+        "bodies": 1,
+        "print_rotate_x_deg": 0
+      },
+      "changed_mm3": 11.469896,
+      "outside_four_seats_mm3": 0,
+      "space_at_nominal_closure_mm": 1.04,
+      "unchanged_gap_to_upper_mm": 0.4,
+      "layers": {
+        "layer": 0.1,
+        "first": 0.2,
+        "closed_sections": 56,
+        "faces": 14878,
+        "one_body": true
+      }
+    },
+    "baffle-down10": {
+      "delta_mm": -0.1,
+      "land_z_mm": 2.9,
+      "height_from_bed_mm": 2.4,
+      "step": {
+        "solids": 1,
+        "size_mm": [
+          57.8,
+          61.9312,
+          5.7
+        ],
+        "valid": true
+      },
+      "stl": {
+        "size_mm": [
+          57.8,
+          61.9312,
+          5.7
+        ],
+        "volume_mm3": 1441.727,
+        "faces": 14878,
+        "watertight": true,
+        "bodies": 1,
+        "print_rotate_x_deg": 0
+      },
+      "changed_mm3": 5.734948,
+      "outside_four_seats_mm3": 0,
+      "space_at_nominal_closure_mm": 0.94,
+      "unchanged_gap_to_upper_mm": 0.4,
+      "layers": {
+        "layer": 0.1,
+        "first": 0.2,
+        "closed_sections": 56,
+        "faces": 14878,
+        "one_body": true
+      }
+    },
+    "baffle-up10": {
+      "delta_mm": 0.1,
+      "land_z_mm": 3.1,
+      "height_from_bed_mm": 2.6,
+      "step": {
+        "solids": 1,
+        "size_mm": [
+          57.8,
+          61.9312,
+          5.7
+        ],
+        "valid": true
+      },
+      "stl": {
+        "size_mm": [
+          57.8,
+          61.9312,
+          5.7
+        ],
+        "volume_mm3": 1453.197,
+        "faces": 14878,
+        "watertight": true,
+        "bodies": 1,
+        "print_rotate_x_deg": 0
+      },
+      "changed_mm3": 5.734948,
+      "outside_four_seats_mm3": 0,
+      "space_at_nominal_closure_mm": 0.74,
+      "unchanged_gap_to_upper_mm": 0.4,
+      "layers": {
+        "layer": 0.1,
+        "first": 0.2,
+        "closed_sections": 56,
+        "faces": 14878,
+        "one_body": true
+      }
+    },
+    "baffle-up20": {
+      "delta_mm": 0.2,
+      "land_z_mm": 3.2,
+      "height_from_bed_mm": 2.7,
+      "step": {
+        "solids": 1,
+        "size_mm": [
+          57.8,
+          61.9312,
+          5.7
+        ],
+        "valid": true
+      },
+      "stl": {
+        "size_mm": [
+          57.8,
+          61.9312,
+          5.7
+        ],
+        "volume_mm3": 1458.932,
+        "faces": 14878,
+        "watertight": true,
+        "bodies": 1,
+        "print_rotate_x_deg": 0
+      },
+      "changed_mm3": 11.469896,
+      "outside_four_seats_mm3": 0,
+      "space_at_nominal_closure_mm": 0.64,
+      "unchanged_gap_to_upper_mm": 0.4,
+      "layers": {
+        "layer": 0.1,
+        "first": 0.2,
+        "closed_sections": 56,
+        "faces": 14878,
+        "one_body": true
+      }
+    }
+  },
+  "note": "Choose one lower frame after a dry fit. Nominal CAD and the principal optical run use the standard frame. Four seat alternatives are tested separately for optical sensitivity.",
+  "files_sha256": {
+    "baffle-down10.step": "b480855ce9a711bac41f80645a0204208e4d69a49383b73b757eae7fbc35c6e8",
+    "baffle-down10.stl": "e44d03e4b4a94d50d678bbc986247b141a7c1af0374977ffe6436642aa58172f",
+    "baffle-down20.step": "23800c871640d928c99cc28428c42c6f2489d4d33b87d61709290dd57a166177",
+    "baffle-down20.stl": "ad86172a98d96a7868ef543a20f679ca94438d9980a80a42589bbd3067e5f984",
+    "baffle-up10.step": "5d96e9c5a607a171cb981bf5b02fd07965ce1b6b140e8d02d97a94dd0d6c2241",
+    "baffle-up10.stl": "0bd4995e8b33b3b36ee56516462133fd2124d7322d0d1a788ef8ff08db28bfb8",
+    "baffle-up20.step": "cb7332cf18f0396585b6ecc51693b2a1d4bc93ad1b4e4aba368ec2c96cbc50aa",
+    "baffle-up20.stl": "2f609e8c80d5225b237acf17182d23e5f0fea2004c5fb00589b414f37b2bc2fb"
+  }
+}

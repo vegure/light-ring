@@ -1,0 +1,129 @@
+{
+  "cpl": "64f6ef88dbd7ba76fc0df1167cdb71b36684f0d2d31fef0d646b72a31e586671",
+  "mesh": {
+    "front": "ad62fb28daa2b637b20ea3fa374b9959f39231c5a395203da2278cd2f79f6166",
+    "button": "ca771337fb1c0484475b6a247011e0da90aa49b3f510c45d046e824d107f93a5",
+    "baffle": "685c85f6fd2efef46494f9fc267f5df4c21f07b94035ca076f8a0f3b43d780a6",
+    "upper": "187d69bff8528b0d5653c90d3abecda0be0f56eef46906a74a699d3c5a815b81",
+    "pcb": "7e414073d9d65dd9a27bb8da3c4b6a8313ca412e0540eb7b33f6f84c631106e5",
+    "leds": "fc0043a6417ce7dcc4d08d942042230ba4fb2a0a2c21739754d32fde73b0257e",
+    "lenses": "047d5731dd98a1fd632db6c3ad53cfb26c0ddb9412f555e455e273c3d50f5728",
+    "pads": "9bf9e3e088ab168ca025e881b00c054d0f8aa77fbe7cd32b5d085d45bf6f050a",
+    "capacitors": "0595920eaed4ab1de9c74d2197306029476282db6cfb47b2dc3e3886e03e64b6",
+    "switch": "e01a26137fd44085f91792ff18a284d7b4d88479a0ffb32f784b191b807b5867",
+    "screws": "8176cabb876f086bb21a614ba973f7c227d5c28e385ce390830f23f243915c13",
+    "tube": "8f87fe8b8b839accd3218fab2ebd3333b6a5c3fc0a313c2f5fd438001007b9ca",
+    "spacers": "74325646dad20d321a47c5a3026691394bb55132ce4c068d97532bebdb277920",
+    "cushions": "f1f2d433212439bb833c715402f2baf28a403b7211736c090fc8761863227ef5",
+    "rear": "3d5eec838b2ed06fd5d3681912c13a7b43968e7ef276507ea12d62f33e5f756c"
+  },
+  "scene": "063045cade81c58ff9d693bd708760092f87ebd04293c758aee8b7ed2c1775de",
+  "baseline": {
+    "index": 1.55,
+    "mus": 1.8,
+    "mua": 0.045,
+    "g": 0.58,
+    "beam": 1.0,
+    "rho": 0.83,
+    "sound_bypass_mm": 2.35
+  },
+  "surfaces": {
+    "front": 0.0,
+    "button": 0.0,
+    "baffle": 0.83,
+    "upper": 0.83,
+    "pcb": 0.18,
+    "leds": 0.65,
+    "lenses": 0.2,
+    "pads": 0.45,
+    "capacitors": 0.35,
+    "switch": 0.15,
+    "screws": 0.45,
+    "tube": 0.35,
+    "spacers": 0.45,
+    "cushions": 0.15,
+    "rear": 0.15
+  },
+  "dz_mm": {
+    "button": -5e-05,
+    "upper": -5e-05,
+    "baffle": -5e-05
+  },
+  "cases": {
+    "main": {
+      "index": 1.55,
+      "mus": 1.8,
+      "mua": 0.045,
+      "g": 0.58,
+      "beam": 1.0,
+      "rho": 0.83,
+      "sound_bypass_mm": 2.35,
+      "seed": 628371
+    },
+    "repeat": {
+      "index": 1.55,
+      "mus": 1.8,
+      "mua": 0.045,
+      "g": 0.58,
+      "beam": 1.0,
+      "rho": 0.83,
+      "sound_bypass_mm": 2.35,
+      "seed": 628372
+    },
+    "dark": {
+      "index": 1.55,
+      "mus": 1.8,
+      "mua": 0.045,
+      "g": 0.58,
+      "beam": 1.0,
+      "rho": 0.15,
+      "sound_bypass_mm": 2.35,
+      "seed": 628371
+    },
+    "low_scatter": {
+      "index": 1.55,
+      "mus": 0.9,
+      "mua": 0.045,
+      "g": 0.58,
+      "beam": 1.0,
+      "rho": 0.83,
+      "sound_bypass_mm": 2.35,
+      "seed": 628371
+    },
+    "high_scatter": {
+      "index": 1.55,
+      "mus": 3.6,
+      "mua": 0.045,
+      "g": 0.58,
+      "beam": 1.0,
+      "rho": 0.83,
+      "sound_bypass_mm": 2.35,
+      "seed": 628371
+    },
+    "narrow": {
+      "index": 1.55,
+      "mus": 1.8,
+      "mua": 0.045,
+      "g": 0.58,
+      "beam": 2.0,
+      "rho": 0.83,
+      "sound_bypass_mm": 2.35,
+      "seed": 628371
+    }
+  },
+  "rays_per_led": 144000,
+  "driver": "48920dbe8c329847d3bfeb705a235cfc6d5e10824ef0b4b04d8f27aea32d50bf",
+  "reference": {
+    "new.json": "cfb9958308a3caa3d2662c014a2791a878d81428a6a4d901d73262ba2728d206",
+    "new.csv": "11a057b292374992f660a00f01876b22e5a895f043dfab5bc17693d11a668f7d",
+    "new.npz": "767789fcaaaf81aca15db66a5c222a8727fea65fe149d617f1934f3eabea6d1e"
+  },
+  "transport": "e565ef418044d1004c8c8df026ec90e61ef31f82d8b9412faa5392afec60a869",
+  "frames": "e695fe405616d6af97fd5babc7270e59767eb37ef72490f0118894187582ad7b",
+  "results": {
+    "new.csv": "a7fb7c3ca4596179aa8e621f3ed12885a17478ac9e409581b8f28b180ba8086b",
+    "new.npz": "221f1094ac108954e094f215ed6d5afaeecd6811f9fe753f61fd297d4caba57b",
+    "repeat.npz": "8039a797660ae411da846c806747a900e2833caa0f13743498dd083a41e5417b",
+    "frames.csv": "2d597efb7b115c49f39ed29415ef5e15c9f795247e86079c9eedf1667250ab6b"
+  }
+}

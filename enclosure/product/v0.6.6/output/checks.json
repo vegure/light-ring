@@ -1,0 +1,1289 @@
+{
+  "mechanical_version": "0.6.6",
+  "pcb_version": "0.6.2",
+  "rear_version": "0.6.6",
+  "source": {
+    "placements_sha256": "64f6ef88dbd7ba76fc0df1167cdb71b36684f0d2d31fef0d646b72a31e586671",
+    "reference_kicad_sha256": "eaf132db668208e9ce3ed95cf598a19e68ff29f5caf6f923bf85ad3267663492",
+    "top": 153,
+    "bottom": 97,
+    "corrected_xy_angle": {
+      "D127": [
+        -2.0,
+        -33.9411,
+        180.0
+      ],
+      "D128": [
+        2.0,
+        -33.9411,
+        180.0
+      ]
+    },
+    "led_count": 76
+  },
+  "locked_sources": {
+    "hardware/lceda/release/LightRing-v0.6.2-Gerber.zip": "f7bc6214f90a723deedd23142a946c0454ce76aefaf213a09c77886809269d5c",
+    "hardware/lceda/LightRing-v0.6.2/pcb/light-ring.epcb2": "90cf9fbcf522c715ccf3e514f39c92ea306aad6eee95e17f7c56bcf7b275e2b6",
+    "hardware/lceda/verification/placements.csv": "64f6ef88dbd7ba76fc0df1167cdb71b36684f0d2d31fef0d646b72a31e586671",
+    "hardware/light-ring.kicad_pcb": "eaf132db668208e9ce3ed95cf598a19e68ff29f5caf6f923bf85ad3267663492"
+  },
+  "rt2": {
+    "wire_to_wire_mm": 0.1368,
+    "terminal_contact": true,
+    "envelope_only": true
+  },
+  "geometry": {
+    "feet_xy_mm": [
+      [
+        28.0,
+        16.0
+      ],
+      [
+        -28.0,
+        16.0
+      ],
+      [
+        -28.0,
+        -16.0
+      ],
+      [
+        28.0,
+        -16.0
+      ]
+    ],
+    "foot_d_mm": 8.0,
+    "foot_h_mm": 3.0,
+    "bore_d_mm": 8.6,
+    "seat_depth_mm": 0.5,
+    "mouth_chamfer_mm": 0.15,
+    "vents": [
+      {
+        "angle": 60.0,
+        "z": -3.8,
+        "guard_top": -2.6
+      },
+      {
+        "angle": 195.0,
+        "z": -6.9,
+        "guard_top": -5.6
+      }
+    ],
+    "slot_mm": [
+      6.0,
+      1.2
+    ],
+    "shield_radii_mm": [
+      35.5,
+      36.7
+    ],
+    "shield_half_angle_deg": 7.5
+  },
+  "lock": {
+    "angles_deg": [
+      100.0,
+      242.0,
+      343.0
+    ],
+    "heads_xyz_mm": [
+      [
+        -6.720184475710203,
+        38.112060041572455,
+        -4.8
+      ],
+      [
+        -18.168549479813972,
+        -34.17007184364048,
+        -4.8
+      ],
+      [
+        37.00899405576947,
+        -11.314784972769928,
+        -4.8
+      ]
+    ],
+    "clip_set_mm": 0.26,
+    "clip_peak_mm": 0.43,
+    "clip_clear_lift_mm": 1.28,
+    "arm_thickness_mm": 0.9,
+    "arm_root_z_mm": 5.34,
+    "arm_neck_z_mm": -3.8,
+    "clip_width_mm": 4.4,
+    "clip_root_r_mm": 0.5,
+    "pry_angles_deg": [
+      91.0,
+      233.0,
+      334.0
+    ],
+    "guide_angles_deg": [
+      39.0,
+      189.0,
+      297.0
+    ],
+    "groove_depth_mm": 0.7,
+    "groove_width_mm": 1.5,
+    "wall_mm": 0.8,
+    "seat_z_mm": 6.54,
+    "base_z_mm": 0.5,
+    "tie_z_mm": 1.5,
+    "tie_angles_deg": [
+      19.93,
+      109.93,
+      199.93,
+      289.93
+    ],
+    "nominal_radii_mm": [
+      19.5,
+      28.5
+    ],
+    "sound_bypass_mm": 2.35,
+    "tube_guide_id_mm": 3.5,
+    "tube_guide_od_mm": 5.2,
+    "mic_flat_radius_mm": 3.5,
+    "mic_wall_top_mm": 5.54,
+    "lower_bypass_mm": 2.9,
+    "ear_top_mm": 1.3,
+    "lower_top_mm": 3.3,
+    "inner_top_mm": 6.2,
+    "upper_base_mm": 3.84,
+    "upper_ledge_top_mm": 4.64,
+    "foam_thickness_mm": 1.0,
+    "foam_compressed_mm": 0.84,
+    "foam_centers_mm": [
+      [
+        26.793128610589864,
+        9.714847361456119
+      ],
+      [
+        -9.714847361456119,
+        26.793128610589864
+      ],
+      [
+        -26.793128610589864,
+        -9.714847361456117
+      ],
+      [
+        9.714847361456128,
+        -26.79312861058986
+      ]
+    ],
+    "foam_land_z_mm": 3.0,
+    "foam_land_d_mm": 4.2,
+    "foam_d_mm": 3.0,
+    "screw_head_d_mm": 3.65,
+    "screw_head_h_mm": 1.65,
+    "screw_d_h_limits_mm": [
+      [
+        3.5,
+        1.5
+      ],
+      [
+        3.8,
+        1.8
+      ]
+    ],
+    "screw_tip_z_mm": -10.7,
+    "screw_af_mm": 1.3,
+    "screw_pitch_mm": 0.4,
+    "washer_od_id_t_mm": [
+      5.0,
+      2.5,
+      0.5
+    ],
+    "shell_floor_z_mm": -12.0,
+    "film_face_z_mm": -12.0,
+    "cradle_projection_mm": 2.1,
+    "lip_top_mm": 5.15,
+    "light_hood_limit_r_mm": 31.1,
+    "screw_length_mm": 12.0,
+    "nut_z_mm": -7.9,
+    "hex_af_mm": 4.3,
+    "screw_bore_d_mm": 2.7,
+    "lip_radius_mm": [
+      26.9,
+      27.7
+    ]
+  },
+  "printed": {
+    "front": {
+      "step": {
+        "solids": 1,
+        "size_mm": [
+          80.0,
+          80.0,
+          12.96
+        ],
+        "valid": true
+      },
+      "stl": {
+        "faces": 37032,
+        "size_mm": [
+          80.0,
+          80.0,
+          12.96
+        ],
+        "watertight": true,
+        "bodies": 1,
+        "print_rotate_x_deg": 180,
+        "volume_mm3": 9684.927
+      }
+    },
+    "button": {
+      "step": {
+        "solids": 1,
+        "size_mm": [
+          21.0,
+          21.0,
+          6.84
+        ],
+        "valid": true
+      },
+      "stl": {
+        "faces": 14848,
+        "size_mm": [
+          21.0,
+          21.0,
+          6.84
+        ],
+        "watertight": true,
+        "bodies": 1,
+        "print_rotate_x_deg": 180,
+        "volume_mm3": 1072.17
+      }
+    },
+    "baffle": {
+      "step": {
+        "solids": 1,
+        "size_mm": [
+          57.8,
+          61.9312,
+          5.7
+        ],
+        "valid": true
+      },
+      "stl": {
+        "size_mm": [
+          57.8,
+          61.9312,
+          5.7
+        ],
+        "volume_mm3": 1447.462,
+        "faces": 14878,
+        "watertight": true,
+        "bodies": 1,
+        "print_rotate_x_deg": 0
+      }
+    },
+    "upper": {
+      "step": {
+        "solids": 1,
+        "size_mm": [
+          57.8,
+          60.6312,
+          2.7
+        ],
+        "valid": true
+      },
+      "stl": {
+        "size_mm": [
+          57.8,
+          60.6312,
+          2.7
+        ],
+        "volume_mm3": 506.172,
+        "faces": 5878,
+        "watertight": true,
+        "bodies": 1,
+        "print_rotate_x_deg": 0
+      }
+    },
+    "spacer": {
+      "step": {
+        "solids": 1,
+        "size_mm": [
+          5.0,
+          5.0,
+          0.5
+        ],
+        "valid": true
+      },
+      "stl": {
+        "size_mm": [
+          5.0,
+          5.0,
+          0.5
+        ],
+        "volume_mm3": 7.363,
+        "faces": 1264,
+        "watertight": true,
+        "bodies": 1,
+        "print_rotate_x_deg": 0
+      }
+    },
+    "test-latch-front": {
+      "step": {
+        "solids": 1,
+        "size_mm": [
+          12.1047,
+          18.3361,
+          12.96
+        ],
+        "valid": true
+      },
+      "stl": {
+        "size_mm": [
+          12.1047,
+          18.3361,
+          12.96
+        ],
+        "volume_mm3": 386.796,
+        "faces": 2666,
+        "watertight": true,
+        "bodies": 1,
+        "print_rotate_x_deg": 180
+      }
+    },
+    "test-latch-rear": {
+      "step": {
+        "solids": 1,
+        "size_mm": [
+          12.1047,
+          18.3361,
+          12.0
+        ],
+        "valid": true
+      },
+      "stl": {
+        "size_mm": [
+          12.1047,
+          18.3361,
+          12.0
+        ],
+        "volume_mm3": 653.857,
+        "faces": 1374,
+        "watertight": true,
+        "bodies": 1,
+        "print_rotate_x_deg": 0
+      }
+    },
+    "test-stack-front": {
+      "step": {
+        "solids": 1,
+        "size_mm": [
+          25.8564,
+          27.3769,
+          1.5
+        ],
+        "valid": true
+      },
+      "stl": {
+        "size_mm": [
+          25.8564,
+          27.3769,
+          1.5
+        ],
+        "volume_mm3": 559.566,
+        "faces": 656,
+        "watertight": true,
+        "bodies": 1,
+        "print_rotate_x_deg": 180
+      }
+    },
+    "test-stack-rear": {
+      "step": {
+        "solids": 1,
+        "size_mm": [
+          25.8564,
+          27.3769,
+          10.4
+        ],
+        "valid": true
+      },
+      "stl": {
+        "size_mm": [
+          25.8564,
+          27.3769,
+          10.4
+        ],
+        "volume_mm3": 1465.037,
+        "faces": 8578,
+        "watertight": true,
+        "bodies": 1,
+        "print_rotate_x_deg": 0
+      }
+    },
+    "test-stack-baffle": {
+      "step": {
+        "solids": 1,
+        "size_mm": [
+          20.2219,
+          22.4334,
+          5.7
+        ],
+        "valid": true
+      },
+      "stl": {
+        "size_mm": [
+          20.2219,
+          22.4334,
+          5.7
+        ],
+        "volume_mm3": 224.252,
+        "faces": 2870,
+        "watertight": true,
+        "bodies": 1,
+        "print_rotate_x_deg": 0
+      }
+    },
+    "test-stack-upper": {
+      "step": {
+        "solids": 1,
+        "size_mm": [
+          16.136,
+          20.8706,
+          2.7
+        ],
+        "valid": true
+      },
+      "stl": {
+        "size_mm": [
+          16.136,
+          20.8706,
+          2.7
+        ],
+        "volume_mm3": 83.776,
+        "faces": 1100,
+        "watertight": true,
+        "bodies": 1,
+        "print_rotate_x_deg": 0
+      }
+    },
+    "test-stack-witness": {
+      "step": {
+        "solids": 1,
+        "size_mm": [
+          25.8564,
+          27.3769,
+          1.6
+        ],
+        "valid": true
+      },
+      "stl": {
+        "size_mm": [
+          25.8564,
+          27.3769,
+          1.6
+        ],
+        "volume_mm3": 640.517,
+        "faces": 860,
+        "watertight": true,
+        "bodies": 1,
+        "print_rotate_x_deg": 0
+      }
+    },
+    "test-nut-fit": {
+      "step": {
+        "solids": 1,
+        "size_mm": [
+          36.0,
+          12.0,
+          10.4
+        ],
+        "valid": true
+      },
+      "stl": {
+        "size_mm": [
+          36.0,
+          12.0,
+          10.4
+        ],
+        "volume_mm3": 1724.833,
+        "faces": 10276,
+        "watertight": true,
+        "bodies": 1,
+        "print_rotate_x_deg": 0
+      }
+    },
+    "test-four-holes": {
+      "step": {
+        "solids": 1,
+        "size_mm": [
+          65.0,
+          64.687,
+          1.6
+        ],
+        "valid": true
+      },
+      "stl": {
+        "size_mm": [
+          65.0,
+          64.687,
+          1.6
+        ],
+        "volume_mm3": 2245.9,
+        "faces": 4656,
+        "watertight": true,
+        "bodies": 1,
+        "print_rotate_x_deg": 0
+      }
+    },
+    "rear-vent": {
+      "step": {
+        "solids": 1,
+        "size_mm": [
+          80.0,
+          80.0,
+          12.0
+        ],
+        "valid": true
+      },
+      "stl": {
+        "size_mm": [
+          80.0,
+          80.0,
+          12.0
+        ],
+        "volume_mm3": 21533.298,
+        "faces": 112404,
+        "watertight": true,
+        "bodies": 1,
+        "print_rotate_x_deg": 0
+      }
+    },
+    "rear-closed": {
+      "step": {
+        "solids": 1,
+        "size_mm": [
+          80.0,
+          80.0,
+          12.0
+        ],
+        "valid": true
+      },
+      "stl": {
+        "size_mm": [
+          80.0,
+          80.0,
+          12.0
+        ],
+        "volume_mm3": 21460.664,
+        "faces": 81156,
+        "watertight": true,
+        "bodies": 1,
+        "print_rotate_x_deg": 0
+      }
+    },
+    "rear-speaker": {
+      "step": {
+        "solids": 1,
+        "size_mm": [
+          80.0,
+          80.0,
+          12.0
+        ],
+        "valid": true
+      },
+      "stl": {
+        "size_mm": [
+          80.0,
+          80.0,
+          12.0
+        ],
+        "volume_mm3": 21306.291,
+        "faces": 86202,
+        "watertight": true,
+        "bodies": 1,
+        "print_rotate_x_deg": 0
+      }
+    }
+  },
+  "variants": {
+    "vent": {
+      "seats": {
+        "roof_mm": 2.9,
+        "lip_to_fillet_mm": 0.701,
+        "socket_count": 4,
+        "pockets": 4,
+        "nut_pocket_depth_mm": 4.1,
+        "film_to_foot_mm": 2.85176,
+        "film_land_per_tape_mm2": 31.13498,
+        "min_film_radial_land_at_025_mm": 1.03645,
+        "film_gap_to_table_mm": 2.35,
+        "throat_d_mm": 2.7,
+        "hex_mm": 4.3
+      },
+      "vents": [
+        {
+          "angle_deg": 60.0,
+          "z_mm": -3.8,
+          "radial_screen": true,
+          "side_exits": 2,
+          "channel_test_mm": [
+            1.0,
+            1.0
+          ],
+          "shield_top_z_mm": -2.6,
+          "floor_to_opening_mm": 4.2
+        },
+        {
+          "angle_deg": 195.0,
+          "z_mm": -6.9,
+          "radial_screen": true,
+          "side_exits": 2,
+          "channel_test_mm": [
+            1.0,
+            1.0
+          ],
+          "shield_top_z_mm": -5.6,
+          "floor_to_opening_mm": 1.1
+        }
+      ],
+      "projected_slot_area_total_mm2": 13.7819,
+      "fit": {
+        "board_sha256": "eaf132db668208e9ce3ed95cf598a19e68ff29f5caf6f923bf85ad3267663492",
+        "amp_xy_mm": [
+          24.0,
+          -22.2
+        ],
+        "speaker_land_xy_mm": {
+          "J15": [
+            27.8,
+            -17.73
+          ],
+          "J16": [
+            27.94,
+            -20.96
+          ]
+        },
+        "pairs_checked": 765,
+        "exact_intersections": 144,
+        "collisions": 0,
+        "overlap_limit_mm3": 1e-05,
+        "switch_travel_mm": 0.25,
+        "button_travel_mm": 0.25,
+        "mic_path_diameter_mm": 0.45,
+        "plug_grip_mm": [
+          12.6,
+          6.6
+        ],
+        "plug_tip_mm": [
+          8.4,
+          2.6
+        ],
+        "usb_vertical_entry_width_mm": 9.54,
+        "tolerance_checks": {
+          "usb_x_mm": 0.3,
+          "usb_z_mm": 0.1,
+          "usb_shell_to_case_mm": 0.1559,
+          "button_radial_mm": 0.15,
+          "mic_radial_mm": 0.2,
+          "cell_size_mm": [
+            53.0,
+            34.0,
+            6.0
+          ],
+          "cell_centre_xy_mm": [
+            -1.25,
+            0.4
+          ],
+          "cell_probes_mm": {
+            "ntc_10k": [
+              4.2,
+              2.6,
+              4.0
+            ],
+            "ntc_100k": [
+              3.4,
+              1.9,
+              1.9
+            ]
+          },
+          "cell_termination_height_mm": 1.5,
+          "probe_to_termination_mm": 0.26,
+          "lead_fanout_mm": [
+            19.3,
+            2.75,
+            3.95
+          ],
+          "cell_to_stop_xy_mm": 0.5,
+          "cell_z_mm": 0.1,
+          "pcb_xy_mm": 0.2,
+          "cell_sweep_to_electronics_mm": 0.3175,
+          "amp_to_rear_or_wiring_mm": 1.5956,
+          "amp_to_cell_sweep_mm": 3.4,
+          "post_sweep_to_land_xy_mm": 0.41,
+          "nearest_post_land": "R51.1",
+          "nearest_rear_land": "R9.2",
+          "min_rear_land_xy_mm": 0.22,
+          "expansion_land_xy_mm": {
+            "R31.1": 0.27,
+            "R32.1": 0.27,
+            "R33.1": 0.27,
+            "R34.1": 0.27,
+            "R35.1": 0.27,
+            "R31.2": 1.29,
+            "R32.2": 1.29,
+            "R33.2": 1.29,
+            "R34.2": 1.29,
+            "R35.2": 1.29
+          }
+        }
+      },
+      "unloaded_table_gap_at_film_mm": 2.35,
+      "unloaded_table_gap_mm": 2.5,
+      "unloaded_height_mm": 22.84,
+      "rt2_to_case": {
+        "centreline_mm": {
+          "J6": 2.2254,
+          "J7": 1.6753
+        },
+        "allowance_mm": 1.0708,
+        "residual_mm": 0.6045
+      },
+      "shield_to_pcb_mm": 1.0,
+      "assembly_step": {
+        "solids": 867,
+        "size_mm": [
+          80.0,
+          80.0,
+          22.84
+        ],
+        "valid": true
+      }
+    },
+    "closed": {
+      "seats": {
+        "roof_mm": 2.9,
+        "lip_to_fillet_mm": 0.701,
+        "socket_count": 4,
+        "pockets": 4,
+        "nut_pocket_depth_mm": 4.1,
+        "film_to_foot_mm": 2.85176,
+        "film_land_per_tape_mm2": 31.13498,
+        "min_film_radial_land_at_025_mm": 1.03645,
+        "film_gap_to_table_mm": 2.35,
+        "throat_d_mm": 2.7,
+        "hex_mm": 4.3
+      },
+      "vents": [],
+      "projected_slot_area_total_mm2": 0.0,
+      "fit": {
+        "board_sha256": "eaf132db668208e9ce3ed95cf598a19e68ff29f5caf6f923bf85ad3267663492",
+        "amp_xy_mm": [
+          24.0,
+          -22.2
+        ],
+        "speaker_land_xy_mm": {
+          "J15": [
+            27.8,
+            -17.73
+          ],
+          "J16": [
+            27.94,
+            -20.96
+          ]
+        },
+        "pairs_checked": 765,
+        "exact_intersections": 144,
+        "collisions": 0,
+        "overlap_limit_mm3": 1e-05,
+        "switch_travel_mm": 0.25,
+        "button_travel_mm": 0.25,
+        "mic_path_diameter_mm": 0.45,
+        "plug_grip_mm": [
+          12.6,
+          6.6
+        ],
+        "plug_tip_mm": [
+          8.4,
+          2.6
+        ],
+        "usb_vertical_entry_width_mm": 9.54,
+        "tolerance_checks": {
+          "usb_x_mm": 0.3,
+          "usb_z_mm": 0.1,
+          "usb_shell_to_case_mm": 0.1559,
+          "button_radial_mm": 0.15,
+          "mic_radial_mm": 0.2,
+          "cell_size_mm": [
+            53.0,
+            34.0,
+            6.0
+          ],
+          "cell_centre_xy_mm": [
+            -1.25,
+            0.4
+          ],
+          "cell_probes_mm": {
+            "ntc_10k": [
+              4.2,
+              2.6,
+              4.0
+            ],
+            "ntc_100k": [
+              3.4,
+              1.9,
+              1.9
+            ]
+          },
+          "cell_termination_height_mm": 1.5,
+          "probe_to_termination_mm": 0.26,
+          "lead_fanout_mm": [
+            19.3,
+            2.75,
+            3.95
+          ],
+          "cell_to_stop_xy_mm": 0.5,
+          "cell_z_mm": 0.1,
+          "pcb_xy_mm": 0.2,
+          "cell_sweep_to_electronics_mm": 0.3175,
+          "amp_to_rear_or_wiring_mm": 1.5956,
+          "amp_to_cell_sweep_mm": 3.4,
+          "post_sweep_to_land_xy_mm": 0.41,
+          "nearest_post_land": "R51.1",
+          "nearest_rear_land": "R9.2",
+          "min_rear_land_xy_mm": 0.22,
+          "expansion_land_xy_mm": {
+            "R31.1": 0.27,
+            "R32.1": 0.27,
+            "R33.1": 0.27,
+            "R34.1": 0.27,
+            "R35.1": 0.27,
+            "R31.2": 1.29,
+            "R32.2": 1.29,
+            "R33.2": 1.29,
+            "R34.2": 1.29,
+            "R35.2": 1.29
+          }
+        }
+      },
+      "unloaded_table_gap_at_film_mm": 2.35,
+      "unloaded_table_gap_mm": 2.5,
+      "unloaded_height_mm": 22.84,
+      "rt2_to_case": {
+        "centreline_mm": {
+          "J6": 2.2254,
+          "J7": 1.6753
+        },
+        "allowance_mm": 1.0708,
+        "residual_mm": 0.6045
+      },
+      "assembly_step": {
+        "solids": 867,
+        "size_mm": [
+          80.0,
+          80.0,
+          22.84
+        ],
+        "valid": true
+      }
+    },
+    "speaker": {
+      "seats": {
+        "roof_mm": 2.9,
+        "lip_to_fillet_mm": 0.701,
+        "socket_count": 4,
+        "pockets": 4,
+        "nut_pocket_depth_mm": 4.1,
+        "film_to_foot_mm": 2.85176,
+        "film_land_per_tape_mm2": 31.13498,
+        "min_film_radial_land_at_025_mm": 1.03645,
+        "film_gap_to_table_mm": 2.35,
+        "throat_d_mm": 2.7,
+        "hex_mm": 4.3
+      },
+      "vents": [],
+      "projected_slot_area_total_mm2": 0.0,
+      "fit": {
+        "board_sha256": "eaf132db668208e9ce3ed95cf598a19e68ff29f5caf6f923bf85ad3267663492",
+        "amp_xy_mm": [
+          24.0,
+          -22.2
+        ],
+        "speaker_land_xy_mm": {
+          "J15": [
+            27.8,
+            -17.73
+          ],
+          "J16": [
+            27.94,
+            -20.96
+          ]
+        },
+        "pairs_checked": 997,
+        "exact_intersections": 156,
+        "collisions": 0,
+        "overlap_limit_mm3": 1e-05,
+        "switch_travel_mm": 0.25,
+        "button_travel_mm": 0.25,
+        "mic_path_diameter_mm": 0.45,
+        "plug_grip_mm": [
+          12.6,
+          6.6
+        ],
+        "plug_tip_mm": [
+          8.4,
+          2.6
+        ],
+        "usb_vertical_entry_width_mm": 9.54,
+        "tolerance_checks": {
+          "usb_x_mm": 0.3,
+          "usb_z_mm": 0.1,
+          "usb_shell_to_case_mm": 0.1559,
+          "button_radial_mm": 0.15,
+          "mic_radial_mm": 0.2,
+          "cell_size_mm": [
+            53.0,
+            34.0,
+            6.0
+          ],
+          "cell_centre_xy_mm": [
+            -1.25,
+            0.4
+          ],
+          "cell_probes_mm": {
+            "ntc_10k": [
+              4.2,
+              2.6,
+              4.0
+            ],
+            "ntc_100k": [
+              3.4,
+              1.9,
+              1.9
+            ]
+          },
+          "cell_termination_height_mm": 1.5,
+          "probe_to_termination_mm": 0.26,
+          "lead_fanout_mm": [
+            19.3,
+            2.75,
+            3.95
+          ],
+          "cell_to_stop_xy_mm": 0.5,
+          "cell_z_mm": 0.1,
+          "pcb_xy_mm": 0.2,
+          "cell_sweep_to_electronics_mm": 0.3175,
+          "amp_to_rear_or_wiring_mm": 1.5956,
+          "amp_to_cell_sweep_mm": 3.4,
+          "post_sweep_to_land_xy_mm": 0.41,
+          "nearest_post_land": "R51.1",
+          "nearest_rear_land": "R9.2",
+          "min_rear_land_xy_mm": 0.22,
+          "expansion_land_xy_mm": {
+            "R31.1": 0.27,
+            "R32.1": 0.27,
+            "R33.1": 0.27,
+            "R34.1": 0.27,
+            "R35.1": 0.27,
+            "R31.2": 1.29,
+            "R32.2": 1.29,
+            "R33.2": 1.29,
+            "R34.2": 1.29,
+            "R35.2": 1.29
+          },
+          "cell_sweep_to_speaker_mm": 1.85,
+          "cell_sweep_to_cables_mm": 0.85,
+          "cell_sweep_to_audio_mm": {
+            "spk_positive": 1.5493,
+            "spk_negative": 3.1735,
+            "spk_joints": 0.85
+          }
+        },
+        "clear_grille_channels": 5,
+        "driver_centre_mm": [
+          32.2,
+          0
+        ],
+        "speaker_to_u9_xy_mm": 61.7,
+        "speaker_max_with_gasket_mm": [
+          9.2,
+          16.2,
+          3.7
+        ],
+        "speaker_wire_d_mm": 0.7,
+        "nominal_gaps_mm": {
+          "speaker_to_battery": 2.35,
+          "speaker_to_electronics": 1.8,
+          "spk_joints_to_rear": 0.739,
+          "spk_joints_to_power_amp": 1.44,
+          "spk_positive_to_wiring_case_or_parts": 1.262,
+          "spk_negative_to_wiring_case_or_parts": 1.564,
+          "lead_to_lead": 0.264
+        },
+        "wire_centrelines_mm": {
+          "spk_positive": [
+            [
+              27.8,
+              -17.73,
+              -3.14
+            ],
+            [
+              27.8,
+              -17.73,
+              -4.4
+            ],
+            [
+              29.95,
+              -15.4,
+              -5.4
+            ],
+            [
+              31.65,
+              -12.0,
+              -5.6
+            ],
+            [
+              31.65,
+              -9.6,
+              -4.5
+            ],
+            [
+              31.65,
+              -8.1,
+              -4.5
+            ]
+          ],
+          "spk_negative": [
+            [
+              27.94,
+              -20.96,
+              -3.14
+            ],
+            [
+              27.94,
+              -20.96,
+              -4.4
+            ],
+            [
+              31.05,
+              -15.4,
+              -5.4
+            ],
+            [
+              32.75,
+              -12.0,
+              -5.6
+            ],
+            [
+              32.75,
+              -9.6,
+              -4.5
+            ],
+            [
+              32.75,
+              -8.1,
+              -4.5
+            ]
+          ]
+        }
+      },
+      "unloaded_table_gap_at_film_mm": 2.35,
+      "unloaded_table_gap_mm": 2.5,
+      "unloaded_height_mm": 22.84,
+      "rt2_to_case": {
+        "centreline_mm": {
+          "J6": 2.2254,
+          "J7": 1.6753
+        },
+        "allowance_mm": 1.0708,
+        "residual_mm": 0.6045
+      },
+      "assembly_step": {
+        "solids": 873,
+        "size_mm": [
+          80.0,
+          80.0,
+          22.84
+        ],
+        "valid": true
+      }
+    }
+  },
+  "scope": "Reference electronics and maximum battery envelope. Lid is free in print files, seated in assemblies. Foam at nominal 16% on dedicated lands. Spacer is a purchased part, its files are gauges only.",
+  "projections": {
+    "placements": 250,
+    "bottom_bodies": 97,
+    "bottom_flashes": 421,
+    "allowances_mm": {
+      "xy": 0.4828,
+      "z": 0.3
+    },
+    "feet_mm": {
+      "floor_remaining": 2.9,
+      "outer_fillet": 0.701,
+      "speaker_grooves": 5.7,
+      "other_foot": 23.1
+    },
+    "vents": [
+      {
+        "angle_deg": 60.0,
+        "slot_z_mm": -3.8,
+        "guard_top_z_mm": -2.6,
+        "slot_xy_mm": {
+          "parts": 8.491,
+          "solder_mask_openings": 8.906,
+          "rt2": 54.315,
+          "pack": 13.205,
+          "battery_wiring": 43.242,
+          "usb": 63.006,
+          "mic": 63.477,
+          "posts": 6.506,
+          "rails": 16.638,
+          "antenna_reserve": 14.339,
+          "pcb_seats": 5.851
+        },
+        "guard_xy_mm": {
+          "parts": 5.733,
+          "solder_mask_openings": 6.036,
+          "rt2": 51.259,
+          "pack": 10.062,
+          "battery_wiring": 40.104,
+          "usb": 59.97,
+          "mic": 60.764,
+          "posts": 3.636,
+          "rails": 14.125,
+          "antenna_reserve": 11.582,
+          "pcb_seats": 3.701
+        },
+        "inlet_xy_mm": {
+          "parts": 3.217,
+          "solder_mask_openings": 3.668,
+          "rt2": 48.982,
+          "pack": 7.558,
+          "battery_wiring": 37.554,
+          "usb": 57.725,
+          "mic": 58.961,
+          "posts": 2.0,
+          "rails": 12.625,
+          "antenna_reserve": 9.066,
+          "pcb_seats": 1.469
+        },
+        "guard_to_foot_entry_xy_mm": 9.289,
+        "vertical_mm": {
+          "guard_to_pcb": 1.0,
+          "slot_above_fillet": 5.0,
+          "slot_below_pcb": 1.6,
+          "guard_overlap": 0.6
+        }
+      },
+      {
+        "angle_deg": 195.0,
+        "slot_z_mm": -6.9,
+        "guard_top_z_mm": -5.6,
+        "slot_xy_mm": {
+          "parts": 9.663,
+          "solder_mask_openings": 6.162,
+          "rt2": 11.637,
+          "pack": 7.362,
+          "battery_wiring": 22.677,
+          "usb": 33.607,
+          "mic": 27.125,
+          "posts": 16.233,
+          "rails": 6.642,
+          "antenna_reserve": 16.905,
+          "pcb_seats": 7.135
+        },
+        "guard_xy_mm": {
+          "parts": 6.539,
+          "solder_mask_openings": 3.422,
+          "rt2": 8.675,
+          "pack": 4.345,
+          "battery_wiring": 19.554,
+          "usb": 30.576,
+          "mic": 24.06,
+          "posts": 13.162,
+          "rails": 4.142,
+          "antenna_reserve": 14.632,
+          "pcb_seats": 4.97
+        },
+        "inlet_xy_mm": {
+          "parts": 4.241,
+          "solder_mask_openings": 1.203,
+          "rt2": 6.115,
+          "pack": 2.106,
+          "battery_wiring": 17.157,
+          "usb": 27.979,
+          "mic": 21.461,
+          "posts": 10.564,
+          "rails": 2.642,
+          "antenna_reserve": 12.37,
+          "pcb_seats": 2.746
+        },
+        "guard_to_foot_entry_xy_mm": 0.921,
+        "vertical_mm": {
+          "guard_to_pcb": 4.0,
+          "slot_above_fillet": 1.9,
+          "slot_below_pcb": 4.7,
+          "guard_overlap": 0.7
+        }
+      }
+    ],
+    "scope": "普通版侧槽 XY 包络与两版外底脚位。槽区各值为扣减 allowances 之前的投影净距。天线仅预留，须实测线束和粘接。"
+  },
+  "envelope_mm": {
+    "diameter": 80.0,
+    "body": 19.34,
+    "exterior_bottom": -12.0,
+    "interior_floor": -8.6,
+    "rear": 12.0,
+    "deck": 3.4,
+    "battery_center_xy": [
+      -1.25,
+      0.4
+    ],
+    "battery_limit_xyz": [
+      53.0,
+      34.0,
+      6.0
+    ]
+  },
+  "pcb_step": {
+    "solids": 834,
+    "size_mm": [
+      74.0,
+      75.5,
+      6.4
+    ],
+    "valid": true
+  },
+  "files_sha256": {
+    "step/baffle.step": "027fcb1db7f6eae1b616f3ecce1393e453a0249abc3e19a5ae83a0702e41a1ac",
+    "step/button.step": "7f6f4b079ac57d1727fc0e16ec3443582093448ed64223d0ac9d127fa334a356",
+    "step/front.step": "e8304d5ff9a7e9c5fbcc6d3544ee95e550ab95ceb330dfc6702afda9b91b6143",
+    "step/light-ring-closed.step": "1bcb2cd783a41f4a03fd1b5dcce28606a917fdd557256e8d9749336831cc7232",
+    "step/light-ring-speaker.step": "13443a7691cddc8444197b778cfd50ea30607074c398fa85358c2f3d149ff48f",
+    "step/light-ring-vent.step": "f98e9b5fb014a64b145519badc156776a612d44e069a4cd76954944b2a255f5b",
+    "step/pcb-v0.6.2.step": "0cdfd9536b4f4c411bf3b25a51daf260296bc1ee83b952a2c1a59fc125ec4fdf",
+    "step/rear-closed.step": "004b4b397464849fe754c3a06ce552900a724d85a16cee7bbbbfc9ad1f3c16aa",
+    "step/rear-speaker.step": "972049ea55d90b4ebcc6ab2f8aa136c89a5ca26929d0871b20e9382256fbbe06",
+    "step/rear-vent.step": "f485b060a4cc698267acfa4d9f4ad520fe7e6064691ff3449eac96da3541341f",
+    "step/spacer.step": "fce87ef27132e6d3807740d4ea74ca90b376bf3b19bd25a5020c33bdf0532942",
+    "step/test-four-holes.step": "c6b15062e3b0dfe807bc1bb80a2d922cba36b9c3c39fa9c39f82cb4bde92aab5",
+    "step/test-latch-front.step": "7ef5279d628f39df164851e2510f020f51abeba6d50c482e9036e81cb782b551",
+    "step/test-latch-rear.step": "81bc8228a9c71f0366f8d9c56a44efb17ec60ed582fd9e774ebe47093bf0c761",
+    "step/test-nut-fit.step": "4804cc0dec26052ab21bf68f343b6ca5c2acfaecdfeaf6f9c5c4a87d10fd5906",
+    "step/test-stack-baffle.step": "20b437e41207522bd0a73195955689b88cb71556ae7596af8f0779d8ed765fcb",
+    "step/test-stack-front.step": "676edbad624128e5d65d7b2bd8fa55be333aa33b195a2a8af98a9d476270c7fd",
+    "step/test-stack-rear.step": "2f7aa2a5ebfb81d628c029ffa0a38caf534e9cba1c63762c9d0ef18e393e6535",
+    "step/test-stack-upper.step": "81b9f7cff1d045dac583ca4097dab6c304b0129588453d2b1b85fe1a0dbaa218",
+    "step/test-stack-witness.step": "983f9aa5f0414749cd6737091b0daf40696ef4eb2881861f8d2f30999539a9a1",
+    "step/upper.step": "6addb4414ce588fb2bc8e4a885828a24bf6db88101fa106b333ae1c2904dec21",
+    "stl/baffle.stl": "17093fc82492f854d1514aacee00c2d48010a144a58d433757c5282d4a5bcc9a",
+    "stl/button.stl": "016cc1e8bb240f24f4ddb545ded1bf6e8ae5bf3fa2a46d1f4caefa711ae30a32",
+    "stl/front.stl": "540c53dc14fac56ab65220084dbe5e65fe3d8ae83edf21917858171f8db509a3",
+    "stl/rear-closed.stl": "4868a27a20871bbbcd663f8ed85cc7c903401ee41fcdb151e87d555737fdff1f",
+    "stl/rear-speaker.stl": "c49d16400d1e765df385251c3b84e1b684ed4feea318e2a355f9bdd49ed9cd5b",
+    "stl/rear-vent.stl": "18e0f4be8ff3e635ba86480078c0792071f9bc65461e4541b2dcdad3f9d5fc4c",
+    "stl/spacer.stl": "e3bf94e055229d4b17cd00902dc0c3d7aa32e2678154a89b57eec0c9a234d117",
+    "stl/test-four-holes.stl": "2df3964dcdd8f9678c8e9fc263a515ad12d11f0b9d5a60b49a1977a7ae26d12a",
+    "stl/test-latch-front.stl": "a5c6149e14ec5b223e832a821a2e007911fae9449e23043d7f449a19f8bfdf11",
+    "stl/test-latch-rear.stl": "2659955b4d1b08757fcc998fe5ffc5ad53fa44a91fbd7f7d32b6cefe766de7af",
+    "stl/test-nut-fit.stl": "e02ba81938756955c6b4626ca2b4d5296753559d87686454df5534d63b502e9f",
+    "stl/test-stack-baffle.stl": "a9f956b9aab9241a4e8ac3cd52416d19598762547d1c7e58b5c0fadbef5546e7",
+    "stl/test-stack-front.stl": "bef3b5475f22a82560b9ed9eb944626bbba992f2f653592babc5958cc26a7f5b",
+    "stl/test-stack-rear.stl": "aebde9a75ae4d5f7fcd7f9993653666a7a51c44acb3ca35c9f6def98fa445026",
+    "stl/test-stack-upper.stl": "143be23c395e011f4b30d81a6a5c6f9e4b8c7c00d2aa49d23bd545dd5194022f",
+    "stl/test-stack-witness.stl": "ba8dbba1f934a21d49bedcbe4a3af85449e3eed4336b22714a2ac4f7d9c4d876",
+    "stl/upper.stl": "5c12ac0e05ef0433afbe603e33646e2c26b355708ba4caf38f0b8d1ea28bf16b"
+  }
+}
