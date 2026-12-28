@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+ <meta name="theme-color" content="#0b1b26">
+ <title>两道侧槽能降温多少？ · Light Ring v0.6.7 热仿真</title>
+ <meta name="description" content="用同一块四层板和参考电池，对比嘉立创 SLA 通风与封闭底座。在 16 种工况、两种姿态间切换，逐层看温度，回放从几何到热场的计算。">
+ <meta property="og:image" content="https://vegure.github.io/light-ring/media/sla-map.png">
+ <link rel="icon" href="../../media/rings.svg" type="image/svg+xml">
+ <link rel="stylesheet" href="study.css">
+ <script src="field.js" defer></script><script src="study.js" defer></script>
+</head>
+<body>
+<header><div class="wrap header-in">
+ <a class="brand" href="../../#thermal" aria-label="Light Ring 工业设计主页"><img alt="" src="../../media/rings.svg" width="32" height="32">Light Ring</a>
+ <nav aria-label="热仿真内容"><a href="#lab">热场</a><a href="#pairs">工况表</a><a href="#air">换气</a><a href="#film">看影片</a><a href="#method">复算</a></nav>
+ <a class="back" href="../../">工业设计 ↗</a>
+</div></header>
+<main>
+<section id="lab" class="dark">
+ <div class="wrap">
+  <p class="meta"><i></i>整机热仿真　 /　v0.6.7　·　Ø84 mm　·　SLA</p>
+  <div class="hero"><h1>两道侧槽，能降温多少？</h1><a class="movieJump" href="#film"><span aria-hidden="true">▶</span> 建模过程　09:25</a></div>
+  <p class="intro">25 °C 平放中亮半小时，通风版的电芯峰值比封闭版低约 <strong>0.03 °C</strong>。两款底座内部的气隙也有差异。<a href="#air">只开关气流看差别 ↓</a></p>
+  <noscript><p>启用 JavaScript 可切换工况和查看热场。也可以<a href="summary.csv">下载 64 组结果</a>、<a href="LightRing-v0.6.7-thermal.mp4">播放影片</a>或阅读<a href="https://github.com/vegure/light-ring/tree/main/docs/industrial-design/thermal-v0.6.7">计算说明</a>。</p></noscript>
+  <div class="study" id="workspace" aria-busy="true">
+   <div class="tools">
+    <label class="control"><span>使用工况</span><select id="case" aria-label="使用工况"><option value="medium">持续中亮</option></select></label>
+    <label class="control"><span>查看层</span><select id="layer" aria-label="查看层"></select></label>
+    <div class="control"><span>摆放姿态</span><div class="options" id="pose"><button data-pose="flat" aria-pressed="true">平放</button><button data-pose="standing" aria-pressed="false">竖放</button></div></div>
+    <div class="control"><span>温度色标</span><div class="options" id="scale"><button data-range="fixed" aria-pressed="true">统一</button><button data-range="local" aria-pressed="false">局部</button></div></div>
+   </div>
+   <div id="viewStatus" role="status"><span>正在读取工况…</span><button id="retry" hidden>重新读取</button></div>
+   <p id="pinned" role="status" hidden></p>
+   <div class="visual">
+    <div class="maps">
+     <div class="figures">
+      <figure class="closed"><figcaption><span>封闭底座</span><output id="mapA">—</output></figcaption><canvas id="fieldA" width="600" height="600" tabindex="0" aria-label="封闭版选定层的温度分布，按方向键移动测点"></canvas></figure>
+      <figure class="vent"><figcaption><span>通风底座</span><output id="mapB">—</output></figcaption><canvas id="fieldB" width="600" height="600" tabindex="0" aria-label="通风版选定层的温度分布，按方向键移动测点"></canvas></figure>
+     </div>
+     <div class="colorbar"><span id="low">25</span><div class="spectrum"></div><span id="high">55 °C</span></div>
+     <div class="probe"><output id="probe">点击热图对照同一点，十字标出该层热点。</output><button id="clearProbe" hidden>清除测点</button></div>
+     <div class="scrubber">
+       <button id="play" aria-label="播放温度变化" title="播放温度变化" disabled>▶</button>
+       <button id="prev" aria-label="上一张热场快照" title="上一张快照">‹</button>
+       <label class="slider"><span class="sr">热场快照</span><input type="range" id="time" min="0" max="1" value="1" step="1"></label>
+       <button id="next" aria-label="下一张热场快照" title="下一张快照">›</button>
+       <output id="clock" for="time">--:--</output>
+     </div>
+     <div id="stamps" aria-label="常用时刻"></div>
+    </div>
+    <aside class="readings">
+     <p class="sectionhead">当前时刻　/　<span id="layerName">主板</span></p>
+     <div class="difference"><output id="nowDelta">—</output><span>°C</span></div>
+     <p id="deltaDef">通风减封闭，两边各取所选层最高温。</p>
+     <table class="now"><thead><tr><th>温度与负载</th><th>封闭</th><th>通风</th></tr></thead><tbody id="therms"></tbody></table>
+     <div id="condition"></div>
+     <p id="halt" class="halt"></p>
+    </aside>
+   </div>
+   <div class="desc"><span id="orient">从灯面透视，USB-C 朝下。两图同色标，每个方格 1 mm。</span><span>模型推算 · 未实测</span></div>
+   <div class="timeline">
+    <div class="chartTitle"><h2>逐秒对照</h2><div class="graphTools"><div id="plotMode" class="options"><button data-chart="both" aria-pressed="true">双曲线</button><button data-chart="delta" aria-pressed="false">差值</button></div><label><span class="sr">逐秒对照</span> <select id="plotKey" aria-label="选择曲线"></select></label></div></div>
+    <div class="legend"><span id="dualLabel"><b class="closed">封闭</b>　<b class="vent">通风</b></span><b id="deltaLabel" hidden>通风减封闭</b><span id="plotUnits">单位 °C</span><span id="syncRead"></span></div>
+    <div class="peakLinks"><span id="peaksName">定位全程峰值</span><button id="peakClosed"></button><button id="peakVent"></button></div>
+    <canvas id="chart" tabindex="0" width="2048" height="440" aria-label="本工况两底座的逐秒曲线，点击或按左右方向键选择读数，回车跳到最近的共同快照"></canvas>
+    <div class="caption"><span id="chartTip">查看同秒读数，点击曲线或按回车跳至最近的共同快照。</span><button id="csv">下载该组曲线 CSV ↓</button></div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="pairs" class="paper">
+ <div class="wrap">
+  <p class="meta"><i></i>闭环结果　/　16 种工况 × 2 种姿态 × 2 款底座</p>
+  <div class="headline"><h2>哪些工况需要提前停止？</h2><div class="options" id="gridpose"><button data-table="flat" aria-pressed="true">平放</button><button data-table="standing" aria-pressed="false">竖放</button></div></div>
+  <p class="lead">电芯模拟块或可触面达到 <strong>40 °C</strong>，首轮台架就要停止。表中峰值覆盖完整计算时段。橙色行包含越线后的风险推演。点工况名可以在上方回放。</p>
+  <div class="tableScroll" tabindex="0" aria-label="完整峰值对照，窄屏横向滚动"><table class="catalog"><thead><tr><th>工况</th><th>条件</th><th colspan="2">PCB 峰值 °C</th><th colspan="2">电芯峰值 °C</th><th colspan="2">外壳峰值 °C</th><th colspan="2">到线时刻</th></tr><tr><th></th><th>环境 / 时长</th><th>封闭</th><th>通风</th><th>封闭</th><th>通风</th><th>封闭</th><th>通风</th><th>封闭</th><th>通风</th></tr></thead><tbody id="matrix"></tbody></table></div>
+  <div class="footlinks"><span>最高点各自取值。到线时刻为分:秒，横线表示计算期间未达到。</span><a href="summary.csv" download>64 组明细 CSV ↓</a><a href="pairs.csv" download>32 组差值 ↓</a></div>
+  <div class="explain"><div><h3>最热的器件在哪里？</h3><p>平放通风版以 10% 电量接入 5.25 V，充电设为 222.8 mA。再假设 RT2 贴合变差、读数偏低 2 °C，U2 封装节点峰值约 <b>55.2 °C</b>，电芯约 31.8 °C。封装温度和芯片结温需要分开看。</p><button data-open="corner" data-posejump="flat" data-layer="L4">对照 U2 峰值与底铜热场 →</button></div>
+  <div><h3>为什么同一秒相差近 4 度？</h3><p>边充边亮时，两组控制器各降额 20 次。恢复时间错开，第 600 秒 PCB 相差 <b>3.79 °C</b>，各自全程峰值却相差不到 0.01 °C。这个瞬时差值包括输入功率的变化。</p><button data-open="usb" data-pos="600" data-posejump="flat" data-layer="pcb">看第 600 秒 →</button></div></div>
+ </div>
+</section>
+<section id="air" class="tint">
+ <div class="wrap">
+  <p class="meta"><i></i>同热源对照　/　25 °C 中亮，30 分钟</p>
+  <h2>先固定发热，再单独关掉气流。</h2>
+  <p class="lead">把封闭版的 162 路功率分配按秒回放，区分底座几何和换气的作用。槽口各为 6 × 1.2 mm，内部挡片缩短了局部传热间隙。两种底座的温差包含这部分影响。</p>
+  <div class="fixed">
+   <div><div class="options" id="flowPose"><button data-air="flat" aria-pressed="true">平放</button><button data-air="standing" aria-pressed="false">竖放</button></div><h3 id="flowTitle">开口高度差 3.10 mm</h3><p id="flowDetails"></p><p class="measure"><strong id="onlyFlow">—</strong><i> °C</i><br>同一通风底座，仅换气造成的 PCB 峰值降幅</p></div>
+   <div>
+    <table class="flow"><thead><tr><th>热源完全相同</th><th>PCB °C</th><th>电芯 °C</th></tr></thead><tbody id="flowBody"></tbody></table>
+    <p id="effect"></p><p>无黏性阻力一行只用于判断量级，保留局部损失。实际外部风压、壳缝漏气和挡片上方旁路均未实测。</p>
+    <a id="fixedDown" href="fixed-medium.csv" download>逐秒同热源 CSV ↓</a>　<a href="sensitivity.csv" download>39 组参数对照 ↓</a>
+   </div>
+  </div>
+  <div class="spec"><b>微小温差怎么读</b><p>同热源、同一 5 秒步长，把网格从 1 mm 加密到 0.75 mm，通风版主板峰值就改变约 0.11 °C。只把电芯上下移动 0.25 mm，两侧假设下的峰值相差约 1.93 °C。小数位便于核算差值，无法保证样机会复现。</p></div>
+ </div>
+</section>
+<section id="film" class="dark">
+ <div class="wrap">
+  <p class="meta"><i></i>工程影片　/　25 章　·　普通话解说　·　09:25</p>
+  <h2>从一颗灯的亮度，到整机的温度</h2>
+  <div class="watch">
+   <div class="viewer">
+    <video id="movie" controls playsinline preload="none" poster="poster.jpg" width="1920" height="1080" aria-label="从模型、剖分和热源到两种底座温升对照">
+     <source src="LightRing-v0.6.7-thermal.mp4" type="video/mp4"><track kind="chapters" src="thermal.chapters.vtt" srclang="zh" label="章节"><track kind="subtitles" src="thermal.zh-CN.vtt" srclang="zh" label="中文（画面已含字幕）"><a href="LightRing-v0.6.7-thermal.mp4">直接播放 MP4</a>
+    </video>
+    <div id="sub" role="note">从装配剖面和铜层网格，追到固件自动降额。</div>
+   </div>
+   <div id="toc" aria-label="章节选择"></div>
+  </div>
+  <div class="footlinks"><span>画面使用本版几何和温度数据。Sound 合成旁白，术语与数值以中文字幕为准。</span><a href="LightRing-v0.6.7-thermal.mp4" download>下载 MP4 ↓</a><a href="https://github.com/vegure/light-ring/blob/main/docs/industrial-design/thermal-v0.6.7/film.md">逐章字幕 ↗</a><a href="LightRing-v0.6.7-thermal.zh-CN.srt" download>中文字幕 ↓</a></div>
+ </div>
+</section>
+<section id="method" class="paper">
+ <div class="wrap">
+  <p class="meta"><i></i>建模依据　/　输入与边界</p>
+  <h2>把这次计算复现一遍</h2>
+  <div class="steps">
+   <div><b>01</b><h3>装配与分层</h3><p>Ø84 mm 装配网格与 PCB v0.6.2 贴片坐标共用原点。每个 1 mm 方格取 6 × 6 个子样本，分离壳体、隔光件、四层铜、间隙、电芯和保护板。全网有 47,422 个温度节点。</p></div>
+   <div><b>02</b><h3>热源与控制</h3><p>每 10 ms 回放固件，把颜色码换成电流，分开发光、吸光、供电损耗和电池自热。每秒联立求解一次，把 RT1 和 RT2 送回固件。外供高输入档的 RGB 预算上限为 100 mA，灯珠逻辑静耗、主控和充电另计。</p></div>
+   <div><b>03</b><h3>散热与校准</h3><p>四层板和电芯用分层热网络求解。外界用自然对流及辐射，侧槽用浮力压差和黏性、局部压损估算。平放假定背面架空。桌面底隙、漏气、外部风和真实接触仍需实测。</p></div>
+  </div>
+  <div class="tableScroll"><table class="material"><thead><tr><th>打印件</th><th>嘉立创 SLA</th><th>密度 kg/m³</th><th>比热 J/(kg·K)</th><th>导热 W/(m·K)</th></tr></thead><tbody>
+    <tr><td>上盖、键帽</td><td><a href="https://www.jlc-3dp.cn/technicalColumnsDetails/60021.html">8001 半透明</a></td><td>1,200</td><td>1,800</td><td>0.28</td></tr>
+    <tr><td>下架、上环</td><td><a href="https://www.jlc-3dp.cn/technicalColumnsDetails/61701.html">9600 哑光白</a></td><td>1,200</td><td>1,500</td><td>0.28</td></tr>
+    <tr><td>两款底座</td><td><a href="https://www.jlc-3dp.cn/technicalColumnsDetails/47786.html">JLC Black</a></td><td>1,150</td><td>1,900</td><td>0.28</td></tr>
+  </tbody></table></div>
+  <p class="note">黑料密度取厂商范围中点。其余密度、比热、导热率和表面发射率 ε = 0.90 均为同类材料的代理值。JLC Black 资料列出使用温度低于 25 °C、使用及保存相对湿度低于 38%，须向厂商确认这些限制对后固化成品的适用性。热变形温度不能代替长期使用条件。</p>
+  <p>未定型的 603450、1 Ah 保护电池仅作参考。实物验证先用等效热试件和电池模拟器。保护阈值核准前不接真电芯。此页未计算选装扬声器的音频负载。</p>
+  <div class="docs"><a class="primary" href="LightRing-v0.6.7-solver.zip" download>下载热模型与复算脚本 ↓</a><a href="LightRing-v0.6.7-timeseries.zip" download>全部逐秒 CSV · 约 39 MB ↓</a><a href="https://github.com/vegure/light-ring/tree/main/docs/industrial-design/thermal-v0.6.7">输入与误差报告 ↗</a><a href="https://github.com/vegure/light-ring/blob/main/docs/industrial-design/thermal-v0.6.7/method.md">算法与物性出处 ↗</a><a href="https://github.com/vegure/light-ring/blob/main/docs/industrial-design/thermal-v0.6.7/pairing/README.md">热图补算方法 ↗</a></div>
+  <p class="note">32 组底座对照共 2,657 对同秒热图，按 0.01 °C 保存。逐秒曲线保留求解结果。定位到未保存热图的秒数时，页面分别标明曲线和热图的时间。<a href="https://github.com/vegure/light-ring/blob/main/docs/industrial-design/thermal-v0.6.7/pairing/validation.json">共同快照与校验 ↗</a></p>
+  <p class="note">旧版存档　<a href="../field.html">Ø80 mm PETG 温度场</a>　<a href="../process.html">旧建模影片</a>　<a href="../vent.html">旧直槽对照</a></p>
+ </div>
+</section>
+</main>
+<footer><div class="wrap"><a href="../../">← 回到工业设计首页</a><a href="#lab">回到热场 ↑</a></div></footer>
+</body></html>

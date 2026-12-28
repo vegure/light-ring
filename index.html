@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b2030">
-<meta name="description" content="Light Ring 工业设计档案。在线拆解 Ø84 mm 掌上灯盘，查看光学与热模型，按位号查立创料号，核对四层板、双面 SMT 和树脂打印条件。">
+<meta name="description" content="Light Ring 工业设计档案。在线拆解 Ø84 mm 掌上灯盘，观看 v0.6.7 影片，对照通风与封闭底座的温升，按位号查立创料号，核对四层板、双面 SMT 和树脂打印条件。">
 <meta property="og:title" content="Light Ring · 从灯效到整机">
 <meta property="og:image" content="https://vegure.github.io/light-ring/media/exploded.png">
 <meta property="og:type" content="website">
 <title>Light Ring · 工业设计与制造</title>
 <link rel="icon" href="media/rings.svg" type="image/svg+xml">
-<link rel="stylesheet" href="design.css">
+<link rel="stylesheet" href="design.css?v=sla67">
 <script>
 function openAssemblyLink(){
  if(/^#(fit|shell|root|pad|face|reverse|explode|assembly|disassembly|screw|button)$/.test(location.hash))
@@ -32,6 +32,10 @@ addEventListener('hashchange',openAssemblyLink);
  </div>
 </header>
 <main>
+<dialog id="short-film" aria-label="Light Ring 竖屏短片">
+ <div><b>Light Ring · 00:30</b><button type="button" aria-label="关闭短片">关闭 ×</button></div>
+ <video width="1080" height="1920" controls preload="none" playsinline poster="media/short-v0.6.7.jpg" aria-label="v0.6.7 竖屏短片，30 秒"><source src="media/short-v0.6.7.mp4" type="video/mp4"></video>
+</dialog>
 <section class="intro" id="product">
  <div class="rail">
   <div class="feature">
@@ -40,16 +44,18 @@ addEventListener('hashchange',openAssemblyLink);
     <h1>把三圈光<br>装进 <span>84 mm</span></h1>
     <p>76 颗 RGB 灯珠共用一块四层板。轻按中心键，掌中的光环能跟着音乐起伏，也能显示倾角和方向。</p>
     <div class="jump"><a class="action" href="v0.6.7/#explode">拆开看整机 <b>↗</b></a><a href="#bom">查物料和用量 ↓</a></div>
+    <div class="jump study-actions"><a href="thermal/v0.6.7/#film">热仿真影片 · 09:25 ↗</a><a href="thermal/v0.6.7/#lab">并排看温度 ↗</a></div>
    </div>
    <figure class="film">
-    <div class="player"><video id="promo" poster="media/cover.jpg" width="1440" height="810" controls playsinline preload="none" aria-label="Light Ring 五种玩法和选装语音演示，v0.6.6 渲染">
-     <source src="media/promo.mp4" type="video/mp4"><track kind="subtitles" src="media/promo.zh-CN.vtt" srclang="zh" label="简体中文">
-     <a href="media/promo.mp4">打开功能片</a>
+    <div class="player"><video id="promo" poster="media/cover-v0.6.7.jpg" width="1920" height="1080" controls playsinline preload="none" aria-label="Light Ring 五种玩法和选装语音演示，v0.6.7 渲染">
+     <source src="media/promo-v0.6.7.mp4" type="video/mp4"><track kind="subtitles" src="media/promo-v0.6.7.zh-CN.vtt" srclang="zh" label="简体中文">
+     <a href="media/promo-v0.6.7.mp4">打开功能片</a>
     </video><button id="start-film" hidden aria-label="播放 84 秒功能宣传片"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M10 6 L26 16 L10 26 Z"/></svg></button></div>
-    <figcaption><span>功能片　01:24　·　v0.6.6 渲染</span><span class="seeks"><button data-seek="9">00:09 拆解</button><button data-seek="28">00:28 灯效</button><button data-seek="52">00:52 语音</button></span></figcaption>
+    <figcaption><span>功能片　01:24　·　v0.6.7 渲染</span><span class="seeks"><button data-seek="9">00:09 拆解</button><button data-seek="16.12">00:16 主板</button><button data-seek="28">00:28 灯效</button><button data-seek="52">00:52 语音</button></span></figcaption>
+    <div class="film-more"><a href="media/short-v0.6.7.mp4" id="play-short">竖屏短片 · 00:30 ↗</a><a href="media/promo-v0.6.7.mp4" download>下载横版 1080p ↓</a><a href="media/exploded-v0.6.7.jpg">分解图 ↗</a></div>
    </figure>
   </div>
-  <div class="legend"><div><b>五种玩法</b>呼吸灯、音乐律动、水平仪、转盘、指南针。语音片段为预设演示，实机需配备扬声器、语音固件、Wi-Fi 和<a href="https://github.com/vegure/light-ring/tree/v0.6.6/voice-gateway">自建网关</a>。</div><div><b>版本说明</b>影片用 Ø80 mm 旧壳。下文的装配、光场与树脂件均为 Ø84 mm 新版。主板和固件沿用 v0.6.2，首件尚待试制。</div></div>
+  <div class="legend"><div><b>五种玩法</b>氛围灯、音乐律动、水平仪、转盘、指南针。语音片段为预设演示，实机需配备扬声器、语音固件、Wi-Fi 和<a href="https://github.com/vegure/light-ring/tree/v0.6.6/voice-gateway">自建网关</a>。</div><div><b>版本说明</b>宣传片、热场和光场都采用 Ø84 mm 的 v0.6.7 结构。影片展示选装扬声器，热模型对照通风和封闭底座。主板和固件沿用 v0.6.2，首件待试制。</div></div>
  </div>
 </section>
 <section id="mechanics" class="chapter">
@@ -95,31 +101,55 @@ addEventListener('hashchange',openAssemblyLink);
 </section>
 <section id="thermal" class="chapter">
  <div class="rail">
-  <div class="running"><span>03　热仿真</span><span>旧壳模型　 /　Ø80 mm PETG</span></div>
-  <div class="summary"><h2>主板同样接近 45 °C，电芯却相差 13.2 °C</h2><p>在 25 °C 环境里，中亮 30 分钟时热点靠近主控，边充边亮 2 分钟时热点移到充电芯片。后者电芯尚未热透。测温要连同位置和时间一起记录。</p></div>
+  <div class="running"><span>03　整机热仿真</span><span>Ø84 mm　 /　嘉立创 SLA</span></div>
+  <div class="summary"><h2>两道侧槽，能降温多少？</h2><p>25 °C 环境下平放架空，两款底座的中亮热图几乎重合。30 分钟后，封闭底座的电芯热点约 38.54 °C，通风底座约 38.52 °C。用未取整的数据相减，差约 0.026 °C。</p></div>
   <div class="pair image-first">
-   <figure class="plate"><a href="thermal/field.html"><img src="media/thermal.png" width="1680" height="940" loading="lazy" alt="同色标的旧款后盖内主板 L4 热场，持续中亮前后及边充边亮对比"></a>
-   <figcaption><span>白圈标记该时刻的 L4 热点</span><a href="media/thermal.png">查看原图 ↗</a></figcaption></figure>
+   <figure class="plate"><a href="thermal/v0.6.7/#lab"><img src="media/sla-map.png" width="1680" height="1000" loading="lazy" alt="上排封闭、下排通风，同色标显示中亮 30 分钟、边充边亮 10 分钟、高温遮挡 30 分钟时的四层板热场及电芯读数"></a>
+   <figcaption><span>白圈为主板热点，接上 USB 后移至 U2 附近。</span><a href="media/sla-map.png">查看原图 ↗</a></figcaption></figure>
    <div class="copy">
-    <div class="result"><small>持续中亮半小时，主板净传给电芯的热量</small><strong>443 J</strong></div>
-    <p>同期电芯自身发热约 16 J。主板发热经装配间隙传入电芯。即使静置 5 分钟后自动休眠，电芯局部还会再升温约 48 秒。</p>
-    <div class="jump"><a class="action" href="thermal/field.html">查看 17 组工况 <b>↗</b></a><a href="thermal/process.html">建模影片 08:24 ↗</a></div>
+    <div class="result"><small>通风版中亮半小时，平放时换气带走的热量</small><strong>0.047 J</strong></div>
+    <p>整机同期产生约 2,027 J 热量。通风底座还有两处挡片，会改变内部气隙。固定热源和底座，仅开关换气，PCB 峰值在平放时降低约 0.0004 °C，竖放约 0.006 °C。材料和装配偏差会淹没这种差别。</p>
+    <div class="jump"><a class="action" href="thermal/v0.6.7/#lab">并排看两版热场 <b>↗</b></a><a href="thermal/v0.6.7/#air">分离换气的作用 ↗</a></div>
    </div>
   </div>
   <ol class="path">
-   <li><h3>从几何剖分网格</h3><p>把壳体网格、Gerber 四层铜与电芯包络放回装配位置。在 80 × 80 个方格中按材料分层，得到 44,465 个热节点。</p></li>
-   <li><h3>从灯效估算热源</h3><p>每 10 ms 运行一次固件控制。按单灯 RGB 电流、出光和吸收分配功率，再加入主控、充电与电池损耗。中亮半小时平均发热 1.126 W。</p></li>
-   <li><h3>让温度反过来控制亮度</h3><p>按 1 秒热步求传导、对流与辐射，回送 RT1 和 RT2 读数。高亮最多 60 秒，外供时 RGB 上限 100 mA。充电电流单独计算。</p></li>
+   <li><h3><a href="thermal/v0.6.7/?chapter=4#film">01:05　剖分装配模型</a></h3><p>把 5 件树脂件、四层铜、647 处镀孔与镀槽、603450 电池放回装配位置。84 × 84 个方格，每格 36 条采样线，合计 47,422 个温度节点。</p></li>
+   <li><h3><a href="thermal/v0.6.7/?chapter=11#film">03:37　把灯效换算成热量</a></h3><p>每 10 ms 运行一次固件，按 76 颗 LED 的颜色和电流区分发光、吸光和芯片发热。再加入主控、充电、电源变换和电池损耗。</p></li>
+   <li><h3><a href="thermal/v0.6.7/?chapter=15#film">05:03　让板温控制功率</a></h3><p>按 1 秒热步联立求解，再把 RT1、RT2 送回控制器。高亮最多 60 秒，外供时 RGB 预算最多 100 mA。充电电流另算。</p></li>
   </ol>
   <div class="therm-table">
-   <table class="stats"><caption>旧壳算例中各测区峰值，单位 °C</caption><thead><tr><th>环境及操作</th><th>主板</th><th>电芯</th><th>可触面</th></tr></thead><tbody><tr><td>25° · 中亮后静置 30 分</td><td>35.9</td><td>29.7</td><td>29.8</td></tr><tr><td>25° · 持续中亮 30 分</td><td>45.2</td><td>39.7</td><td>36.3</td></tr><tr><td>25° · 中亮交互 60 分</td><td>46.1</td><td class="high">40.7</td><td>37.0</td></tr><tr><td>25° · 边充边亮 30 分</td><td>46.1</td><td>31.3</td><td>30.2</td></tr><tr><td>35° · 高亮转中亮 30 分</td><td>47.7</td><td class="high">43.4</td><td class="high">41.6</td></tr><tr><td>35° · 同上且散热受阻 30 分</td><td>49.8</td><td class="high">46.0</td><td class="high">45.3</td></tr></tbody></table>
+   <div class="tempScroll" tabindex="0" aria-label="两款底座的峰值温度对照"><table class="stats">
+    <caption>平放峰值，封闭 / 通风，单位 °C</caption>
+    <thead><tr><th>环境与工况</th><th>主板</th><th>电芯</th><th>可触面</th></tr></thead>
+    <tbody><tr><td><a href="thermal/v0.6.7/?case=idle&amp;t=300#lab">25° · 静置 30 分</a></td><td>35.64 / 35.62</td><td>29.29 / 29.28</td><td>28.48 / 28.48</td></tr>
+    <tr><td><a href="thermal/v0.6.7/?case=medium&amp;t=1800#lab">25° · 中亮 30 分</a></td><td>44.23 / 44.19</td><td>38.54 / 38.52</td><td>34.52 / 34.51</td></tr>
+    <tr><td><a href="thermal/v0.6.7/?case=long&amp;t=3600#lab">25° · 中亮 60 分</a></td><td>45.88 / 45.83</td><td class="high">40.47 / 40.44</td><td>36.12 / 36.10</td></tr>
+    <tr><td><a href="thermal/v0.6.7/?case=usb&amp;t=600#lab">25° · 边充边亮 30 分</a></td><td>45.99 / 45.99</td><td>30.93 / 30.92</td><td>29.51 / 29.50</td></tr>
+    <tr><td><a href="thermal/v0.6.7/?case=warm&amp;t=1800#lab">35° · 高亮转中亮 30 分</a></td><td>47.27 / 47.24</td><td class="high">42.85 / 42.84</td><td class="high">40.66 / 40.65</td></tr>
+    <tr><td><a href="thermal/v0.6.7/?case=blocked&amp;t=1800#lab">35° · 背面受阻 30 分</a></td><td>48.47 / 48.44</td><td class="high">44.38 / 44.36</td><td class="high">43.10 / 43.09</td></tr></tbody>
+   </table></div>
    <div class="copy">
-    <h3>新版通风口能降多少温？</h3>
-    <p>旧壳中亮 30 分钟的双直槽对照里，平放和竖放时电芯峰值各下降约 0.01 和 0.23 °C。新版两道 6 × 1.2 mm 侧槽有内挡，材料也换了，需要在同一块板上对照通风与封闭底座。</p>
-    <p><a href="thermal/vent.html">改变摆放与开口 ↗</a>　<a href="media/balance.png">查看热量收支图</a></p>
+    <h3>接上 USB 后，两版一度相差 3.79 °C</h3>
+    <p>边充边亮时，两版都降额了 20 次。在<a href="thermal/v0.6.7/?case=usb&amp;pose=flat&amp;t=600&amp;plot=heat_W#lab">第 600 秒</a>，一版已恢复输入，另一版仍在限流。各自完整半小时的主板峰值相差不到 0.01 °C。要判断散热能力，需要对齐两边的发热功率。</p>
+    <p><a href="thermal/v0.6.7/#pairs">16 种工况 × 两种姿态 × 两种底座 ↗</a></p>
    </div>
   </div>
-  <p class="note warning"><strong>新版仍需热测试。</strong> 这些温度和降档时间仅适用于旧款 PETG 模型。项目台架在等效电芯或可触面达到 40 °C 时停止试验。仿真越过停止线是为观察余热，不能照此在样机上持续运行。<a href="https://github.com/vegure/light-ring/blob/main/docs/industrial-design/thermal/README.md">边界条件与复核记录 ↗</a></p>
+  <div class="pair image-first filmstrip">
+   <figure class="plate">
+    <video id="process67" poster="thermal/v0.6.7/poster.jpg" width="1920" height="1080" playsinline controls preload="none" aria-label="从装配几何、网格、热源到温度场，v0.6.7 普通话讲解">
+     <source src="thermal/v0.6.7/LightRing-v0.6.7-thermal.mp4" type="video/mp4">
+     <track kind="chapters" src="thermal/v0.6.7/thermal.chapters.vtt" srclang="zh" label="章节">
+     <track kind="subtitles" src="thermal/v0.6.7/thermal.zh-CN.vtt" srclang="zh" label="中文（画面已含字幕）">
+     <a href="thermal/v0.6.7/LightRing-v0.6.7-thermal.mp4">播放 MP4</a>
+    </video>
+   </figure>
+   <div class="copy">
+    <h3>看完整的建模过程 · 09:25</h3>
+    <p>从一颗灯的位置出发，切开灯盘、检查铜层，再沿着热量流动的路径看电芯如何升温。上盖和键帽按 8001，下架和上环按 9600，底座按 JLC Black。导热率、比热等采用同类材料的代理值。</p>
+    <div class="jump"><a class="action" href="thermal/v0.6.7/#film">按章播放 <b>↗</b></a><a href="thermal/v0.6.7/#method">核对物性与复算 ↗</a></div>
+   </div>
+  </div>
+  <p class="note warning"><strong>首轮台架到 40 °C 即停。</strong> 以电芯模拟块和可触面先到者为准。25 °C 平放持续中亮时，封闭和通风版的电芯分别约在 45 分 32 秒和 46 分 07 秒到线。表中越线后的结果仅供排查风险。JLC Black 资料的使用温湿度限制仍需厂商确认，样机优先核对电池两侧间隙，不能靠侧槽放宽限流或停机条件。<a href="https://github.com/vegure/light-ring/tree/main/docs/industrial-design/thermal-v0.6.7">详细结果与边界 ↗</a></p>
  </div>
 </section>
 <section id="pcb" class="chapter white">
@@ -499,17 +529,18 @@ apply(group);
    <div><h3>三维结构与工装</h3><span><a href="files/LightRing-ME-v0.6.7-step.zip" download>总装与单件 STEP</a><a href="files/LightRing-ME-v0.6.7-print.zip" download>完整 STL · 24 个选项</a><a href="v0.6.7/print.txt">打印要求</a><a href="v0.6.7/production/nonprinted.csv" download>五金与软料</a><a href="v0.6.7/production/quote.csv" download>打印核价表</a></span></div>
    <div><h3>制板与钢网</h3><span><a href="electronics/release/LightRing-v0.6.2-Gerber.zip" download>四层 Gerber</a><a href="electronics/release/LightRing-v0.6.2-Stencil.zip" download>钢网</a><a href="electronics/release/LightRing-v0.6.2-process.txt">工艺要求</a><a href="https://github.com/vegure/light-ring/tree/v0.6.6/hardware/lceda">嘉立创 EDA 工程 ↗</a></span></div>
    <div><h3>双面 SMT 与后焊</h3><span><a href="electronics/release/Main_BOM.xlsx" download>实装 BOM</a><a href="electronics/release/Main_CPL.xlsx" download>贴片坐标 CPL</a><a href="electronics/release/Manual_NTC.csv" download>后焊温度探头</a><a href="https://github.com/vegure/light-ring/blob/main/docs/industrial-design/electronics/bom.md">立创料号与商品页 ↗</a></span></div>
-   <div><h3>仿真与校验</h3><span><a href="https://github.com/vegure/light-ring/tree/main/enclosure/product/v0.6.7/optics/data">光场与参数</a><a href="files/LightRing-ME-v0.6.7-optics.zip" download>光场复核包</a><a href="thermal/LightRing-v0.6.2-thermal-process-data.zip" download>热仿真过程数据</a><a href="thermal/LightRing-v0.6.2-thermal-solver.zip" download>热模型复算包</a><a href="https://github.com/vegure/light-ring/tree/main/docs/industrial-design/thermal/data">工况与热量收支</a><a href="files/SHA256SUMS.txt">SHA-256 清单</a></span></div>
+   <div><h3>仿真与校验</h3><span><a href="https://github.com/vegure/light-ring/tree/main/enclosure/product/v0.6.7/optics/data">光场与参数</a><a href="files/LightRing-ME-v0.6.7-optics.zip" download>光场复核包</a><a href="thermal/v0.6.7/LightRing-v0.6.7-solver.zip" download>SLA 热模型与复算脚本</a><a href="thermal/v0.6.7/LightRing-v0.6.7-timeseries.zip" download>64 组逐秒曲线</a><a href="thermal/v0.6.7/sensitivity.csv" download>39 组固定热源对照</a><a href="files/SHA256SUMS.txt">SHA-256 清单</a></span></div>
   </div>
+  <div class="rowlinks current-media"><b>v0.6.7 影片</b><a href="media/promo-v0.6.7.mp4" download>宣传片 01:24</a><a href="media/short-v0.6.7.mp4" download>竖屏 00:30</a><a href="thermal/v0.6.7/LightRing-v0.6.7-thermal.mp4" download>热仿真 09:25</a><a href="thermal/v0.6.7/LightRing-v0.6.7-thermal.zh-CN.srt" download>热仿真中文字幕</a></div>
   <aside class="caution"><h3>首件验证的顺序</h3>
   <p><b>先干装。</b> 断电用绝缘样块查声孔、按键、螺尾、四点反力和电池空间。建议室温拆装 20 次，合盖后 24、72 小时复查。等曝光对比 250° 附近的光斑和白料漏光。</p>
   <p><b>再限流通电。</b> 先用浮地双向电池模拟器，J3 和 J5 严禁短接。603450 仍是 53 × 34 × 6 mm 的参考包络。充电上限 4.230 V 与参考保护过充下限 4.225 V 重叠 5 mV。核实电芯和保护板批次、停充、热响应与膨胀空间后再接真电池。<a href="https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/assembly/charge.md">电池接线与验收 ↗</a></p>
   </aside>
-  <footer><p>LIGHT RING　 /　工业设计档案</p><div><a href="https://github.com/vegure/light-ring">项目首页</a><a href="v0.6.6/">旧版三维</a><a href="https://github.com/vegure/light-ring/releases/tag/v0.6.6">v0.6.6 发布页</a><a href="#top">回顶部 ↑</a></div></footer>
+  <footer><p>LIGHT RING　 /　工业设计档案</p><div><a href="https://github.com/vegure/light-ring">项目首页</a><a href="https://github.com/vegure/light-ring/tree/main/video/history">历史影片</a><a href="thermal/field.html">旧版 PETG 热场</a><a href="v0.6.6/">旧版三维</a><a href="https://github.com/vegure/light-ring/releases/tag/v0.6.6">v0.6.6 发布页</a><a href="#top">回顶部 ↑</a></div></footer>
  </div>
 </section>
 </main>
 <script type="application/json" id="quote-data">{"one":{"count":5,"hours":120,"prices":{"48":77.27,"72":40.65,"120":37.86},"screenshot":"evidence/one.png","rows":[["三扣上盖","8001 半透明",1,11.75,11.75],["标准键帽","8001 半透明",1,1.77,1.77],["四耳下隔光架","9600 哑光白",1,1.77,1.77],["连续上隔光环","9600 哑光白",1,1.77,1.77],["双槽通风底座","JLC Black 黑色",1,20.8,20.8]]},"five":{"count":25,"hours":120,"prices":{"48":386.35,"72":203.25,"120":189.3},"screenshot":"evidence/five.png","rows":[["三扣上盖","8001 半透明",5,11.75,58.75],["标准键帽","8001 半透明",5,1.77,8.85],["四耳下隔光架","9600 哑光白",5,1.77,8.85],["连续上隔光环","9600 哑光白",5,1.77,8.85],["双槽通风底座","JLC Black 黑色",5,20.8,104]]},"fast":{"count":25,"hours":72,"prices":{"48":386.35,"72":203.25,"120":189.3},"screenshot":"evidence/fast.png","rows":[["三扣上盖","8001 半透明",5,12.27,61.35],["标准键帽","8001 半透明",5,1.77,8.85],["四耳下隔光架","9600 哑光白",5,1.77,8.85],["连续上隔光环","9600 哑光白",5,1.77,8.85],["双槽通风底座","JLC Black 黑色",5,23.07,115.35]]},"tools":{"count":29,"hours":120,"prices":{"48":425.55,"72":210.33,"120":196.38},"screenshot":"evidence/tools.png","rows":[["三扣上盖","8001 半透明",5,11.75,58.75],["标准键帽","8001 半透明",5,1.77,8.85],["四耳下隔光架","9600 哑光白",5,1.77,8.85],["连续上隔光环","9600 哑光白",5,1.77,8.85],["双槽通风底座","JLC Black 黑色",5,20.8,104],["四孔托具","9000HE 白色",1,1.77,1.77],["拆盖楔","9000HE 白色",3,1.77,5.31]]},"three":{"count":32,"hours":120,"prices":{"48":454.47,"72":221.84,"120":207.15},"screenshot":"evidence/three.png","rows":[["三扣上盖","8001 半透明",5,11.75,58.75],["标准键帽","8001 半透明",5,1.77,8.85],["四耳下隔光架","9600 哑光白",5,1.77,8.85],["连续上隔光环","9600 哑光白",5,1.77,8.85],["双槽通风底座","JLC Black 黑色",5,20.8,104],["四孔托具","9000HE 白色",1,1.77,1.77],["拆盖楔","9000HE 白色",3,1.77,5.31],["三档螺母窝","JLC Black 黑色",1,4.5,4.5],["单扣上件","8001 半透明",1,1.77,1.77],["单扣下件","JLC Black 黑色",1,4.5,4.5]]},"trial":{"count":12,"hours":120,"prices":{"48":145.39,"72":59.24,"120":55.71},"screenshot":"evidence/trial.png","rows":[["三扣上盖","8001 半透明",1,11.75,11.75],["标准键帽","8001 半透明",1,1.77,1.77],["四耳下隔光架","9600 哑光白",1,1.77,1.77],["连续上隔光环","9600 哑光白",1,1.77,1.77],["双槽通风底座","JLC Black 黑色",1,20.8,20.8],["四孔托具","9000HE 白色",1,1.77,1.77],["拆盖楔","9000HE 白色",3,1.77,5.31],["三档螺母窝","JLC Black 黑色",1,4.5,4.5],["单扣上件","8001 半透明",1,1.77,1.77],["单扣下件","JLC Black 黑色",1,4.5,4.5]]},"pilot":{"count":18,"hours":120,"prices":{"48":201.1,"72":72.96,"120":69.06},"screenshot":"evidence/pilot.png","rows":[["三扣上盖","8001 半透明",1,11.75,11.75],["标准键帽","8001 半透明",1,1.77,1.77],["四耳下隔光架","9600 哑光白",1,1.77,1.77],["连续上隔光环","9600 哑光白",1,1.77,1.77],["双槽通风底座","JLC Black 黑色",1,20.8,20.8],["四孔托具","9000HE 白色",1,1.77,1.77],["拆盖楔","9000HE 白色",3,1.77,5.31],["三档螺母窝","JLC Black 黑色",1,4.5,4.5],["单扣上件","8001 半透明",1,1.77,1.77],["单扣下件","JLC Black 黑色",1,4.5,4.5],["孔距环","9600 哑光白",1,1.77,1.77],["等厚见证片","9600 哑光白",1,1.77,1.77],["合盖试片","8001 半透明",1,1.77,1.77],["单耳试片","9600 哑光白",1,1.77,1.77],["上环试片","9600 哑光白",1,1.77,1.77],["合缝试片","JLC Black 黑色",1,4.5,4.5]]},"all":{"count":38,"hours":120,"prices":{"48":510.18,"72":235.56,"120":220.5},"screenshot":"evidence/all.png","rows":[["三扣上盖","8001 半透明",5,11.75,58.75],["标准键帽","8001 半透明",5,1.77,8.85],["四耳下隔光架","9600 哑光白",5,1.77,8.85],["连续上隔光环","9600 哑光白",5,1.77,8.85],["双槽通风底座","JLC Black 黑色",5,20.8,104],["四孔托具","9000HE 白色",1,1.77,1.77],["拆盖楔","9000HE 白色",3,1.77,5.31],["三档螺母窝","JLC Black 黑色",1,4.5,4.5],["单扣上件","8001 半透明",1,1.77,1.77],["单扣下件","JLC Black 黑色",1,4.5,4.5],["孔距环","9600 哑光白",1,1.77,1.77],["等厚见证片","9600 哑光白",1,1.77,1.77],["合盖试片","8001 半透明",1,1.77,1.77],["单耳试片","9600 哑光白",1,1.77,1.77],["上环试片","9600 哑光白",1,1.77,1.77],["合缝试片","JLC Black 黑色",1,4.5,4.5]]}}</script>
-<script src="design.js"></script>
+<script src="design.js?v=sla67"></script>
 </body>
 </html>

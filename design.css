@@ -210,3 +210,37 @@ footer p{font-family:var(--mono);letter-spacing:.4px}
  .intro,.ink,.chapter,body,.caution{background:white;color:#102838;--accent:#00675f;--ink:#102838;--faint:#304856;padding:14px 0}
  .summary{display:block}figure,table{break-inside:avoid}
 }
+
+/* v0.6.7 product and engineering films */
+.study-actions {margin-top:16px;font-size:14px}
+.seeks,.film-more {flex-wrap:wrap}
+.film-more {display:flex;font-size:13px;gap:6px 20px;margin-top:10px}
+#short-film {border:none;border-radius:8px;background:var(--deep);color:white;padding:12px;max-height:96vh;max-width:96vw}
+#short-film::backdrop {background:#020c16da}
+#short-film div {display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 2px 10px;font-size:14px}
+#short-film button {border:0;background:none;color:var(--mint);padding:5px}
+#short-film video {background:black;width:min(84vw,44vh);height:auto;aspect-ratio:9/16}
+.tempScroll {overflow-x:auto;min-width:0}
+#thermal .stats {font-variant-numeric:tabular-nums}
+#thermal .stats tr>*:first-child {min-width:110px}
+#thermal .stats td {padding-inline:7px}
+#thermal .stats tr>*:first-child {padding-left:0}
+#thermal .stats thead th:first-child {padding-left:7px}
+#thermal .stats td:last-child {padding-right:0}
+#thermal .path h3 a {text-decoration:none}
+#thermal .path h3 a:hover {text-decoration:underline}
+#thermal .filmstrip {padding-top:34px;border-top:1px solid var(--line)}
+#thermal .filmstrip video {width:100%;border-radius:6px;background:var(--deep)}
+#thermal .filmstrip h3 {font-size:clamp(20px,1.65vw,26px);margin-bottom:14px}
+.current-media {margin:5px 0 30px;font-size:15px}
+@media(min-width:821px) and (max-width:1099px){
+ #thermal .therm-table {grid-template-columns:minmax(475px,1.6fr) 1fr;gap:22px}
+ #thermal .stats {font-size:14px}
+}
+@media(max-width:530px) {
+ #thermal .stats tr>*:first-child {min-width:84px}
+ #thermal .stats td,#thermal .stats th {padding-inline:4px}
+ #thermal .stats {font-size:12px}
+ .film-more,.study-actions {font-size:13px;gap:4px 12px}
+ .seeks {gap:5px 11px}
+}

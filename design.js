@@ -44,6 +44,23 @@
       promo.play().catch(() => promo.focus());
     };
   });
+  const portrait = byId('short-film');
+  const shortVideo = portrait.querySelector('video');
+  if (typeof portrait.showModal === 'function') {
+    byId('play-short').onclick = e => {
+      e.preventDefault();
+      portrait.showModal();
+      shortVideo.play().catch(() => shortVideo.focus());
+    };
+    portrait.querySelector('button').onclick = () => portrait.close();
+    portrait.addEventListener('close', () => shortVideo.pause());
+  }
+  for (const player of document.querySelectorAll('video')) {
+    player.addEventListener('play', () => {
+      for (const other of document.querySelectorAll('video'))
+        if (other !== player && !other.paused) other.pause();
+    });
+  }
   const movie = document.querySelector('details.movie');
   movie.addEventListener('toggle', () => {
     const video = movie.querySelector('video');
