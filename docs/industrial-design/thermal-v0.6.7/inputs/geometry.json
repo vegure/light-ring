@@ -1,0 +1,250 @@
+{
+  "version": "0.6.7",
+  "assembly_sha256": {
+    "front": "e01cafa3ff802fe4a65e789dc38cada6d63cda0872f873d642b4609803719b8a",
+    "button": "29fc8f4122a06f20fc0d98b4ee0237661e081df4702624f566ad6b908500470e",
+    "baffle": "7a976e6dbc37f49d218c4a150ef794c7a42d99fc3b003f6dbe136f7d239d9e09",
+    "upper": "1c3fd8a8d77370a424a642a808c7b306aa86f283bcfee647041a62a047ef3474",
+    "spacers": "630f493dc208f30764bb7e1c6c10be372c3c03a0a090f1a78b353a11c9ac9f3e",
+    "cushions": "3d7614ca67155c002d91caacc56bfb618d6a6bc6947c1eb7627d3c5bdd457e0c",
+    "retainers": "6576b7702f800f18e4ced6e72f88bc338dfae160e8de0ebf03bb7dd8cbd29981",
+    "screws": "8d6d297d57000c7958c15f13727406021eb324c982cd6adf7d852fb7c4ec057f",
+    "nuts": "44cf58e9e785b9eb6cfd32c44680d6d63db9cced1ae52309b605bfc57505657e",
+    "tube": "8f87fe8b8b839accd3218fab2ebd3333b6a5c3fc0a313c2f5fd438001007b9ca",
+    "foot_1": "7b08908e1b5d8b0c1ad13fb1003ee7be0e34cfa9137854c3ad2ddffee1a3824d",
+    "foot_2": "85bdd99ff793c245782c32a1412842f06cf9126c9aa082abc6bf14dd763cc9b3",
+    "foot_3": "85cf5bf6adac260dcf20bb6abb2b6e9a1a5a7cef62b0120709f28bf2be654810",
+    "foot_4": "95d8bea5516e9b5c0726a1dfe9c4053466b06ddb88faa42845e2fa658a347146",
+    "rear-vent": "50651e2381ad9164fceccb0efbd7774f18525748dd098f75b8c213389c6c336a",
+    "rear-closed": "9563426f0e9770aa501f903318edd8569d6486a2325d19e93de4651c91f3f934"
+  },
+  "volume_mm3": {
+    "front": 13287.356407960726,
+    "button": 1069.3438026442643,
+    "baffle": 1788.0113984223144,
+    "upper": 585.5731826911492,
+    "spacers": 29.444668326596002,
+    "cushions": 46.64035087630106,
+    "retainers": 30.151264445891496,
+    "screws": 206.10544090359713,
+    "nuts": 68.17609267919437,
+    "tube": 30.952240644804775,
+    "foot_1": 150.2791072723742,
+    "foot_2": 150.27910727237452,
+    "foot_3": 150.27910726622721,
+    "foot_4": 150.2791072662273,
+    "rear-vent": 27163.91806930218,
+    "rear-closed": 27118.783683378064
+  },
+  "geometry": {
+    "feet_xy_mm": [
+      [
+        28.0,
+        16.0
+      ],
+      [
+        -28.0,
+        16.0
+      ],
+      [
+        -28.0,
+        -16.0
+      ],
+      [
+        28.0,
+        -16.0
+      ]
+    ],
+    "foot_d_mm": 8.0,
+    "foot_h_mm": 3.0,
+    "bore_d_mm": 8.6,
+    "seat_depth_mm": 0.5,
+    "mouth_chamfer_mm": 0.15,
+    "vents": [
+      {
+        "angle": 60.0,
+        "z": -3.8,
+        "guard_top": -2.6
+      },
+      {
+        "angle": 195.0,
+        "z": -6.9,
+        "guard_top": -5.6
+      }
+    ],
+    "slot_mm": [
+      6.0,
+      1.2
+    ],
+    "shield_radii_mm": [
+      35.5,
+      36.7
+    ],
+    "shield_half_angle_deg": 7.5
+  },
+  "lock": {
+    "angles_deg": [
+      100.0,
+      242.0,
+      343.0
+    ],
+    "heads_xyz_mm": [
+      [
+        -6.921616361803843,
+        39.254437035066616,
+        -6.6
+      ],
+      [
+        -18.71313649264561,
+        -35.194291051356835,
+        -6.6
+      ],
+      [
+        38.1183075726866,
+        -11.653936150248304,
+        -6.6
+      ]
+    ],
+    "clip_set_mm": 0.23,
+    "clip_peak_mm": 0.4,
+    "clip_clear_lift_mm": 1.3,
+    "arm_stem_r_mm": 38.0,
+    "toe_r_mm": 38.0,
+    "window_r_mm": 40.5,
+    "tip_z_mm": -7.18,
+    "arm_fillet_outer_mm": 0.4,
+    "arm_half_width_mm": 1.7,
+    "button_air_mm": 0.1,
+    "pick_height_mm": 1.4,
+    "pick_depth_mm": 1.35,
+    "seat_end_z_mm": -5.7,
+    "shoulder_z_mm": -6.43,
+    "heel_r_mm": 39.69,
+    "arm_side_clearance_mm": 0.7,
+    "arm_root_clearance_mm": 0.6,
+    "ear_hole_d_mm": 2.8,
+    "collar_od_id_mm": [
+      5.0,
+      3.0
+    ],
+    "counterbore_d_depth_mm": [
+      5.5,
+      2.2
+    ],
+    "arm_thickness_mm": 1.5,
+    "arm_root_z_mm": 5.14,
+    "arm_neck_z_mm": -5.6,
+    "clip_width_mm": 3.4,
+    "clip_root_r_mm": 0.7,
+    "pry_angles_deg": [
+      91.0,
+      233.0,
+      334.0
+    ],
+    "guide_angles_deg": [
+      39.0,
+      189.0,
+      297.0
+    ],
+    "groove_depth_mm": 0.7,
+    "groove_width_mm": 2.2,
+    "wall_mm": 1.0,
+    "seat_z_mm": 6.54,
+    "base_z_mm": 0.5,
+    "tie_z_mm": 1.5,
+    "tie_angles_deg": [
+      19.93,
+      109.93,
+      199.93,
+      289.93
+    ],
+    "nominal_radii_mm": [
+      19.5,
+      28.5
+    ],
+    "sound_bypass_mm": 2.35,
+    "tube_guide_id_mm": 3.8,
+    "tube_guide_od_mm": 5.8,
+    "mic_flat_radius_mm": 3.5,
+    "mic_wall_top_mm": 5.54,
+    "lower_bypass_mm": 3.0,
+    "ear_top_mm": 1.5,
+    "lower_top_mm": 3.44,
+    "inner_top_mm": 6.22,
+    "upper_base_mm": 4.04,
+    "upper_ledge_top_mm": 5.04,
+    "foam_thickness_mm": 2.0,
+    "foam_compressed_mm": 1.65,
+    "foam_centers_mm": [
+      [
+        26.793128610589864,
+        9.714847361456119
+      ],
+      [
+        -9.714847361456119,
+        26.793128610589864
+      ],
+      [
+        -26.793128610589864,
+        -9.714847361456117
+      ],
+      [
+        9.714847361456128,
+        -26.79312861058986
+      ]
+    ],
+    "foam_land_z_mm": 2.39,
+    "foam_land_d_mm": 4.2,
+    "foam_d_mm": 3.0,
+    "screw_head_d_mm": 3.65,
+    "screw_head_h_mm": 1.65,
+    "screw_d_h_limits_mm": [
+      [
+        3.5,
+        1.5
+      ],
+      [
+        3.8,
+        1.8
+      ]
+    ],
+    "screw_tip_z_mm": -10.5,
+    "screw_af_mm": 1.3,
+    "screw_pitch_mm": 0.4,
+    "washer_od_id_t_mm": [
+      5.0,
+      2.5,
+      0.5
+    ],
+    "shell_floor_z_mm": -12.0,
+    "film_face_z_mm": -12.0,
+    "cradle_projection_mm": 2.0,
+    "lip_top_mm": 5.35,
+    "light_hood_limit_r_mm": 31.1,
+    "screw_length_mm": 12.0,
+    "nut_z_mm": -7.7,
+    "hex_af_mm": 4.4,
+    "screw_bore_d_mm": 2.7,
+    "lip_radius_mm": [
+      26.5,
+      27.5
+    ]
+  },
+  "envelope": {
+    "diameter": 84.0,
+    "body": 19.34,
+    "exterior_bottom": -12.0,
+    "interior_floor": -8.6,
+    "rear": 12.0,
+    "deck": 3.4,
+    "battery_center_xy": [
+      -1.25,
+      0.4
+    ],
+    "battery_limit_xyz": [
+      53.0,
+      34.0,
+      6.0
+    ]
+  }
+}

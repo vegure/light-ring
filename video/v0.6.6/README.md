@@ -1,6 +1,8 @@
 # Light Ring · v0.6.6 宣传片
 
-[横版主片 · 84 秒](../../README.md#宣传片--84-秒) · [影片与配图整包](https://github.com/vegure/light-ring/releases/download/v0.6.6/Light-Ring-v0.6.6-promo.zip) · [4K 母片](https://github.com/vegure/light-ring/releases/download/v0.6.6/Light-Ring-v0.6.6-4K.mp4) · [4K 封面](Light-Ring-v0.6.6-cover-4K.png) · [4K 爆炸图](Light-Ring-v0.6.6-exploded-4K.png) · [历史版本](../history/README.md)
+> 旧版 Ø80 mm 影片，现版请看 [v0.6.7 宣传片](../v0.6.7/README.md)。
+
+[横版主片 · 84 秒](#横版主片) · [影片与配图整包](https://github.com/vegure/light-ring/releases/download/v0.6.6/Light-Ring-v0.6.6-promo.zip) · [4K 母片](https://github.com/vegure/light-ring/releases/download/v0.6.6/Light-Ring-v0.6.6-4K.mp4) · [4K 封面](Light-Ring-v0.6.6-cover-4K.png) · [4K 爆炸图](Light-Ring-v0.6.6-exploded-4K.png) · [历史版本](../history/README.md)
 
 ## 竖屏短片
 

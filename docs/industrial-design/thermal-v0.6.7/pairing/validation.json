@@ -1,0 +1,270 @@
+{
+  "method": "run.simulate dt=1 custom_times=union, no interpolation",
+  "files": {
+    "fields/flat/idle.bin": {
+      "count_each": 80,
+      "extra_s": {},
+      "bytes": 1106716,
+      "sha256": "3c8ba71d66759c19b999625d0c2fb778a5b367bdf318c4af2ff7dab3592d6f04"
+    },
+    "fields/flat/medium.bin": {
+      "count_each": 78,
+      "extra_s": {},
+      "bytes": 1194224,
+      "sha256": "f49631b75a8ebbf4839f6edd34fe823832f0580c06ad6329fb12dd3236055cd5"
+    },
+    "fields/flat/boost.bin": {
+      "count_each": 78,
+      "extra_s": {},
+      "bytes": 1234082,
+      "sha256": "d2ab197e34acff4702bde32abe0dfaab486c1072d9d2bf68092d39272eb34f3b"
+    },
+    "fields/flat/low.bin": {
+      "count_each": 78,
+      "extra_s": {},
+      "bytes": 1062628,
+      "sha256": "805683a2e4567ca580fd2d09c386ae4aa3e8e1ae323b546f39ea2f6ed51179af"
+    },
+    "fields/flat/repeat.bin": {
+      "count_each": 78,
+      "extra_s": {},
+      "bytes": 1355983,
+      "sha256": "d5c82251cbaa170f9ff2ed4dd7ebd5595dc38e379c9408631f9e6140496110c9"
+    },
+    "fields/flat/usb.bin": {
+      "count_each": 82,
+      "extra_s": {
+        "closed": [
+          1663,
+          1759
+        ],
+        "vent": [
+          1662,
+          1758
+        ]
+      },
+      "bytes": 1634246,
+      "sha256": "15a51a21012d78d4ee30c915c4147f90c15f3db94f0c66e8dab0adaabddd4851"
+    },
+    "fields/flat/plug_idle.bin": {
+      "count_each": 82,
+      "extra_s": {
+        "closed": [
+          365
+        ],
+        "vent": [
+          366
+        ]
+      },
+      "bytes": 1118652,
+      "sha256": "edf130add78755eb4a0e2b5760715160abfdd61faa3cada1ed1c4d29916f9c6f"
+    },
+    "fields/flat/usb100.bin": {
+      "count_each": 78,
+      "extra_s": {},
+      "bytes": 1064616,
+      "sha256": "260274a9541408135d9bef55b18d7ce5fbbd6556c54ac9eb1ec911d40533c8ea"
+    },
+    "fields/flat/off_usb.bin": {
+      "count_each": 78,
+      "extra_s": {},
+      "bytes": 708251,
+      "sha256": "8f50a721ebd65c8bd9cbaba558f2d73ae6564547e2d142e8cb7c3773cc4ea6dc"
+    },
+    "fields/flat/warm.bin": {
+      "count_each": 78,
+      "extra_s": {},
+      "bytes": 1183539,
+      "sha256": "fd02379e9dabd0ed324ea70138e6aa7fa9ecbad666c5ad3f850e6278eda9e000"
+    },
+    "fields/flat/warm_idle.bin": {
+      "count_each": 80,
+      "extra_s": {},
+      "bytes": 1096467,
+      "sha256": "14e1140d634d5f4130a620b6b7e11020764a59969d62d8606d8dd570c9854474"
+    },
+    "fields/flat/blocked.bin": {
+      "count_each": 78,
+      "extra_s": {},
+      "bytes": 1178863,
+      "sha256": "4a94e8874e11aa595c7ee6ffa03236d262a2f776e532be933192a9b0e7b8d316"
+    },
+    "fields/flat/warm_usb.bin": {
+      "count_each": 79,
+      "extra_s": {},
+      "bytes": 949110,
+      "sha256": "5e34f3478e0d17fdae2c8314ba19ffff529282e3db606d386a7cc883a21b4739"
+    },
+    "fields/flat/corner.bin": {
+      "count_each": 84,
+      "extra_s": {
+        "closed": [
+          1736,
+          1752,
+          1797
+        ],
+        "vent": [
+          1735,
+          1751,
+          1796
+        ]
+      },
+      "bytes": 1728154,
+      "sha256": "c44c4d4ae4eec3cc1a32380a6368c040e57dec96bbcd491b5e5a7529d977dcbb"
+    },
+    "fields/flat/soak.bin": {
+      "count_each": 79,
+      "extra_s": {},
+      "bytes": 1299805,
+      "sha256": "481e42312d622c7cef3d32f13260b51fdf8166c5113726fd33b93247972c7009"
+    },
+    "fields/flat/long.bin": {
+      "count_each": 138,
+      "extra_s": {},
+      "bytes": 2017142,
+      "sha256": "6b934ffec5fb8a795322278bd1132bc7358d7a8a53918f11d50912daa63c5880"
+    },
+    "fields/standing/idle.bin": {
+      "count_each": 80,
+      "extra_s": {
+        "closed": [
+          329
+        ]
+      },
+      "bytes": 1107339,
+      "sha256": "b29a6ba02ddfe3b627f9609fb88aab206ed0c4e129124401bffc6b8ebf89b83b"
+    },
+    "fields/standing/medium.bin": {
+      "count_each": 78,
+      "extra_s": {},
+      "bytes": 1191940,
+      "sha256": "e66bde095abba37c92ea867ff050f669511780f9004e501000be862c7803e6b1"
+    },
+    "fields/standing/boost.bin": {
+      "count_each": 78,
+      "extra_s": {},
+      "bytes": 1230800,
+      "sha256": "f3f923c1b7df028f1b52d7a71de1462aaf79595f80a2e605b61ceee83507c5c7"
+    },
+    "fields/standing/low.bin": {
+      "count_each": 78,
+      "extra_s": {},
+      "bytes": 1060152,
+      "sha256": "6803acb9d2f6cc743529c41005b915d1fda94c25c2475fef2416a9b1a7f3cf8c"
+    },
+    "fields/standing/repeat.bin": {
+      "count_each": 78,
+      "extra_s": {},
+      "bytes": 1354464,
+      "sha256": "5f930a8302331b3a6dcbdaa61378516933c7238b32a9bfe1ed721a864c703517"
+    },
+    "fields/standing/usb.bin": {
+      "count_each": 84,
+      "extra_s": {
+        "closed": [
+          1579,
+          1755,
+          1799
+        ],
+        "vent": [
+          1578,
+          1754,
+          1798
+        ]
+      },
+      "bytes": 1576451,
+      "sha256": "16b440fd22ca63c001c7b9d305c3f7d82a7bb0f7a5a1c95eb34623198ffd931e"
+    },
+    "fields/standing/plug_idle.bin": {
+      "count_each": 82,
+      "extra_s": {
+        "closed": [
+          366
+        ],
+        "vent": [
+          367
+        ]
+      },
+      "bytes": 1118906,
+      "sha256": "3a479fda9155087894ed0a72f69c80c23b62e7e9eca4d8e92767bb5d43911ef3"
+    },
+    "fields/standing/usb100.bin": {
+      "count_each": 78,
+      "extra_s": {},
+      "bytes": 1061124,
+      "sha256": "2b5d20315d4771a6daa1dbfa1f8ceae24f71b09160b742970b23d0c8b3c9fba1"
+    },
+    "fields/standing/off_usb.bin": {
+      "count_each": 78,
+      "extra_s": {},
+      "bytes": 706145,
+      "sha256": "7e7ff5c82b8b7a897c6f992313d5fe9465e60e2922e18d472bb1fce11f725727"
+    },
+    "fields/standing/warm.bin": {
+      "count_each": 78,
+      "extra_s": {},
+      "bytes": 1178979,
+      "sha256": "eb6a45f96bc85f5bf5466da64ae731ffef51217c6e091af710ead3c49bb1128f"
+    },
+    "fields/standing/warm_idle.bin": {
+      "count_each": 79,
+      "extra_s": {},
+      "bytes": 1137411,
+      "sha256": "4773036f71556471ea93bc6ea239eaf263ba18578fc826ba4ba8f3be593ac4f5"
+    },
+    "fields/standing/blocked.bin": {
+      "count_each": 78,
+      "extra_s": {},
+      "bytes": 1180047,
+      "sha256": "df4c46a0f0acd6f9b1c05ad34684137ca6034d7f53f286a130ffb5c85b1a9279"
+    },
+    "fields/standing/warm_usb.bin": {
+      "count_each": 79,
+      "extra_s": {},
+      "bytes": 946350,
+      "sha256": "f10192dc728b2e50e24b4227179a704631c67f0ceb11c73dc0b22452b65c024e"
+    },
+    "fields/standing/corner.bin": {
+      "count_each": 82,
+      "extra_s": {
+        "closed": [
+          1637
+        ],
+        "vent": [
+          1636
+        ]
+      },
+      "bytes": 1710608,
+      "sha256": "456dd8ac18e6d7d11699e2a10d92274ac8cd58ec0ae06fde47f4b1905f50b807"
+    },
+    "fields/standing/soak.bin": {
+      "count_each": 79,
+      "extra_s": {},
+      "bytes": 1298988,
+      "sha256": "09353683c213a41f34489e4a349cf1fbe46dc96e4d3dccd714ea23524e19ac96"
+    },
+    "fields/standing/long.bin": {
+      "count_each": 140,
+      "extra_s": {
+        "vent": [
+          3504,
+          3527
+        ]
+      },
+      "bytes": 2080177,
+      "sha256": "b3f1d72e40105740256b18393b0ce0b55a36379d425a5b63ec5ddcabfbf057a6"
+    }
+  },
+  "summary": {
+    "pairs": 32,
+    "changed_pairs": 8,
+    "recomputed": 14,
+    "extra_frames": 25,
+    "original_frames_compared": 1187,
+    "history_rows_compared": 27000,
+    "extra_layer_peak_error_C": 0.004997940000002643,
+    "frames": 5314,
+    "layer_frames": 74396,
+    "total_bytes": 39877213
+  }
+}

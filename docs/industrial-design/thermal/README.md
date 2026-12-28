@@ -1,5 +1,7 @@
 # 合盖后，热量怎样传到电芯？
 
+> 本页为旧款 Ø80 mm PETG 热模型存档。当前项目使用 [v0.6.7 SLA 装配与两款底座](../thermal-v0.6.7/README.md)。
+
 [操作热场](https://vegure.github.io/light-ring/thermal/field.html) · [观看建模过程和逐帧数据](https://vegure.github.io/light-ring/thermal/process.html) · [模拟开槽](https://vegure.github.io/light-ring/thermal/vent.html) · [下载过程数据和校验脚本](https://vegure.github.io/light-ring/thermal/LightRing-v0.6.2-thermal-process-data.zip)
 
 [返回首页](../../../README.md) · [17 组工况](data/summary.csv) · [热量收支](data/heat_paths.csv) · [开槽对照](data/vents.csv)

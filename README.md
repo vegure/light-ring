@@ -2,17 +2,19 @@
 
 **三圈光，五种玩法。** ESP32-S3 驱动 76 颗 RGB 灯珠，掌中的灯盘可以随音乐律动，也可以用来找水平、指方向或玩转盘。这里记录它怎样从灯效、四层电路板和可拆外壳，走到打样前的最后几项验证。
 
-**[打开工业设计主页](https://vegure.github.io/light-ring/)**　·　[在线拆解 v0.6.7](https://vegure.github.io/light-ring/v0.6.7/#explode)　·　[按位号查物料](https://vegure.github.io/light-ring/#bom)　·　[下载生产文件](#生产文件)　·　[首件验证](#首件验证)
+**[打开工业设计主页](https://vegure.github.io/light-ring/)**　·　[在线拆解 v0.6.7](https://vegure.github.io/light-ring/v0.6.7/#explode)　·　[看两款底座的温差](https://vegure.github.io/light-ring/thermal/v0.6.7/#lab)　·　[按位号查物料](https://vegure.github.io/light-ring/#bom)　·　[下载生产文件](#生产文件)　·　[首件验证](#首件验证)
 
 ## 宣传片 · 84 秒
 
-https://github.com/user-attachments/assets/04adb70e-717a-49e1-a3dc-62dfa1c2a855
+https://github.com/user-attachments/assets/5058c70e-ccfa-478f-9f6d-0b7baf6f38e0
 
-**00:09** 整机分解　·　**00:16** 主板正反面　·　**00:28** 呼吸灯、音乐律动、水平仪、转盘和指南针　·　**00:52** 选装语音
+**[播放 v0.6.7 宣传片](https://vegure.github.io/light-ring/#product)**　·　[竖屏 30 秒](https://vegure.github.io/light-ring/media/short-v0.6.7.mp4)　·　[下载横版 1080p](https://vegure.github.io/light-ring/media/promo-v0.6.7.mp4)　·　[中文字幕](video/v0.6.7/Light-Ring-v0.6.7.zh-CN.srt)　·　[看热仿真影片 · 09:25](https://vegure.github.io/light-ring/thermal/v0.6.7/#film)
 
-影片采用 **v0.6.6** 的 Ø80 mm 结构渲染。对话为预设演示，实机需要扬声器、语音固件、Wi-Fi 和[自建网关](https://github.com/vegure/light-ring/tree/v0.6.6/voice-gateway)。[网页播放](https://vegure.github.io/light-ring/#product) · [竖版短片](video/v0.6.6/README.md#竖屏短片) · [4K 母片](https://github.com/vegure/light-ring/releases/download/v0.6.6/Light-Ring-v0.6.6-4K.mp4) · [中文字幕](video/v0.6.6/Light-Ring-v0.6.6.zh-CN.srt)
+**00:09** 整机分解　·　**00:16** 主板正反面　·　**00:28** 氛围灯、音乐律动、水平仪、转盘和指南针　·　**00:52** 选装语音
 
-> **目前处于首件试制前。** 下图、三维装配、光学模拟和打印清单均已更新到 **v0.6.7 通风版，外径 84 mm**。主板与固件沿用 **v0.6.2**。热仿真使用旧款 **Ø80 mm PETG 壳**。树脂件还没有试装，光、热和电池保护仍需实测。
+影片按 Ø84 mm 结构、固件输出和逐灯光场渲染。[分镜与 4K 图](video/v0.6.7/README.md)列出了每一段的依据。语音对话使用预设音轨，实机另需扬声器、语音固件、Wi-Fi 和[自建网关](https://github.com/vegure/light-ring/tree/v0.6.6/voice-gateway)。
+
+> **首件试制前。** 宣传片、三维装配、光学、整机热仿真和打印清单均已更新到 **v0.6.7**。主板和固件沿用 **v0.6.2**。热仿真对比通风和封闭底座，未计选装扬声器负载。树脂热物性、光场、装配和电池保护仍需实测。
 
 [结构设计](#结构设计)　/　[光学仿真](#光学仿真)　/　[热仿真](#热仿真)　/　[四层主板](#四层主板)　/　[树脂打印](#树脂打印)　/　[物料与费用](#物料与费用)
 
@@ -48,15 +50,31 @@ https://github.com/user-attachments/assets/04adb70e-717a-49e1-a3dc-62dfa1c2a855
 
 ## 热仿真
 
-**旧壳模型中，主板同样接近 45 °C，电芯局部却相差 13.2 °C。** 在 25 °C 环境里，中亮半小时的热点靠近主控，电芯局部约 39.7 °C。边充边亮 2 分钟的热点在充电芯片旁，电芯只有 26.5 °C。用板温判断电芯状态需要考虑热量传过去的时间。
+**两道侧槽在静止空气里能降多少温？** 在 25 °C 环境中平放架空，持续中亮半小时，通风版比封闭版的主板峰值低约 **0.045 °C**，电芯低约 **0.026 °C**。这点差异远小于树脂热物性和电池装配间隙带来的不确定性。两版都要保留限流、定时降亮和温度保护。
 
-[![旧壳三个时刻的主板背面铜层温度图，共用同一色标。点击查看工况和分层热场。](https://vegure.github.io/light-ring/media/thermal.png)](https://vegure.github.io/light-ring/thermal/field.html)
+[![封闭和通风底座在相同时刻的四层主板热图。左为中亮半小时，中为接 USB 第 600 秒，右为高温且后盖受阻。](https://vegure.github.io/light-ring/media/sla-map.png)](https://vegure.github.io/light-ring/thermal/v0.6.7/#lab)
 
-- **几何与网格。** 把旧款 Ø80 mm PETG 壳、四层 Gerber 和 603450 电池参考包络放回装配位置，按 1 mm 方格分层，普通版共 44,465 个热节点。
-- **热源与控制。** 每 10 ms 更新固件，按各颗灯的 RGB、电源损耗和电池状态分配发热，每秒求解温度并回送两路板温。中亮半小时平均发热 1.126 W。主板净传给电芯约 443 J，电芯自身产生约 16 J。
-- **通风与边界。** 旧盖开两个直槽后，同样中亮半小时，平放与竖放的电芯峰值分别只降低约 0.01 和 0.23 °C。新版两道 6 × 1.2 mm 侧槽带内挡，树脂、气隙与气流都变了。仍须和同版封闭底座做实测对照。
+**[播放 25 章热仿真影片](https://vegure.github.io/light-ring/thermal/v0.6.7/#film)**　·　[01:05 网格剖分](https://vegure.github.io/light-ring/thermal/v0.6.7/?chapter=4#film)　·　[03:37 灯珠与热源](https://vegure.github.io/light-ring/thermal/v0.6.7/?chapter=11#film)　·　[05:03 瞬态求解](https://vegure.github.io/light-ring/thermal/v0.6.7/?chapter=15#film)　·　[05:53 固定热源对照](https://vegure.github.io/light-ring/thermal/v0.6.7/?chapter=17#film)　·　[08:13 高温与遮挡](https://vegure.github.io/light-ring/thermal/v0.6.7/?chapter=23#film)
 
-[建模过程影片与逐帧讲解 · 8 分 24 秒](https://vegure.github.io/light-ring/thermal/process.html) · [17 组交互热场](https://vegure.github.io/light-ring/thermal/field.html) · [开槽与姿态对照](https://vegure.github.io/light-ring/thermal/vent.html) · [结果与误差](docs/industrial-design/thermal/README.md) · [固定网格复算包](https://vegure.github.io/light-ring/thermal/LightRing-v0.6.2-thermal-solver.zip)
+上图取**同一时刻**，下表取两款底座**各自全程的峰值**。平放时灯面向上，背面架空。主板取四层铜的最高温，电芯取两侧表层和中心层的局部最高温，单独统计保护板和器件封装。表内数字按 **封闭 / 通风** 排列，单位 °C。
+
+| 环境与操作 | 主板 | 电芯 | 可触面 |
+| --- | ---: | ---: | ---: |
+| [25 °C · 低亮 30 分钟](https://vegure.github.io/light-ring/thermal/v0.6.7/?case=low&t=1800#lab) | 36.94 / 36.91 | 32.47 / 32.45 | 30.40 / 30.39 |
+| [25 °C · 中亮后静置 30 分钟](https://vegure.github.io/light-ring/thermal/v0.6.7/?case=idle&t=300#lab) | 35.64 / 35.62 | 29.29 / 29.28 | 28.48 / 28.48 |
+| [25 °C · 中亮 30 分钟](https://vegure.github.io/light-ring/thermal/v0.6.7/?case=medium&t=1800#lab) | 44.23 / 44.19 | 38.54 / 38.52 | 34.52 / 34.51 |
+| [25 °C · 高亮转中亮 30 分钟](https://vegure.github.io/light-ring/thermal/v0.6.7/?case=boost&t=1800#lab) | 44.34 / 44.29 | 38.66 / 38.64 | 34.62 / 34.60 |
+| [25 °C · 中亮 60 分钟](https://vegure.github.io/light-ring/thermal/v0.6.7/?case=long&t=3600#lab) | 45.88 / 45.83 | 40.47 / 40.44 | 36.12 / 36.10 |
+| [25 °C · 边充边亮 30 分钟](https://vegure.github.io/light-ring/thermal/v0.6.7/?case=usb&t=600#lab) | 45.99 / 45.99 | 30.93 / 30.92 | 29.51 / 29.50 |
+| [35 °C · 高亮转中亮 30 分钟](https://vegure.github.io/light-ring/thermal/v0.6.7/?case=warm&t=1800#lab) | 47.27 / 47.24 | 42.85 / 42.84 | 40.66 / 40.65 |
+| [35 °C · 同上且背面散热受阻，堵住侧槽](https://vegure.github.io/light-ring/thermal/v0.6.7/?case=blocked&t=1800#lab) | 48.47 / 48.44 | 44.38 / 44.36 | 43.10 / 43.09 |
+
+- **先固定热源。** 两款底座还相差两处挡片与局部气隙。让 162 路热源按秒完全相同，在同一个通风底座上仅开关换气。中亮半小时，气流带走约 0.047 J（平放）或 0.687 J（竖放），整机产热约 2,027 J。换气单独带来的 PCB 降幅约 0.0004 / 0.006 °C。[对照计算](https://vegure.github.io/light-ring/thermal/v0.6.7/#air)
+- **再看温控。** 边充边亮时，两版各降额 20 次，恢复时间错开。[第 600 秒](https://vegure.github.io/light-ring/thermal/v0.6.7/?case=usb&pose=flat&t=600&plot=pcb_C&curve=delta#lab)的板温相差 3.79 °C，但各自峰值相差不到 0.01 °C。低电量、5.25 V 和 RT2 贴合偏差叠加时，通风版 [U2 封装节点](https://vegure.github.io/light-ring/thermal/v0.6.7/?case=corner&pose=flat&layer=L4&t=1736&plot=U2_C#lab)达 55.2 °C，结温还需另测。
+- **首轮台架到线即停。** 等效电芯或可触面达到 **40 °C** 即停止试验。25 °C 持续中亮，封闭、通风版的电芯约在 45 分 32 秒和 46 分 07 秒到线。35 °C 高亮转中亮约在 6 分 07 秒到线。此后的温度仅用于风险推演。
+- **复算与误差。** 5 个打印件按嘉立创 8001、9600 和 JLC Black 建模，1 mm 网格、47,422 个热节点，固件每 10 ms 更新，热网每秒求解。比热、导热率及部分密度取同类树脂的代理值。只将电芯中心向主板或底座各偏 0.25 mm，两种假设下的电芯峰值就相差约 1.93 °C。优先实测电池位置、接触和背面遮挡。[物性依据](docs/industrial-design/thermal-v0.6.7/method.md#sla-热物性)
+
+[25 章文字与数据索引](docs/industrial-design/thermal-v0.6.7/film.md) · [16 种工况与 64 组结果](https://vegure.github.io/light-ring/thermal/v0.6.7/#pairs) · [交互热场](https://vegure.github.io/light-ring/thermal/v0.6.7/#lab) · [复算说明](docs/industrial-design/thermal-v0.6.7/README.md) · [模型与脚本](https://vegure.github.io/light-ring/thermal/v0.6.7/LightRing-v0.6.7-solver.zip) · [逐秒 CSV](https://vegure.github.io/light-ring/thermal/v0.6.7/LightRing-v0.6.7-timeseries.zip) · [下载热仿真 MP4](https://vegure.github.io/light-ring/thermal/v0.6.7/LightRing-v0.6.7-thermal.mp4) · [中文字幕](https://vegure.github.io/light-ring/thermal/v0.6.7/LightRing-v0.6.7-thermal.zh-CN.srt)
 
 ## 四层主板
 
@@ -75,7 +93,7 @@ https://github.com/user-attachments/assets/04adb70e-717a-49e1-a3dc-62dfa1c2a855
 
 ## 树脂打印
 
-**按嘉立创 SLA 做一套通风版首件。** [官方工艺参数](https://www.jlc-3dp.cn/processParam)给出的百毫米内树脂件一般尺寸精度参考 ±0.20 mm，孔径参考 ±0.30 mm。局部间隙和四处预压还受收缩、翘曲和支撑残留影响，需要用同一批次材料试配。
+**通风版首件按嘉立创 SLA 评估。** [JLC Black 的材料说明](https://www.jlc-3dp.cn/technicalColumnsDetails/47786.html)列出低于 25 °C 和相对湿度低于 38% 的条件，需向厂商核实对后固化件的适用范围。热变形温度不能代替长期使用温限。 [官方工艺参数](https://www.jlc-3dp.cn/processParam)给出的百毫米内树脂件一般尺寸精度参考 ±0.20 mm，孔径参考 ±0.30 mm。局部间隙和四处预压还受收缩、翘曲和支撑残留影响，需要用同一批次材料试配。
 
 [![上盖卡扣、根部有限元应变、底装螺母和隔光架压垫的尺寸剖面。](https://vegure.github.io/light-ring/media/sections.png)](enclosure/product/v0.6.7/fit.md)
 
@@ -130,6 +148,6 @@ https://github.com/user-attachments/assets/04adb70e-717a-49e1-a3dc-62dfa1c2a855
 
 ---
 
-**版本索引**　[当前结构 v0.6.7](enclosure/product/v0.6.7/README.md) · [配套主板与固件快照](https://github.com/vegure/light-ring/tree/v0.6.6) · [后续电子开发分支](https://github.com/vegure/light-ring/tree/eda/lceda-v0.6) · [旧版 v0.6.6 装配影片](enclosure/product/v0.6.6/film/README.md) · [旧版三维](https://vegure.github.io/light-ring/v0.6.6/) · [v0.6.6 发布页](https://github.com/vegure/light-ring/releases/tag/v0.6.6) · [历史演示](video/history/README.md)
+**版本索引**　[当前结构 v0.6.7](enclosure/product/v0.6.7/README.md) · [配套主板与固件快照](https://github.com/vegure/light-ring/tree/v0.6.6) · [后续电子开发分支](https://github.com/vegure/light-ring/tree/eda/lceda-v0.6) · [旧版 v0.6.6 装配影片](enclosure/product/v0.6.6/film/README.md) · [旧版三维](https://vegure.github.io/light-ring/v0.6.6/) · [v0.6.6 发布页](https://github.com/vegure/light-ring/releases/tag/v0.6.6) · [旧版 PETG 热模型](docs/industrial-design/thermal/README.md) · [历史演示](video/history/README.md)
 
 本仓库主分支的早期 KiCad 和固件目录保留作历史参考。复现当前电路请取上方配套快照中的嘉立创 EDA 工程。旧版 Ø80 mm 壳体、工装和 1 mm 软垫不可与 v0.6.7 混用。

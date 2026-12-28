@@ -1,0 +1,220 @@
+[
+  {
+    "case": "corner",
+    "pose": "flat",
+    "variant": "closed",
+    "original": 81,
+    "added_s": [
+      1736,
+      1752,
+      1797
+    ],
+    "history_rows": 1800,
+    "history_sha256": "ea9cc8b1783d3c1d51c2d2aac76933335a4833c4555faa4425b67ad5c5620fe8",
+    "added_centi_C_sha256": {
+      "1736": "7a625de63b0ae5f4a7b8be03e395c1f584f78dbfa46d0c9a57f92822b436fba8",
+      "1752": "4a3796b91dc0f7f52ddc89bbf9f315721b57d3d37c03fb7a9d6f69b93c544448",
+      "1797": "7741a1e1050765ae9ee9968edba15f0e795f06ac1b6fd1b9b38f09079d16e428"
+    }
+  },
+  {
+    "case": "corner",
+    "pose": "flat",
+    "variant": "vent",
+    "original": 81,
+    "added_s": [
+      1735,
+      1751,
+      1796
+    ],
+    "history_rows": 1800,
+    "history_sha256": "11bd0f36cdbabc166fdf9a15152e2a693799558b99b8c5e9602e7c5dd3c50539",
+    "added_centi_C_sha256": {
+      "1735": "acb5929b09c4110d417a4b0f983f3a86f63c0a979ba79f69128f91b3bb6c26f6",
+      "1751": "4bf3289a8075cdd1fb43d912015f584441331f9e982da940fd30d70bb09a7d2f",
+      "1796": "32072191da258f7d2853dfe6c7a275174d5c92a39175eadcb421194373405ed5"
+    }
+  },
+  {
+    "case": "corner",
+    "pose": "standing",
+    "variant": "closed",
+    "original": 81,
+    "added_s": [
+      1637
+    ],
+    "history_rows": 1800,
+    "history_sha256": "8b994df6323d4fd5cae14aadfb16cc0ccd731f87d688387ff5354c9f8c32237d",
+    "added_centi_C_sha256": {
+      "1637": "6f52dd0e92c0b95513fa6b3b8b8aa70d9a780aff252528a2d1c4a282e63b644b"
+    }
+  },
+  {
+    "case": "corner",
+    "pose": "standing",
+    "variant": "vent",
+    "original": 81,
+    "added_s": [
+      1636
+    ],
+    "history_rows": 1800,
+    "history_sha256": "4baf6e02fb8407d9e04fad99762b1ca871827728cb34a1a6cc4595c7bbde05a1",
+    "added_centi_C_sha256": {
+      "1636": "e3f72f15876bbdf33f0e99c79f3febc85a2ca4b2f531d226a12235d20cb4fe63"
+    }
+  },
+  {
+    "case": "long",
+    "pose": "standing",
+    "variant": "vent",
+    "original": 138,
+    "added_s": [
+      3504,
+      3527
+    ],
+    "history_rows": 3600,
+    "history_sha256": "8819ce39f1b699113d37c3ab488c70876ddafd752e073a9a6920881331dde029",
+    "added_centi_C_sha256": {
+      "3504": "d4f4eba54f952861f56fbf96a37e7118613993b7339b658d36c8b7e0d66fd987",
+      "3527": "a9d566d73bd041345b978a633913c24dd03e91b12c0f479d807d7c44dcaad4ca"
+    }
+  },
+  {
+    "case": "idle",
+    "pose": "standing",
+    "variant": "closed",
+    "original": 79,
+    "added_s": [
+      329
+    ],
+    "history_rows": 1800,
+    "history_sha256": "430733315e4321353f37b5c808d6b3eb035b7965ae6702f2ac231f7e30a28178",
+    "added_centi_C_sha256": {
+      "329": "b51e632f3a5cffaf39497b7c01c194fce9e39ad49cc1aa8ba894385888f04243"
+    }
+  },
+  {
+    "case": "plug_idle",
+    "pose": "flat",
+    "variant": "closed",
+    "original": 81,
+    "added_s": [
+      365
+    ],
+    "history_rows": 1800,
+    "history_sha256": "7495501ac6a471b6180bb6fefc10597085147886ba02c4ca8d751dea8aa8d039",
+    "added_centi_C_sha256": {
+      "365": "c39eb95c56c953523e2047da4ef64e62d75c18e8e415c60b2c39406ace9ddac3"
+    }
+  },
+  {
+    "case": "plug_idle",
+    "pose": "flat",
+    "variant": "vent",
+    "original": 81,
+    "added_s": [
+      366
+    ],
+    "history_rows": 1800,
+    "history_sha256": "0522ab88ef33753b49df121aa4e1453baf2fa88f6185fcf001baab3855344882",
+    "added_centi_C_sha256": {
+      "366": "2bd8b30543cb20746e69449cdd1d1626407ceba91a3f7b418872f53cfcf1c6ef"
+    }
+  },
+  {
+    "case": "plug_idle",
+    "pose": "standing",
+    "variant": "closed",
+    "original": 81,
+    "added_s": [
+      366
+    ],
+    "history_rows": 1800,
+    "history_sha256": "31c15e8b2116ae5f0f3a03dee582b8a143e3e8076e62350f466a59c29bcbe0ef",
+    "added_centi_C_sha256": {
+      "366": "383a4fc54a93264633d46de9148c9b6656899491a4ec4648ee351ee9254fd9e5"
+    }
+  },
+  {
+    "case": "plug_idle",
+    "pose": "standing",
+    "variant": "vent",
+    "original": 81,
+    "added_s": [
+      367
+    ],
+    "history_rows": 1800,
+    "history_sha256": "bc3d8d698b996c76d28399624f4c7e5981997de7c3770ec9e8a40c6fb717e22e",
+    "added_centi_C_sha256": {
+      "367": "0382104abd4cc17f3e0356f465f9f9b5a9ded0008b8b8022e754fd3c40df5d99"
+    }
+  },
+  {
+    "case": "usb",
+    "pose": "flat",
+    "variant": "closed",
+    "original": 80,
+    "added_s": [
+      1663,
+      1759
+    ],
+    "history_rows": 1800,
+    "history_sha256": "26d4b6b18bba4da2aa4781d30ba60c474a666ec13610c99edb7d17ab4fed0db8",
+    "added_centi_C_sha256": {
+      "1663": "d72246eb509627ebebb544d543137d259a392da38788df0e4b1dd6bcb62f3f0f",
+      "1759": "51042b62ab74f43f24da2830c2d6fadedf858d3af602d34ac1c8703d7893578d"
+    }
+  },
+  {
+    "case": "usb",
+    "pose": "flat",
+    "variant": "vent",
+    "original": 80,
+    "added_s": [
+      1662,
+      1758
+    ],
+    "history_rows": 1800,
+    "history_sha256": "0b4597e1d77f6a14c061d50ba618dc34198459301d740e95efc7454b928dbfc8",
+    "added_centi_C_sha256": {
+      "1662": "1fbc704199f3954f4b46efe5c8260bff2383e665d82c372f08c8bb593916df29",
+      "1758": "d59ea0b2d7494fd8bc1ebd1d45dfe46835fea91dddca4833e3f10b829eea3e0c"
+    }
+  },
+  {
+    "case": "usb",
+    "pose": "standing",
+    "variant": "closed",
+    "original": 81,
+    "added_s": [
+      1579,
+      1755,
+      1799
+    ],
+    "history_rows": 1800,
+    "history_sha256": "e14d741a34fe893262cba7a295cae98ed78c565eb7472f23f03d09dc1ec61971",
+    "added_centi_C_sha256": {
+      "1579": "606a25d4184179e56a28054e7c10b763bed2ce2c5dc545abec1469330500c3db",
+      "1755": "4855166e3888f937cf7051a7e8bc03109f2df50714e7ed6902849b84de077eb7",
+      "1799": "1c8e80bf630f430f252884404d72736fac20cc3c9a24f2d2f41595b31ed8a876"
+    }
+  },
+  {
+    "case": "usb",
+    "pose": "standing",
+    "variant": "vent",
+    "original": 81,
+    "added_s": [
+      1578,
+      1754,
+      1798
+    ],
+    "history_rows": 1800,
+    "history_sha256": "8bc5460b949dc8722d8f22b65e1acbe2baafb9b7d85be5df8554d66fed4c93d6",
+    "added_centi_C_sha256": {
+      "1578": "3099c41fe56ef68a7f30f5c6eaff87bc013708e0632dbd7addfcd6d355e4b460",
+      "1754": "57f545e5d22744548e0fd3853d24a1024cbd731e83f5441ffd994a2ce806cc98",
+      "1798": "e95f55e9b3c24be3313c25ba25a4478396f8790cfd9405636efd4b8efccd9d28"
+    }
+  }
+]

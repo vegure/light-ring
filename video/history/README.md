@@ -1,8 +1,14 @@
 # Light Ring · 历史版本
 
-[返回首页](../../README.md) · [观看 v0.6.6 新版](../../README.md#宣传片--84-秒) · [查看这两支影片发布时的项目](https://github.com/vegure/light-ring/tree/82f872d8900ae4c368bfb4142969a8f87195b494)
+[返回首页](../../README.md) · [v0.6.7 宣传片](../v0.6.7/README.md) · [v0.6.7 热仿真](https://vegure.github.io/light-ring/thermal/v0.6.7/#film) · [早期演示的工程快照](https://github.com/vegure/light-ring/tree/82f872d8900ae4c368bfb4142969a8f87195b494)
 
-以下影片保留了早期装配和灯效。当前样机请使用 [v0.6.6 整机结构](../../enclosure/product/v0.6.6/README.md)和 [v0.6.2 主板](https://github.com/vegure/light-ring/tree/v0.6.6/hardware/lceda)，不要照旧片连接外置功放。
+当前版本使用 [Ø84 mm 结构](../../enclosure/product/v0.6.7/README.md)和 [v0.6.2 主板](https://github.com/vegure/light-ring/tree/v0.6.6/hardware/lceda)。早期影片采用不同的外壳或独立功放，不可据此制作现版。
+
+## v0.6.6 · Ø80 mm 结构
+
+https://github.com/user-attachments/assets/04adb70e-717a-49e1-a3dc-62dfa1c2a855
+
+[横版、竖版与分镜](../v0.6.6/README.md) · [装配与拆盖](../../enclosure/product/v0.6.6/film/README.md) · [Ø80 mm 在线三维](https://vegure.github.io/light-ring/v0.6.6/) · [旧版 PETG 热仿真](../../docs/industrial-design/thermal/README.md)
 
 ## 扬声器版 · 84 秒
 
