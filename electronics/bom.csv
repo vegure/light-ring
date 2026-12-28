@@ -1,0 +1,60 @@
+﻿类别,位号或部位,制造商,型号或物料,立创编号,LCSC链接,嘉立创SMT或资料链接,封装,一套净量,五套净量,单位,正面位数,背面位数,TDK目录号,说明
+SMT,"C1,C9,C10,C11",TDK,C2012X7R1E475K125AB,C2167521,https://www.lcsc.com/product-detail/C2167521.html,https://www.jlc-smt.com/lcsc/search?q=C2167521,0805,4,20,件,0,4,,4.7 µF · 25 V
+SMT,"C2,C3,C16",Samsung Electro-Mechanics,CL21A106KAYNNNE,C15850,https://www.lcsc.com/product-detail/C15850.html,https://www.jlc-smt.com/lcsc/search?q=C15850,0805,3,15,件,0,3,,10 µF
+SMT,"C4,C8,C15,C17,C19,C20,C21,C22,C23,C28,C32,C33,C101,C102,C103,C104,C105,C106,C107,C108,C109,C110,C111,C112,C113,C114,C115,C116,C117,C118,C119,C120,C121,C122,C123,C124,C125,C126,C127,C128,C129,C130,C131,C132,C133,C134,C135,C136,C137,C138,C139,C140,C141,C142,C143,C144,C145,C146,C147,C148,C149,C150,C151,C152,C153,C154,C155,C156,C157,C158,C159,C160,C161,C162,C163,C164,C165,C166,C167,C168,C169,C170,C171,C172,C173,C174,C175,C176",Samsung Electro-Mechanics,CL05B104KO5NNNC,C1525,https://www.lcsc.com/product-detail/C1525.html,https://www.jlc-smt.com/lcsc/search?q=C1525,0402,88,440,件,76,12,,100 nF
+SMT,C6,TDK,C1608X5R1E475KT000E,C76615,https://www.lcsc.com/product-detail/C76615.html,https://www.jlc-smt.com/lcsc/search?q=C76615,0603,1,5,件,0,1,C1608X5R1E475K080AC,4.7 µF · 25 V X5R
+SMT,"C7,C24,C34",Samsung Electro-Mechanics,CL10A106KP8NNNC,C19702,https://www.lcsc.com/product-detail/C19702.html,https://www.jlc-smt.com/lcsc/search?q=C19702,0603,3,15,件,0,3,,10 µF
+SMT,"C18,C29",TDK,C1005X5R1V105KT000E,C694272,https://www.lcsc.com/product-detail/C694272.html,https://www.jlc-smt.com/lcsc/search?q=C694272,0402,2,10,件,0,2,C1005X5R1V105K050BC,1 µF · 35 V X5R
+SMT,"C26,C27",TDK,C1005X7R1H102KT000S,C49296929,https://www.lcsc.com/product-detail/C49296929.html,https://www.jlc-smt.com/lcsc/search?q=C49296929,0402,2,10,件,0,2,C1005X7R1H102K050BE,1 nF · 50 V X7R 软端头，逐批核卷标和目录号，缺证暂停
+SMT,D1,R+O,SMF5.0A,C19077497,https://www.lcsc.com/product-detail/C19077497.html,https://www.jlc-smt.com/lcsc/search?q=C19077497,SMF,1,5,件,0,1,,VBUS 瞬态抑制
+SMT,"D3,D4",Nexperia,"PESD5V0S1BL,315",C84374,https://www.lcsc.com/product-detail/C84374.html,https://www.jlc-smt.com/lcsc/search?q=C84374,SOD-882,2,10,件,0,2,,CC 防静电
+SMT,"D101,D102,D103,D104,D105,D106,D107,D108,D109,D110,D111,D112,D113,D114,D115,D116,D117,D118,D119,D120,D121,D122,D123,D124,D125,D126,D127,D128,D129,D130,D131,D132,D133,D134,D135,D136,D137,D138,D139,D140,D141,D142,D143,D144,D145,D146,D147,D148,D149,D150,D151,D152,D153,D154,D155,D156,D157,D158,D159,D160,D161,D162,D163,D164,D165,D166,D167,D168,D169,D170,D171,D172,D173,D174,D175,D176",Worldsemi,WS2812B-2020-V6,C52917434,https://www.lcsc.com/product-detail/C52917434.html,https://www.jlc-smt.com/lcsc/search?q=C52917434,PLCC-4 2x2mm,76,380,件,76,0,,RGB 灯珠，V 标记指一脚
+SMT,J1,Korean Hroparts Elec,TYPE-C-31-M-12,C165948,https://www.lcsc.com/product-detail/C165948.html,https://www.jlc-smt.com/lcsc/search?q=C165948,USB-C 16P,1,5,件,0,1,,USB-C，按 Ref 复核，四个壳脚另查补焊
+SMT,Q1,TECH PUBLIC,FS8205A,C2830320,https://www.lcsc.com/product-detail/C2830320.html,https://www.jlc-smt.com/lcsc/search?q=C2830320,SOT-23-6,1,5,件,0,1,,电池低端保护双管
+SMT,Q2,AOS,AO3401A,C15127,https://www.lcsc.com/product-detail/C15127.html,https://www.jlc-smt.com/lcsc/search?q=C15127,SOT-23,1,5,件,0,1,,灯环高边开关
+SMT,"Q3,Q5",JSCJ,2N7002,C8545,https://www.lcsc.com/product-detail/C8545.html,https://www.jlc-smt.com/lcsc/search?q=C8545,SOT-23,2,10,件,0,2,,开关和充电许可
+SMT,"R1,R2",Panasonic,ERJ2RKF5101X,C278598,https://www.lcsc.com/product-detail/C278598.html,https://www.jlc-smt.com/lcsc/search?q=C278598,0402,2,10,件,0,2,,5.1 kΩ
+SMT,R3,Panasonic,ERJU2RD1201X,C543790,https://www.lcsc.com/product-detail/C543790.html,https://www.jlc-smt.com/lcsc/search?q=C543790,0402,1,5,件,0,1,,1.2 kΩ 0.5% · 输入限流设定
+SMT,R4,KOA,RK73H1ETTP4421F,C307320,https://www.lcsc.com/product-detail/C307320.html,https://www.jlc-smt.com/lcsc/search?q=C307320,0402,1,5,件,0,1,,4.42 kΩ 1% · 充电电流设定
+SMT,"R6,R7,R8,R9,R12,R14,R19,R26,R29,R30,R38,R39,R40,R41,R47,R51",Panasonic,ERJ2RKF1003X,C192169,https://www.lcsc.com/product-detail/C192169.html,https://www.jlc-smt.com/lcsc/search?q=C192169,0402,16,80,件,0,16,,100 kΩ 1%
+SMT,"R10,R20,R31,R32,R33,R34,R35",Panasonic,ERJ2RKF1000X,C413063,https://www.lcsc.com/product-detail/C413063.html,https://www.jlc-smt.com/lcsc/search?q=C413063,0402,7,35,件,0,7,,100 Ω
+SMT,R11,Panasonic,ERJ2RKF1001X,C242161,https://www.lcsc.com/product-detail/C242161.html,https://www.jlc-smt.com/lcsc/search?q=C242161,0402,1,5,件,0,1,,1 kΩ
+SMT,"R13,R21,R28,R44,R53",Panasonic,ERJ2RKF1002X,C191123,https://www.lcsc.com/product-detail/C191123.html,https://www.jlc-smt.com/lcsc/search?q=C191123,0402,5,25,件,0,5,,10 kΩ 1%
+SMT,R15,Vishay,CRCW12060000Z0EA,C190124,https://www.lcsc.com/product-detail/C190124.html,https://www.jlc-smt.com/lcsc/search?q=C190124,1206,1,5,件,0,1,,0 Ω · 灯环直供，必须装
+SMT,"R22,R23",Panasonic,ERJ2RKF2701X,C413089,https://www.lcsc.com/product-detail/C413089.html,https://www.jlc-smt.com/lcsc/search?q=C413089,0402,2,10,件,0,2,,2.7 kΩ
+SMT,R24,Vishay,CRCW04022M49FKED,C3009317,https://www.lcsc.com/product-detail/C3009317.html,https://www.jlc-smt.com/lcsc/search?q=C3009317,0402,1,5,件,0,1,,2.49 MΩ 1%
+SMT,R25,Panasonic,ERJ2RKF1004X,C413126,https://www.lcsc.com/product-detail/C413126.html,https://www.jlc-smt.com/lcsc/search?q=C413126,0402,1,5,件,0,1,,1 MΩ 1%
+SMT,R27,Panasonic,ERJ2RKF2493X,C2076822,https://www.lcsc.com/product-detail/C2076822.html,https://www.jlc-smt.com/lcsc/search?q=C2076822,0402,1,5,件,0,1,,249 kΩ 1%
+SMT,"R36,R37",Panasonic,ERJ2RKF22R0X,C413049,https://www.lcsc.com/product-detail/C413049.html,https://www.jlc-smt.com/lcsc/search?q=C413049,0402,2,10,件,0,2,,22 Ω · USB 数据串阻
+SMT,R42,Panasonic,ERJ2RKF1503X,C413108,https://www.lcsc.com/product-detail/C413108.html,https://www.jlc-smt.com/lcsc/search?q=C413108,0402,1,5,件,0,1,,150 kΩ 1%
+SMT,R43,Panasonic,ERJ2RKF1802X,C413098,https://www.lcsc.com/product-detail/C413098.html,https://www.jlc-smt.com/lcsc/search?q=C413098,0402,1,5,件,0,1,,18 kΩ 1%
+SMT,"R45,R50",Panasonic,ERJ2RKF1502X,C413097,https://www.lcsc.com/product-detail/C413097.html,https://www.jlc-smt.com/lcsc/search?q=C413097,0402,2,10,件,0,2,,15 kΩ 1%
+SMT,R46,Panasonic,ERJ2RKF1152X,C409882,https://www.lcsc.com/product-detail/C409882.html,https://www.jlc-smt.com/lcsc/search?q=C409882,0402,1,5,件,0,1,,11.5 kΩ 1%
+SMT,R48,Panasonic,ERJ2RKF4702X,C413103,https://www.lcsc.com/product-detail/C413103.html,https://www.jlc-smt.com/lcsc/search?q=C413103,0402,1,5,件,0,1,,47 kΩ 1%
+SMT,R49,Panasonic,ERJ2RKF6802X,C77607,https://www.lcsc.com/product-detail/C77607.html,https://www.jlc-smt.com/lcsc/search?q=C77607,0402,1,5,件,0,1,,68 kΩ 1%
+SMT,R52,UNI-ROYAL,0603WAF2001T5E,C22975,https://www.lcsc.com/product-detail/C22975.html,https://www.jlc-smt.com/lcsc/search?q=C22975,0603,1,5,件,0,1,,2 kΩ
+SMT,RT1,Murata,NCU15WF104D60RC,C426654,https://www.lcsc.com/product-detail/C426654.html,https://www.jlc-smt.com/lcsc/search?q=C426654,0402,1,5,件,0,1,,板温 NTC，100 kΩ
+SMT,SW1,XKB Connection,TS-1187A-B-A-B,C318884,https://www.lcsc.com/product-detail/C318884.html,https://www.jlc-smt.com/lcsc/search?q=C318884,TS-1187A,1,5,件,1,0,,中心按键
+SMT,U1,TECH PUBLIC,USBLC6-2SC6,C2827654,https://www.lcsc.com/product-detail/C2827654.html,https://www.jlc-smt.com/lcsc/search?q=C2827654,SOT-23-6,1,5,件,0,1,,USB 数据保护
+SMT,U2,Texas Instruments,BQ24074RGTR,C54313,https://www.lcsc.com/product-detail/C54313.html,https://www.jlc-smt.com/lcsc/search?q=C54313,VQFN-16 3x3mm,1,5,件,0,1,,线性充电与电源路径，顶部贴 RT2
+SMT,U3,PUOLOP,DW01A,C351410,https://www.lcsc.com/product-detail/C351410.html,https://www.jlc-smt.com/lcsc/search?q=C351410,SOT-23-6,1,5,件,0,1,,单节锂电保护
+SMT,U4,Texas Instruments,TLV75733PDBVR,C485517,https://www.lcsc.com/product-detail/C485517.html,https://www.jlc-smt.com/lcsc/search?q=C485517,SOT-23-5,1,5,件,0,1,,3.3 V 稳压
+SMT,U5,Texas Instruments,SN74LV1T34DCKR,C78541,https://www.lcsc.com/product-detail/C78541.html,https://www.jlc-smt.com/lcsc/search?q=C78541,SC-70-5,1,5,件,0,1,,灯带数据电平转换
+SMT,U6,Espressif,ESP32-S3-MINI-1U-N8,C2980299,https://www.lcsc.com/product-detail/C2980299.html,https://www.jlc-smt.com/lcsc/search?q=C2980299,ESP32-S3-MINI-1U,1,5,件,0,1,,主控模组，外接天线座
+SMT,U7,TDK InvenSense,ICS-43434,C5656610,https://www.lcsc.com/product-detail/C5656610.html,https://www.jlc-smt.com/lcsc/search?q=C5656610,LGA-6 3.5x2.65mm,1,5,件,0,1,,底部进音，保护声孔
+SMT,U8,STMicroelectronics,LSM6DS3TR-C,C967633,https://www.lcsc.com/product-detail/C967633.html,https://www.jlc-smt.com/lcsc/search?q=C967633,LGA-14 3x2.5mm,1,5,件,0,1,,六轴惯性传感器
+SMT,U9,MEMSIC,MMC5603NJ,C404328,https://www.lcsc.com/product-detail/C404328.html,https://www.jlc-smt.com/lcsc/search?q=C404328,WLP-4,1,5,件,0,1,,三轴磁力计，确认阶梯钢网
+SMT,U13,Texas Instruments,TLV6700DDCR,C2868382,https://www.lcsc.com/product-detail/C2868382.html,https://www.jlc-smt.com/lcsc/search?q=C2868382,SOT-23-6,1,5,件,0,1,,电芯温度窗口
+SMT,U14,Texas Instruments,TLV803EA30DBZR,C5218924,https://www.lcsc.com/product-detail/C5218924.html,https://www.jlc-smt.com/lcsc/search?q=C5218924,SOT-23,1,5,件,0,1,,监控 3.3 V，确认尾码和脚序
+SMT,U15,Analog Devices,MAX98357AETE+T,C910544,https://www.lcsc.com/product-detail/C910544.html,https://www.jlc-smt.com/lcsc/search?q=C910544,TQFN-16 3x3mm,1,5,件,0,1,,板载功放，默认装配，扬声器另选
+裸板,PCB,,Light Ring v0.6.2,,,https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/release/LightRing-v0.6.2-Gerber.zip,,1,5,片,,,,Ø74 mm 四层 1.6 mm，另传工艺确认单
+手装,RT2 U2 顶面 · J6/J7,SEMITEC,104NT-4-R025H42G,,,https://www.semitec-global.com/uploads/2022/01/P18-NT-Thermistor.pdf,,1,5,只,,,,100 kΩ ±3% · B25/85 4267 K ±2%
+手装,电芯 TS · J4/J5,SEMITEC,103AT-2,,,https://www.semitec-global.com/uploads/2022/01/P12-13-AT-Thermistor.pdf,,1,5,只,,,,10 kΩ ±1% · B25/85 3435 K ±1%
+手装,电芯窗口 · J13/J14,SEMITEC,104NT-4-R025H42G,,,https://www.semitec-global.com/uploads/2022/01/P18-NT-Thermistor.pdf,,1,5,只,,,,100 kΩ ±3% · B25/85 4267 K ±2%
+自备,RT2,,绝缘套管,,,https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/assembly/rt2.md,,2,10,段,,,,两线分套，成形后单线外径 ≤0.35 mm
+自备,RT2,,柔性绝缘支点,,,https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/assembly/rt2.md,,4,20,个,,,,另备电子级绝缘导热胶和绝缘固定胶，按工艺用量
+自备,J2/J3 · J4/J5 · J13/J14,,电池侧线束,,,https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/assembly/charge.md,,1,5,组,,,,电源两线加两对独立探头线，计入随件引线
+待定,J2/J3,,单节带保护板电池,,,https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/assembly/charge.md,,1,5,只,,,,603450 仅为参考。先用模拟器，电气配合未放行
+无线功能,U6 天线座,,外接天线及馈线,,,https://www.espressif.com/sites/default/files/documentation/esp32-s3-mini-1_mini-1u_datasheet_en.pdf,,1,5,套,,,,启用射频时需要，核对接口和净空
+扬声器选配,J15/J16,Same Sky,CMS-160903-18SP-X8,,,https://www.sameskydevices.com/product/resource/cms-160903-18sp-x8.pdf#page=2,,1,5,只,,,,外形参考，未确认电感，普通版不装
+扬声器选配,J15/J16,,双线与绝缘固定材料,,,https://www.analog.com/media/en/technical-documentation/data-sheets/max98357a-max98357b.pdf#page=33,,1,5,组,,,,另验密封与声路，两输出均不得接地

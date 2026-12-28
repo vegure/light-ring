@@ -1,0 +1,1098 @@
+{
+  "model": "Independent endpoint stress cases only. Resin dimensions under 100 mm. No process distribution, nominal spring uses E 2100 MPa. Compression excludes pad seating force, measured separately. No creep or friction.",
+  "cautions": "Active contacts require 0 < travel < crest, offset < 0.30 mm. Self-centering assumes free translation, no rotation. Resin extremes outside the calibrated motion range are counterexamples, not load ratings.",
+  "bolts": {
+    "nominal": {
+      "thread_beyond_nut_mm": [
+        1.2,
+        1.2
+      ],
+      "less_than_pitch": 0,
+      "thread_after_point_chamfer_0p10_mm": [
+        1.1,
+        1.1
+      ],
+      "forward_overlap_at_start_with_cradle_mm": [
+        2.1,
+        2.1
+      ],
+      "cradle_states": 1,
+      "start_below_one_pitch": 0,
+      "start_below_two_pitches": 0,
+      "no_axial_pickup": 0,
+      "accepted_start_and_end": 1,
+      "printed_limits_independent_mm": [
+        0.0,
+        0.0
+      ],
+      "cradle_to_seated_nut_mm": [
+        0.7,
+        0.7
+      ],
+      "tip_to_bowed_film_mm": [
+        1.5,
+        1.5
+      ],
+      "fixed_underhead_length_satisfying_all_mm": [
+        11.0,
+        13.25
+      ],
+      "cannot_start_without_cradle": 0,
+      "less_than_pitch_without_cradle": 1,
+      "tip_to_film_mm": [
+        1.5,
+        1.5
+      ],
+      "initial_at_film_mm": [
+        0.1,
+        0.1
+      ],
+      "nut_axial_float_mm": [
+        2.7,
+        2.7
+      ],
+      "below_trial_goals": 0,
+      "below_thread_goal": 0,
+      "below_film_goal": 0,
+      "corners": 1,
+      "incomplete_or_touching": 0,
+      "nominal_hex": [
+        {
+          "across_flats_mm": 4.3,
+          "centred_normal_float_mm": 0.15,
+          "boss_radial_wall_mm": 1.0174,
+          "rotation_from_aligned_deg": 8.588,
+          "ideal_across_corner_stop_mm": 0.3188
+        },
+        {
+          "across_flats_mm": 4.4,
+          "centred_normal_float_mm": 0.2,
+          "boss_radial_wall_mm": 0.9597,
+          "rotation_from_aligned_deg": 12.294,
+          "ideal_across_corner_stop_mm": 0.2188
+        },
+        {
+          "across_flats_mm": 4.5,
+          "centred_normal_float_mm": 0.25,
+          "boss_radial_wall_mm": 0.9019,
+          "rotation_from_aligned_deg": 16.977,
+          "ideal_across_corner_stop_mm": 0.1188
+        }
+      ],
+      "pitch_radius_mm": 28.5,
+      "ideal_m2_pass_radial_mm": 0.1,
+      "rear_bore_radial_mm": 0.35,
+      "centred_float_with_board_mm": 0.3,
+      "scale_limit_percent_if_only_error": 1.0526
+    },
+    "broad": {
+      "thread_beyond_nut_mm": [
+        0.36,
+        2.04
+      ],
+      "less_than_pitch": 2,
+      "thread_after_point_chamfer_0p10_mm": [
+        0.26,
+        1.94
+      ],
+      "forward_overlap_at_start_with_cradle_mm": [
+        1.26,
+        2.94
+      ],
+      "cradle_states": 512,
+      "start_below_one_pitch": 0,
+      "start_below_two_pitches": 0,
+      "no_axial_pickup": 0,
+      "accepted_start_and_end": 512,
+      "printed_limits_independent_mm": [
+        0.1,
+        0.08
+      ],
+      "cradle_to_seated_nut_mm": [
+        0.44,
+        0.96
+      ],
+      "tip_to_bowed_film_mm": [
+        0.67,
+        2.13
+      ],
+      "fixed_underhead_length_satisfying_all_mm": [
+        11.49,
+        12.77
+      ],
+      "cannot_start_without_cradle": 118,
+      "less_than_pitch_without_cradle": 178,
+      "tip_to_film_mm": [
+        0.77,
+        2.23
+      ],
+      "initial_at_film_mm": [
+        -0.69,
+        0.89
+      ],
+      "nut_axial_float_mm": [
+        2.49,
+        2.91
+      ],
+      "below_trial_goals": 0,
+      "below_thread_goal": 0,
+      "below_film_goal": 0,
+      "corners": 256,
+      "incomplete_or_touching": 0,
+      "nominal_hex": [
+        {
+          "across_flats_mm": 4.3,
+          "centred_normal_float_mm": 0.15,
+          "boss_radial_wall_mm": 1.0174,
+          "rotation_from_aligned_deg": 8.588,
+          "ideal_across_corner_stop_mm": 0.3188
+        },
+        {
+          "across_flats_mm": 4.4,
+          "centred_normal_float_mm": 0.2,
+          "boss_radial_wall_mm": 0.9597,
+          "rotation_from_aligned_deg": 12.294,
+          "ideal_across_corner_stop_mm": 0.2188
+        },
+        {
+          "across_flats_mm": 4.5,
+          "centred_normal_float_mm": 0.25,
+          "boss_radial_wall_mm": 0.9019,
+          "rotation_from_aligned_deg": 16.977,
+          "ideal_across_corner_stop_mm": 0.1188
+        }
+      ],
+      "pitch_radius_mm": 28.5,
+      "ideal_m2_pass_radial_mm": 0.1,
+      "rear_bore_radial_mm": 0.35,
+      "centred_float_with_board_mm": 0.3,
+      "scale_limit_percent_if_only_error": 1.0526
+    },
+    "catalogue": {
+      "thread_beyond_nut_mm": [
+        0.04,
+        2.36
+      ],
+      "less_than_pitch": 14,
+      "thread_after_point_chamfer_0p10_mm": [
+        -0.06,
+        2.26
+      ],
+      "forward_overlap_at_start_with_cradle_mm": [
+        0.94,
+        3.26
+      ],
+      "cradle_states": 512,
+      "start_below_one_pitch": 0,
+      "start_below_two_pitches": 0,
+      "no_axial_pickup": 0,
+      "accepted_start_and_end": 500,
+      "printed_limits_independent_mm": [
+        0.2,
+        0.2
+      ],
+      "cradle_to_seated_nut_mm": [
+        0.24,
+        1.16
+      ],
+      "tip_to_bowed_film_mm": [
+        0.45,
+        2.35
+      ],
+      "fixed_underhead_length_satisfying_all_mm": [
+        11.81,
+        12.55
+      ],
+      "cannot_start_without_cradle": 110,
+      "less_than_pitch_without_cradle": 182,
+      "tip_to_film_mm": [
+        0.55,
+        2.45
+      ],
+      "initial_at_film_mm": [
+        -0.91,
+        1.11
+      ],
+      "nut_axial_float_mm": [
+        2.39,
+        3.01
+      ],
+      "below_trial_goals": 6,
+      "below_thread_goal": 6,
+      "below_film_goal": 0,
+      "corners": 256,
+      "incomplete_or_touching": 0,
+      "nominal_hex": [
+        {
+          "across_flats_mm": 4.3,
+          "centred_normal_float_mm": 0.15,
+          "boss_radial_wall_mm": 1.0174,
+          "rotation_from_aligned_deg": 8.588,
+          "ideal_across_corner_stop_mm": 0.3188
+        },
+        {
+          "across_flats_mm": 4.4,
+          "centred_normal_float_mm": 0.2,
+          "boss_radial_wall_mm": 0.9597,
+          "rotation_from_aligned_deg": 12.294,
+          "ideal_across_corner_stop_mm": 0.2188
+        },
+        {
+          "across_flats_mm": 4.5,
+          "centred_normal_float_mm": 0.25,
+          "boss_radial_wall_mm": 0.9019,
+          "rotation_from_aligned_deg": 16.977,
+          "ideal_across_corner_stop_mm": 0.1188
+        }
+      ],
+      "pitch_radius_mm": 28.5,
+      "ideal_m2_pass_radial_mm": 0.1,
+      "rear_bore_radial_mm": 0.35,
+      "centred_float_with_board_mm": 0.3,
+      "scale_limit_percent_if_only_error": 1.0526
+    }
+  },
+  "stack": {
+    "nominal": {
+      "cases": 1,
+      "dimensions_mm": {
+        "groove_from_pcb": [
+          6.54,
+          0.0
+        ],
+        "upper_height": [
+          2.5,
+          0.0
+        ],
+        "crown": [
+          1.65,
+          0.0
+        ],
+        "washer": [
+          0.5,
+          0.0
+        ],
+        "ear": [
+          1.0,
+          0.0
+        ],
+        "waist": [
+          2.94,
+          0.0
+        ],
+        "inner": [
+          5.72,
+          0.0
+        ],
+        "land": [
+          1.89,
+          0.0
+        ],
+        "pad": [
+          2.0,
+          0.0
+        ]
+      },
+      "free_pad_space_mm": [
+        1.65,
+        1.65
+      ],
+      "compression_percent": [
+        17.5,
+        17.5
+      ],
+      "independent_of_head_height": true,
+      "head_to_hood_mm": [
+        0.89,
+        0.89
+      ],
+      "by_crown_mm": {
+        "1.65": [
+          17.5,
+          17.5
+        ]
+      },
+      "free_thickness_for_17p5_percent_mm": [
+        2.0,
+        2.0
+      ],
+      "no_preload": 0,
+      "just_touching": 0,
+      "above_30_percent": 0,
+      "target_10_to_25": 1,
+      "possible_with_single_site_trim": 1,
+      "by_trim_count": {
+        "-0.20": 0,
+        "-0.10": 1,
+        "+0.00": 1,
+        "+0.10": 1,
+        "+0.20": 0
+      },
+      "lower_seam_mm": [
+        0.6,
+        0.6
+      ],
+      "inner_top_space_mm": [
+        0.32,
+        0.32
+      ],
+      "hard_hit": 0
+    },
+    "moderate": {
+      "cases": 512,
+      "dimensions_mm": {
+        "groove_from_pcb": [
+          6.54,
+          0.075
+        ],
+        "upper_height": [
+          2.5,
+          0.04
+        ],
+        "crown": [
+          1.65,
+          0.15
+        ],
+        "washer": [
+          0.5,
+          0.025
+        ],
+        "ear": [
+          1.0,
+          0.04
+        ],
+        "waist": [
+          2.94,
+          0.04
+        ],
+        "inner": [
+          5.72,
+          0.04
+        ],
+        "land": [
+          1.89,
+          0.04
+        ],
+        "pad": [
+          2.0,
+          0.05
+        ]
+      },
+      "free_pad_space_mm": [
+        1.47,
+        1.83
+      ],
+      "compression_percent": [
+        6.153846,
+        28.292683
+      ],
+      "independent_of_head_height": true,
+      "head_to_hood_mm": [
+        0.56,
+        1.22
+      ],
+      "by_crown_mm": {
+        "1.5": [
+          6.153846,
+          28.292683
+        ],
+        "1.8": [
+          6.153846,
+          28.292683
+        ]
+      },
+      "free_thickness_for_17p5_percent_mm": [
+        1.781818,
+        2.218182
+      ],
+      "no_preload": 0,
+      "just_touching": 0,
+      "above_30_percent": 0,
+      "target_10_to_25": 448,
+      "possible_with_single_site_trim": 512,
+      "by_trim_count": {
+        "-0.20": 192,
+        "-0.10": 320,
+        "+0.00": 448,
+        "+0.10": 320,
+        "+0.20": 192
+      },
+      "lower_seam_mm": [
+        0.42,
+        0.78
+      ],
+      "inner_top_space_mm": [
+        0.18,
+        0.46
+      ],
+      "hard_hit": 0
+    },
+    "broad": {
+      "cases": 512,
+      "dimensions_mm": {
+        "groove_from_pcb": [
+          6.54,
+          0.15
+        ],
+        "upper_height": [
+          2.5,
+          0.08
+        ],
+        "crown": [
+          1.65,
+          0.15
+        ],
+        "washer": [
+          0.5,
+          0.05
+        ],
+        "ear": [
+          1.0,
+          0.08
+        ],
+        "waist": [
+          2.94,
+          0.08
+        ],
+        "inner": [
+          5.72,
+          0.08
+        ],
+        "land": [
+          1.89,
+          0.08
+        ],
+        "pad": [
+          2.0,
+          0.1
+        ]
+      },
+      "free_pad_space_mm": [
+        1.29,
+        2.01
+      ],
+      "compression_percent": [
+        -5.789474,
+        38.571429
+      ],
+      "independent_of_head_height": true,
+      "head_to_hood_mm": [
+        0.38,
+        1.4
+      ],
+      "by_crown_mm": {
+        "1.5": [
+          -5.789474,
+          38.571429
+        ],
+        "1.8": [
+          -5.789474,
+          38.571429
+        ]
+      },
+      "free_thickness_for_17p5_percent_mm": [
+        1.563636,
+        2.436364
+      ],
+      "no_preload": 32,
+      "just_touching": 0,
+      "above_30_percent": 80,
+      "target_10_to_25": 256,
+      "possible_with_single_site_trim": 480,
+      "by_trim_count": {
+        "-0.20": 192,
+        "-0.10": 240,
+        "+0.00": 256,
+        "+0.10": 240,
+        "+0.20": 176
+      },
+      "lower_seam_mm": [
+        0.24,
+        0.96
+      ],
+      "inner_top_space_mm": [
+        0.04,
+        0.6
+      ],
+      "hard_hit": 0
+    },
+    "catalogue": {
+      "cases": 512,
+      "dimensions_mm": {
+        "groove_from_pcb": [
+          6.54,
+          0.5
+        ],
+        "upper_height": [
+          2.5,
+          0.2
+        ],
+        "crown": [
+          1.65,
+          0.15
+        ],
+        "washer": [
+          0.5,
+          0.05
+        ],
+        "ear": [
+          1.0,
+          0.2
+        ],
+        "waist": [
+          2.94,
+          0.2
+        ],
+        "inner": [
+          5.72,
+          0.2
+        ],
+        "land": [
+          1.89,
+          0.2
+        ],
+        "pad": [
+          2.0,
+          0.1
+        ]
+      },
+      "free_pad_space_mm": [
+        0.7,
+        2.6
+      ],
+      "compression_percent": [
+        -36.842105,
+        66.666667
+      ],
+      "independent_of_head_height": true,
+      "head_to_hood_mm": [
+        -0.21,
+        1.99
+      ],
+      "by_crown_mm": {
+        "1.5": [
+          -36.842105,
+          66.666667
+        ],
+        "1.8": [
+          -36.842105,
+          66.666667
+        ]
+      },
+      "free_thickness_for_17p5_percent_mm": [
+        0.848485,
+        3.151515
+      ],
+      "no_preload": 192,
+      "just_touching": 32,
+      "above_30_percent": 192,
+      "target_10_to_25": 96,
+      "possible_with_single_site_trim": 128,
+      "by_trim_count": {
+        "-0.20": 48,
+        "-0.10": 80,
+        "+0.00": 96,
+        "+0.10": 80,
+        "+0.20": 48
+      },
+      "lower_seam_mm": [
+        -0.35,
+        1.55
+      ],
+      "inner_top_space_mm": [
+        -0.43,
+        1.07
+      ],
+      "hard_hit": 212
+    }
+  },
+  "trim_examples": {
+    "nominal": {
+      "gaps_mm": [
+        1.65,
+        1.65,
+        1.65,
+        1.65
+      ],
+      "pads_with_tape_mm": [
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ],
+      "trials": {
+        "-0.20": {
+          "compression_percent": [
+            7.5,
+            7.5,
+            7.5,
+            7.5
+          ],
+          "all_sites_in_window": false
+        },
+        "-0.10": {
+          "compression_percent": [
+            12.5,
+            12.5,
+            12.5,
+            12.5
+          ],
+          "all_sites_in_window": true
+        },
+        "+0.00": {
+          "compression_percent": [
+            17.5,
+            17.5,
+            17.5,
+            17.5
+          ],
+          "all_sites_in_window": true
+        },
+        "+0.10": {
+          "compression_percent": [
+            22.5,
+            22.5,
+            22.5,
+            22.5
+          ],
+          "all_sites_in_window": true
+        },
+        "+0.20": {
+          "compression_percent": [
+            27.5,
+            27.5,
+            27.5,
+            27.5
+          ],
+          "all_sites_in_window": false
+        }
+      },
+      "acceptable": [
+        "-0.10",
+        "+0.00",
+        "+0.10"
+      ]
+    },
+    "high_gap": {
+      "gaps_mm": [
+        1.87,
+        1.91,
+        1.93,
+        1.86
+      ],
+      "pads_with_tape_mm": [
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ],
+      "trials": {
+        "-0.20": {
+          "compression_percent": [
+            -3.5,
+            -5.5,
+            -6.5,
+            -3.0
+          ],
+          "all_sites_in_window": false
+        },
+        "-0.10": {
+          "compression_percent": [
+            1.5,
+            -0.5,
+            -1.5,
+            2.0
+          ],
+          "all_sites_in_window": false
+        },
+        "+0.00": {
+          "compression_percent": [
+            6.5,
+            4.5,
+            3.5,
+            7.0
+          ],
+          "all_sites_in_window": false
+        },
+        "+0.10": {
+          "compression_percent": [
+            11.5,
+            9.5,
+            8.5,
+            12.0
+          ],
+          "all_sites_in_window": false
+        },
+        "+0.20": {
+          "compression_percent": [
+            16.5,
+            14.5,
+            13.5,
+            17.0
+          ],
+          "all_sites_in_window": true
+        }
+      },
+      "acceptable": [
+        "+0.20"
+      ]
+    },
+    "incompatible": {
+      "gaps_mm": [
+        1.44,
+        1.84,
+        1.75,
+        1.6
+      ],
+      "pads_with_tape_mm": [
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ],
+      "trials": {
+        "-0.20": {
+          "compression_percent": [
+            18.0,
+            -2.0,
+            2.5,
+            10.0
+          ],
+          "all_sites_in_window": false
+        },
+        "-0.10": {
+          "compression_percent": [
+            23.0,
+            3.0,
+            7.5,
+            15.0
+          ],
+          "all_sites_in_window": false
+        },
+        "+0.00": {
+          "compression_percent": [
+            28.0,
+            8.0,
+            12.5,
+            20.0
+          ],
+          "all_sites_in_window": false
+        },
+        "+0.10": {
+          "compression_percent": [
+            33.0,
+            13.0,
+            17.5,
+            25.0
+          ],
+          "all_sites_in_window": false
+        },
+        "+0.20": {
+          "compression_percent": [
+            38.0,
+            18.0,
+            22.5,
+            30.0
+          ],
+          "all_sites_in_window": false
+        }
+      },
+      "acceptable": []
+    }
+  },
+  "bearing": {
+    "radial_fillets": {
+      "ear_id_mm": 2.8,
+      "minimum_inspected_id_mm": 2.7,
+      "minimum_clearance_at_offset_010_mm": 0.05,
+      "shoulder_d_example_mm": 2.4,
+      "at_offset_020_mm": -0.0,
+      "at_offset_010_mm": 0.1,
+      "rule": "Positive clearance (actual bore minus root shoulder)/2 minus actual eccentricity, and flush underside contact are independently required."
+    },
+    "minimum_effective_head_d_mm": 3.3,
+    "maximum_printed_ear_id_mm": 2.9,
+    "underhead_relief_assumed_d_mm": 2.4,
+    "max_true_offset_mm": 0.1,
+    "guaranteed_annular_width_mm": 0.1,
+    "guaranteed_concentric_area_mm2": 1.00531,
+    "effective_head_area_if_centered_mm2": 1.947787,
+    "note": "Conditional planar footprint only if seated. A projecting shoulder can prevent contact. Verify bearing face, fillet, edge breaks, flatness and creep on a coupon."
+  },
+  "fastening_limits_mm": {
+    "support_above_bottom": [
+      10.4,
+      0.1
+    ],
+    "nut_stop_depth": [
+      4.3,
+      0.1
+    ],
+    "board": [
+      1.6,
+      0.1
+    ],
+    "washer": [
+      0.5,
+      0.05
+    ],
+    "ear": [
+      1.0,
+      0.08
+    ],
+    "nut": [
+      1.6,
+      0.06
+    ],
+    "under_head": [
+      12.0,
+      0.35
+    ],
+    "signed_tape_face_inset": [
+      0.0,
+      0.05
+    ],
+    "added_inward_film_bow": [
+      0,
+      0.1
+    ],
+    "cradle": [
+      2.0,
+      0.1
+    ]
+  },
+  "latch": {
+    "nominal": {
+      "seat_mm": 0.23,
+      "peak_mm": 0.4,
+      "stiffness_range_fraction": 0.0,
+      "radial_error_mm": 0.0,
+      "axial_error_mm": 0.0,
+      "pair_states": 1,
+      "active_within_offset_window": 1,
+      "offset_window_mm": 0.3,
+      "free_xy_magnitude_mm": [
+        0.065195,
+        0.065195
+      ],
+      "min_free_travel_mm": [
+        0.164916,
+        0.164916
+      ],
+      "valid_axial_reaction_N": [
+        1.646258,
+        1.646258
+      ],
+      "max_peak_assuming_xy_held_mm": [
+        0.432947,
+        0.432947
+      ],
+      "held_above_point_55": 0,
+      "above_duct_gap_if_same_shift": 0,
+      "above_012_registration_goal": 0,
+      "residual_2kPa_1g_duct_20mN_N": [
+        1.36853,
+        1.36853
+      ],
+      "failed_2kPa_1g_duct_20mN": 0,
+      "failed_2kPa_2g_duct_20mN": 0,
+      "cover_gravity_1g_N": 0.18618,
+      "pad_area_mm2": 28.274334,
+      "admissible_avg_pad_kPa_at_1g": [
+        48.545027,
+        48.545027
+      ],
+      "admissible_avg_pad_kPa_at_2g": [
+        41.96026,
+        41.96026
+      ],
+      "failed_3kPa_1g_screen": 0
+    },
+    "moderate": {
+      "seat_mm": 0.23,
+      "peak_mm": 0.4,
+      "stiffness_range_fraction": 0.15,
+      "radial_error_mm": 0.08,
+      "axial_error_mm": 0.05,
+      "pair_states": 512,
+      "active_within_offset_window": 512,
+      "offset_window_mm": 0.3,
+      "free_xy_magnitude_mm": [
+        0.009615,
+        0.275346
+      ],
+      "min_free_travel_mm": [
+        0.05557,
+        0.328656
+      ],
+      "valid_axial_reaction_N": [
+        0.6084,
+        2.963265
+      ],
+      "max_peak_assuming_xy_held_mm": [
+        0.327588,
+        0.647725
+      ],
+      "held_above_point_55": 40,
+      "above_duct_gap_if_same_shift": 0,
+      "above_012_registration_goal": 241,
+      "residual_2kPa_1g_duct_20mN_N": [
+        0.330671,
+        2.685536
+      ],
+      "failed_2kPa_1g_duct_20mN": 0,
+      "failed_2kPa_2g_duct_20mN": 0,
+      "cover_gravity_1g_N": 0.18618,
+      "pad_area_mm2": 28.274334,
+      "admissible_avg_pad_kPa_at_1g": [
+        11.838294,
+        95.124607
+      ],
+      "admissible_avg_pad_kPa_at_2g": [
+        5.253526,
+        88.539839
+      ],
+      "failed_3kPa_1g_screen": 0
+    },
+    "loose": {
+      "seat_mm": 0.23,
+      "peak_mm": 0.4,
+      "stiffness_range_fraction": 0.25,
+      "radial_error_mm": 0.15,
+      "axial_error_mm": 0.1,
+      "pair_states": 512,
+      "active_within_offset_window": 397,
+      "offset_window_mm": 0.3,
+      "free_xy_magnitude_mm": [
+        0.001824,
+        0.492971
+      ],
+      "min_free_travel_mm": [
+        -0.029299,
+        0.445419
+      ],
+      "valid_axial_reaction_N": [
+        0.15828,
+        4.294587
+      ],
+      "max_peak_assuming_xy_held_mm": [
+        0.251441,
+        0.85759
+      ],
+      "held_above_point_55": 165,
+      "above_duct_gap_if_same_shift": 59,
+      "above_012_registration_goal": 414,
+      "residual_2kPa_1g_duct_20mN_N": [
+        -0.119448,
+        4.016858
+      ],
+      "failed_2kPa_1g_duct_20mN": 124,
+      "failed_2kPa_2g_duct_20mN": 144,
+      "cover_gravity_1g_N": 0.18618,
+      "pad_area_mm2": 28.274334,
+      "admissible_avg_pad_kPa_at_1g": [
+        -4.081429,
+        142.210486
+      ],
+      "admissible_avg_pad_kPa_at_2g": [
+        -10.666196,
+        135.625718
+      ],
+      "failed_3kPa_1g_screen": 134
+    },
+    "independent_resin": {
+      "seat_mm": 0.23,
+      "peak_mm": 0.4,
+      "stiffness_range_fraction": 0.25,
+      "radial_error_mm": 0.4,
+      "axial_error_mm": 0.4,
+      "pair_states": 512,
+      "active_within_offset_window": 8,
+      "offset_window_mm": 0.3,
+      "free_xy_magnitude_mm": [
+        0.020978,
+        1.322346
+      ],
+      "min_free_travel_mm": [
+        -0.835019,
+        0.955795
+      ],
+      "valid_axial_reaction_N": [
+        1.234694,
+        2.057823
+      ],
+      "max_peak_assuming_xy_held_mm": [
+        0.01579,
+        1.61656
+      ],
+      "held_above_point_55": 352,
+      "above_duct_gap_if_same_shift": 420,
+      "above_012_registration_goal": 470,
+      "residual_2kPa_1g_duct_20mN_N": [
+        0.956965,
+        1.780094
+      ],
+      "failed_2kPa_1g_duct_20mN": 504,
+      "failed_2kPa_2g_duct_20mN": 504,
+      "cover_gravity_1g_N": 0.18618,
+      "pad_area_mm2": 28.274334,
+      "admissible_avg_pad_kPa_at_1g": [
+        33.988909,
+        63.101146
+      ],
+      "admissible_avg_pad_kPa_at_2g": [
+        27.404141,
+        56.516379
+      ],
+      "failed_3kPa_1g_screen": 504
+    }
+  },
+  "seal_and_switch": {
+    "assumed_tube_modulus_MPa": 2.0,
+    "screen_pressure_target_kPa": 2.0,
+    "tube_area_mm2": 5.30144,
+    "note": "Sensitivity only. Assumes the same closure error at the button and the mic. Switch reaction, nonlinear elasticity and friction omitted.",
+    "cases": [
+      {
+        "height_loss_mm": 0.0,
+        "estimated_tube_reaction_N": 0.0,
+        "opposing_load_N": 0.242729,
+        "residual_vs_moderate_min_N": 0.365671,
+        "button_air_remaining_mm": 0.1,
+        "possible_switch_prepress_mm": 0
+      },
+      {
+        "height_loss_mm": 0.01,
+        "estimated_tube_reaction_N": 0.018156,
+        "opposing_load_N": 0.274501,
+        "residual_vs_moderate_min_N": 0.333899,
+        "button_air_remaining_mm": 0.09,
+        "possible_switch_prepress_mm": 0
+      },
+      {
+        "height_loss_mm": 0.04,
+        "estimated_tube_reaction_N": 0.072622,
+        "opposing_load_N": 0.369818,
+        "residual_vs_moderate_min_N": 0.238582,
+        "button_air_remaining_mm": 0.06,
+        "possible_switch_prepress_mm": 0
+      },
+      {
+        "height_loss_mm": 0.08,
+        "estimated_tube_reaction_N": 0.145245,
+        "opposing_load_N": 0.496907,
+        "residual_vs_moderate_min_N": 0.111493,
+        "button_air_remaining_mm": 0.02,
+        "possible_switch_prepress_mm": 0
+      },
+      {
+        "height_loss_mm": 0.15,
+        "estimated_tube_reaction_N": 0.272334,
+        "opposing_load_N": 0.719313,
+        "residual_vs_moderate_min_N": -0.110913,
+        "button_air_remaining_mm": 0,
+        "possible_switch_prepress_mm": 0.05
+      }
+    ]
+  }
+}

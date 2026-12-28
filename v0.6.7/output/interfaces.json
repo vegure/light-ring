@@ -1,0 +1,297 @@
+{
+  "staggered_walls": {
+    "min_solid_mm": 0.5,
+    "z_gap_mm": 0.6,
+    "vertical_overlap_mm": 1.31,
+    "directions_passed_at_point_40_mm": 12,
+    "offset_point_55_mm_clash_mm3": 0.928979,
+    "scope": "Only the two baffle pieces. The tube and screw pattern constrain motion independently.",
+    "lower_shift_x_point_40_fixed_tube_clash_mm3": 0.164132
+  },
+  "keying": {
+    "half_turn_down_still_fits_screws": true,
+    "half_turn_lower_to_tube_mm3": 12.475786,
+    "half_turn_lower_to_upper_mm3": 0,
+    "upper_rotation_deg": {
+      "-1.5": {
+        "to_tube_mm3": 1.00988,
+        "to_lid_mm3": 0.10013,
+        "to_lower_mm3": 0.120509,
+        "tube_gap_mm": 0.0
+      },
+      "-1.0": {
+        "to_tube_mm3": 0.306291,
+        "to_lid_mm3": 0,
+        "to_lower_mm3": 0,
+        "tube_gap_mm": 0.0
+      },
+      "-0.5": {
+        "to_tube_mm3": 0,
+        "to_lid_mm3": 0,
+        "to_lower_mm3": 0,
+        "tube_gap_mm": 0.101292
+      },
+      "0.5": {
+        "to_tube_mm3": 0,
+        "to_lid_mm3": 0,
+        "to_lower_mm3": 0,
+        "tube_gap_mm": 0.101292
+      },
+      "1.0": {
+        "to_tube_mm3": 0.306291,
+        "to_lid_mm3": 0,
+        "to_lower_mm3": 0,
+        "tube_gap_mm": 0.0
+      },
+      "1.5": {
+        "to_tube_mm3": 1.00988,
+        "to_lid_mm3": 0.10013,
+        "to_lower_mm3": 0.097286,
+        "tube_gap_mm": 0.0
+      }
+    },
+    "one_degree_upper_to_tube_mm3": 0.306291,
+    "one_degree_upper_to_lid_mm3": 0,
+    "tube_envelope_radial_gaps_mm": [
+      0.35,
+      0.35
+    ],
+    "nominal_sound_axis_xy_mm": [
+      -9.747600000000006,
+      -26.781200000000005
+    ]
+  },
+  "contact_mm2_per_joint": {
+    "head_on_ear": 4.30595,
+    "ear_on_shim": 13.47743,
+    "shim_on_board": 14.72622,
+    "support_under_board": 13.9094,
+    "nut_on_plastic": 8.13085
+  },
+  "cushion_plan_mm2": 7.068583,
+  "minimum_nominal_head_bearing_mm2": 3.463606,
+  "solid_head_envelopes": {
+    "small": {
+      "under_hood_mm": 1.04,
+      "to_foam_mm": 6.682177
+    },
+    "large": {
+      "under_hood_mm": 0.74,
+      "to_foam_mm": 6.532177
+    }
+  },
+  "light_well_offset_tests": [
+    {
+      "x": 0.2,
+      "y": 0,
+      "yaw_deg": 0,
+      "to_lower": 0.3,
+      "to_lid": 0.32
+    },
+    {
+      "x": -0.2,
+      "y": 0,
+      "yaw_deg": 0,
+      "to_lower": 0.3,
+      "to_lid": 0.32
+    },
+    {
+      "x": 0,
+      "y": 0.2,
+      "yaw_deg": 0,
+      "to_lower": 0.3,
+      "to_lid": 0.32
+    },
+    {
+      "x": 0,
+      "y": -0.2,
+      "yaw_deg": 0,
+      "to_lower": 0.303648,
+      "to_lid": 0.32
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "yaw_deg": 0.12,
+      "to_lower": 0.5,
+      "to_lid": 0.32
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "yaw_deg": -0.12,
+      "to_lower": 0.5,
+      "to_lid": 0.32
+    }
+  ],
+  "centered_face_test_gauge_d_mm": 4.0,
+  "installed_foam_d_mm": 3.0,
+  "head_socket_relief_mm2": 1.46358,
+  "note": "Contact areas use centred, sharp-edged hardware. Thread relief, pressure, foam recovery and torque are not calibrated.",
+  "antenna_reserve": {
+    "body_mm": [
+      25,
+      6,
+      0.2
+    ],
+    "adhesive_allowance_mm": 0.1,
+    "arc_deg": [
+      116.0027,
+      153.9973
+    ],
+    "z_mm": [
+      -7.7,
+      -1.7
+    ],
+    "pcb_body_mm": 0.707107,
+    "to_peak_hooks_mm": 8.799134,
+    "cases": {
+      "vent": {
+        "tested_components": 26,
+        "bonding_face_continuous": true
+      },
+      "closed": {
+        "tested_components": 26,
+        "bonding_face_continuous": true
+      },
+      "speaker": {
+        "tested_components": 31,
+        "bonding_face_continuous": true
+      }
+    },
+    "note": "Provisional antenna envelope only, no coax, strain relief, ground-plane or RF check."
+  },
+  "unchanged_vs_066": {
+    "vent": {
+      "identical": [
+        "battery",
+        "capacitors",
+        "cell_terminations",
+        "electronics",
+        "foot_1",
+        "foot_2",
+        "foot_3",
+        "foot_4",
+        "leds",
+        "lenses",
+        "module",
+        "ntc_100k",
+        "ntc_10k",
+        "pads",
+        "pcb",
+        "power_amp",
+        "retainers",
+        "rt2",
+        "rt2_bond",
+        "rt2_j6",
+        "rt2_j7",
+        "rt2_supports",
+        "spacers",
+        "switch",
+        "tube",
+        "usb",
+        "usb_tongue"
+      ],
+      "replaced": [
+        "baffle",
+        "button",
+        "cushions",
+        "front",
+        "nuts",
+        "rear",
+        "screws",
+        "upper"
+      ],
+      "added": []
+    },
+    "closed": {
+      "identical": [
+        "battery",
+        "capacitors",
+        "cell_terminations",
+        "electronics",
+        "foot_1",
+        "foot_2",
+        "foot_3",
+        "foot_4",
+        "leds",
+        "lenses",
+        "module",
+        "ntc_100k",
+        "ntc_10k",
+        "pads",
+        "pcb",
+        "power_amp",
+        "retainers",
+        "rt2",
+        "rt2_bond",
+        "rt2_j6",
+        "rt2_j7",
+        "rt2_supports",
+        "spacers",
+        "switch",
+        "tube",
+        "usb",
+        "usb_tongue"
+      ],
+      "replaced": [
+        "baffle",
+        "button",
+        "cushions",
+        "front",
+        "nuts",
+        "rear",
+        "screws",
+        "upper"
+      ],
+      "added": []
+    },
+    "speaker": {
+      "identical": [
+        "battery",
+        "capacitors",
+        "cell_terminations",
+        "electronics",
+        "foot_1",
+        "foot_2",
+        "foot_3",
+        "foot_4",
+        "leds",
+        "lenses",
+        "module",
+        "ntc_100k",
+        "ntc_10k",
+        "pads",
+        "pcb",
+        "power_amp",
+        "retainers",
+        "rt2",
+        "rt2_bond",
+        "rt2_j6",
+        "rt2_j7",
+        "rt2_supports",
+        "spacers",
+        "speaker",
+        "spk_joints",
+        "spk_negative",
+        "spk_pads",
+        "spk_positive",
+        "switch",
+        "tube",
+        "usb",
+        "usb_tongue"
+      ],
+      "replaced": [
+        "baffle",
+        "button",
+        "cushions",
+        "front",
+        "nuts",
+        "rear",
+        "screws",
+        "upper"
+      ],
+      "added": []
+    }
+  }
+}
