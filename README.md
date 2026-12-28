@@ -20,7 +20,7 @@ https://github.com/user-attachments/assets/04adb70e-717a-49e1-a3dc-62dfa1c2a855
 
 **拆掉上盖，主板仍锁在底座上。** 四颗黄铜螺钉固定 PCB 和隔光下架的小耳。上环从螺钉上方连续跨过，主亮带不必给贯穿灯面的螺柱让位。上盖靠三处暗扣独立固定。点击爆炸图可以旋转、合拢和逐步拆装。
 
-[![v0.6.7 通风版爆炸图，标注上盖、键帽、导音管、上下隔光件、四层主板、电池参考包络、底座和紧固件。](docs/industrial-design/images/exploded.png)](https://vegure.github.io/light-ring/v0.6.7/#explode)
+[![v0.6.7 通风版爆炸图，标注上盖、键帽、导音管、上下隔光件、四层主板、电池参考包络、底座和紧固件。](https://vegure.github.io/light-ring/media/exploded.png)](https://vegure.github.io/light-ring/v0.6.7/#explode)
 
 [看整机](https://vegure.github.io/light-ring/v0.6.7/#shell) · [16 步装拆](https://vegure.github.io/light-ring/v0.6.7/#assembly) · [三楔拆盖](https://vegure.github.io/light-ring/v0.6.7/#disassembly) · [弹臂根部](https://vegure.github.io/light-ring/v0.6.7/#root) · [螺钉剖面](https://vegure.github.io/light-ring/v0.6.7/#screw) · [软垫剖面](https://vegure.github.io/light-ring/v0.6.7/#pad) · [键帽行程](https://vegure.github.io/light-ring/v0.6.7/#button)
 
@@ -34,7 +34,7 @@ https://github.com/user-attachments/assets/04adb70e-717a-49e1-a3dc-62dfa1c2a855
 
 **中圈串光减少，外圈内缘仍有暗区。** 逐颗 LED 追踪折射、散射、反射与吸收，再用固件输出的 RGB 码值合成同曝光图。两版都放在 84 mm 画幅内，保证新版边缘也计入统计。
 
-[![同一曝光下两代面盖的出光对比。上排 v0.6.6，下排 v0.6.7。按列分别为彩虹、三色分圈、中圈白光和单灯绿光。](enclosure/product/v0.6.7/optics/images/compare.png)](https://vegure.github.io/light-ring/v0.6.7/optics/bench.html)
+[![同一曝光下两代面盖的出光对比。上排 v0.6.6，下排 v0.6.7。按列分别为彩虹、三色分圈、中圈白光和单灯绿光。](https://vegure.github.io/light-ring/media/compare.png)](https://vegure.github.io/light-ring/v0.6.7/optics/bench.html)
 
 | 同一材料假设下的模拟量 | v0.6.6 | v0.6.7 |
 | --- | ---: | ---: |
@@ -50,7 +50,7 @@ https://github.com/user-attachments/assets/04adb70e-717a-49e1-a3dc-62dfa1c2a855
 
 **旧壳模型中，主板同样接近 45 °C，电芯局部却相差 13.2 °C。** 在 25 °C 环境里，中亮半小时的热点靠近主控，电芯局部约 39.7 °C。边充边亮 2 分钟的热点在充电芯片旁，电芯只有 26.5 °C。用板温判断电芯状态需要考虑热量传过去的时间。
 
-[![旧壳三个时刻的主板背面铜层温度图，共用同一色标。点击查看工况和分层热场。](docs/industrial-design/thermal/thermal.png)](https://vegure.github.io/light-ring/thermal/field.html)
+[![旧壳三个时刻的主板背面铜层温度图，共用同一色标。点击查看工况和分层热场。](https://vegure.github.io/light-ring/media/thermal.png)](https://vegure.github.io/light-ring/thermal/field.html)
 
 - **几何与网格。** 把旧款 Ø80 mm PETG 壳、四层 Gerber 和 603450 电池参考包络放回装配位置，按 1 mm 方格分层，普通版共 44,465 个热节点。
 - **热源与控制。** 每 10 ms 更新固件，按各颗灯的 RGB、电源损耗和电池状态分配发热，每秒求解温度并回送两路板温。中亮半小时平均发热 1.126 W。主板净传给电芯约 443 J，电芯自身产生约 16 J。
@@ -62,7 +62,7 @@ https://github.com/user-attachments/assets/04adb70e-717a-49e1-a3dc-62dfa1c2a855
 
 **Ø74 × 1.6 mm，FR-4 四层，外铜 1 oz、内铜 0.5 oz，绿油白字、沉金、过孔双面盖油。** 外、中、内圈分别布置 36、24、16 颗灯。主板正面有 153 个贴装位，背面有 97 个。
 
-[![PCB v0.6.2 双面装配示意。正面为灯环和按键，背面为 ESP32-S3、惯性传感器、磁力计、功放和底进音麦克风。](docs/industrial-design/images/pcb.png)](docs/industrial-design/electronics/README.md)
+[![PCB v0.6.2 双面装配示意。正面为灯环和按键，背面为 ESP32-S3、惯性传感器、磁力计、功放和底进音麦克风。](https://vegure.github.io/light-ring/media/pcb.png)](docs/industrial-design/electronics/README.md)
 
 | 嘉立创工序 | 设计数据 | 投产前要确认 |
 | --- | --- | --- |
@@ -77,7 +77,7 @@ https://github.com/user-attachments/assets/04adb70e-717a-49e1-a3dc-62dfa1c2a855
 
 **按嘉立创 SLA 做一套通风版首件。** [官方工艺参数](https://www.jlc-3dp.cn/processParam)给出的百毫米内树脂件一般尺寸精度参考 ±0.20 mm，孔径参考 ±0.30 mm。局部间隙和四处预压还受收缩、翘曲和支撑残留影响，需要用同一批次材料试配。
 
-[![上盖卡扣、根部有限元应变、底装螺母和隔光架压垫的尺寸剖面。](enclosure/product/v0.6.7/preview/sections.png)](enclosure/product/v0.6.7/fit.md)
+[![上盖卡扣、根部有限元应变、底装螺母和隔光架压垫的尺寸剖面。](https://vegure.github.io/light-ring/media/sections.png)](enclosure/product/v0.6.7/fit.md)
 
 | 打印件 | 嘉立创树脂 | 关键验收点 | 五套件数 | 120 小时试算 |
 | --- | --- | --- | ---: | ---: |
