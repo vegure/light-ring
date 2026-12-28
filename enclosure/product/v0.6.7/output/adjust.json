@@ -1,0 +1,139 @@
+{
+  "variants": {
+    "baffle-down20": {
+      "delta_mm": -0.2,
+      "land_z_mm": 2.19,
+      "height_from_bed_mm": 1.69,
+      "step": {
+        "solids": 1,
+        "size_mm": [
+          58.0,
+          62.0812,
+          5.72
+        ],
+        "valid": true
+      },
+      "stl": {
+        "size_mm": [
+          58.0,
+          62.0812,
+          5.72
+        ],
+        "volume_mm3": 1777.194,
+        "faces": 14648,
+        "watertight": true,
+        "bodies": 1,
+        "print_rotate_x_deg": 0
+      },
+      "changed_mm3": 11.083539,
+      "outside_four_seats_mm3": 0,
+      "space_at_nominal_closure_mm": 1.85,
+      "unchanged_gap_to_upper_mm": 0.5,
+      "pad_compression_at_2_mm_pct": 7.5
+    },
+    "baffle-down10": {
+      "delta_mm": -0.1,
+      "land_z_mm": 2.29,
+      "height_from_bed_mm": 1.79,
+      "step": {
+        "solids": 1,
+        "size_mm": [
+          58.0,
+          62.0812,
+          5.72
+        ],
+        "valid": true
+      },
+      "stl": {
+        "size_mm": [
+          58.0,
+          62.0812,
+          5.72
+        ],
+        "volume_mm3": 1782.736,
+        "faces": 14648,
+        "watertight": true,
+        "bodies": 1,
+        "print_rotate_x_deg": 0
+      },
+      "changed_mm3": 5.541769,
+      "outside_four_seats_mm3": 0,
+      "space_at_nominal_closure_mm": 1.75,
+      "unchanged_gap_to_upper_mm": 0.5,
+      "pad_compression_at_2_mm_pct": 12.5
+    },
+    "baffle-up10": {
+      "delta_mm": 0.1,
+      "land_z_mm": 2.49,
+      "height_from_bed_mm": 1.99,
+      "step": {
+        "solids": 1,
+        "size_mm": [
+          58.0,
+          62.0812,
+          5.72
+        ],
+        "valid": true
+      },
+      "stl": {
+        "size_mm": [
+          58.0,
+          62.0812,
+          5.72
+        ],
+        "volume_mm3": 1793.82,
+        "faces": 14648,
+        "watertight": true,
+        "bodies": 1,
+        "print_rotate_x_deg": 0
+      },
+      "changed_mm3": 5.541769,
+      "outside_four_seats_mm3": 0,
+      "space_at_nominal_closure_mm": 1.55,
+      "unchanged_gap_to_upper_mm": 0.5,
+      "pad_compression_at_2_mm_pct": 22.5
+    },
+    "baffle-up20": {
+      "delta_mm": 0.2,
+      "land_z_mm": 2.59,
+      "height_from_bed_mm": 2.09,
+      "step": {
+        "solids": 1,
+        "size_mm": [
+          58.0,
+          62.0812,
+          5.72
+        ],
+        "valid": true
+      },
+      "stl": {
+        "size_mm": [
+          58.0,
+          62.0812,
+          5.72
+        ],
+        "volume_mm3": 1799.361,
+        "faces": 14644,
+        "watertight": true,
+        "bodies": 1,
+        "print_rotate_x_deg": 0
+      },
+      "changed_mm3": 11.083539,
+      "outside_four_seats_mm3": 0,
+      "space_at_nominal_closure_mm": 1.45,
+      "unchanged_gap_to_upper_mm": 0.5,
+      "pad_compression_at_2_mm_pct": 27.5
+    }
+  },
+  "note": "Choose one lower frame after a dry fit. Nominal CAD and the principal optical run use the standard frame. Each trim requires a new measurement of the assembled part.",
+  "files_sha256": {
+    "baffle-down10.step": "0b943a11486270a0bf656f304f9c134eb6f76e4fdee08d2d838eb81c01104fa9",
+    "baffle-down10.stl": "939765c1fbdb714c08de51156290da2663e36fc7be5e3c3fd07d844005c5348f",
+    "baffle-down20.step": "0071b36433bcfb56376996589a034f56f237de3116aad93ad65970a86dc7a858",
+    "baffle-down20.stl": "b472cbaed3b090074ec5c27121d9d6c86ddeb403450da7c3a8255eb6912eedaa",
+    "baffle-up10.step": "dd6c293cbc5b58ed722d7695d03f4d8587f372519ff3b94ad8448ee5ad681a13",
+    "baffle-up10.stl": "3043a92b8aac4ffc4eb613085e918d0994bc8c200bb8e5452ef4342364aece99",
+    "baffle-up20.step": "c1c6ab0b5ebba26ba4e21ddbecdfb720394b841763f395e2d4a48fd825c8f5e8",
+    "baffle-up20.stl": "8c87b2f8e3f94708dd1df0a7041aea2ae2040e5eb4c2268cdfa6b4a9c49e0f68"
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "guide": {
+    "envelope": "Straight OD 3 tube, separate upper frame moved, lid and board fixed. XY is a vector magnitude.",
+    "transverse_budget_mm": 0.28244,
+    "radial_spare_at_mic_mm": 0.067191,
+    "example_with_added_diametral_shrink_030_and_tube_od_plus_010_mm": -0.132809,
+    "rigid_tests": [
+      {
+        "x_mm": 0,
+        "y_mm": 0,
+        "yaw_deg": 0,
+        "rigid_tube_clash_mm3": 0,
+        "clearance_to_rigid_tube_mm": 0.35,
+        "lid_clash_mm3": 0,
+        "lower_clash_mm3": 0
+      },
+      {
+        "x_mm": 0.08,
+        "y_mm": -0.08,
+        "yaw_deg": 0.12,
+        "rigid_tube_clash_mm3": 0,
+        "clearance_to_rigid_tube_mm": 0.180891,
+        "lid_clash_mm3": 0,
+        "lower_clash_mm3": 0
+      },
+      {
+        "x_mm": 0.2,
+        "y_mm": -0.2,
+        "yaw_deg": 0.12,
+        "rigid_tube_clash_mm3": 0,
+        "clearance_to_rigid_tube_mm": 0.012845,
+        "lid_clash_mm3": 0,
+        "lower_clash_mm3": 0
+      },
+      {
+        "x_mm": 0.2,
+        "y_mm": -0.2,
+        "yaw_deg": 0.2,
+        "rigid_tube_clash_mm3": 0.013854,
+        "clearance_to_rigid_tube_mm": 0.0,
+        "lid_clash_mm3": 0,
+        "lower_clash_mm3": 0
+      }
+    ]
+  },
+  "usb": {
+    "front": {
+      "z_assembly_mm": 0.31,
+      "local_wall_thickness_mm": [
+        1.100003,
+        1.100003,
+        1.100003,
+        1.100003,
+        1.100003
+      ]
+    },
+    "rear-vent": {
+      "z_assembly_mm": -6.0,
+      "local_wall_thickness_mm": [
+        1.100003,
+        1.100003,
+        1.100003,
+        1.100003,
+        1.100003
+      ]
+    },
+    "rear-closed": {
+      "z_assembly_mm": -6.0,
+      "local_wall_thickness_mm": [
+        1.100003,
+        1.100003,
+        1.100003,
+        1.100003,
+        1.100003
+      ]
+    },
+    "rear-speaker": {
+      "z_assembly_mm": -6.0,
+      "local_wall_thickness_mm": [
+        1.100003,
+        1.100003,
+        1.100003,
+        1.100003,
+        1.100003
+      ]
+    }
+  },
+  "tools": {
+    "paired_height_check": {
+      "independent_mm": 0.05,
+      "endpoint_count": 64,
+      "first_peak_mm": [
+        0.12,
+        0.22
+      ],
+      "minimum_margin_mm": 0.0,
+      "marginal_or_failing": 8,
+      "criterion": "Measured lift minus measured first peak must be strictly positive at each of the three mouths."
+    },
+    "tests": {
+      "nominal": {
+        "independent_mm": 0,
+        "endpoint_count": 1,
+        "well_depth_minus_collar_height_mm": [
+          0.2,
+          0.2
+        ],
+        "wedge_tip_clearance_mm": [
+          0.32,
+          0.32
+        ],
+        "lift_capacity_beyond_first_peak_mm": [
+          0.15,
+          0.15
+        ],
+        "failed_any": 0
+      },
+      "inspected": {
+        "independent_mm": 0.05,
+        "endpoint_count": 32,
+        "well_depth_minus_collar_height_mm": [
+          0.1,
+          0.3
+        ],
+        "wedge_tip_clearance_mm": [
+          0.22,
+          0.42
+        ],
+        "lift_capacity_beyond_first_peak_mm": [
+          0.05,
+          0.25
+        ],
+        "failed_any": 0
+      },
+      "unselected": {
+        "independent_mm": 0.2,
+        "endpoint_count": 32,
+        "well_depth_minus_collar_height_mm": [
+          -0.2,
+          0.6
+        ],
+        "wedge_tip_clearance_mm": [
+          -0.08,
+          0.72
+        ],
+        "lift_capacity_beyond_first_peak_mm": [
+          -0.25,
+          0.55
+        ],
+        "failed_any": 20
+      }
+    },
+    "shoulder_mm": 1.72,
+    "lift_to_start_of_peak_mm": 0.17,
+    "radial_space_mm": 0.25,
+    "nominal_straight_hex_capture_with_cradle_mm": 1.3,
+    "radial_space_if_hole_minus_030_and_collar_plus_020_mm": 0,
+    "note": "Tolerances are assumed local selection bins. Independent dimensions, no friction. Stop lift 0.32 still needs a parallel pull to reach 1.30 release."
+  },
+  "retention": {
+    "note": "Free translation, fixed azimuth, linearised 45 degree ramps, no contact friction. 0.55 is a bench review trigger, not a strength limit. No allowance for drop, creep or arbitrary support distortion. Endpoint counts are not estimated yield.",
+    "pressure_bound_mN_each": 14.1,
+    "duct_bound_mN": 20,
+    "gravity_N": 0.18618,
+    "assumed_cg_offset_mm": 2,
+    "assumed_support_radius_mm": 36,
+    "tests": {
+      "nominal": {
+        "cases": 1,
+        "outside_012_mm": 0,
+        "above_055_mm": 0,
+        "screened": 1,
+        "min_axial_margin_within_screen_N": 1.312852
+      },
+      "paired": {
+        "cases": 512,
+        "outside_012_mm": 241,
+        "above_055_mm": 40,
+        "screened": 258,
+        "min_axial_margin_within_screen_N": 0.274993
+      },
+      "loose": {
+        "cases": 512,
+        "outside_012_mm": 414,
+        "above_055_mm": 165,
+        "screened": 53,
+        "min_axial_margin_within_screen_N": 0.006932
+      }
+    }
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "mechanical_version": "0.6.7",
+  "files_sha256": {
+    "step/test-latch-front.step": "c7d24f819d4e1a1efa82163dfb2c849b8898387c213fb752ea63adb08e40ab20",
+    "stl/test-latch-front.stl": "6970abdda2ea8dd6f0f1b6fc46085a4c2ee800b7f8d747872cb48e02f7ae004e",
+    "step/test-latch-rear.step": "e5744d1b3b2ebfcf1e796907265b3abd984b19791a190311cdac1ad6be2809bd",
+    "stl/test-latch-rear.stl": "76f3bd75f256a5cfc2eab3552fd40f1a453ae1358146abe21392270c96b40506",
+    "step/test-stack-front.step": "ad4d4f6cc96eba6071e3b4e3036a964cc636e3c8a06add6a3becbf1ab9b0e435",
+    "stl/test-stack-front.stl": "b639f343876b3c0419d19323b9af364d5f11a4e3e729ae4c43c5012992ec2375",
+    "step/test-stack-rear.step": "4a74abb206fda23cef58a172f45513a9c224175fa658243c048eccc3350813ba",
+    "stl/test-stack-rear.stl": "b6f747dc269ef844ded1e708060658cd080b788a5bc944b9f25aab669a63cab1",
+    "step/test-stack-upper.step": "9d8cba299792f66d23d393ab5736e93723452cbf5abc6e802710d6a0c8be888a",
+    "stl/test-stack-upper.stl": "9ab0457787abb45e1b7b6b3869ad0c004fe4673256440629c68d074f3b533f38",
+    "step/test-stack-baffle.step": "c1b0e399ddcc50c32723cdc62a40c1a21707f027e8c08e35dfeefe4c2a6ddacb",
+    "stl/test-stack-baffle.stl": "d57c3465a5a0f91f9d3fb27a5fbfe8a1b4043861830c492888358c614986ef95",
+    "step/test-stack-witness.step": "a3ddee295a52b371e4082c86e92bc40ad1b960b34f51f7f1933284be620a723b",
+    "stl/test-stack-witness.stl": "3b172bc0a515405eaf96754a0ead6b46905a2d3186b13fdda855fa6c1da7100a",
+    "step/test-four-holes.step": "f9004c2c520636e438883bfc36f1b51f87a95b5e5dd3ab29128df965b8b2f9b3",
+    "stl/test-four-holes.stl": "f6d7bc4213f710d66c8eaa143172c4d7379d5841cce68437e1e81654e9f7b457",
+    "step/test-nut-fit.step": "a1d8463f50dc2f2af2aa9840551690d598c848cf974107ca05d9d8132169db97",
+    "stl/test-nut-fit.stl": "8971ed9b4066324e684a9504ee71ab2999725c37015bdd53701cc9b6fb03d6a0",
+    "step/spacer.step": "bf87deadaf0abd21be8bf6af300dba4ec28cd83bd296e5469936e59f6b6efd55",
+    "step/rear-vent.step": "19a504617dee7a22611e8c9e1129aaaefccd5acfeed3d7655cf64f16a8cc6c6e",
+    "tools/lift.step": "4814f3f7234ef250a0c0761bd0235c89d3d91244eabfcc658ac7c48558f4c860",
+    "tools/cradle.step": "d9a81062d676c070aa0551aaf39f4d0df25a8080254f783a18604a6864636e0a"
+  },
+  "method": "生产 STEP 回读，试片 STL 复查方向、体积与网格。承压面积取轴向内移 0.001 mm 的相交体积除以位移。名义尺寸，非实物试验。",
+  "stack": {
+    "sector_deg": [
+      10,
+      63
+    ],
+    "screw_xy_mm": [
+      18.3194,
+      21.8323
+    ],
+    "pad_xy_mm": [
+      26.79313,
+      9.71485
+    ],
+    "bearing_area_mm2": {
+      "front-rear": 123.08609,
+      "rear-nut": 8.13085,
+      "front-upper": 26.3632,
+      "upper-foam": 7.06858,
+      "foam-lower": 7.06858,
+      "lower-washer": 13.47743,
+      "washer-sheet": 14.72622,
+      "sheet-rear": 13.9094,
+      "screw-lower": 4.30595,
+      "lower-shim": 7.06858,
+      "shim-sheet": 7.06858,
+      "sheet-post1": 12.56637,
+      "post1-rear": 12.56637,
+      "sheet-post2": 12.56637,
+      "post2-rear": 12.56637
+    },
+    "gaps_mm": {
+      "front_to_inner_wall": 0.32,
+      "upper_to_lower": 0.5,
+      "nominal_crown_to_upper": 0.89,
+      "sheet_to_lower": 0.5
+    },
+    "nominal_compression_mm": 0.35,
+    "pilot_bottom_clearance_mm": 0.45,
+    "fixture": "扇形两切面分别对齐，用外夹具平行压到合缝。单孔不能防转，单垫不能自行保持平行。",
+    "supports": "可在见证片下放两根 Ø4×7.00 托柱，中心 (22.50,9.70) 和 (30.00,9.70)。软垫轴线上可在见证片和下架间临时放 Ø3×0.50 支片。按实测余隙配平，禁止顶起下架。仅试验用。",
+    "limits": "见证片基材厚 1.60，带凸点总高 3.00。H1 另加一片 PA66 硬垫。外力夹持不能代替整圈翘曲、保持力或四垫压力测试。"
+  },
+  "latch": {
+    "sector_deg": [
+      327,
+      354
+    ],
+    "hook_deg": 343,
+    "wedge_deg": 334,
+    "undeformed_interference_mm3": 0.267835,
+    "seam_bearing_mm2": 49.67171,
+    "lift_vs_radial_inward_mm": [
+      [
+        0,
+        0.23
+      ],
+      [
+        0.17,
+        0.4
+      ],
+      [
+        0.32,
+        0.4
+      ],
+      [
+        0.9,
+        0.4
+      ],
+      [
+        1,
+        0.3
+      ],
+      [
+        1.3,
+        0
+      ],
+      [
+        1.5,
+        0
+      ]
+    ],
+    "fixture": "用导向夹具保持两侧切面齐平、同轴开合。此段没有整机的定位唇。用一片专用塑料楔，限深 0.92，抬盖 0.32 后沿轴向继续提起。",
+    "limits": "自由钩在闭合位置有意干涉。仅核受力钩头离散位姿，余杆按自由外形检查，不计算力、疲劳或三扣同步。"
+  },
+  "gauges": {
+    "pockets": [
+      {
+        "notches": 1,
+        "af_mm": 4.3,
+        "seat_mm2": 8.13085
+      },
+      {
+        "notches": 2,
+        "af_mm": 4.4,
+        "seat_mm2": 8.13085
+      },
+      {
+        "notches": 3,
+        "af_mm": 4.5,
+        "seat_mm2": 8.13085
+      }
+    ],
+    "throat_d_mm": 2.7,
+    "counterbore_d_depth_mm": [
+      5.5,
+      2.2
+    ],
+    "pitch_xy_mm": [
+      [
+        -18.3194,
+        -21.8323
+      ],
+      [
+        -18.3194,
+        21.8323
+      ],
+      [
+        18.3194,
+        -21.8323
+      ],
+      [
+        18.3194,
+        21.8323
+      ]
+    ],
+    "seat_area_mm2": 55.63761,
+    "fixture": "螺母试条边缘一、二、三道缺口依次对应 4.30、4.40、4.50 对边，中间窝是正式尺寸。四孔框削平边朝 USB、小孔在左下，单独放在完整通风底座，四根 Ø2 光杆试通。",
+    "limits": "四孔框厚 2.50，放平后上表面比名义平面高 0.90。只验孔距及支承面，不作 1.60 厚度见证片或紧固量规。"
+  }
+}

@@ -1,0 +1,373 @@
+{
+  "geometry": {
+    "mechanical_version": "0.6.7",
+    "pcb_version": "0.6.2",
+    "variant": "vent",
+    "holes": [
+      [
+        18.3194,
+        21.832300000000004
+      ],
+      [
+        -18.3194,
+        21.832300000000004
+      ],
+      [
+        -18.3194,
+        -21.832300000000004
+      ],
+      [
+        18.3194,
+        -21.832300000000004
+      ]
+    ],
+    "mic": [
+      -9.747600000000006,
+      -26.781200000000005
+    ],
+    "chamber": 5.84,
+    "front_h": 7.34,
+    "lock": {
+      "angles_deg": [
+        100.0,
+        242.0,
+        343.0
+      ],
+      "heads_xyz_mm": [
+        [
+          -6.921616361803843,
+          39.254437035066616,
+          -6.6
+        ],
+        [
+          -18.71313649264561,
+          -35.194291051356835,
+          -6.6
+        ],
+        [
+          38.1183075726866,
+          -11.653936150248304,
+          -6.6
+        ]
+      ],
+      "clip_set_mm": 0.23,
+      "clip_peak_mm": 0.4,
+      "clip_clear_lift_mm": 1.3,
+      "arm_stem_r_mm": 38.0,
+      "toe_r_mm": 38.0,
+      "window_r_mm": 40.5,
+      "tip_z_mm": -7.18,
+      "arm_fillet_outer_mm": 0.4,
+      "arm_half_width_mm": 1.7,
+      "button_air_mm": 0.1,
+      "pick_height_mm": 1.4,
+      "pick_depth_mm": 1.35,
+      "seat_end_z_mm": -5.7,
+      "shoulder_z_mm": -6.43,
+      "heel_r_mm": 39.69,
+      "arm_side_clearance_mm": 0.7,
+      "arm_root_clearance_mm": 0.6,
+      "ear_hole_d_mm": 2.8,
+      "collar_od_id_mm": [
+        5.0,
+        3.0
+      ],
+      "counterbore_d_depth_mm": [
+        5.5,
+        2.2
+      ],
+      "arm_thickness_mm": 1.5,
+      "arm_root_z_mm": 5.14,
+      "arm_neck_z_mm": -5.6,
+      "clip_width_mm": 3.4,
+      "clip_root_r_mm": 0.7,
+      "pry_angles_deg": [
+        91.0,
+        233.0,
+        334.0
+      ],
+      "guide_angles_deg": [
+        39.0,
+        189.0,
+        297.0
+      ],
+      "groove_depth_mm": 0.7,
+      "groove_width_mm": 2.2,
+      "wall_mm": 1.0,
+      "seat_z_mm": 6.54,
+      "base_z_mm": 0.5,
+      "tie_z_mm": 1.5,
+      "tie_angles_deg": [
+        19.93,
+        109.93,
+        199.93,
+        289.93
+      ],
+      "nominal_radii_mm": [
+        19.5,
+        28.5
+      ],
+      "sound_bypass_mm": 2.35,
+      "tube_guide_id_mm": 3.8,
+      "tube_guide_od_mm": 5.8,
+      "mic_flat_radius_mm": 3.5,
+      "mic_wall_top_mm": 5.54,
+      "lower_bypass_mm": 3.0,
+      "ear_top_mm": 1.5,
+      "lower_top_mm": 3.44,
+      "inner_top_mm": 6.22,
+      "upper_base_mm": 4.04,
+      "upper_ledge_top_mm": 5.04,
+      "foam_thickness_mm": 2.0,
+      "foam_compressed_mm": 1.65,
+      "foam_centers_mm": [
+        [
+          26.793128610589864,
+          9.714847361456119
+        ],
+        [
+          -9.714847361456119,
+          26.793128610589864
+        ],
+        [
+          -26.793128610589864,
+          -9.714847361456117
+        ],
+        [
+          9.714847361456128,
+          -26.79312861058986
+        ]
+      ],
+      "foam_land_z_mm": 2.39,
+      "foam_land_d_mm": 4.2,
+      "foam_d_mm": 3.0,
+      "screw_head_d_mm": 3.65,
+      "screw_head_h_mm": 1.65,
+      "screw_d_h_limits_mm": [
+        [
+          3.5,
+          1.5
+        ],
+        [
+          3.8,
+          1.8
+        ]
+      ],
+      "screw_tip_z_mm": -10.5,
+      "screw_af_mm": 1.3,
+      "screw_pitch_mm": 0.4,
+      "washer_od_id_t_mm": [
+        5.0,
+        2.5,
+        0.5
+      ],
+      "shell_floor_z_mm": -12.0,
+      "film_face_z_mm": -12.0,
+      "cradle_projection_mm": 2.0,
+      "lip_top_mm": 5.35,
+      "light_hood_limit_r_mm": 31.1,
+      "screw_length_mm": 12.0,
+      "nut_z_mm": -7.7,
+      "hex_af_mm": 4.4,
+      "screw_bore_d_mm": 2.7,
+      "lip_radius_mm": [
+        26.5,
+        27.5
+      ]
+    }
+  },
+  "pixel_mm": 0.25,
+  "side_px": 336,
+  "cpl": "64f6ef88dbd7ba76fc0df1167cdb71b36684f0d2d31fef0d646b72a31e586671",
+  "mesh": {
+    "front": "e01cafa3ff802fe4a65e789dc38cada6d63cda0872f873d642b4609803719b8a",
+    "button": "29fc8f4122a06f20fc0d98b4ee0237661e081df4702624f566ad6b908500470e",
+    "baffle": "7a976e6dbc37f49d218c4a150ef794c7a42d99fc3b003f6dbe136f7d239d9e09",
+    "upper": "1c3fd8a8d77370a424a642a808c7b306aa86f283bcfee647041a62a047ef3474",
+    "pcb": "7e414073d9d65dd9a27bb8da3c4b6a8313ca412e0540eb7b33f6f84c631106e5",
+    "leds": "fc0043a6417ce7dcc4d08d942042230ba4fb2a0a2c21739754d32fde73b0257e",
+    "lenses": "047d5731dd98a1fd632db6c3ad53cfb26c0ddb9412f555e455e273c3d50f5728",
+    "pads": "9bf9e3e088ab168ca025e881b00c054d0f8aa77fbe7cd32b5d085d45bf6f050a",
+    "capacitors": "0595920eaed4ab1de9c74d2197306029476282db6cfb47b2dc3e3886e03e64b6",
+    "switch": "e01a26137fd44085f91792ff18a284d7b4d88479a0ffb32f784b191b807b5867",
+    "screws": "8d6d297d57000c7958c15f13727406021eb324c982cd6adf7d852fb7c4ec057f",
+    "tube": "8f87fe8b8b839accd3218fab2ebd3333b6a5c3fc0a313c2f5fd438001007b9ca",
+    "spacers": "630f493dc208f30764bb7e1c6c10be372c3c03a0a090f1a78b353a11c9ac9f3e",
+    "cushions": "3d7614ca67155c002d91caacc56bfb618d6a6bc6947c1eb7627d3c5bdd457e0c",
+    "rear": "50651e2381ad9164fceccb0efbd7774f18525748dd098f75b8c213389c6c336a"
+  },
+  "scene": "0c4d0e71cdd8223d2eccb7ca948b7b84917857587689434c91b31e7716116e4f",
+  "baseline": {
+    "index": 1.55,
+    "mus": 1.8,
+    "mua": 0.045,
+    "g": 0.58,
+    "beam": 1.0,
+    "rho": 0.83,
+    "sound_bypass_mm": 2.35
+  },
+  "surfaces": {
+    "front": 0.0,
+    "button": 0.0,
+    "baffle": 0.83,
+    "upper": 0.83,
+    "pcb": 0.18,
+    "leds": 0.65,
+    "lenses": 0.2,
+    "pads": 0.45,
+    "capacitors": 0.35,
+    "switch": 0.15,
+    "screws": 0.45,
+    "tube": 0.35,
+    "spacers": 0.45,
+    "cushions": 0.15,
+    "rear": 0.15
+  },
+  "dz_mm": {
+    "button": -5e-05,
+    "upper": -5e-05,
+    "baffle": -5e-05
+  },
+  "cases": {
+    "main": {
+      "index": 1.55,
+      "mus": 1.8,
+      "mua": 0.045,
+      "g": 0.58,
+      "beam": 1.0,
+      "rho": 0.83,
+      "sound_bypass_mm": 2.35,
+      "seed": 628371
+    },
+    "repeat": {
+      "index": 1.55,
+      "mus": 1.8,
+      "mua": 0.045,
+      "g": 0.58,
+      "beam": 1.0,
+      "rho": 0.83,
+      "sound_bypass_mm": 2.35,
+      "seed": 628372
+    },
+    "dark": {
+      "index": 1.55,
+      "mus": 1.8,
+      "mua": 0.045,
+      "g": 0.58,
+      "beam": 1.0,
+      "rho": 0.15,
+      "sound_bypass_mm": 2.35,
+      "seed": 628371
+    },
+    "low_scatter": {
+      "index": 1.55,
+      "mus": 0.9,
+      "mua": 0.045,
+      "g": 0.58,
+      "beam": 1.0,
+      "rho": 0.83,
+      "sound_bypass_mm": 2.35,
+      "seed": 628371
+    },
+    "high_scatter": {
+      "index": 1.55,
+      "mus": 3.6,
+      "mua": 0.045,
+      "g": 0.58,
+      "beam": 1.0,
+      "rho": 0.83,
+      "sound_bypass_mm": 2.35,
+      "seed": 628371
+    },
+    "narrow": {
+      "index": 1.55,
+      "mus": 1.8,
+      "mua": 0.045,
+      "g": 0.58,
+      "beam": 2.0,
+      "rho": 0.83,
+      "sound_bypass_mm": 2.35,
+      "seed": 628371
+    },
+    "clear": {
+      "index": 1.55,
+      "mus": 0.02,
+      "mua": 0.045,
+      "g": 0.58,
+      "beam": 1.0,
+      "rho": 0.83,
+      "sound_bypass_mm": 2.35,
+      "seed": 628371
+    },
+    "forward": {
+      "index": 1.55,
+      "mus": 1.8,
+      "mua": 0.045,
+      "g": 0.85,
+      "beam": 1.0,
+      "rho": 0.83,
+      "sound_bypass_mm": 2.35,
+      "seed": 628371
+    },
+    "less_absorption": {
+      "index": 1.55,
+      "mus": 1.8,
+      "mua": 0.015,
+      "g": 0.58,
+      "beam": 1.0,
+      "rho": 0.83,
+      "sound_bypass_mm": 2.35,
+      "seed": 628371
+    },
+    "white55": {
+      "index": 1.55,
+      "mus": 1.8,
+      "mua": 0.045,
+      "g": 0.58,
+      "beam": 1.0,
+      "rho": 0.55,
+      "sound_bypass_mm": 2.35,
+      "seed": 628371
+    },
+    "black03": {
+      "index": 1.55,
+      "mus": 1.8,
+      "mua": 0.045,
+      "g": 0.58,
+      "beam": 1.0,
+      "rho": 0.83,
+      "sound_bypass_mm": 2.35,
+      "rear": 0.03,
+      "seed": 628371
+    },
+    "wall_pass": {
+      "index": 1.55,
+      "mus": 1.8,
+      "mua": 0.045,
+      "g": 0.58,
+      "beam": 1.0,
+      "rho": 0.83,
+      "sound_bypass_mm": 2.35,
+      "wall_pass": 0.05,
+      "seed": 628371
+    }
+  },
+  "rays_per_led": 144000,
+  "driver": "f507f74953334a33eb11891cff6545320af97d1e2919883a36253ed0f41d9069",
+  "reference": {
+    "new.json": "692ac8f244f3f042f6afb79226ac23ea0a10c0b92ce7f3ed78d321cbf82dc65a",
+    "new.csv": "1a9a9c432cf838a8d5fc9b4f6ed60a966fc200abc36cd16145600ab328b24879",
+    "new.npz": "44d8a833d39cab6b1c5493df53d36436ae7510581868ade47d409fe32787deb7",
+    "repeat.npz": "404ff3c889ba8c8d0b8a85822f3b2ea625838b979dd6aacf349fbd2ccb40cefb",
+    "frames.csv": "2d597efb7b115c49f39ed29415ef5e15c9f795247e86079c9eedf1667250ab6b"
+  },
+  "transport": "ec8cf919a80b588eec39688a431deae817fbf277c712d02c1ccddfa98b425a3a",
+  "frames": "e695fe405616d6af97fd5babc7270e59767eb37ef72490f0118894187582ad7b",
+  "results": {
+    "ring_images.npz": "c60ed169a7f79b1c95c208086bffff2b731f8cfc0483cc983d34d0b27af02572",
+    "new.csv": "061539ec94e04ef603d58157bd93cd424ae99433244151c760a5e9ad29b4f105",
+    "new.npz": "2b89753546eb8e31d4bf2c62a6cb94017e26325bc9a9534f0a27d50ce4bef11b",
+    "repeat.npz": "f05ba0c083087491f5d173eb715decc93b9914ba076ae63c8443c7d7349d6132",
+    "frames.csv": "2d597efb7b115c49f39ed29415ef5e15c9f795247e86079c9eedf1667250ab6b"
+  }
+}

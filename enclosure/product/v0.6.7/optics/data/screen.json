@@ -1,0 +1,131 @@
+{
+  "samples_per_led": 72000,
+  "blocks": 24,
+  "seed": 908223945,
+  "groups": [
+    "v0.6.6",
+    "P",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+  ],
+  "counts": [
+    "outer",
+    "middle",
+    "inner",
+    "centre",
+    "stray",
+    "polymer",
+    "baffle",
+    "other",
+    "limit",
+    "lost",
+    "cone",
+    "reflected",
+    "nominal_outer",
+    "contour_outer"
+  ],
+  "bands_mm": {
+    "edge": [
+      30.0,
+      32.0
+    ],
+    "main": [
+      32.5,
+      35.5
+    ],
+    "middle": [
+      22.5,
+      25.5
+    ],
+    "inner": [
+      13.5,
+      16.5
+    ]
+  },
+  "order_mm": [
+    "width",
+    "slot_z",
+    "inner_top_z"
+  ],
+  "variants": {
+    "P": [
+      2.2,
+      6.34,
+      6.04
+    ],
+    "A": [
+      2.0,
+      6.5,
+      6.17
+    ],
+    "B": [
+      2.1,
+      6.54,
+      6.22
+    ],
+    "C": [
+      2.2,
+      6.54,
+      6.22
+    ],
+    "D": [
+      1.9,
+      6.54,
+      6.24
+    ],
+    "E": [
+      2.1,
+      6.5,
+      6.2
+    ],
+    "F": [
+      2.2,
+      6.5,
+      6.2
+    ]
+  },
+  "replaced": {
+    "v0.6.6": {},
+    "P": {
+      "front": "df0efb34021353900787461ee007cb3172b9d699b7286b6796c9001570f46c9f",
+      "upper": "c3cbafd1d6922ae07dfda2426e59c1345025a513ee06408f194ddab9d84908e7",
+      "baffle": "e05388aa52e6503a9b03344d91000eebdd884076750325dcf487d27b5f24e927"
+    },
+    "A": {
+      "front": "1eb705d429b2f5bb44cb9bae2ae7de0842f219569263cf38be2fb19218a500ea",
+      "upper": "afa772527949c37cf6c49482fcd2f18f2f4d230ff7b686ab7f41da6c39fd8965",
+      "baffle": "5034723338fc93e2ae8f01059af8345ff0df6f686a4a4d784bc20b154139d7d8"
+    },
+    "B": {
+      "front": "4edec1a740a954b49f2adc2fcd97b11cc8befe4865c6fc749d7efdb92f181ead",
+      "upper": "1c3fd8a8d77370a424a642a808c7b306aa86f283bcfee647041a62a047ef3474",
+      "baffle": "7a976e6dbc37f49d218c4a150ef794c7a42d99fc3b003f6dbe136f7d239d9e09"
+    },
+    "C": {},
+    "D": {
+      "front": "eeb6010bf5bdf28187c963831053e845e4a79182e2df77c37cd4a253a6f7d777",
+      "upper": "1c3fd8a8d77370a424a642a808c7b306aa86f283bcfee647041a62a047ef3474",
+      "baffle": "cfc025604f23845cbc4eafd877095876fa3dfa33bf7c66f4235502a259ad50cd"
+    },
+    "E": {
+      "front": "22a85f0b65d1f2f6c422974fdeb2ad583dd00b0e8dee0630a511a2542068fa43",
+      "upper": "afa772527949c37cf6c49482fcd2f18f2f4d230ff7b686ab7f41da6c39fd8965",
+      "baffle": "8aacbb07c3bb915fc59180c0b6092fe30ad1b7598074aa15048861e315194143"
+    },
+    "F": {
+      "front": "203f849dbb5b2c84f8ac58f675fd918cdc2fca165472b694714a3c44766ae6e2",
+      "upper": "afa772527949c37cf6c49482fcd2f18f2f4d230ff7b686ab7f41da6c39fd8965",
+      "baffle": "8aacbb07c3bb915fc59180c0b6092fe30ad1b7598074aa15048861e315194143"
+    }
+  },
+  "mount": "f4d8311b4ba1789960719454946070b995bb129df5240752381e910d6363d84a",
+  "screen": "afb56a631713a9484cd221f8f7c7d21a638d0a8e3e5bb9d731baf3da03fc45c6",
+  "transport": "ec8cf919a80b588eec39688a431deae817fbf277c712d02c1ccddfa98b425a3a",
+  "ref": "692ac8f244f3f042f6afb79226ac23ea0a10c0b92ce7f3ed78d321cbf82dc65a",
+  "base": "3cce5dff7c4f66d694866c0b1413470488afdfca90979e49639a91eb2df0e8dd",
+  "raw": "b6bbeed21187b323ef97964a82c517a45ce5f2231d9d77900a66bfd68afd8f20"
+}

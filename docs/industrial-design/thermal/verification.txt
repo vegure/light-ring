@@ -1,0 +1,25 @@
+Light Ring 固定网格整机热仿真复算包
+portable.zip SHA-256 66849fd108d5f564c3b93f83a534d0936ad806a9673a682978cc3410434fd5fc
+源输入取自 v0.6.6，19 份固件 C / 头文件和两份位置表。已验证缺失文件和改动源码都被拒绝。
+macOS Python 3.12.16，NumPy 2.3.5，SciPy 1.18.1，系统 cc，80 × 80 网格，1 s 热步。
+17 个工况 32,400 热步共 57 个结果文件与原始热模型归档逐字节相同。其他平台请使用数值容差核验。
+最终 ZIP 另解压到新目录，控制层自检和 medium 全程复算通过，五个结果文件与参考值相同。
+仅供 Ø80 mm PETG 旧壳计算复现，未实物标定，不包含背面开槽或最新树脂版求解。
+以下列出逐个工况对照过的相同文件。
+blocked history.csv params.json run.json
+boost history.csv params.json run.json
+corner history.csv params.json run.json
+idle history.csv params.json grid.npz run.json maps.npz
+long history.csv params.json run.json
+low history.csv params.json run.json
+medium history.csv params.json grid.npz run.json maps.npz
+off_usb history.csv params.json run.json
+plug_idle history.csv params.json run.json
+repeat history.csv params.json run.json
+soak history.csv params.json run.json
+speaker history.csv params.json run.json
+usb history.csv params.json grid.npz run.json maps.npz
+usb100 history.csv params.json run.json
+warm history.csv params.json run.json
+warm_idle history.csv params.json run.json
+warm_usb history.csv params.json run.json

@@ -1,0 +1,45 @@
+{
+  "land_z_mm": {
+    "nominal": 2.39,
+    "down20": 2.19,
+    "down10": 2.29,
+    "up10": 2.49,
+    "up20": 2.59
+  },
+  "top_mm": 4.04,
+  "samples_per_led": 72000,
+  "blocks": 24,
+  "seed": 908223945,
+  "inputs": {
+    "nominal": {
+      "print": "685c7ffde5a9e67d19ecda44534209c2216362bdbb3a79a314b88cbf9c21a4fa",
+      "baffle": "c859865509f651c6978f35a927c579799f52a97356f637475956d732cb1970cb",
+      "cushions": "3d7614ca67155c002d91caacc56bfb618d6a6bc6947c1eb7627d3c5bdd457e0c"
+    },
+    "down20": {
+      "print": "b472cbaed3b090074ec5c27121d9d6c86ddeb403450da7c3a8255eb6912eedaa",
+      "baffle": "c20311b58ea5631fba47800a3724be08a2a1302b6a47afaf9c368ed7a1210a53",
+      "cushions": "a43eca27abd28ebb6430ac392c1ff45f21c8263d2b785a9b7778a126441421bb"
+    },
+    "down10": {
+      "print": "939765c1fbdb714c08de51156290da2663e36fc7be5e3c3fd07d844005c5348f",
+      "baffle": "2503ad86d2c38713af5d2c1c0814eafdc0a6b42246073a58165b1938326fa45d",
+      "cushions": "60b83e3d868d19e649469dd0fa5c28c4e64456db13c94910544e61edfa5b18e2"
+    },
+    "up10": {
+      "print": "3043a92b8aac4ffc4eb613085e918d0994bc8c200bb8e5452ef4342364aece99",
+      "baffle": "a0d28bd3311284d96e0595ce57c8fe29d8a729f82fca25209a66d7fbbdb46fa2",
+      "cushions": "751435d59598c064a570c272ae117bfbe0dd3fc490b7451bf6a79b88e99833ed"
+    },
+    "up20": {
+      "print": "8c87b2f8e3f94708dd1df0a7041aea2ae2040e5eb4c2268cdfa6b4a9c49e0f68",
+      "baffle": "e4c7839e1d7877b8590d2916799ef56a76fc9a5be74d9e3c6c25cfc3675c3c05",
+      "cushions": "104a38f7971468d8156fb52fd2439aac791e093b196d6d4063bde9302209fa1c"
+    }
+  },
+  "nominal": "3cce5dff7c4f66d694866c0b1413470488afdfca90979e49639a91eb2df0e8dd",
+  "transport": "ec8cf919a80b588eec39688a431deae817fbf277c712d02c1ccddfa98b425a3a",
+  "raw": "6e01bc4a9610cac636b0a163d85e56dd6652ecb42f0496eadca1816da145890a",
+  "driver": "b268d3da5087c9d29280e1a4f4ce1e344966eaf78d731138ee491d6ce79d6c1f",
+  "baseline": "e47e539c5f5f49cef2a7032e957cde694c99cfc824da2c0557c5d8b70ed5f843"
+}

@@ -1,0 +1,1337 @@
+{
+  "url": "https://www.jlc-3dp.cn/placeOrder",
+  "version": "0.6.7",
+  "date_CST": "2026-12-28",
+  "currency": "CNY",
+  "scope": "unsent estimate, tax and transport excluded",
+  "stls": {
+    "front": {
+      "path": "output/stl/front.stl",
+      "sha256": "de0629e442a9098cfabc021063b82de3877dcfd48257e068e42adf8e2ddbfc48"
+    },
+    "button": {
+      "path": "output/stl/button.stl",
+      "sha256": "ad91cab8fe789793b15070b072534fe3d6d2adbeaeac16835700806e25b372d3"
+    },
+    "baffle": {
+      "path": "output/stl/baffle.stl",
+      "sha256": "685c7ffde5a9e67d19ecda44534209c2216362bdbb3a79a314b88cbf9c21a4fa"
+    },
+    "upper": {
+      "path": "output/stl/upper.stl",
+      "sha256": "1534734efc171218dd281c990df9f9e9d19116c680b5c57cf42def1c5b7d9a5e"
+    },
+    "rear-vent": {
+      "path": "output/stl/rear-vent.stl",
+      "sha256": "cdf2455fdc32db5aefa265421739c447b053b2c7f5e8d05dc5518b1556f7df4e"
+    },
+    "cradle": {
+      "path": "output/tools/cradle.stl",
+      "sha256": "ce216b7f6237d08e1ac876e1dee8fa999661bc1c90ab44700c131743a6d280b5"
+    },
+    "lift": {
+      "path": "output/tools/lift.stl",
+      "sha256": "b10a5f2f627b32131791c8703363f42ab25b993af50a5519ca34700c93f715b7"
+    },
+    "test-nut-fit": {
+      "path": "output/stl/test-nut-fit.stl",
+      "sha256": "8971ed9b4066324e684a9504ee71ab2999725c37015bdd53701cc9b6fb03d6a0"
+    },
+    "test-latch-front": {
+      "path": "output/stl/test-latch-front.stl",
+      "sha256": "6970abdda2ea8dd6f0f1b6fc46085a4c2ee800b7f8d747872cb48e02f7ae004e"
+    },
+    "test-latch-rear": {
+      "path": "output/stl/test-latch-rear.stl",
+      "sha256": "76f3bd75f256a5cfc2eab3552fd40f1a453ae1358146abe21392270c96b40506"
+    },
+    "test-four-holes": {
+      "path": "output/stl/test-four-holes.stl",
+      "sha256": "f6d7bc4213f710d66c8eaa143172c4d7379d5841cce68437e1e81654e9f7b457"
+    },
+    "test-stack-witness": {
+      "path": "output/stl/test-stack-witness.stl",
+      "sha256": "3b172bc0a515405eaf96754a0ead6b46905a2d3186b13fdda855fa6c1da7100a"
+    },
+    "test-stack-front": {
+      "path": "output/stl/test-stack-front.stl",
+      "sha256": "b639f343876b3c0419d19323b9af364d5f11a4e3e729ae4c43c5012992ec2375"
+    },
+    "test-stack-baffle": {
+      "path": "output/stl/test-stack-baffle.stl",
+      "sha256": "d57c3465a5a0f91f9d3fb27a5fbfe8a1b4043861830c492888358c614986ef95"
+    },
+    "test-stack-upper": {
+      "path": "output/stl/test-stack-upper.stl",
+      "sha256": "9ab0457787abb45e1b7b6b3869ad0c004fe4673256440629c68d074f3b533f38"
+    },
+    "test-stack-rear": {
+      "path": "output/stl/test-stack-rear.stl",
+      "sha256": "b6f747dc269ef844ded1e708060658cd080b788a5bc944b9f25aab669a63cab1"
+    }
+  },
+  "cases": {
+    "one": {
+      "amount": 37.86,
+      "count": 5,
+      "prices": {
+        "48": 77.27,
+        "72": 40.65,
+        "120": 37.86
+      },
+      "eta": "2027-01-03 20:00:00",
+      "hours": 120,
+      "rows": {
+        "front": {
+          "mat": "8001",
+          "color": "半透明",
+          "finish": [
+            "细磨：不需要",
+            "喷油：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要",
+            "渗色：不需要"
+          ],
+          "qty": 1,
+          "prices": [
+            11.75,
+            11.75
+          ]
+        },
+        "button": {
+          "mat": "8001",
+          "color": "半透明",
+          "finish": [
+            "细磨：不需要",
+            "喷油：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要",
+            "渗色：不需要"
+          ],
+          "qty": 1,
+          "prices": [
+            1.77,
+            1.77
+          ]
+        },
+        "baffle": {
+          "mat": "9600",
+          "color": "哑光白",
+          "finish": [
+            "打磨：不需要",
+            "喷漆：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要"
+          ],
+          "qty": 1,
+          "prices": [
+            1.77,
+            1.77
+          ]
+        },
+        "upper": {
+          "mat": "9600",
+          "color": "哑光白",
+          "finish": [
+            "打磨：不需要",
+            "喷漆：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要"
+          ],
+          "qty": 1,
+          "prices": [
+            1.77,
+            1.77
+          ]
+        },
+        "rear-vent": {
+          "mat": "JLC Black",
+          "color": "黑色",
+          "finish": [
+            "打磨：不需要",
+            "激光打标：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要"
+          ],
+          "qty": 1,
+          "prices": [
+            20.8,
+            20.8
+          ]
+        }
+      },
+      "screenshot": "evidence/one.png",
+      "screenshot_sha256": "fb93c26635c97e516d4debb9f12584a6ff232d3397eba15e22ed753c931b5f05"
+    },
+    "five": {
+      "amount": 189.3,
+      "count": 25,
+      "prices": {
+        "48": 386.35,
+        "72": 203.25,
+        "120": 189.3
+      },
+      "eta": "2027-01-03 20:00:00",
+      "hours": 120,
+      "rows": {
+        "front": {
+          "mat": "8001",
+          "color": "半透明",
+          "finish": [
+            "细磨：不需要",
+            "喷油：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要",
+            "渗色：不需要"
+          ],
+          "qty": 5,
+          "prices": [
+            11.75,
+            58.75
+          ]
+        },
+        "button": {
+          "mat": "8001",
+          "color": "半透明",
+          "finish": [
+            "细磨：不需要",
+            "喷油：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要",
+            "渗色：不需要"
+          ],
+          "qty": 5,
+          "prices": [
+            1.77,
+            8.85
+          ]
+        },
+        "baffle": {
+          "mat": "9600",
+          "color": "哑光白",
+          "finish": [
+            "打磨：不需要",
+            "喷漆：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要"
+          ],
+          "qty": 5,
+          "prices": [
+            1.77,
+            8.85
+          ]
+        },
+        "upper": {
+          "mat": "9600",
+          "color": "哑光白",
+          "finish": [
+            "打磨：不需要",
+            "喷漆：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要"
+          ],
+          "qty": 5,
+          "prices": [
+            1.77,
+            8.85
+          ]
+        },
+        "rear-vent": {
+          "mat": "JLC Black",
+          "color": "黑色",
+          "finish": [
+            "打磨：不需要",
+            "激光打标：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要"
+          ],
+          "qty": 5,
+          "prices": [
+            20.8,
+            104
+          ]
+        }
+      },
+      "screenshot": "evidence/five.png",
+      "screenshot_sha256": "62881722f6429c385228d8998be098b9d22330e9d2cdcc38d4683bda521b42af"
+    },
+    "fast": {
+      "amount": 203.25,
+      "count": 25,
+      "prices": {
+        "48": 386.35,
+        "72": 203.25,
+        "120": 189.3
+      },
+      "eta": "2026-12-31 20:00:00",
+      "hours": 72,
+      "rows": {
+        "front": {
+          "mat": "8001",
+          "color": "半透明",
+          "finish": [
+            "细磨：不需要",
+            "喷油：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要",
+            "渗色：不需要"
+          ],
+          "qty": 5,
+          "prices": [
+            12.27,
+            61.35
+          ]
+        },
+        "button": {
+          "mat": "8001",
+          "color": "半透明",
+          "finish": [
+            "细磨：不需要",
+            "喷油：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要",
+            "渗色：不需要"
+          ],
+          "qty": 5,
+          "prices": [
+            1.77,
+            8.85
+          ]
+        },
+        "baffle": {
+          "mat": "9600",
+          "color": "哑光白",
+          "finish": [
+            "打磨：不需要",
+            "喷漆：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要"
+          ],
+          "qty": 5,
+          "prices": [
+            1.77,
+            8.85
+          ]
+        },
+        "upper": {
+          "mat": "9600",
+          "color": "哑光白",
+          "finish": [
+            "打磨：不需要",
+            "喷漆：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要"
+          ],
+          "qty": 5,
+          "prices": [
+            1.77,
+            8.85
+          ]
+        },
+        "rear-vent": {
+          "mat": "JLC Black",
+          "color": "黑色",
+          "finish": [
+            "打磨：不需要",
+            "激光打标：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要"
+          ],
+          "qty": 5,
+          "prices": [
+            23.07,
+            115.35
+          ]
+        }
+      },
+      "screenshot": "evidence/fast.png",
+      "screenshot_sha256": "01cbf3029ffe7c27a23fe5f62abd2e1230d3b02abb05d08041bfb6320b9edc36"
+    },
+    "tools": {
+      "amount": 196.38,
+      "count": 29,
+      "prices": {
+        "48": 425.55,
+        "72": 210.33,
+        "120": 196.38
+      },
+      "eta": "2027-01-03 20:00:00",
+      "hours": 120,
+      "rows": {
+        "front": {
+          "mat": "8001",
+          "color": "半透明",
+          "finish": [
+            "细磨：不需要",
+            "喷油：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要",
+            "渗色：不需要"
+          ],
+          "qty": 5,
+          "prices": [
+            11.75,
+            58.75
+          ]
+        },
+        "button": {
+          "mat": "8001",
+          "color": "半透明",
+          "finish": [
+            "细磨：不需要",
+            "喷油：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要",
+            "渗色：不需要"
+          ],
+          "qty": 5,
+          "prices": [
+            1.77,
+            8.85
+          ]
+        },
+        "baffle": {
+          "mat": "9600",
+          "color": "哑光白",
+          "finish": [
+            "打磨：不需要",
+            "喷漆：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要"
+          ],
+          "qty": 5,
+          "prices": [
+            1.77,
+            8.85
+          ]
+        },
+        "upper": {
+          "mat": "9600",
+          "color": "哑光白",
+          "finish": [
+            "打磨：不需要",
+            "喷漆：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要"
+          ],
+          "qty": 5,
+          "prices": [
+            1.77,
+            8.85
+          ]
+        },
+        "rear-vent": {
+          "mat": "JLC Black",
+          "color": "黑色",
+          "finish": [
+            "打磨：不需要",
+            "激光打标：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要"
+          ],
+          "qty": 5,
+          "prices": [
+            20.8,
+            104
+          ]
+        },
+        "cradle": {
+          "mat": "9000HE",
+          "color": "白色",
+          "finish": [
+            "打磨：不需要",
+            "细磨：不需要",
+            "喷漆：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要"
+          ],
+          "qty": 1,
+          "prices": [
+            1.77,
+            1.77
+          ]
+        },
+        "lift": {
+          "mat": "9000HE",
+          "color": "白色",
+          "finish": [
+            "打磨：不支持",
+            "细磨：不需要",
+            "喷漆：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要"
+          ],
+          "qty": 3,
+          "prices": [
+            1.77,
+            5.31
+          ]
+        }
+      },
+      "screenshot": "evidence/tools.png",
+      "screenshot_sha256": "4f728bb6011a57cec9dda603761440d86e465d4da0f9fda79f95d6e714e829f5"
+    },
+    "three": {
+      "amount": 207.15,
+      "count": 32,
+      "prices": {
+        "48": 454.47,
+        "72": 221.84,
+        "120": 207.15
+      },
+      "eta": "2027-01-03 20:00:00",
+      "hours": 120,
+      "rows": {
+        "front": {
+          "mat": "8001",
+          "color": "半透明",
+          "finish": [
+            "细磨：不需要",
+            "喷油：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要",
+            "渗色：不需要"
+          ],
+          "qty": 5,
+          "prices": [
+            11.75,
+            58.75
+          ]
+        },
+        "button": {
+          "mat": "8001",
+          "color": "半透明",
+          "finish": [
+            "细磨：不需要",
+            "喷油：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要",
+            "渗色：不需要"
+          ],
+          "qty": 5,
+          "prices": [
+            1.77,
+            8.85
+          ]
+        },
+        "baffle": {
+          "mat": "9600",
+          "color": "哑光白",
+          "finish": [
+            "打磨：不需要",
+            "喷漆：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要"
+          ],
+          "qty": 5,
+          "prices": [
+            1.77,
+            8.85
+          ]
+        },
+        "upper": {
+          "mat": "9600",
+          "color": "哑光白",
+          "finish": [
+            "打磨：不需要",
+            "喷漆：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要"
+          ],
+          "qty": 5,
+          "prices": [
+            1.77,
+            8.85
+          ]
+        },
+        "rear-vent": {
+          "mat": "JLC Black",
+          "color": "黑色",
+          "finish": [
+            "打磨：不需要",
+            "激光打标：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要"
+          ],
+          "qty": 5,
+          "prices": [
+            20.8,
+            104
+          ]
+        },
+        "cradle": {
+          "mat": "9000HE",
+          "color": "白色",
+          "finish": [
+            "打磨：不需要",
+            "细磨：不需要",
+            "喷漆：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要"
+          ],
+          "qty": 1,
+          "prices": [
+            1.77,
+            1.77
+          ]
+        },
+        "lift": {
+          "mat": "9000HE",
+          "color": "白色",
+          "finish": [
+            "打磨：不支持",
+            "细磨：不需要",
+            "喷漆：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要"
+          ],
+          "qty": 3,
+          "prices": [
+            1.77,
+            5.31
+          ]
+        },
+        "test-nut-fit": {
+          "mat": "JLC Black",
+          "color": "黑色",
+          "finish": [
+            "打磨：不需要",
+            "激光打标：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要"
+          ],
+          "qty": 1,
+          "prices": [
+            4.5,
+            4.5
+          ]
+        },
+        "test-latch-front": {
+          "mat": "8001",
+          "color": "半透明",
+          "finish": [
+            "细磨：不需要",
+            "喷油：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要",
+            "渗色：不需要"
+          ],
+          "qty": 1,
+          "prices": [
+            1.77,
+            1.77
+          ]
+        },
+        "test-latch-rear": {
+          "mat": "JLC Black",
+          "color": "黑色",
+          "finish": [
+            "打磨：不需要",
+            "激光打标：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要"
+          ],
+          "qty": 1,
+          "prices": [
+            4.5,
+            4.5
+          ]
+        }
+      },
+      "screenshot": "evidence/three.png",
+      "screenshot_sha256": "16437a4414bb3c8438defe170eba98febfef131722de527c6079461c98a0b43c"
+    },
+    "trial": {
+      "amount": 55.71,
+      "count": 12,
+      "prices": {
+        "48": 145.39,
+        "72": 59.24,
+        "120": 55.71
+      },
+      "eta": "2027-01-03 20:00:00",
+      "hours": 120,
+      "rows": {
+        "front": {
+          "mat": "8001",
+          "color": "半透明",
+          "finish": [
+            "细磨：不需要",
+            "喷油：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要",
+            "渗色：不需要"
+          ],
+          "qty": 1,
+          "prices": [
+            11.75,
+            11.75
+          ]
+        },
+        "button": {
+          "mat": "8001",
+          "color": "半透明",
+          "finish": [
+            "细磨：不需要",
+            "喷油：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要",
+            "渗色：不需要"
+          ],
+          "qty": 1,
+          "prices": [
+            1.77,
+            1.77
+          ]
+        },
+        "baffle": {
+          "mat": "9600",
+          "color": "哑光白",
+          "finish": [
+            "打磨：不需要",
+            "喷漆：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要"
+          ],
+          "qty": 1,
+          "prices": [
+            1.77,
+            1.77
+          ]
+        },
+        "upper": {
+          "mat": "9600",
+          "color": "哑光白",
+          "finish": [
+            "打磨：不需要",
+            "喷漆：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要"
+          ],
+          "qty": 1,
+          "prices": [
+            1.77,
+            1.77
+          ]
+        },
+        "rear-vent": {
+          "mat": "JLC Black",
+          "color": "黑色",
+          "finish": [
+            "打磨：不需要",
+            "激光打标：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要"
+          ],
+          "qty": 1,
+          "prices": [
+            20.8,
+            20.8
+          ]
+        },
+        "cradle": {
+          "mat": "9000HE",
+          "color": "白色",
+          "finish": [
+            "打磨：不需要",
+            "细磨：不需要",
+            "喷漆：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要"
+          ],
+          "qty": 1,
+          "prices": [
+            1.77,
+            1.77
+          ]
+        },
+        "lift": {
+          "mat": "9000HE",
+          "color": "白色",
+          "finish": [
+            "打磨：不支持",
+            "细磨：不需要",
+            "喷漆：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要"
+          ],
+          "qty": 3,
+          "prices": [
+            1.77,
+            5.31
+          ]
+        },
+        "test-nut-fit": {
+          "mat": "JLC Black",
+          "color": "黑色",
+          "finish": [
+            "打磨：不需要",
+            "激光打标：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要"
+          ],
+          "qty": 1,
+          "prices": [
+            4.5,
+            4.5
+          ]
+        },
+        "test-latch-front": {
+          "mat": "8001",
+          "color": "半透明",
+          "finish": [
+            "细磨：不需要",
+            "喷油：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要",
+            "渗色：不需要"
+          ],
+          "qty": 1,
+          "prices": [
+            1.77,
+            1.77
+          ]
+        },
+        "test-latch-rear": {
+          "mat": "JLC Black",
+          "color": "黑色",
+          "finish": [
+            "打磨：不需要",
+            "激光打标：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要"
+          ],
+          "qty": 1,
+          "prices": [
+            4.5,
+            4.5
+          ]
+        }
+      },
+      "screenshot": "evidence/trial.png",
+      "screenshot_sha256": "d57ed3cde4c7e36be2cea13a9733fae800c4fd7827cc01c3f46b6e3ad729e1ed"
+    },
+    "pilot": {
+      "amount": 69.06,
+      "count": 18,
+      "prices": {
+        "48": 201.1,
+        "72": 72.96,
+        "120": 69.06
+      },
+      "eta": "2027-01-03 20:00:00",
+      "hours": 120,
+      "rows": {
+        "front": {
+          "mat": "8001",
+          "color": "半透明",
+          "finish": [
+            "细磨：不需要",
+            "喷油：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要",
+            "渗色：不需要"
+          ],
+          "qty": 1,
+          "prices": [
+            11.75,
+            11.75
+          ]
+        },
+        "button": {
+          "mat": "8001",
+          "color": "半透明",
+          "finish": [
+            "细磨：不需要",
+            "喷油：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要",
+            "渗色：不需要"
+          ],
+          "qty": 1,
+          "prices": [
+            1.77,
+            1.77
+          ]
+        },
+        "baffle": {
+          "mat": "9600",
+          "color": "哑光白",
+          "finish": [
+            "打磨：不需要",
+            "喷漆：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要"
+          ],
+          "qty": 1,
+          "prices": [
+            1.77,
+            1.77
+          ]
+        },
+        "upper": {
+          "mat": "9600",
+          "color": "哑光白",
+          "finish": [
+            "打磨：不需要",
+            "喷漆：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要"
+          ],
+          "qty": 1,
+          "prices": [
+            1.77,
+            1.77
+          ]
+        },
+        "rear-vent": {
+          "mat": "JLC Black",
+          "color": "黑色",
+          "finish": [
+            "打磨：不需要",
+            "激光打标：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要"
+          ],
+          "qty": 1,
+          "prices": [
+            20.8,
+            20.8
+          ]
+        },
+        "cradle": {
+          "mat": "9000HE",
+          "color": "白色",
+          "finish": [
+            "打磨：不需要",
+            "细磨：不需要",
+            "喷漆：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要"
+          ],
+          "qty": 1,
+          "prices": [
+            1.77,
+            1.77
+          ]
+        },
+        "lift": {
+          "mat": "9000HE",
+          "color": "白色",
+          "finish": [
+            "打磨：不支持",
+            "细磨：不需要",
+            "喷漆：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要"
+          ],
+          "qty": 3,
+          "prices": [
+            1.77,
+            5.31
+          ]
+        },
+        "test-nut-fit": {
+          "mat": "JLC Black",
+          "color": "黑色",
+          "finish": [
+            "打磨：不需要",
+            "激光打标：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要"
+          ],
+          "qty": 1,
+          "prices": [
+            4.5,
+            4.5
+          ]
+        },
+        "test-latch-front": {
+          "mat": "8001",
+          "color": "半透明",
+          "finish": [
+            "细磨：不需要",
+            "喷油：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要",
+            "渗色：不需要"
+          ],
+          "qty": 1,
+          "prices": [
+            1.77,
+            1.77
+          ]
+        },
+        "test-latch-rear": {
+          "mat": "JLC Black",
+          "color": "黑色",
+          "finish": [
+            "打磨：不需要",
+            "激光打标：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要"
+          ],
+          "qty": 1,
+          "prices": [
+            4.5,
+            4.5
+          ]
+        },
+        "test-four-holes": {
+          "mat": "9600",
+          "color": "哑光白",
+          "finish": [
+            "打磨：不需要",
+            "喷漆：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要"
+          ],
+          "qty": 1,
+          "prices": [
+            1.77,
+            1.77
+          ]
+        },
+        "test-stack-witness": {
+          "mat": "9600",
+          "color": "哑光白",
+          "finish": [
+            "打磨：不需要",
+            "喷漆：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要"
+          ],
+          "qty": 1,
+          "prices": [
+            1.77,
+            1.77
+          ]
+        },
+        "test-stack-front": {
+          "mat": "8001",
+          "color": "半透明",
+          "finish": [
+            "细磨：不需要",
+            "喷油：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要",
+            "渗色：不需要"
+          ],
+          "qty": 1,
+          "prices": [
+            1.77,
+            1.77
+          ]
+        },
+        "test-stack-baffle": {
+          "mat": "9600",
+          "color": "哑光白",
+          "finish": [
+            "打磨：不需要",
+            "喷漆：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要"
+          ],
+          "qty": 1,
+          "prices": [
+            1.77,
+            1.77
+          ]
+        },
+        "test-stack-upper": {
+          "mat": "9600",
+          "color": "哑光白",
+          "finish": [
+            "打磨：不支持",
+            "喷漆：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要"
+          ],
+          "qty": 1,
+          "prices": [
+            1.77,
+            1.77
+          ]
+        },
+        "test-stack-rear": {
+          "mat": "JLC Black",
+          "color": "黑色",
+          "finish": [
+            "打磨：不需要",
+            "激光打标：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要"
+          ],
+          "qty": 1,
+          "prices": [
+            4.5,
+            4.5
+          ]
+        }
+      },
+      "screenshot": "evidence/pilot.png",
+      "screenshot_sha256": "4dca6db4becdb33712d8ecb825128fade6e91f72b2ed9e875dc4c39454b7cbbc"
+    },
+    "all": {
+      "amount": 220.5,
+      "count": 38,
+      "prices": {
+        "48": 510.18,
+        "72": 235.56,
+        "120": 220.5
+      },
+      "eta": "2027-01-03 20:00:00",
+      "hours": 120,
+      "rows": {
+        "front": {
+          "mat": "8001",
+          "color": "半透明",
+          "finish": [
+            "细磨：不需要",
+            "喷油：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要",
+            "渗色：不需要"
+          ],
+          "qty": 5,
+          "prices": [
+            11.75,
+            58.75
+          ]
+        },
+        "button": {
+          "mat": "8001",
+          "color": "半透明",
+          "finish": [
+            "细磨：不需要",
+            "喷油：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要",
+            "渗色：不需要"
+          ],
+          "qty": 5,
+          "prices": [
+            1.77,
+            8.85
+          ]
+        },
+        "baffle": {
+          "mat": "9600",
+          "color": "哑光白",
+          "finish": [
+            "打磨：不需要",
+            "喷漆：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要"
+          ],
+          "qty": 5,
+          "prices": [
+            1.77,
+            8.85
+          ]
+        },
+        "upper": {
+          "mat": "9600",
+          "color": "哑光白",
+          "finish": [
+            "打磨：不需要",
+            "喷漆：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要"
+          ],
+          "qty": 5,
+          "prices": [
+            1.77,
+            8.85
+          ]
+        },
+        "rear-vent": {
+          "mat": "JLC Black",
+          "color": "黑色",
+          "finish": [
+            "打磨：不需要",
+            "激光打标：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要"
+          ],
+          "qty": 5,
+          "prices": [
+            20.8,
+            104
+          ]
+        },
+        "cradle": {
+          "mat": "9000HE",
+          "color": "白色",
+          "finish": [
+            "打磨：不需要",
+            "细磨：不需要",
+            "喷漆：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要"
+          ],
+          "qty": 1,
+          "prices": [
+            1.77,
+            1.77
+          ]
+        },
+        "lift": {
+          "mat": "9000HE",
+          "color": "白色",
+          "finish": [
+            "打磨：不支持",
+            "细磨：不需要",
+            "喷漆：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要"
+          ],
+          "qty": 3,
+          "prices": [
+            1.77,
+            5.31
+          ]
+        },
+        "test-nut-fit": {
+          "mat": "JLC Black",
+          "color": "黑色",
+          "finish": [
+            "打磨：不需要",
+            "激光打标：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要"
+          ],
+          "qty": 1,
+          "prices": [
+            4.5,
+            4.5
+          ]
+        },
+        "test-latch-front": {
+          "mat": "8001",
+          "color": "半透明",
+          "finish": [
+            "细磨：不需要",
+            "喷油：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要",
+            "渗色：不需要"
+          ],
+          "qty": 1,
+          "prices": [
+            1.77,
+            1.77
+          ]
+        },
+        "test-latch-rear": {
+          "mat": "JLC Black",
+          "color": "黑色",
+          "finish": [
+            "打磨：不需要",
+            "激光打标：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要"
+          ],
+          "qty": 1,
+          "prices": [
+            4.5,
+            4.5
+          ]
+        },
+        "test-four-holes": {
+          "mat": "9600",
+          "color": "哑光白",
+          "finish": [
+            "打磨：不需要",
+            "喷漆：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要"
+          ],
+          "qty": 1,
+          "prices": [
+            1.77,
+            1.77
+          ]
+        },
+        "test-stack-witness": {
+          "mat": "9600",
+          "color": "哑光白",
+          "finish": [
+            "打磨：不需要",
+            "喷漆：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要"
+          ],
+          "qty": 1,
+          "prices": [
+            1.77,
+            1.77
+          ]
+        },
+        "test-stack-front": {
+          "mat": "8001",
+          "color": "半透明",
+          "finish": [
+            "细磨：不需要",
+            "喷油：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要",
+            "渗色：不需要"
+          ],
+          "qty": 1,
+          "prices": [
+            1.77,
+            1.77
+          ]
+        },
+        "test-stack-baffle": {
+          "mat": "9600",
+          "color": "哑光白",
+          "finish": [
+            "打磨：不需要",
+            "喷漆：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要"
+          ],
+          "qty": 1,
+          "prices": [
+            1.77,
+            1.77
+          ]
+        },
+        "test-stack-upper": {
+          "mat": "9600",
+          "color": "哑光白",
+          "finish": [
+            "打磨：不支持",
+            "喷漆：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要"
+          ],
+          "qty": 1,
+          "prices": [
+            1.77,
+            1.77
+          ]
+        },
+        "test-stack-rear": {
+          "mat": "JLC Black",
+          "color": "黑色",
+          "finish": [
+            "打磨：不需要",
+            "激光打标：不需要",
+            "镶嵌螺母：不需要",
+            "UV打印：不需要"
+          ],
+          "qty": 1,
+          "prices": [
+            4.5,
+            4.5
+          ]
+        }
+      },
+      "screenshot": "evidence/all.png",
+      "screenshot_sha256": "ace68f5f11d59700c107f5905065eeab26596db95a3ada28bbd55c9353eafe78"
+    }
+  }
+}

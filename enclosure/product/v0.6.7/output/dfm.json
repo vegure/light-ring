@@ -1,0 +1,660 @@
+{
+  "files": {
+    "baffle": {
+      "role": "production",
+      "path": "stl/baffle.stl",
+      "sha256": "685c7ffde5a9e67d19ecda44534209c2216362bdbb3a79a314b88cbf9c21a4fa",
+      "step_sha256": "54fa5af4d1266f86b7dcb69f86b3d7fa238d9a3392f3e1b9e4e5c5d18607c86e",
+      "cad_volume_mm3": 1788.2777511,
+      "cad_size_delta_max_mm": 0.0037308,
+      "size_mm": [
+        57.99627,
+        62.08094,
+        5.72
+      ],
+      "single_closed_shell": true,
+      "signed_volume_mm3": 1788.0114,
+      "cad_volume_rel_error": 0.000148947,
+      "triangles": 14648,
+      "sla_basic_size": true
+    },
+    "button": {
+      "role": "production",
+      "path": "stl/button.stl",
+      "sha256": "ad91cab8fe789793b15070b072534fe3d6d2adbeaeac16835700806e25b372d3",
+      "step_sha256": "d3199630bd62668bd186be745ab8875e20983dcd05c56a9f3a9d3ac3d28ac702",
+      "cad_volume_mm3": 1069.6297158,
+      "cad_size_delta_max_mm": 0.0041504,
+      "size_mm": [
+        21.0,
+        20.99585,
+        6.74
+      ],
+      "single_closed_shell": true,
+      "signed_volume_mm3": 1069.3438,
+      "cad_volume_rel_error": 0.000267305,
+      "triangles": 14848,
+      "sla_basic_size": true
+    },
+    "front": {
+      "role": "production",
+      "path": "stl/front.stl",
+      "sha256": "de0629e442a9098cfabc021063b82de3877dcfd48257e068e42adf8e2ddbfc48",
+      "step_sha256": "f1b85d4c99c6020f9ccb41ff3353bab013808f0d7028eb52901e9da8a885b4a8",
+      "cad_volume_mm3": 13288.5267366,
+      "cad_size_delta_max_mm": 3e-07,
+      "size_mm": [
+        84.0,
+        84.0,
+        14.52
+      ],
+      "single_closed_shell": true,
+      "signed_volume_mm3": 13287.3562,
+      "cad_volume_rel_error": 8.8085e-05,
+      "triangles": 37804,
+      "sla_basic_size": true
+    },
+    "rear-closed": {
+      "role": "alternative",
+      "path": "stl/rear-closed.stl",
+      "sha256": "8322dca621dfc7b1aa9195191455f1c4058e8fa2bdcab0fc9f29d14c9d6af0b1",
+      "step_sha256": "3e803b2061558d398c01f72ee6b49df11438a135c2d546b119a4560bb2e5edf9",
+      "cad_volume_mm3": 27122.5508646,
+      "cad_size_delta_max_mm": 2e-07,
+      "size_mm": [
+        84.0,
+        84.0,
+        12.0
+      ],
+      "single_closed_shell": true,
+      "signed_volume_mm3": 27118.7856,
+      "cad_volume_rel_error": 0.000138822,
+      "triangles": 84206,
+      "sla_basic_size": true
+    },
+    "rear-speaker": {
+      "role": "alternative",
+      "path": "stl/rear-speaker.stl",
+      "sha256": "df7d01395ead024326e4b3f52a7310ac1b3dcec59c88ee82786b78fa41aeee0b",
+      "step_sha256": "f0106dd600be6f8205dac14393d73fde18efbad828b886e7ef53a3f2dd6782b5",
+      "cad_volume_mm3": 26957.97157,
+      "cad_size_delta_max_mm": 2e-07,
+      "size_mm": [
+        84.0,
+        84.0,
+        12.0
+      ],
+      "single_closed_shell": true,
+      "signed_volume_mm3": 26954.228,
+      "cad_volume_rel_error": 0.000138866,
+      "triangles": 89246,
+      "sla_basic_size": true
+    },
+    "rear-vent": {
+      "role": "production",
+      "path": "stl/rear-vent.stl",
+      "sha256": "cdf2455fdc32db5aefa265421739c447b053b2c7f5e8d05dc5518b1556f7df4e",
+      "step_sha256": "19a504617dee7a22611e8c9e1129aaaefccd5acfeed3d7655cf64f16a8cc6c6e",
+      "cad_volume_mm3": 27167.5979787,
+      "cad_size_delta_max_mm": 2e-07,
+      "size_mm": [
+        84.0,
+        84.0,
+        12.0
+      ],
+      "single_closed_shell": true,
+      "signed_volume_mm3": 27163.92,
+      "cad_volume_rel_error": 0.000135381,
+      "triangles": 115454,
+      "sla_basic_size": true
+    },
+    "spacer": {
+      "role": "gauge_only",
+      "path": "stl/spacer.stl",
+      "sha256": "e3bf94e055229d4b17cd00902dc0c3d7aa32e2678154a89b57eec0c9a234d117",
+      "step_sha256": "bf87deadaf0abd21be8bf6af300dba4ec28cd83bd296e5469936e59f6b6efd55",
+      "cad_volume_mm3": 7.3631078,
+      "cad_size_delta_max_mm": 0.0009885,
+      "size_mm": [
+        5.0,
+        4.99901,
+        0.5
+      ],
+      "single_closed_shell": true,
+      "signed_volume_mm3": 7.3612,
+      "cad_volume_rel_error": 0.000263556,
+      "triangles": 1264,
+      "sla_basic_size": false
+    },
+    "test-four-holes": {
+      "role": "sample",
+      "path": "stl/test-four-holes.stl",
+      "sha256": "f6d7bc4213f710d66c8eaa143172c4d7379d5841cce68437e1e81654e9f7b457",
+      "step_sha256": "f9004c2c520636e438883bfc36f1b51f87a95b5e5dd3ab29128df965b8b2f9b3",
+      "cad_volume_mm3": 3509.2191099,
+      "cad_size_delta_max_mm": 0.0015488,
+      "size_mm": [
+        64.99845,
+        64.68695,
+        2.5
+      ],
+      "single_closed_shell": true,
+      "signed_volume_mm3": 3508.9621,
+      "cad_volume_rel_error": 7.3236e-05,
+      "triangles": 4656,
+      "sla_basic_size": true
+    },
+    "test-latch-front": {
+      "role": "sample",
+      "path": "stl/test-latch-front.stl",
+      "sha256": "6970abdda2ea8dd6f0f1b6fc46085a4c2ee800b7f8d747872cb48e02f7ae004e",
+      "step_sha256": "c7d24f819d4e1a1efa82163dfb2c849b8898387c213fb752ea63adb08e40ab20",
+      "cad_volume_mm3": 649.1091575,
+      "cad_size_delta_max_mm": 1e-06,
+      "size_mm": [
+        14.09379,
+        19.4254,
+        14.52
+      ],
+      "single_closed_shell": true,
+      "signed_volume_mm3": 649.0426,
+      "cad_volume_rel_error": 0.000102498,
+      "triangles": 3080,
+      "sla_basic_size": true
+    },
+    "test-latch-rear": {
+      "role": "sample",
+      "path": "stl/test-latch-rear.stl",
+      "sha256": "76f3bd75f256a5cfc2eab3552fd40f1a453ae1358146abe21392270c96b40506",
+      "step_sha256": "e5744d1b3b2ebfcf1e796907265b3abd984b19791a190311cdac1ad6be2809bd",
+      "cad_volume_mm3": 1062.0748392,
+      "cad_size_delta_max_mm": 1e-06,
+      "size_mm": [
+        14.09379,
+        19.4254,
+        12.0
+      ],
+      "single_closed_shell": true,
+      "signed_volume_mm3": 1061.8579,
+      "cad_volume_rel_error": 0.000204276,
+      "triangles": 1702,
+      "sla_basic_size": true
+    },
+    "test-nut-fit": {
+      "role": "sample",
+      "path": "stl/test-nut-fit.stl",
+      "sha256": "8971ed9b4066324e684a9504ee71ab2999725c37015bdd53701cc9b6fb03d6a0",
+      "step_sha256": "a1d8463f50dc2f2af2aa9840551690d598c848cf974107ca05d9d8132169db97",
+      "cad_volume_mm3": 1663.5178083,
+      "cad_size_delta_max_mm": 4e-07,
+      "size_mm": [
+        36.0,
+        12.0,
+        10.4
+      ],
+      "single_closed_shell": true,
+      "signed_volume_mm3": 1663.4364,
+      "cad_volume_rel_error": 4.8967e-05,
+      "triangles": 12172,
+      "sla_basic_size": true
+    },
+    "test-stack-baffle": {
+      "role": "sample",
+      "path": "stl/test-stack-baffle.stl",
+      "sha256": "d57c3465a5a0f91f9d3fb27a5fbfe8a1b4043861830c492888358c614986ef95",
+      "step_sha256": "c1b0e399ddcc50c32723cdc62a40c1a21707f027e8c08e35dfeefe4c2a6ddacb",
+      "cad_volume_mm3": 270.7907006,
+      "cad_size_delta_max_mm": 0.0001344,
+      "size_mm": [
+        20.26717,
+        22.53987,
+        5.72
+      ],
+      "single_closed_shell": true,
+      "signed_volume_mm3": 270.7754,
+      "cad_volume_rel_error": 5.6477e-05,
+      "triangles": 2840,
+      "sla_basic_size": true
+    },
+    "test-stack-front": {
+      "role": "sample",
+      "path": "stl/test-stack-front.stl",
+      "sha256": "b639f343876b3c0419d19323b9af364d5f11a4e3e729ae4c43c5012992ec2375",
+      "step_sha256": "ad4d4f6cc96eba6071e3b4e3036a964cc636e3c8a06add6a3becbf1ab9b0e435",
+      "cad_volume_mm3": 1813.7113379,
+      "cad_size_delta_max_mm": 1.4e-06,
+      "size_mm": [
+        33.73489,
+        34.50499,
+        9.24
+      ],
+      "single_closed_shell": true,
+      "signed_volume_mm3": 1813.4803,
+      "cad_volume_rel_error": 0.000127398,
+      "triangles": 5082,
+      "sla_basic_size": true
+    },
+    "test-stack-rear": {
+      "role": "sample",
+      "path": "stl/test-stack-rear.stl",
+      "sha256": "b6f747dc269ef844ded1e708060658cd080b788a5bc944b9f25aab669a63cab1",
+      "step_sha256": "4a74abb206fda23cef58a172f45513a9c224175fa658243c048eccc3350813ba",
+      "cad_volume_mm3": 3667.4966793,
+      "cad_size_delta_max_mm": 1.3e-06,
+      "size_mm": [
+        33.73489,
+        34.50499,
+        12.0
+      ],
+      "single_closed_shell": true,
+      "signed_volume_mm3": 3666.8946,
+      "cad_volume_rel_error": 0.000164153,
+      "triangles": 19668,
+      "sla_basic_size": true
+    },
+    "test-stack-upper": {
+      "role": "sample",
+      "path": "stl/test-stack-upper.stl",
+      "sha256": "9ab0457787abb45e1b7b6b3869ad0c004fe4673256440629c68d074f3b533f38",
+      "step_sha256": "9d8cba299792f66d23d393ab5736e93723452cbf5abc6e802710d6a0c8be888a",
+      "cad_volume_mm3": 97.2613317,
+      "cad_size_delta_max_mm": 0.0001345,
+      "size_mm": [
+        16.18126,
+        20.97704,
+        2.5
+      ],
+      "single_closed_shell": true,
+      "signed_volume_mm3": 97.2535,
+      "cad_volume_rel_error": 8.0165e-05,
+      "triangles": 1064,
+      "sla_basic_size": true
+    },
+    "test-stack-witness": {
+      "role": "sample",
+      "path": "stl/test-stack-witness.stl",
+      "sha256": "3b172bc0a515405eaf96754a0ead6b46905a2d3186b13fdda855fa6c1da7100a",
+      "step_sha256": "a3ddee295a52b371e4082c86e92bc40ad1b960b34f51f7f1933284be620a723b",
+      "cad_volume_mm3": 701.7071441,
+      "cad_size_delta_max_mm": 3e-07,
+      "size_mm": [
+        25.85642,
+        27.37693,
+        3.0
+      ],
+      "single_closed_shell": true,
+      "signed_volume_mm3": 701.6123,
+      "cad_volume_rel_error": 0.000135103,
+      "triangles": 1472,
+      "sla_basic_size": true
+    },
+    "upper": {
+      "role": "production",
+      "path": "stl/upper.stl",
+      "sha256": "1534734efc171218dd281c990df9f9e9d19116c680b5c57cf42def1c5b7d9a5e",
+      "step_sha256": "84c1e82d30aa8f02c6984d2c661d208b431dd5368ef9ea30b4693d3922ea4a18",
+      "cad_volume_mm3": 585.609857,
+      "cad_size_delta_max_mm": 0.0045166,
+      "size_mm": [
+        57.99548,
+        60.72947,
+        2.5
+      ],
+      "single_closed_shell": true,
+      "signed_volume_mm3": 585.5732,
+      "cad_volume_rel_error": 6.2626e-05,
+      "triangles": 5686,
+      "sla_basic_size": true
+    },
+    "button-long10": {
+      "role": "alternative",
+      "path": "tools/button-long10.stl",
+      "sha256": "bf24470303391245994397551f5bfbc0bee36732dcad6626fea55a42385c1c94",
+      "step_sha256": "ca0752ec52004731d87d15c458ca6ae4473fe1dba1ed8670e237e79533abb306",
+      "cad_volume_mm3": 1072.4571492,
+      "cad_size_delta_max_mm": 0.0041504,
+      "size_mm": [
+        21.0,
+        20.99585,
+        6.84
+      ],
+      "single_closed_shell": true,
+      "signed_volume_mm3": 1072.1705,
+      "cad_volume_rel_error": 0.000267286,
+      "triangles": 14848,
+      "sla_basic_size": true
+    },
+    "button-short10": {
+      "role": "alternative",
+      "path": "tools/button-short10.stl",
+      "sha256": "c9c491e4919c211f036cf1774c7f8107226ff829377af66d4c47d096bf7b8511",
+      "step_sha256": "89071f07c1217851298ee460ddc7044228fadd106f18a69e36c79f332471559c",
+      "cad_volume_mm3": 1066.8022824,
+      "cad_size_delta_max_mm": 0.0041504,
+      "size_mm": [
+        21.0,
+        20.99585,
+        6.64
+      ],
+      "single_closed_shell": true,
+      "signed_volume_mm3": 1066.5171,
+      "cad_volume_rel_error": 0.000267313,
+      "triangles": 14848,
+      "sla_basic_size": true
+    },
+    "cradle": {
+      "role": "fixture",
+      "path": "tools/cradle.stl",
+      "sha256": "ce216b7f6237d08e1ac876e1dee8fa999661bc1c90ab44700c131743a6d280b5",
+      "step_sha256": "d9a81062d676c070aa0551aaf39f4d0df25a8080254f783a18604a6864636e0a",
+      "cad_volume_mm3": 3057.7390791,
+      "cad_size_delta_max_mm": 0.0067673,
+      "size_mm": [
+        65.49323,
+        65.11607,
+        4.0
+      ],
+      "single_closed_shell": true,
+      "signed_volume_mm3": 3057.5046,
+      "cad_volume_rel_error": 7.6687e-05,
+      "triangles": 6544,
+      "sla_basic_size": true
+    },
+    "lift": {
+      "role": "fixture",
+      "path": "tools/lift.stl",
+      "sha256": "b10a5f2f627b32131791c8703363f42ab25b993af50a5519ca34700c93f715b7",
+      "step_sha256": "4814f3f7234ef250a0c0761bd0235c89d3d91244eabfcc658ac7c48558f4c860",
+      "cad_volume_mm3": 273.32406,
+      "cad_size_delta_max_mm": 3e-07,
+      "size_mm": [
+        15.32,
+        5.6,
+        3.6
+      ],
+      "single_closed_shell": true,
+      "signed_volume_mm3": 273.324,
+      "cad_volume_rel_error": 6.1e-08,
+      "triangles": 48,
+      "sla_basic_size": true
+    },
+    "baffle-down10": {
+      "role": "alternative",
+      "path": "adjust/baffle-down10.stl",
+      "sha256": "939765c1fbdb714c08de51156290da2663e36fc7be5e3c3fd07d844005c5348f",
+      "step_sha256": "0b943a11486270a0bf656f304f9c134eb6f76e4fdee08d2d838eb81c01104fa9",
+      "cad_volume_mm3": 1782.7359816,
+      "cad_size_delta_max_mm": 0.0037308,
+      "size_mm": [
+        57.99627,
+        62.08094,
+        5.72
+      ],
+      "single_closed_shell": true,
+      "signed_volume_mm3": 1782.4709,
+      "cad_volume_rel_error": 0.000148678,
+      "triangles": 14648,
+      "sla_basic_size": true
+    },
+    "baffle-down20": {
+      "role": "alternative",
+      "path": "adjust/baffle-down20.stl",
+      "sha256": "b472cbaed3b090074ec5c27121d9d6c86ddeb403450da7c3a8255eb6912eedaa",
+      "step_sha256": "0071b36433bcfb56376996589a034f56f237de3116aad93ad65970a86dc7a858",
+      "cad_volume_mm3": 1777.1942122,
+      "cad_size_delta_max_mm": 0.0037308,
+      "size_mm": [
+        57.99627,
+        62.08094,
+        5.72
+      ],
+      "single_closed_shell": true,
+      "signed_volume_mm3": 1776.9305,
+      "cad_volume_rel_error": 0.000148403,
+      "triangles": 14648,
+      "sla_basic_size": true
+    },
+    "baffle-up10": {
+      "role": "alternative",
+      "path": "adjust/baffle-up10.stl",
+      "sha256": "3043a92b8aac4ffc4eb613085e918d0994bc8c200bb8e5452ef4342364aece99",
+      "step_sha256": "dd6c293cbc5b58ed722d7695d03f4d8587f372519ff3b94ad8448ee5ad681a13",
+      "cad_volume_mm3": 1793.8195205,
+      "cad_size_delta_max_mm": 0.0037308,
+      "size_mm": [
+        57.99627,
+        62.08094,
+        5.72
+      ],
+      "single_closed_shell": true,
+      "signed_volume_mm3": 1793.5519,
+      "cad_volume_rel_error": 0.000149215,
+      "triangles": 14648,
+      "sla_basic_size": true
+    },
+    "baffle-up20": {
+      "role": "alternative",
+      "path": "adjust/baffle-up20.stl",
+      "sha256": "8c87b2f8e3f94708dd1df0a7041aea2ae2040e5eb4c2268cdfa6b4a9c49e0f68",
+      "step_sha256": "c1c6ab0b5ebba26ba4e21ddbecdfb720394b841763f395e2d4a48fd825c8f5e8",
+      "cad_volume_mm3": 1799.36129,
+      "cad_size_delta_max_mm": 0.0037308,
+      "size_mm": [
+        57.99627,
+        62.08094,
+        5.72
+      ],
+      "single_closed_shell": true,
+      "signed_volume_mm3": 1799.0917,
+      "cad_volume_rel_error": 0.000149846,
+      "triangles": 14644,
+      "sla_basic_size": true
+    }
+  },
+  "arms": {
+    "100": {
+      "root_clear_mm": 0.599998,
+      "beam_mm": 1.500001,
+      "straight_clear_mm": 0.999998,
+      "side_clear_mm": 0.7,
+      "span_mm": 3.4,
+      "free_max_r_mm": 40.09,
+      "heel_r_mm": 39.690001,
+      "peak_deflection_mm": 0.399999,
+      "tip_witness_mm": 1.510101,
+      "lid_chamfer_backing_mm": 1.208465,
+      "tray_entry_backing_mm": 1.172088,
+      "pick_backing_mm": 2.653074
+    },
+    "242": {
+      "root_clear_mm": 0.6,
+      "beam_mm": 1.499999,
+      "straight_clear_mm": 1.0,
+      "side_clear_mm": 0.700001,
+      "span_mm": 3.399998,
+      "free_max_r_mm": 40.089998,
+      "heel_r_mm": 39.69,
+      "peak_deflection_mm": 0.399998,
+      "tip_witness_mm": 1.510101,
+      "lid_chamfer_backing_mm": 1.208622,
+      "tray_entry_backing_mm": 1.169565,
+      "pick_backing_mm": 2.65297
+    },
+    "343": {
+      "root_clear_mm": 0.600001,
+      "beam_mm": 1.499999,
+      "straight_clear_mm": 1.000001,
+      "side_clear_mm": 0.7,
+      "span_mm": 3.4,
+      "free_max_r_mm": 40.089999,
+      "heel_r_mm": 39.69,
+      "peak_deflection_mm": 0.399999,
+      "tip_witness_mm": 1.510099,
+      "lid_chamfer_backing_mm": 1.208535,
+      "tray_entry_backing_mm": 1.173288,
+      "pick_backing_mm": 2.653165
+    }
+  },
+  "fasteners": [
+    {
+      "xy_mm": [
+        18.3194,
+        21.8323
+      ],
+      "nut_af_mm": [
+        4.4,
+        4.400001,
+        4.4
+      ],
+      "hex_stop_mm": 4.3,
+      "support_height_mm": 10.4,
+      "post_id_mm": 2.699469,
+      "counterbore_d_mm": 5.498943,
+      "counterbore_depth_mm": 2.2,
+      "ear_id_mm": 2.799566,
+      "collar_id_mm": 2.999756,
+      "collar_od_mm": 4.999592,
+      "collar_height_mm": 2.0
+    },
+    {
+      "xy_mm": [
+        -18.3194,
+        21.8323
+      ],
+      "nut_af_mm": [
+        4.4,
+        4.400001,
+        4.4
+      ],
+      "hex_stop_mm": 4.3,
+      "support_height_mm": 10.4,
+      "post_id_mm": 2.699511,
+      "counterbore_d_mm": 5.498916,
+      "counterbore_depth_mm": 2.2,
+      "ear_id_mm": 2.799479,
+      "collar_id_mm": 2.999582,
+      "collar_od_mm": 4.999304,
+      "collar_height_mm": 2.0
+    },
+    {
+      "xy_mm": [
+        -18.3194,
+        -21.8323
+      ],
+      "nut_af_mm": [
+        4.4,
+        4.400001,
+        4.4
+      ],
+      "hex_stop_mm": 4.3,
+      "support_height_mm": 10.4,
+      "post_id_mm": 2.699469,
+      "counterbore_d_mm": 5.498943,
+      "counterbore_depth_mm": 2.2,
+      "ear_id_mm": 2.799566,
+      "collar_id_mm": 2.999756,
+      "collar_od_mm": 4.999592,
+      "collar_height_mm": 2.0
+    },
+    {
+      "xy_mm": [
+        18.3194,
+        -21.8323
+      ],
+      "nut_af_mm": [
+        4.4,
+        4.400001,
+        4.4
+      ],
+      "hex_stop_mm": 4.3,
+      "support_height_mm": 10.4,
+      "post_id_mm": 2.699511,
+      "counterbore_d_mm": 5.498916,
+      "counterbore_depth_mm": 2.2,
+      "ear_id_mm": 2.799479,
+      "collar_id_mm": 2.999583,
+      "collar_od_mm": 4.999304,
+      "collar_height_mm": 2.0
+    }
+  ],
+  "optical": {
+    "pads": {
+      "19.93": {
+        "land_height_mm": 1.89,
+        "wall_height_mm": 2.5,
+        "slot_roof_mm": 0.8,
+        "free_gap_mm": 1.65,
+        "compression_pct": 17.5,
+        "link_height_mm": 1.5,
+        "link_width_mm": 1.1,
+        "link_thickness_mm": 1.0,
+        "rib_pad_seat_mm": 4.199506
+      },
+      "109.93": {
+        "land_height_mm": 1.89,
+        "wall_height_mm": 2.5,
+        "slot_roof_mm": 0.8,
+        "free_gap_mm": 1.65,
+        "compression_pct": 17.5,
+        "link_height_mm": 1.5,
+        "link_width_mm": 1.1,
+        "link_thickness_mm": 1.0,
+        "rib_pad_seat_mm": 4.199506
+      },
+      "199.93": {
+        "land_height_mm": 1.89,
+        "wall_height_mm": 2.5,
+        "slot_roof_mm": 0.8,
+        "free_gap_mm": 1.65,
+        "compression_pct": 17.5,
+        "link_height_mm": 1.5,
+        "link_width_mm": 1.1,
+        "link_thickness_mm": 1.0,
+        "rib_pad_seat_mm": 4.199506
+      },
+      "289.93": {
+        "land_height_mm": 1.89,
+        "wall_height_mm": 2.5,
+        "slot_roof_mm": 0.8,
+        "free_gap_mm": 1.65,
+        "compression_pct": 17.5,
+        "link_height_mm": 1.5,
+        "link_width_mm": 1.1,
+        "link_thickness_mm": 1.0,
+        "rib_pad_seat_mm": 4.199506
+      }
+    },
+    "inner_wall_mm": 0.999873,
+    "lip_mm": 0.999919,
+    "upper_wall_mm": 0.998223,
+    "inner_slot_mm": 2.198815,
+    "outer_slot_mm": 2.19658,
+    "optical_face_mm": 1.5,
+    "flat_skin_over_slot_mm": 0.8
+  },
+  "ports": {
+    "vents": {
+      "60": {
+        "height_mm": 1.2,
+        "width_mm": 5.999864,
+        "shield_mm": 1.19682,
+        "exit_open": true
+      },
+      "195": {
+        "height_mm": 1.2,
+        "width_mm": 5.999866,
+        "shield_mm": 1.196819,
+        "exit_open": true
+      }
+    },
+    "mic_d_mm": 1.499944,
+    "local_lower_horizontal_span_mm": 3.749354,
+    "positive_x_lower_radius_mm": 1.899704,
+    "mic_lower_min_radial_mm": 1.849631,
+    "mic_upper_min_radial_mm": 1.849631,
+    "usb_inner_width_mm": 10.0,
+    "usb_mouth_mm": 14.0
+  },
+  "formal_per_set_cm3": 43.8942,
+  "method": "Independent triangle-ray measurements on defined cuts. Not an all-points minimum thickness check, resin qualification, support simulation or process approval."
+}

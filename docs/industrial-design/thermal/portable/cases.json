@@ -1,0 +1,19 @@
+[
+  {"id":"idle","title":"中亮后静置","note":"无操作，约 5 分钟后自动休眠，继续计算余热。","group":"日常","ambient":25,"soc":75,"stages":[{"seconds":1800,"request":"medium","active":false,"usb":"battery"}]},
+  {"id":"medium","title":"持续中亮","note":"持续交互，由板温与电池电压决定降档。","group":"日常","ambient":25,"soc":75,"stages":[{"seconds":1800,"request":"medium","active":true,"usb":"battery"}]},
+  {"id":"boost","title":"高亮转中亮","note":"启动时双击一次。保留 60 秒上限，之后继续交互。","group":"日常","ambient":25,"soc":75,"stages":[{"seconds":1800,"request":"high","active":true,"usb":"battery"}]},
+  {"id":"low","title":"持续低亮","note":"持续交互，彩虹灯效。","group":"日常","ambient":25,"soc":75,"stages":[{"seconds":1800,"request":"low","active":true,"usb":"battery"}]},
+  {"id":"repeat","title":"满电反复申请高亮","note":"冷却结束后再次双击，保留固件高亮许可和保护。","group":"日常","ambient":25,"soc":100,"stages":[{"seconds":1800,"request":"high","repeat_high":true,"active":true,"usb":"battery"}]},
+  {"id":"usb","title":"边充边亮","note":"5 V 高电流广播，持续交互。RGB 上限 100 mA，快充设定 201.4 mA。","group":"外供","ambient":25,"soc":50,"stages":[{"seconds":1800,"request":"medium","active":true,"usb":"rilim"}]},
+  {"id":"plug_idle","title":"接 USB 后静置","note":"持续插线，未操作。观察板温退档与睡眠后 USB100 充电。","group":"外供","ambient":25,"soc":50,"stages":[{"seconds":1800,"request":"medium","active":false,"usb":"rilim"}]},
+  {"id":"usb100","title":"普通 USB100","note":"已装电池运行一分钟后插普通 USB，系统优先，电池可补电流。","group":"外供","ambient":25,"soc":65,"stages":[{"seconds":60,"request":"medium","active":true,"usb":"battery"},{"seconds":1740,"request":"medium","active":true,"usb":"usb100"}]},
+  {"id":"off_usb","title":"关机接 USB","note":"从关机开始，外供为 USB100。保留独立电芯温度窗口。","group":"外供","ambient":25,"soc":50,"stages":[{"seconds":1800,"request":"off","active":false,"usb":"rilim"}]},
+  {"id":"warm","title":"高温下转中亮","note":"整机在 35 °C 浸透后启动，持续交互。","group":"高温","ambient":35,"soc":75,"stages":[{"seconds":1800,"request":"high","active":true,"usb":"battery"}]},
+  {"id":"warm_idle","title":"高温下静置","note":"整机从 35 °C 中亮开始，观察休眠前后的热惯性。","group":"高温","ambient":35,"soc":75,"stages":[{"seconds":1800,"request":"medium","active":false,"usb":"battery"}]},
+  {"id":"blocked","title":"高温且后盖受阻","note":"背面仅保留 15% 散热、侧面 65%，模拟隔热遮挡，不代表某种桌面。","group":"高温","ambient":35,"soc":75,"override":{"case.rear_exposure":0.15,"case.rim_exposure":0.65},"stages":[{"seconds":1800,"request":"high","active":true,"usb":"battery"}]},
+  {"id":"warm_usb","title":"高温下边充边亮","note":"观察 RT2 退档与电芯上 100 kΩ 探头的热停充。","group":"高温","ambient":35,"soc":50,"stages":[{"seconds":1800,"request":"medium","active":true,"usb":"rilim"}]},
+  {"id":"corner","title":"低电量充电与贴合偏差","note":"假设 USB 5.25 V、快充 222.8 mA、RT2 热接触减弱且读数低 2 °C。","group":"敏感性","ambient":25,"soc":10,"override":{"drive.usb_V":5.25,"drive.cc_A":0.2228,"pcb.rt2_contact_W_K":0.00065,"drive.rt2_offset_K":-2},"stages":[{"seconds":1800,"request":"medium","active":true,"usb":"rilim"}]},
+  {"id":"speaker","title":"选装扬声器持续播放","note":"仅作热负载假设。带声孔后盖，允许时向单元持续送 0.10 W，功放效率 82%。","group":"选装","ambient":25,"soc":75,"speaker":true,"stages":[{"seconds":1800,"request":"medium","active":true,"audio":true,"usb":"battery"}]},
+  {"id":"soak","title":"高亮后保留 10 分钟再关机","note":"持续交互至第 10 分钟后长按关机，记录热量向电芯与外壳转移。","group":"日常","ambient":25,"soc":75,"stages":[{"seconds":600,"request":"high","active":true,"usb":"battery"},{"seconds":1200,"request":"off","active":false,"usb":"battery"}]},
+  {"id":"long","title":"中亮连续使用 60 分钟","note":"考察慢速积热与电量下降的相互作用，无强制常亮。","group":"日常","ambient":25,"soc":75,"stages":[{"seconds":3600,"request":"medium","active":true,"usb":"battery"}]}
+]

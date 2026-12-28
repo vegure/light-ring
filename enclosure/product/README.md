@@ -1,5 +1,11 @@
 # Light Ring 整机结构
 
+**[v0.6.7 通风版 · SLA 首件](v0.6.7/README.md)** · [旋转与拆装](https://vegure.github.io/light-ring/v0.6.7/#explode) · [公差与干涉](v0.6.7/fit.md) · [光学仿真](v0.6.7/optics/README.md) · [嘉立创打印清单](v0.6.7/production/README.md) · [下载生产文件](https://vegure.github.io/light-ring/#downloads)
+
+当前外径 84 mm，壳身高 19.34 mm，配 v0.6.2 主板。树脂上盖用三处独立暗扣，四点软垫含胶自由厚 2 mm。先试一套，核实上盖与下架配合，再确定其余用量。请勿混装旧壳、旧隔光件或旧工装。
+
+## 历史结构 · v0.6.6
+
 **[v0.6.6 结构、首件试打与装配](v0.6.6/README.md)** · [4K 爆炸图](../../video/v0.6.6/Light-Ring-v0.6.6-exploded-4K.png) · [在线装配影片](v0.6.6/film/README.md) · [离线 3D](https://github.com/vegure/light-ring/releases/download/v0.6.6/LightRing-ME-v0.6.6-3D.zip) · [STEP](https://github.com/vegure/light-ring/releases/download/v0.6.6/LightRing-ME-v0.6.6-step.zip) · [STL](https://github.com/vegure/light-ring/releases/download/v0.6.6/LightRing-ME-v0.6.6-print.zip)
 
 本版配 v0.6.2 主板和 603450 参考电池。底座高 12.00 mm，使用底装六角螺母和四颗原长 M2×12 黄铜半圆头内六角螺钉。可复用 v0.6.5 上盖和标准按键帽。请从 `v0.6.6/` 取配套的底座、上下隔光件、四孔托具和试片。根目录的 `output/` 与 `preview/` 保留早期模型，切勿混装。

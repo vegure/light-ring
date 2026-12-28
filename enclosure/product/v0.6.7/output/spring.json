@@ -1,0 +1,260 @@
+{
+  "reference": "Free cam section from mount.py. 2D Q4 plane stress, fully fixed skin side, assumed isotropic, small strains. No strength criterion.",
+  "modulus_assumed_MPa": 2100.0,
+  "nu": 0.36,
+  "depth_mm": 3.4,
+  "root_z_min_mm": 4.8,
+  "cad_area_mm2": 20.137541193791662,
+  "uniform_beam_FEA_to_Euler_ratio": 1.00594208412645,
+  "cases": [
+    [
+      "latched",
+      -6.6,
+      -6.43,
+      -1.0,
+      0.23
+    ],
+    [
+      "crossing",
+      -6.6499999999999995,
+      -6.55,
+      0.0,
+      0.4
+    ],
+    [
+      "entry",
+      -6.79,
+      -6.6,
+      1.0,
+      0.4
+    ],
+    [
+      "tight",
+      -6.6499999999999995,
+      -6.55,
+      0.0,
+      0.55
+    ],
+    [
+      "held_070",
+      -6.6499999999999995,
+      -6.55,
+      0.0,
+      0.7
+    ],
+    [
+      "held_091",
+      -6.6499999999999995,
+      -6.55,
+      0.0,
+      0.91
+    ]
+  ],
+  "mesh_runs": [
+    {
+      "quads": 664,
+      "nodes": 756,
+      "section_mm2": 20.142067,
+      "latched": {
+        "radial_force_proxy_N": 0.57502,
+        "crest_inward_mm": 0.199601,
+        "max_root_tensile_strain_pct": 0.3182,
+        "error_N": 1.297605568379219e-11
+      },
+      "crossing": {
+        "radial_force_proxy_N": 1.3157,
+        "crest_inward_mm": 0.4,
+        "max_root_tensile_strain_pct": 0.64949,
+        "error_N": 2.3907505595056687e-11
+      },
+      "entry": {
+        "radial_force_proxy_N": 1.53003,
+        "crest_inward_mm": 0.4,
+        "max_root_tensile_strain_pct": 0.66518,
+        "error_N": 2.6220661808594392e-11
+      },
+      "tight": {
+        "radial_force_proxy_N": 1.80909,
+        "crest_inward_mm": 0.55,
+        "max_root_tensile_strain_pct": 0.89305,
+        "error_N": 3.2659430022973805e-11
+      },
+      "held_070": {
+        "radial_force_proxy_N": 2.30248,
+        "crest_inward_mm": 0.7,
+        "max_root_tensile_strain_pct": 1.13661,
+        "error_N": 3.8251908437925895e-11
+      },
+      "held_091": {
+        "radial_force_proxy_N": 2.99322,
+        "crest_inward_mm": 0.91,
+        "max_root_tensile_strain_pct": 1.4776,
+        "error_N": 5.4138689225985956e-11
+      }
+    },
+    {
+      "quads": 2464,
+      "nodes": 2635,
+      "section_mm2": 20.138675,
+      "latched": {
+        "radial_force_proxy_N": 0.56984,
+        "crest_inward_mm": 0.199594,
+        "max_root_tensile_strain_pct": 0.35214,
+        "error_N": 1.9662572129724992e-11
+      },
+      "crossing": {
+        "radial_force_proxy_N": 1.3037,
+        "crest_inward_mm": 0.4,
+        "max_root_tensile_strain_pct": 0.71943,
+        "error_N": 3.774810340016376e-11
+      },
+      "entry": {
+        "radial_force_proxy_N": 1.51598,
+        "crest_inward_mm": 0.4,
+        "max_root_tensile_strain_pct": 0.73773,
+        "error_N": 3.596912429628728e-11
+      },
+      "tight": {
+        "radial_force_proxy_N": 1.79259,
+        "crest_inward_mm": 0.55,
+        "max_root_tensile_strain_pct": 0.98921,
+        "error_N": 5.340840505439814e-11
+      },
+      "held_070": {
+        "radial_force_proxy_N": 2.28147,
+        "crest_inward_mm": 0.7,
+        "max_root_tensile_strain_pct": 1.259,
+        "error_N": 6.693146712231726e-11
+      },
+      "held_091": {
+        "radial_force_proxy_N": 2.96592,
+        "crest_inward_mm": 0.91,
+        "max_root_tensile_strain_pct": 1.6367,
+        "error_N": 8.587043715390234e-11
+      }
+    },
+    {
+      "quads": 5448,
+      "nodes": 5700,
+      "section_mm2": 20.138046,
+      "latched": {
+        "radial_force_proxy_N": 0.56877,
+        "crest_inward_mm": 0.199589,
+        "max_root_tensile_strain_pct": 0.36745,
+        "error_N": 3.056378268004813e-11
+      },
+      "crossing": {
+        "radial_force_proxy_N": 1.3012,
+        "crest_inward_mm": 0.4,
+        "max_root_tensile_strain_pct": 0.75046,
+        "error_N": 6.116371574802879e-11
+      },
+      "entry": {
+        "radial_force_proxy_N": 1.51307,
+        "crest_inward_mm": 0.4,
+        "max_root_tensile_strain_pct": 0.76927,
+        "error_N": 6.367697049423101e-11
+      },
+      "tight": {
+        "radial_force_proxy_N": 1.78915,
+        "crest_inward_mm": 0.55,
+        "max_root_tensile_strain_pct": 1.03189,
+        "error_N": 8.45831988672831e-11
+      },
+      "held_070": {
+        "radial_force_proxy_N": 2.2771,
+        "crest_inward_mm": 0.7,
+        "max_root_tensile_strain_pct": 1.31331,
+        "error_N": 1.0798153915870303e-10
+      },
+      "held_091": {
+        "radial_force_proxy_N": 2.96023,
+        "crest_inward_mm": 0.91,
+        "max_root_tensile_strain_pct": 1.7073,
+        "error_N": 1.3980322227276535e-10
+      }
+    },
+    {
+      "quads": 9568,
+      "nodes": 9900,
+      "section_mm2": 20.137825,
+      "latched": {
+        "radial_force_proxy_N": 0.56837,
+        "crest_inward_mm": 0.199587,
+        "max_root_tensile_strain_pct": 0.37495,
+        "error_N": 4.5322762486403904e-11
+      },
+      "crossing": {
+        "radial_force_proxy_N": 1.30028,
+        "crest_inward_mm": 0.4,
+        "max_root_tensile_strain_pct": 0.766,
+        "error_N": 8.921729312511483e-11
+      },
+      "entry": {
+        "radial_force_proxy_N": 1.512,
+        "crest_inward_mm": 0.4,
+        "max_root_tensile_strain_pct": 0.78548,
+        "error_N": 9.39817122615932e-11
+      },
+      "tight": {
+        "radial_force_proxy_N": 1.78789,
+        "crest_inward_mm": 0.55,
+        "max_root_tensile_strain_pct": 1.05325,
+        "error_N": 1.251008228873835e-10
+      },
+      "held_070": {
+        "radial_force_proxy_N": 2.2755,
+        "crest_inward_mm": 0.7,
+        "max_root_tensile_strain_pct": 1.3405,
+        "error_N": 1.5771467871789472e-10
+      },
+      "held_091": {
+        "radial_force_proxy_N": 2.95814,
+        "crest_inward_mm": 0.91,
+        "max_root_tensile_strain_pct": 1.74265,
+        "error_N": 2.0512958177904152e-10
+      }
+    },
+    {
+      "quads": 21408,
+      "nodes": 21903,
+      "section_mm2": 20.137667,
+      "latched": {
+        "radial_force_proxy_N": 0.56807,
+        "crest_inward_mm": 0.199584,
+        "max_root_tensile_strain_pct": 0.38288,
+        "error_N": 7.659596131082866e-11
+      },
+      "crossing": {
+        "radial_force_proxy_N": 1.2996,
+        "crest_inward_mm": 0.4,
+        "max_root_tensile_strain_pct": 0.78219,
+        "error_N": 1.552498934637098e-10
+      },
+      "entry": {
+        "radial_force_proxy_N": 1.5112,
+        "crest_inward_mm": 0.4,
+        "max_root_tensile_strain_pct": 0.80208,
+        "error_N": 1.593988263325289e-10
+      },
+      "tight": {
+        "radial_force_proxy_N": 1.78695,
+        "crest_inward_mm": 0.55,
+        "max_root_tensile_strain_pct": 1.07552,
+        "error_N": 2.14734512179007e-10
+      },
+      "held_070": {
+        "radial_force_proxy_N": 2.2743,
+        "crest_inward_mm": 0.7,
+        "max_root_tensile_strain_pct": 1.36884,
+        "error_N": 2.7412128292873397e-10
+      },
+      "held_091": {
+        "radial_force_proxy_N": 2.95658,
+        "crest_inward_mm": 0.91,
+        "max_root_tensile_strain_pct": 1.77949,
+        "error_N": 3.534884472187251e-10
+      }
+    }
+  ]
+}
