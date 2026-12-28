@@ -2,7 +2,7 @@
 
 三圈光，五种玩法。直径 80 mm 的掌上灯盘由 ESP32-S3 驱动 76 颗 RGB 灯珠，能随音乐起伏，也能当水平仪、转盘和指南针。
 
-**结构 v0.6.6** · **主板与固件 v0.6.2**　 [下载本版](https://github.com/vegure/light-ring/releases/tag/v0.6.6) · [结构与装配](enclosure/product/v0.6.6/README.md) · [完整工程](https://github.com/vegure/light-ring/tree/v0.6.6) · [历史版本](video/history/README.md)
+**[在线 3D 装配预览](https://vegure.github.io/light-ring/v0.6.6/)** · [下载本版](https://github.com/vegure/light-ring/releases/tag/v0.6.6) · [结构与装配](enclosure/product/v0.6.6/README.md) · [完整工程](https://github.com/vegure/light-ring/tree/v0.6.6) · [历史版本](video/history/README.md)
 
 ## 宣传片 · 84 秒
 
@@ -12,17 +12,21 @@ https://github.com/user-attachments/assets/04adb70e-717a-49e1-a3dc-62dfa1c2a855
 
 [播放 30 秒竖版](video/v0.6.6/README.md#竖屏短片) · [下载 1080p](https://github.com/vegure/light-ring/releases/download/v0.6.6/Light-Ring-v0.6.6.mp4) · [下载 4K 母片](https://github.com/vegure/light-ring/releases/download/v0.6.6/Light-Ring-v0.6.6-4K.mp4) · [中文字幕](video/v0.6.6/Light-Ring-v0.6.6.zh-CN.srt) · [影片与制作说明](video/v0.6.6/README.md)
 
-## 通风版结构 · v0.6.6
+## 通风版结构 v0.6.6 · 主板与固件 v0.6.2
 
-[![Light Ring v0.6.6 通风版爆炸图。从灯面到背面依次为暗扣上盖、透光键帽、导音管、隔光上环、四耳下架、主板、电池和底座，图中拉大了装配间距。](video/v0.6.6/Light-Ring-v0.6.6-exploded-4K.png)](https://github.com/vegure/light-ring/releases/download/v0.6.6/Light-Ring-v0.6.6-exploded-4K.png)
+**[旋转整机](https://vegure.github.io/light-ring/v0.6.6/#shell) · [爆炸分解](https://vegure.github.io/light-ring/v0.6.6/#explode) · [分步装配](https://vegure.github.io/light-ring/v0.6.6/#assembly) · [拆盖](https://vegure.github.io/light-ring/v0.6.6/#disassembly) · [螺钉剖面](https://vegure.github.io/light-ring/v0.6.6/#screw) · [软垫剖面](https://vegure.github.io/light-ring/v0.6.6/#pad)**
 
-[下载 4K 爆炸图](https://github.com/vegure/light-ring/releases/download/v0.6.6/Light-Ring-v0.6.6-exploded-4K.png) · [播放装配与拆盖视频（4 分 23 秒）](enclosure/product/v0.6.6/film/README.md) · [下载可旋转的三维装配图](https://github.com/vegure/light-ring/releases/download/v0.6.6/LightRing-ME-v0.6.6-3D.zip)
+点击下图即可在浏览器里分解整机，无需下载文件。拖动模型旋转，用滚轮或双指缩放。拖动「分层距离」滑杆可逐渐合拢各层。
+
+[![Light Ring v0.6.6 通风版爆炸图。从灯面到背面依次为暗扣上盖、透光键帽、导音管、隔光上环、四耳下架、主板、电池和底座，图中拉大了装配间距。](video/v0.6.6/Light-Ring-v0.6.6-exploded-4K.png)](https://vegure.github.io/light-ring/v0.6.6/#explode)
+
+[下载 4K 爆炸图](https://github.com/vegure/light-ring/releases/download/v0.6.6/Light-Ring-v0.6.6-exploded-4K.png) · [播放装配与拆盖视频（4 分 23 秒）](enclosure/product/v0.6.6/film/README.md) · [下载离线 3D 预览](https://github.com/vegure/light-ring/releases/download/v0.6.6/LightRing-ME-v0.6.6-3D.zip)
 
 四颗 **M2×12 黄铜半圆头内六角螺钉**从灯面穿过下架小耳、绝缘垫圈和主板，拧入底座背面的六角螺母，无需截短。连续隔光上环由四片软垫支承。用三片起盖片松开暗扣，即可拆盖，主板仍固定在底座上。
 
 | 想做什么 | 从这里开始 |
 | --- | --- |
-| 看装配与剖面 | 解压 [3D 预览](https://github.com/vegure/light-ring/releases/download/v0.6.6/LightRing-ME-v0.6.6-3D.zip)，用浏览器打开其中的 HTML。也可解压[结构整包](https://github.com/vegure/light-ring/releases/download/v0.6.6/LightRing-ME-v0.6.6-kit.zip)，从 `index.html` 进入分步影片、四孔选配和光学演示 |
+| 看装配与剖面 | 打开[三维预览](https://vegure.github.io/light-ring/v0.6.6/)，点「装配步骤」查看 16 步装配和拆盖演示。圆图上的 4 个橙点和 4 个蓝点分别对应螺钉和软垫剖面。[离线结构整包](https://github.com/vegure/light-ring/releases/download/v0.6.6/LightRing-ME-v0.6.6-kit.zip)另含分步影片、四孔选配和光学演示 |
 | 量尺寸、改结构 | [STEP 包](https://github.com/vegure/light-ring/releases/download/v0.6.6/LightRing-ME-v0.6.6-step.zip)含通风、封闭和扬声器三种总装及单件。[装配公差与干涉](enclosure/product/v0.6.6/fit.md) · [参数化源文件](https://github.com/vegure/light-ring/tree/v0.6.6/enclosure/product/v0.6.6) |
 | 打印首件 | [STL 包](https://github.com/vegure/light-ring/releases/download/v0.6.6/LightRing-ME-v0.6.6-print.zip)含试片、四孔托具和起盖片。[试打卡](enclosure/product/v0.6.6/print.txt) · [五套采购表](enclosure/product/v0.6.6/procurement/README.md) · [首件记录表](enclosure/product/v0.6.6/trial.csv) |
 | 核对电路和程序 | [嘉立创 EDA 与生产文件](https://github.com/vegure/light-ring/tree/v0.6.6/hardware/lceda) · [ESP-IDF 固件与测试](https://github.com/vegure/light-ring/tree/v0.6.6/firmware) · [功耗与温升估算](https://github.com/vegure/light-ring/tree/v0.6.6/docs/power-v0.6.2) |
