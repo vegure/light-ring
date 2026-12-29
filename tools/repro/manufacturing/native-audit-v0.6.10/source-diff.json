@@ -1,0 +1,432 @@
+{
+  "independent": {
+    "changed_files": [
+      "LightRing-v0.6.10.eprj3",
+      "pcb/light-ring.epcb2"
+    ],
+    "changed_record_counts": {
+      "DOCHEAD": 1,
+      "LAYER": 1,
+      "NET": 137,
+      "POURED": 8,
+      "PRIMITIVE": 14
+    },
+    "header_fields": [
+      "client",
+      "updateTime",
+      "version"
+    ],
+    "layer_display_fields": [
+      "inactiveTransparency",
+      "layerId"
+    ],
+    "missing_display": [
+      "DRC",
+      "PARTITION",
+      "PROHIBITEDREGION"
+    ],
+    "new_default_net_display_records": 137,
+    "new_nets": 0,
+    "project_profile_delta": [
+      "updateTime",
+      "version"
+    ],
+    "unchanged_nonpcb_documents": 406
+  },
+  "reopened": {
+    "changed_files": [
+      "LightRing-v0.6.10.eprj3",
+      "pcb/light-ring.epcb2"
+    ],
+    "changed_record_counts": {
+      "DOCHEAD": 1,
+      "LAYER": 1,
+      "NET": 137,
+      "POURED": 8,
+      "PRIMITIVE": 14
+    },
+    "header_fields": [
+      "client",
+      "updateTime",
+      "version"
+    ],
+    "layer_display_fields": [
+      "inactiveTransparency",
+      "layerId"
+    ],
+    "missing_display": [
+      "DRC",
+      "PARTITION",
+      "PROHIBITEDREGION"
+    ],
+    "new_default_net_display_records": 137,
+    "new_nets": 0,
+    "project_profile_delta": [
+      "updateTime",
+      "version"
+    ],
+    "unchanged_nonpcb_documents": 406
+  },
+  "saved": {
+    "changed_files": [
+      "LightRing-v0.6.10.eprj3",
+      "pcb/light-ring.epcb2"
+    ],
+    "changed_record_counts": {
+      "DOCHEAD": 1,
+      "LAYER": 1,
+      "NET": 137,
+      "POURED": 8,
+      "PRIMITIVE": 14
+    },
+    "header_fields": [
+      "client",
+      "updateTime",
+      "version"
+    ],
+    "layer_display_fields": [
+      "inactiveTransparency",
+      "layerId"
+    ],
+    "missing_display": [
+      "DRC",
+      "PARTITION",
+      "PROHIBITEDREGION"
+    ],
+    "new_default_net_display_records": 137,
+    "new_nets": 0,
+    "project_profile_delta": [
+      "updateTime",
+      "version"
+    ],
+    "unchanged_nonpcb_documents": 406
+  },
+  "schema": {
+    "release": [
+      {
+        "details": [],
+        "errors": 0,
+        "file": "light-ring.epcb2",
+        "native_ok": true,
+        "verified_references": 1,
+        "warnings": 0
+      },
+      {
+        "details": [],
+        "errors": 0,
+        "file": "light-ring.esch2",
+        "native_ok": true,
+        "verified_references": 1,
+        "warnings": 0
+      },
+      {
+        "details": [],
+        "errors": 0,
+        "file": "light-ring-audio.esch2",
+        "native_ok": true,
+        "verified_references": 1,
+        "warnings": 0
+      },
+      {
+        "details": [],
+        "errors": 0,
+        "file": "light-ring-inner.esch2",
+        "native_ok": true,
+        "verified_references": 1,
+        "warnings": 0
+      },
+      {
+        "details": [],
+        "errors": 0,
+        "file": "light-ring-led-drive.esch2",
+        "native_ok": true,
+        "verified_references": 1,
+        "warnings": 0
+      },
+      {
+        "details": [],
+        "errors": 0,
+        "file": "light-ring-mcu.esch2",
+        "native_ok": true,
+        "verified_references": 1,
+        "warnings": 0
+      },
+      {
+        "details": [],
+        "errors": 0,
+        "file": "light-ring-middle.esch2",
+        "native_ok": true,
+        "verified_references": 1,
+        "warnings": 0
+      },
+      {
+        "details": [],
+        "errors": 0,
+        "file": "light-ring-outer.esch2",
+        "native_ok": true,
+        "verified_references": 1,
+        "warnings": 0
+      },
+      {
+        "details": [],
+        "errors": 0,
+        "file": "light-ring-power.esch2",
+        "native_ok": true,
+        "verified_references": 1,
+        "warnings": 0
+      },
+      {
+        "details": [],
+        "errors": 0,
+        "file": "light-ring-sensors.esch2",
+        "native_ok": true,
+        "verified_references": 1,
+        "warnings": 0
+      },
+      {
+        "details": [],
+        "errors": 0,
+        "file": "light-ring-usb.esch2",
+        "native_ok": true,
+        "verified_references": 1,
+        "warnings": 0
+      }
+    ],
+    "saved": [
+      {
+        "details": [
+          {
+            "code": "SCHEMA_REQUIRED",
+            "field": "display",
+            "fileLine": 53169,
+            "id": "[\"PRIMITIVE\",\"DRC\",0]",
+            "message": "缺少必填字段 \"display\"",
+            "severity": "error",
+            "type": "PRIMITIVE"
+          },
+          {
+            "code": "SCHEMA_REQUIRED",
+            "field": "display",
+            "fileLine": 53170,
+            "id": "[\"PRIMITIVE\",\"PROHIBITEDREGION\",0]",
+            "message": "缺少必填字段 \"display\"",
+            "severity": "error",
+            "type": "PRIMITIVE"
+          },
+          {
+            "code": "SCHEMA_REQUIRED",
+            "field": "display",
+            "fileLine": 53171,
+            "id": "[\"PRIMITIVE\",\"PARTITION\",0]",
+            "message": "缺少必填字段 \"display\"",
+            "severity": "error",
+            "type": "PRIMITIVE"
+          }
+        ],
+        "errors": 3,
+        "file": "light-ring.epcb2",
+        "native_ok": false,
+        "verified_references": 1,
+        "warnings": 0
+      },
+      {
+        "details": [],
+        "errors": 0,
+        "file": "light-ring.esch2",
+        "native_ok": true,
+        "verified_references": 1,
+        "warnings": 0
+      },
+      {
+        "details": [],
+        "errors": 0,
+        "file": "light-ring-audio.esch2",
+        "native_ok": true,
+        "verified_references": 1,
+        "warnings": 0
+      },
+      {
+        "details": [],
+        "errors": 0,
+        "file": "light-ring-inner.esch2",
+        "native_ok": true,
+        "verified_references": 1,
+        "warnings": 0
+      },
+      {
+        "details": [],
+        "errors": 0,
+        "file": "light-ring-led-drive.esch2",
+        "native_ok": true,
+        "verified_references": 1,
+        "warnings": 0
+      },
+      {
+        "details": [],
+        "errors": 0,
+        "file": "light-ring-mcu.esch2",
+        "native_ok": true,
+        "verified_references": 1,
+        "warnings": 0
+      },
+      {
+        "details": [],
+        "errors": 0,
+        "file": "light-ring-middle.esch2",
+        "native_ok": true,
+        "verified_references": 1,
+        "warnings": 0
+      },
+      {
+        "details": [],
+        "errors": 0,
+        "file": "light-ring-outer.esch2",
+        "native_ok": true,
+        "verified_references": 1,
+        "warnings": 0
+      },
+      {
+        "details": [],
+        "errors": 0,
+        "file": "light-ring-power.esch2",
+        "native_ok": true,
+        "verified_references": 1,
+        "warnings": 0
+      },
+      {
+        "details": [],
+        "errors": 0,
+        "file": "light-ring-sensors.esch2",
+        "native_ok": true,
+        "verified_references": 1,
+        "warnings": 0
+      },
+      {
+        "details": [],
+        "errors": 0,
+        "file": "light-ring-usb.esch2",
+        "native_ok": true,
+        "verified_references": 1,
+        "warnings": 0
+      }
+    ],
+    "second": [
+      {
+        "details": [
+          {
+            "code": "SCHEMA_REQUIRED",
+            "field": "display",
+            "fileLine": 53169,
+            "id": "[\"PRIMITIVE\",\"DRC\",0]",
+            "message": "缺少必填字段 \"display\"",
+            "severity": "error",
+            "type": "PRIMITIVE"
+          },
+          {
+            "code": "SCHEMA_REQUIRED",
+            "field": "display",
+            "fileLine": 53170,
+            "id": "[\"PRIMITIVE\",\"PROHIBITEDREGION\",0]",
+            "message": "缺少必填字段 \"display\"",
+            "severity": "error",
+            "type": "PRIMITIVE"
+          },
+          {
+            "code": "SCHEMA_REQUIRED",
+            "field": "display",
+            "fileLine": 53171,
+            "id": "[\"PRIMITIVE\",\"PARTITION\",0]",
+            "message": "缺少必填字段 \"display\"",
+            "severity": "error",
+            "type": "PRIMITIVE"
+          }
+        ],
+        "errors": 3,
+        "file": "light-ring.epcb2",
+        "native_ok": false,
+        "verified_references": 1,
+        "warnings": 0
+      },
+      {
+        "details": [],
+        "errors": 0,
+        "file": "light-ring.esch2",
+        "native_ok": true,
+        "verified_references": 1,
+        "warnings": 0
+      },
+      {
+        "details": [],
+        "errors": 0,
+        "file": "light-ring-audio.esch2",
+        "native_ok": true,
+        "verified_references": 1,
+        "warnings": 0
+      },
+      {
+        "details": [],
+        "errors": 0,
+        "file": "light-ring-inner.esch2",
+        "native_ok": true,
+        "verified_references": 1,
+        "warnings": 0
+      },
+      {
+        "details": [],
+        "errors": 0,
+        "file": "light-ring-led-drive.esch2",
+        "native_ok": true,
+        "verified_references": 1,
+        "warnings": 0
+      },
+      {
+        "details": [],
+        "errors": 0,
+        "file": "light-ring-mcu.esch2",
+        "native_ok": true,
+        "verified_references": 1,
+        "warnings": 0
+      },
+      {
+        "details": [],
+        "errors": 0,
+        "file": "light-ring-middle.esch2",
+        "native_ok": true,
+        "verified_references": 1,
+        "warnings": 0
+      },
+      {
+        "details": [],
+        "errors": 0,
+        "file": "light-ring-outer.esch2",
+        "native_ok": true,
+        "verified_references": 1,
+        "warnings": 0
+      },
+      {
+        "details": [],
+        "errors": 0,
+        "file": "light-ring-power.esch2",
+        "native_ok": true,
+        "verified_references": 1,
+        "warnings": 0
+      },
+      {
+        "details": [],
+        "errors": 0,
+        "file": "light-ring-sensors.esch2",
+        "native_ok": true,
+        "verified_references": 1,
+        "warnings": 0
+      },
+      {
+        "details": [],
+        "errors": 0,
+        "file": "light-ring-usb.esch2",
+        "native_ok": true,
+        "verified_references": 1,
+        "warnings": 0
+      }
+    ]
+  }
+}

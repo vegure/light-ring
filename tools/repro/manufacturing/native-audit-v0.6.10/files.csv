@@ -1,0 +1,7 @@
+﻿生产文件,制造内容,逐项依据,逐字节一致,差异说明,Release SHA-256,本次 SHA-256
+LightRing-v0.6.10-Gerber.zip,一致,13/13 个成员的有效图形或钻孔一致，四层铜差异面积均为 0 mm²,否,注释时间、未选用光圈定义和封装时间,37122906233a874b5591eb072dd4eff2d49d4fad18ce4c4244d4e08afc412b13,97ef4f47bf7100e09e62cc6c523fb466e44841aaf6ee763b3e809799913383e3
+LightRing-v0.6.10-Stencil.zip,一致,3/3 个成员一致，板框及两面锡膏层与制板包同源,否,注释时间、未选用光圈定义和封装时间,57082bc9396070c0ea12c143e1eafc538e2622d72946087cf21306731dedc736,dc2d7f2ea45baf9de2056bdb974a1ff79410433881f06391934db9048a7cc9c7
+LightRing-v0.6.10-BOM.xlsx,一致,46 行 × 4 列数据及表头一致，合计 250 个实装位,否,文档属性时间和封装时间,cbfe25cb98553f36882ee464a7962803824bb92fa69cfe672f17374721fa4483,282c6e36fe02f5f0a07b8c83d979ab0d733f563e044b87a7522e05dff762d160
+LightRing-v0.6.10-CPL.xlsx,一致,250 行 × 5 列数据及表头一致，正面 153、背面 97,否,文档属性时间和封装时间,795347f9f8afd462f8069516a0525cdbf26fcd8e13eb1c9caaff87f641973f83,0080d58f05eeb1a3fdc52fd4b2016852128f44e8bfee17e1025960d149b29ce2
+LightRing-v0.6.10-Manual_NTC.csv,一致,RT2 独立后焊，J6/J7 不上机，项目脚本补齐,是,无,6366d18f8ec9c3a4a178759f2b6087ce9d1f53b8623685b59ba83fe49782490d,6366d18f8ec9c3a4a178759f2b6087ce9d1f53b8623685b59ba83fe49782490d
+LightRing-v0.6.10-process.txt,一致,制板、贴片和首件要求由项目脚本生成,是,无,a7a53cf0ef8ea24bc52e9bf995c9ce3edec15116f059be9522d5235c69ba4fe6,a7a53cf0ef8ea24bc52e9bf995c9ce3edec15116f059be9522d5235c69ba4fe6

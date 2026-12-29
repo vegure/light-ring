@@ -1,0 +1,41 @@
+{
+  "G1": {
+    "immediate_xor_mm2": 0.0,
+    "reopened_xor_mm2": 0.0
+  },
+  "G2": {
+    "immediate_xor_mm2": 0.0,
+    "reopened_xor_mm2": 0.0
+  },
+  "GBL": {
+    "immediate_xor_mm2": 0.0,
+    "reopened_xor_mm2": 0.0
+  },
+  "GTL": {
+    "immediate_xor_mm2": 4.5659999878960855e-07,
+    "reopened_xor_mm2": 0.0
+  },
+  "detail": {
+    "area_mm2": 4.5659999878960855e-07,
+    "mask_distance_mm": 0.0010667520638635592,
+    "max_perpendicular_nm": 2.813176692562797,
+    "network": "VLED",
+    "other_top_copper_mm": 0.1675369610957419,
+    "position": "C128 / J1",
+    "vertices_mm": [
+      [
+        100.93782,
+        -133.90864
+      ],
+      [
+        100.73358,
+        -134.1411
+      ],
+      [
+        100.72356,
+        -134.1525
+      ]
+    ],
+    "vias_on_island": 160
+  }
+}

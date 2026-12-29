@@ -1,0 +1,334 @@
+{
+  "independent": {
+    "checked": {
+      "checkedAt": 1798550089408,
+      "failedItems": 0,
+      "groups": [
+        {
+          "count": 0,
+          "name": "Clearance Error"
+        },
+        {
+          "count": 0,
+          "name": "Clearance Error in the same footprint"
+        },
+        {
+          "count": 0,
+          "name": "Physical Error"
+        },
+        {
+          "count": 0,
+          "name": "Differential Pair Error"
+        },
+        {
+          "count": 0,
+          "name": "Connection Error"
+        },
+        {
+          "count": 0,
+          "name": "Netlist Error"
+        },
+        {
+          "count": 0,
+          "name": "Panel Interference"
+        },
+        {
+          "count": 0,
+          "name": "Creepage Error"
+        }
+      ],
+      "state": "passed",
+      "totalCount": 0,
+      "violations": []
+    },
+    "drcPass": true,
+    "filled": 8,
+    "rats": {
+      "hasMore": false,
+      "items": [],
+      "total": 0
+    },
+    "saved": true
+  },
+  "initial": {
+    "boardCount": 1,
+    "checked": {
+      "checkedAt": 1798549850078,
+      "failedItems": 0,
+      "groups": [
+        {
+          "count": 0,
+          "name": "Clearance Error"
+        },
+        {
+          "count": 0,
+          "name": "Clearance Error in the same footprint"
+        },
+        {
+          "count": 0,
+          "name": "Physical Error"
+        },
+        {
+          "count": 0,
+          "name": "Differential Pair Error"
+        },
+        {
+          "count": 0,
+          "name": "Connection Error"
+        },
+        {
+          "count": 0,
+          "name": "Netlist Error"
+        },
+        {
+          "count": 0,
+          "name": "Panel Interference"
+        },
+        {
+          "count": 0,
+          "name": "Creepage Error"
+        }
+      ],
+      "state": "passed",
+      "totalCount": 0,
+      "violations": []
+    },
+    "rats": {
+      "hasMore": false,
+      "items": [],
+      "total": 0
+    },
+    "sheetCount": 10
+  },
+  "rebuild": {
+    "checked": {
+      "checkedAt": 1798549904584,
+      "failedItems": 0,
+      "groups": [
+        {
+          "count": 0,
+          "name": "Clearance Error"
+        },
+        {
+          "count": 0,
+          "name": "Clearance Error in the same footprint"
+        },
+        {
+          "count": 0,
+          "name": "Physical Error"
+        },
+        {
+          "count": 0,
+          "name": "Differential Pair Error"
+        },
+        {
+          "count": 0,
+          "name": "Connection Error"
+        },
+        {
+          "count": 0,
+          "name": "Netlist Error"
+        },
+        {
+          "count": 0,
+          "name": "Panel Interference"
+        },
+        {
+          "count": 0,
+          "name": "Creepage Error"
+        }
+      ],
+      "state": "passed",
+      "totalCount": 0,
+      "violations": []
+    },
+    "drcPass": true,
+    "filled": 8,
+    "rats": {
+      "hasMore": false,
+      "items": [],
+      "total": 0
+    },
+    "saved": true
+  },
+  "reopened": {
+    "boardCount": 1,
+    "checked": {
+      "checkedAt": 1798550070378,
+      "failedItems": 0,
+      "groups": [
+        {
+          "count": 0,
+          "name": "Clearance Error"
+        },
+        {
+          "count": 0,
+          "name": "Clearance Error in the same footprint"
+        },
+        {
+          "count": 0,
+          "name": "Physical Error"
+        },
+        {
+          "count": 0,
+          "name": "Differential Pair Error"
+        },
+        {
+          "count": 0,
+          "name": "Connection Error"
+        },
+        {
+          "count": 0,
+          "name": "Netlist Error"
+        },
+        {
+          "count": 0,
+          "name": "Panel Interference"
+        },
+        {
+          "count": 0,
+          "name": "Creepage Error"
+        }
+      ],
+      "state": "passed",
+      "totalCount": 0,
+      "violations": []
+    },
+    "drcDetailed": [],
+    "drcPass": true,
+    "ercDetailed": [],
+    "ercPass": true,
+    "rats": {
+      "hasMore": false,
+      "items": [],
+      "total": 0
+    },
+    "ready": {
+      "endTime": 1798550063941,
+      "ok": true,
+      "startTime": 1798550060183,
+      "timeout": false
+    },
+    "sheetCount": 10
+  },
+  "stablescan": {
+    "boardCount": 1,
+    "checked": {
+      "checkedAt": 1798550421388,
+      "failedItems": 0,
+      "groups": [
+        {
+          "count": 0,
+          "name": "Clearance Error"
+        },
+        {
+          "count": 0,
+          "name": "Clearance Error in the same footprint"
+        },
+        {
+          "count": 0,
+          "name": "Physical Error"
+        },
+        {
+          "count": 0,
+          "name": "Differential Pair Error"
+        },
+        {
+          "count": 0,
+          "name": "Connection Error"
+        },
+        {
+          "count": 0,
+          "name": "Netlist Error"
+        },
+        {
+          "count": 0,
+          "name": "Panel Interference"
+        },
+        {
+          "count": 0,
+          "name": "Creepage Error"
+        }
+      ],
+      "state": "passed",
+      "totalCount": 0,
+      "violations": []
+    },
+    "drcDetailed": [],
+    "drcPass": true,
+    "ercDetailed": [],
+    "ercPass": true,
+    "rats": {
+      "hasMore": false,
+      "items": [],
+      "total": 0
+    },
+    "ready": {
+      "endTime": 1798550408357,
+      "ok": true,
+      "startTime": 1798550407933,
+      "timeout": false
+    },
+    "sheetCount": 10
+  },
+  "strict": {
+    "boardCount": 1,
+    "checked": {
+      "checkedAt": 1798549909664,
+      "failedItems": 0,
+      "groups": [
+        {
+          "count": 0,
+          "name": "Clearance Error"
+        },
+        {
+          "count": 0,
+          "name": "Clearance Error in the same footprint"
+        },
+        {
+          "count": 0,
+          "name": "Physical Error"
+        },
+        {
+          "count": 0,
+          "name": "Differential Pair Error"
+        },
+        {
+          "count": 0,
+          "name": "Connection Error"
+        },
+        {
+          "count": 0,
+          "name": "Netlist Error"
+        },
+        {
+          "count": 0,
+          "name": "Panel Interference"
+        },
+        {
+          "count": 0,
+          "name": "Creepage Error"
+        }
+      ],
+      "state": "passed",
+      "totalCount": 0,
+      "violations": []
+    },
+    "drcDetailed": [],
+    "drcPass": true,
+    "ercDetailed": [],
+    "ercPass": true,
+    "rats": {
+      "hasMore": false,
+      "items": [],
+      "total": 0
+    },
+    "ready": {
+      "endTime": 1798549906788,
+      "ok": true,
+      "startTime": 1798549906637,
+      "timeout": false
+    },
+    "sheetCount": 10
+  }
+}

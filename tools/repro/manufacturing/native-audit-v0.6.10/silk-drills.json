@@ -1,0 +1,66 @@
+{
+  "GBO": {
+    "segments": 999,
+    "text_to_via_mm": 0.1631311,
+    "to_board_edge_mm": 0.2461262,
+    "to_drill_mm": 0.157,
+    "to_mask_mm": 0.165,
+    "width_min_mm": 0.12,
+    "width_text_mm": 0.15
+  },
+  "GTO": {
+    "segments": 26,
+    "text_to_via_mm": 2.980927,
+    "to_board_edge_mm": 1.4433547,
+    "to_drill_mm": 0.160019,
+    "to_mask_mm": 0.1812349,
+    "width_min_mm": 0.15,
+    "width_text_mm": 0.15
+  },
+  "others": {
+    "holes": [
+      {
+        "delta_mm": "1.350703599534619e-07",
+        "diameter_mm": "0.65",
+        "geometry": "POINT (102.89 -132.05)",
+        "ref": "J1",
+        "type": "NPTH"
+      },
+      {
+        "delta_mm": "9.200000000708641e-08",
+        "diameter_mm": "0.3",
+        "geometry": "POINT (102 -131.725)",
+        "ref": "ie4164",
+        "type": "PTH"
+      }
+    ],
+    "min_gap_mm": 0.472483509,
+    "pairs": 7128
+  },
+  "slot_full_lengths_mm": [
+    1.26,
+    1.7,
+    1.26,
+    1.7
+  ],
+  "via_pair": {
+    "holes": [
+      {
+        "delta_mm": "1.0601886777942538e-07",
+        "diameter_mm": "0.3",
+        "geometry": "POINT (91.9375 -79.4375)",
+        "ref": "ie2946",
+        "type": "PTH"
+      },
+      {
+        "delta_mm": "9.503683475289877e-08",
+        "diameter_mm": "0.3",
+        "geometry": "POINT (92.3125 -78.9375)",
+        "ref": "ie3058",
+        "type": "PTH"
+      }
+    ],
+    "min_gap_mm": 0.325,
+    "pairs": 206403
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "C404328": {
+    "at": "2026-12-29T13:28:59.237Z",
+    "code": "C404328",
+    "lib": "扩展库",
+    "mpn": "MMC5603NJ",
+    "qty": 50309,
+    "source": "https://www.jlc-smt.com/lcsc/search?q=C404328",
+    "standardOnly": true
+  },
+  "C49296929": {
+    "at": "2026-12-29T13:28:51.362Z",
+    "code": "C49296929",
+    "lib": "扩展库",
+    "mpn": "C1005X7R1H102KT000S",
+    "qty": 5179,
+    "source": "https://www.jlc-smt.com/lcsc/search?q=C49296929",
+    "standardOnly": false
+  },
+  "C543790": {
+    "at": "2026-12-29T13:28:43.340Z",
+    "code": "C543790",
+    "lib": "扩展库",
+    "mpn": "ERJU2RD1201X",
+    "qty": 1,
+    "source": "https://www.jlc-smt.com/lcsc/search?q=C543790",
+    "standardOnly": false
+  }
+}

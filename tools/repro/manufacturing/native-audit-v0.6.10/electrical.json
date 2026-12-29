@@ -1,0 +1,160 @@
+{
+  "allowed_delta_mm": 0.254,
+  "classes": {
+    "Default": 140,
+    "Power": 9,
+    "Rail": 1
+  },
+  "differential_mm": {
+    "MCU": 0.066642,
+    "USB": 0.038234
+  },
+  "dnp": [
+    "C25",
+    "C30",
+    "C31",
+    "C5",
+    "D2",
+    "Q4",
+    "R5",
+    "U10",
+    "U11"
+  ],
+  "editor_lengths_mm": {
+    "LED_D0": 45.409362,
+    "MCU_DM": 4.837148,
+    "MCU_DP": 4.770506,
+    "USB_DM": 71.139965,
+    "USB_DP": 71.178199
+  },
+  "flying_probe": {
+    "components": 290,
+    "fitted_pads_plus_dnp": 883,
+    "identical_paired_DIP_records": 11,
+    "records": 901,
+    "same_as_gerber_raw": true
+  },
+  "groups": [
+    {
+      "count": 0,
+      "name": "Clearance Error"
+    },
+    {
+      "count": 0,
+      "name": "Clearance Error in the same footprint"
+    },
+    {
+      "count": 0,
+      "name": "Physical Error"
+    },
+    {
+      "count": 0,
+      "name": "Differential Pair Error"
+    },
+    {
+      "count": 0,
+      "name": "Connection Error"
+    },
+    {
+      "count": 0,
+      "name": "Netlist Error"
+    },
+    {
+      "count": 0,
+      "name": "Panel Interference"
+    },
+    {
+      "count": 0,
+      "name": "Creepage Error"
+    }
+  ],
+  "ipc": {
+    "comparisons": 5,
+    "npth": 7,
+    "numbered_pads": 883,
+    "positions": 1533,
+    "quantization_mm": 0.00254,
+    "stable_except_comments": true,
+    "vias": 643,
+    "worst_axis_mm": 0.001264
+  },
+  "leds": 76,
+  "manual_only": "RT2",
+  "mapped_sites": 290,
+  "native": {
+    "independent": {
+      "at": "2026-12-29T21:14:49+08:00",
+      "drc_count": 0,
+      "drc_strict": true,
+      "erc_entries": null,
+      "erc_strict": null,
+      "failed_checks": 0,
+      "ratlines": 0,
+      "regions": 8,
+      "stage": "独立副本复铺"
+    },
+    "initial": {
+      "at": "2026-12-29T21:10:50+08:00",
+      "drc_count": 0,
+      "drc_strict": null,
+      "erc_entries": null,
+      "erc_strict": null,
+      "failed_checks": 0,
+      "ratlines": 0,
+      "regions": null,
+      "stage": "重铺前"
+    },
+    "rebuild": {
+      "at": "2026-12-29T21:11:44+08:00",
+      "drc_count": 0,
+      "drc_strict": true,
+      "erc_entries": null,
+      "erc_strict": null,
+      "failed_checks": 0,
+      "ratlines": 0,
+      "regions": 8,
+      "stage": "现场重铺"
+    },
+    "reopened": {
+      "at": "2026-12-29T21:14:30+08:00",
+      "drc_count": 0,
+      "drc_strict": true,
+      "erc_entries": 0,
+      "erc_strict": true,
+      "failed_checks": 0,
+      "ratlines": 0,
+      "regions": null,
+      "stage": "保存后复开"
+    },
+    "stablescan": {
+      "at": "2026-12-29T21:20:21+08:00",
+      "drc_count": 0,
+      "drc_strict": true,
+      "erc_entries": 0,
+      "erc_strict": true,
+      "failed_checks": 0,
+      "ratlines": 0,
+      "regions": null,
+      "stage": "复开并导出"
+    },
+    "strict": {
+      "at": "2026-12-29T21:11:49+08:00",
+      "drc_count": 0,
+      "drc_strict": true,
+      "erc_entries": 0,
+      "erc_strict": true,
+      "failed_checks": 0,
+      "ratlines": 0,
+      "regions": null,
+      "stage": "重铺后严格检查"
+    }
+  },
+  "nc_count": 24,
+  "nets": 150,
+  "pcbs": 1,
+  "physical_schematic_pins": 872,
+  "pin_keys": 870,
+  "placed": 250,
+  "project_sheets": 10,
+  "smt_parts": 46
+}

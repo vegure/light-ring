@@ -41,6 +41,8 @@ python -B tools/repro/manufacturing/build.py --out "$OUT"
 
 ## 重新从嘉立创 EDA 导出时
 
+参见 [2026-12-29 原生复核记录](native-audit-v0.6.10/README.md)。记录分别列出重铺后立即导出与保存复开后的结果。新导出的摘要仅供比对，固定版本重建仍使用原有的 `lock.json` 和 `review-only/`。
+
 重新导出的时间戳和项目记录可能改变。上面的固定版本入口会拒绝新原件。需要复审新导出时，保持历史清单不变，走下面的单独流程。
 
 1. 在工程的独立副本中用嘉立创 EDA 专业版打开 `LightRing-v0.6.10.eprj3`，保存同版原理图和 PCB。人工重跑原生 ERC、完整 DRC，复查原生网表与 IPC-D-356A。原理图 PDF 和预览图也要在编辑器里重新生成。离线的 `netlist.json` 只收录当次脚本核对的事实，不回填历史 ERC/DRC。

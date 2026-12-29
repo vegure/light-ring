@@ -32,6 +32,8 @@
 
 原生工程 10 页、290 个板端位置，严格 ERC、DRC 及飞线为零。46 种机贴料逐位匹配 250 个实装位。四层铜与钻孔按成品文件独立复核，150 个网络未发现开短路。详见[核查报告](hardware/lceda/verification/CHECK_D.md)及[生产文件](hardware/lceda/release/)。送厂须附[工艺确认单](hardware/lceda/release/LightRing-v0.6.10-process.txt)，本分支以同批文件为准。公开 Pages 上的展示和早期归档可能仍对应原装配。
 
+**2026-12-29 [嘉立创 EDA 重铺与重导复核](tools/repro/manufacturing/native-audit-v0.6.10/)**　重新打开工程后，六份文件的制造内容与 Release 一致。裸板可送工程审单。贴片前仍须确认 R3 客供、U9 钢网和 C26/C27 软端头批次，详见[工厂复核清单](tools/repro/manufacturing/native-audit-v0.6.10/factory-checklist.txt)。
+
 ## 结构与装配
 
 [![v0.6.10 分解图。暗扣上盖、透光按键、连续隔光环、四耳下架、主板、侧壁导热件、电池与封闭底座。](docs/industrial-design/site/exploded-v0.6.10.jpg)](https://vegure.github.io/light-ring/v0.6.10/#explode)

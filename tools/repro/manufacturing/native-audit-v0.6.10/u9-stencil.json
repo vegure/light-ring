@@ -1,0 +1,42 @@
+{
+  "area_ratio": {
+    "0.08mm": 0.75,
+    "0.10mm": 0.6
+  },
+  "closest": {
+    "area_mm2": "0.81151474",
+    "layer": "GBP",
+    "reference": "C24",
+    "x_mm": "70.675",
+    "xmax": "71.125",
+    "xmin": "70.225",
+    "y_mm": "-98.25",
+    "ymax": "-97.775",
+    "ymin": "-98.725"
+  },
+  "diameter_mm": 0.24,
+  "minimum_paste_gap_mm": 0.955,
+  "nearest_pair_points_mm": [
+    [
+      70.7,
+      -99.67999999999999
+    ],
+    [
+      70.7,
+      -98.725
+    ]
+  ],
+  "pairs_checked": 1432,
+  "status": "CAM confirmation needed before assigning a locally reduced thickness.",
+  "u9": {
+    "area_mm2": "0.04523086",
+    "layer": "GBP",
+    "reference": "U9",
+    "x_mm": "70.7",
+    "xmax": "70.82",
+    "xmin": "70.58",
+    "y_mm": "-99.8",
+    "ymax": "-99.68",
+    "ymin": "-99.92"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "check_d_tag_final": {
+    "verify-tag-reopen": "PASS",
+    "verify-tag-source": "PASS"
+  },
+  "process46_final": {
+    "sha256": {
+      "LightRing-v0.6.10-BOM.xlsx": "282c6e36fe02f5f0a07b8c83d979ab0d733f563e044b87a7522e05dff762d160",
+      "LightRing-v0.6.10-CPL.xlsx": "0080d58f05eeb1a3fdc52fd4b2016852128f44e8bfee17e1025960d149b29ce2",
+      "LightRing-v0.6.10-Gerber.zip": "97ef4f47bf7100e09e62cc6c523fb466e44841aaf6ee763b3e809799913383e3",
+      "LightRing-v0.6.10-Manual_NTC.csv": "6366d18f8ec9c3a4a178759f2b6087ce9d1f53b8623685b59ba83fe49782490d",
+      "LightRing-v0.6.10-Stencil.zip": "dc2d7f2ea45baf9de2056bdb974a1ff79410433881f06391934db9048a7cc9c7",
+      "LightRing-v0.6.10-process.txt": "a7a53cf0ef8ea24bc52e9bf995c9ce3edec15116f059be9522d5235c69ba4fe6"
+    },
+    "sources": [
+      "stable-build",
+      "strict-stable"
+    ],
+    "status": "pass"
+  },
+  "release-post": "ValueError: raw non-paste commands GKO differs: %FSLAX45Y45*%",
+  "release-reopen": "ValueError: raw non-paste commands GKO differs: %FSLAX45Y45*%",
+  "strict-post": "ValueError: manufacturing artwork differs: ['Gerber_BottomLayer.GBL', 'Gerber_TopLayer.GTL']",
+  "verify-editor-source": "ValueError: ('PCB', 'NET') / ('board', '[\"NET\",\"LED_D17\"]'), total differences 137 differs: None vs {'netType': None, 'specialColor': None, 'retLine': True, 'differentialName': None, 'isPositiveNet': False, 'equalLengthGroupName': None}"
+}
