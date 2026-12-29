@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#071821">
+  <meta name="description" content="在 Light Ring v0.6.10 的 10 毫秒时间线上，比较五种灯效和三段语音任务。切换负载、错开播放任务、逐拍检查余量，并试玩新的追光玩法。">
+  <title>算力仿真 · Light Ring v0.6.10</title>
+  <style>/*STYLES*/</style>
+</head>
+<body>
+<a class="skip" href="#experiment">跳到仿真</a>
+<div class="stage" id="top">
+  <header class="wrap">
+    <a class="brand" href="https://vegure.github.io/light-ring/" aria-label="返回 Light Ring 工业设计主页">
+      <svg width="34" height="34" viewBox="-18 -18 36 36" fill="none" stroke-width="2.5" aria-hidden="true"><circle r="15" stroke="#6ff2cd" stroke-dasharray="82 13" transform="rotate(-50)"/><circle r="10" stroke="#9fdcff" stroke-dasharray="51 13" transform="rotate(74)"/><circle r="5" stroke="#ffbb7f" stroke-dasharray="25 7" transform="rotate(18)"/></svg>
+      Light Ring <span>v0.6.10</span>
+    </a>
+    <nav aria-label="页内导航"><a href="#compare">场景对比</a><a href="#memory">存储预算</a><a href="#ideas">扩展玩法</a><a href="#method">方法</a></nav>
+    <a class="voiceLink" href="https://vegure.github.io/light-ring/#voice"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1L11 6 2 11Z" fill="currentColor"/></svg>英文语音演示</a>
+  </header>
+  <main class="wrap" id="experiment" aria-label="切换场景与负载">
+    <div class="head">
+      <div><h1>算力仿真</h1><p>每 10 毫秒，灯环能完成多少工作？</p></div>
+      <div class="chip"><strong>ESP32-S3</strong><span>双核 160 MHz</span><span>主任务在核 0</span></div>
+    </div>
+    <noscript>启用 JavaScript 可切换场景。<a href="https://github.com/vegure/light-ring/blob/main/tools/repro/compute/METHOD.md">直接查看结果表</a></noscript>
+    <div class="modes" role="group" aria-label="仿真场景" id="modes"><!--MODES--></div>
+    <div class="bench">
+      <div class="device">
+        <canvas width="900" height="900" id="ring" role="img" aria-label="固件限流后的三圈 LED 帧"></canvas>
+        <div class="ringNote">
+          <button id="animate" class="quiet" type="button">暂停</button>
+          <span>76 颗 LED <b>·</b> <span>每 100 ms 采一帧</span></span>
+        </div>
+      </div>
+      <div class="analysis">
+        <div class="selectrow">
+          <span class="lightLabel">开销假设</span>
+          <div class="switch" role="group" aria-label="选择计算与后台开销" id="loads"><button type="button" data-load="gentle">低</button><button type="button" data-load="loaded">中等</button><button type="button" data-load="stress">高</button></div>
+          <button id="reset" type="button" class="quiet">重置</button>
+        </div>
+        <div id="stats" class="stats" role="status" aria-live="polite" aria-atomic="true">
+          <div><span>单拍峰值</span><strong id="peak">—</strong><small>ms</small></div>
+          <div id="status"><span id="leftName">最小余量</span><strong id="slack">—</strong><small>ms</small></div>
+          <div><span>越限拍数</span><strong id="miss">—</strong><small> / 200 拍</small></div>
+        </div>
+        <div id="ruler">
+          <div id="bar" role="img" aria-label="各项时间用量"></div>
+          <div class="deadline" id="deadline"><span>10 ms</span></div>
+        </div>
+        <div class="parts" id="parts"></div>
+        <div class="sliderLine">
+          <label for="cost">每拍追加同步任务</label>
+          <input id="cost" type="range" min="0" max="5000" value="0" step="50">
+          <output for="cost" id="added">+0.00 ms</output>
+        </div>
+        <div id="budgetNote" class="note"></div>
+        <div class="align" id="align" hidden><label><input type="checkbox" id="shift"> 播放处理错开 10 ms</label><span id="phaseEffect"></span></div>
+        <p id="story"></p>
+      </div>
+    </div>
+    <p class="notice">固件回放与时间估算。等待外设也占用这一拍的时间，图中时长不等于 CPU 占用。灯点已增亮，未叠加透光盖。</p>
+  </main>
+</div>
+<section class="wrap tickview" id="trace" aria-labelledby="traceTitle">
+  <div class="subhead"><div><div class="eyebrow">01 / TRACE</div><h2 id="traceTitle">两秒里的 200 拍</h2></div><button id="locate" type="button" class="outline">定位峰值</button></div>
+  <p id="traceIntro">拖动光标，查看当前拍的发送、采样和计算开销。</p>
+  <div id="chart">
+    <span class="axis" id="ymax">—</span><span class="axis zero">0</span>
+    <div class="plot" id="plot">
+      <svg id="ticks" role="img" aria-label="200 拍时间分布" viewBox="0 0 1000 144" preserveAspectRatio="none"></svg>
+      <div class="guide" id="guide"><span>10 ms</span></div>
+      <div id="needle"></div>
+      <input type="range" min="1" max="200" step="1" id="cursor" aria-label="查看第几拍">
+    </div>
+    <div class="xaxis"><span>0 s</span><span>0.5</span><span>1.0</span><span>1.5</span><span>2.0 s</span></div>
+  </div>
+  <div class="readout"><strong id="tickValue"></strong><span id="tickEvents"></span><span id="tickLag"></span></div>
+  <p class="muted" id="sourceLine"></p>
+  <details id="showPeak"><summary>峰值那一拍花在了哪里？</summary><div id="details"></div></details>
+</section>
+<section class="alt" id="compare">
+  <div class="wrap">
+    <div class="subhead"><div><div class="eyebrow">02 / COMPARE</div><h2>五种玩法，三个语音阶段</h2></div><div class="sync" id="comparisonLabel"></div></div>
+    <p>点击场景名切换到上面的仿真。每个窗口都取 200 拍，表格跟随开销与追加任务的设置。</p>
+    <div class="scroll">
+      <table id="results">
+        <caption class="sr">回放时间与源运算事件对比</caption>
+        <thead><tr><th>场景</th><th class="eventcol">源运算 / 拍</th><th class="avgcol">均值</th><th class="minibar">单拍峰值 <span>10 ms</span></th><th>峰值</th><th>余量</th><th>越限拍</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="muted">时间单位为毫秒，按未取整值判定越限。源运算是每拍平均执行的 C 表达式事件数，含音频任务，未计入假设的追加任务。一次双精度除法和一次整数加法的耗时不同。</p>
+    <aside class="finding">
+      <h3>为什么语音最值得先上板？</h3>
+      <p id="finding"></p>
+      <button id="testPhase" class="minor" type="button">试试把播放错开一拍 →</button>
+    </aside>
+  </div>
+</section>
+<section class="wrap" id="memory">
+  <div class="eyebrow">03 / MEMORY</div><h2>内存够放一段对话吗？</h2>
+  <p>四套 ESP-IDF v6.1.1 构建使用相同主控。下方读取原始固件的分区与 ELF 记录，未启用 PSRAM。</p>
+  <div class="memory">
+    <div>
+      <div id="profiles" class="switch" role="group" aria-label="固件构建"><button data-build="stock">基础</button><button data-build="led-test">逐灯</button><button data-build="speaker">音效</button><button data-build="voice">语音</button></div>
+      <div id="memdata"></div>
+    </div>
+    <div><h3>边传边播，减少整段缓存</h3>
+      <p>录音转为 8 kHz μ-law，8 秒最多占 <strong>64,000 B</strong>，已计入静态内存。若改成 16 kHz、16 位单声道 PCM，需再加 192,000 B，超过语音版的静态余量。</p>
+      <p>网关负责生成回答。设备分块接收 24 kHz PCM，每块 960 B，只够播 20 ms。若仅剩满载的 20 ms 发送缓冲，下一包迟到 30 ms，就有 10 ms 断音风险。</p>
+      <p class="muted">公开语音构建没有联网参数。实际启用后要复测镜像、联网峰值堆和任务栈。默认装配没有扬声器，还需天线和网关。</p>
+    </div>
+  </div>
+</section>
+<section class="playground" id="ideas">
+  <div class="wrap">
+    <div class="eyebrow">04 / PLAY</div><h2>还能怎么玩？</h2>
+    <p><span id="trialIntro">先试一局「截住流光」。</span>青色光点经过琥珀色目标时，按下中心键。在电脑上用 Tab 聚焦中心键后，可按空格操作。</p>
+    <div class="ideas">
+      <div class="toy">
+        <button id="toy" type="button" aria-label="开始截住流光挑战">
+          <canvas id="trial" width="720" height="720" aria-hidden="true"></canvas><span id="hit">开始</span>
+        </button>
+        <div class="toyInfo" role="status" id="toyInfo">浏览器概念试玩 · 尚未写入固件</div>
+      </div>
+      <div class="shop">
+        <article><span>01</span><div><h3>截住流光 · 无需新传感器</h3><p>外圈 36 格，每 60 ms 走一步。目标宽 3 格，命中窗口 180 ms。只比较当前位置和目标，复用现有按键与限流。</p></div></article>
+        <article><span>02</span><div><h3>专注计时与呼吸引导</h3><p>外圈显示剩余分钟，内圈随呼吸渐亮。每秒更新一次进度，每帧查一次亮度表，先验证自动降亮与休眠逻辑。</p></div></article>
+        <article><span>03</span><div><h3>重力追光 · 倾斜抓取目标</h3><p>沿用水平仪的低侧方向，三圈对应三档倾角。连续命中 30 拍才得分，用滞回消除边界抖动。</p></div></article>
+        <article><span>04</span><div><h3>随拍调色与节奏记忆</h3><p>每 16 ms 用现有音量值更新一次包络。先做峰值触发，若要分频再对比 512 点 FFT 的耗时、窗函数和缓冲。</p></div></article>
+        <article><span>05</span><div><h3>语音猜谜 · 网关出题</h3><p>用内圈提示录音，外圈倒数。判断与回答交给网关。先测弱网、播放断流与录音取消，再开放连续多轮。</p></div></article>
+      </div>
+    </div>
+    <p class="notice">以上是扩展提案。试玩采用浏览器时钟，不计入固件仿真。可以用上方滑杆测试给新逻辑预留 0–5 ms 的影响。</p>
+  </div>
+</section>
+<section class="wrap" id="method">
+  <div class="eyebrow">05 / METHOD</div><h2>这组结果怎么得到？</h2>
+  <details open><summary>从固件到每拍预算</summary>
+    <p>在主机用模拟外设回放原版及插桩版 C 程序，逐拍比对 2,600 对状态、事件和灯帧。每种玩法取 2 秒稳态。双核 160 MHz 下，主任务每 10 ms 有 160 万个单核周期，不能简单乘二。</p>
+    <p>峰值取同一拍的名义硬件时长、按类别加权的主任务、音频任务未重叠部分，以及 ADC、后台和无线预留之和，再逐拍加入滑杆设定值。低、中、高是敏感性假设，未用样机标定。</p>
+    <p id="factors"></p>
+    <p>每拍越限单独计数。另用单队列模型把本拍没做完的工作带入下一拍，初始积压为零。未模拟真实 RTOS 抢占、缓存和网络，它不能预测最终丢帧或断音率。</p>
+  </details>
+  <details><summary>为什么灯链首次使能和超时要单独看？</summary>
+    <p>稳态窗口不含开机或总线故障。灯链首次使能要稳定供电并先清零，每种情况都要另留时间。以下为独立假设。</p>
+    <ul id="exceptions"></ul>
+  </details>
+  <details><summary>怎样上板校准？</summary>
+    <p>保留相同编译配置，在任务入口、灯链发送、音频块和网络接收前后分别测量经过时间。记录同核短段周期、每任务运行比例、最大与 P99 拍长、漏帧、I²S 欠载和最小空闲堆。固定输入回放后，替换各项假设再比较。</p>
+    <p>重点覆盖首次点亮、音乐输入、满 8 秒录音、弱网首包和最长播放。语音仿真在 0.83 s 开录、4.22 s 发送、7.20 s 注入播放。宣传片用独立演示时序，两者都没有测量实际问答延迟。</p>
+  </details>
+  <div class="sources">
+    <a href="https://github.com/vegure/light-ring/blob/main/tools/repro/compute/METHOD.md">模型方法与重建</a>
+    <a href="https://github.com/vegure/light-ring/blob/main/tools/repro/compute/MEMORY.md">固件资源核验</a>
+    <a href="https://github.com/vegure/light-ring/blob/main/tools/repro/compute/results/ticks.csv">逐拍 CSV</a>
+    <a href="https://github.com/vegure/light-ring/blob/main/tools/repro/compute/results/model.json">模型 JSON</a>
+    <a href="https://vegure.github.io/light-ring/#compute">返回工业设计主页 ↑</a>
+  </div>
+</section>
+<script id="payload" type="application/json">/*DATA*/</script>
+<script>/*BEHAVIOUR*/</script>
+</body>
+</html>

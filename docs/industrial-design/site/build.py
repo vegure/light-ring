@@ -16,7 +16,10 @@ P = E / "pricing"
 M = ROOT / "enclosure/product/v0.6.10"
 OPTICS = M / "optics"
 T = ROOT / "docs/thermal-assembly-v0.6.10"
+COMPUTE = ROOT / "docs/compute-v0.6.10/index.html"
+MODEL = ROOT / "tools/repro/compute/results/model.json"
 V = ROOT / "video/v0.6.10"
+VOICE = V.with_name("v0.6.10-voice")
 GH = "https://github.com/vegure/light-ring/blob/main/"
 film = "Light-Ring-v0.6.10"
 
@@ -89,6 +92,61 @@ def read_thermal():
     return data
 
 
+def read_compute():
+    """Export the three parts of the most expensive tick at medium load."""
+    model = load(MODEL)
+    period = model["period_us"]
+    profiles = dict.fromkeys(("ambient", "sound", "level", "spin", "compass"), "stock")
+    profiles.update(dict.fromkeys(("record", "wait", "play"), "voice"))
+    modes = []
+    if model["version"] != "v0.6.10" or period != 10000:
+        raise ValueError("The overview needs the v0.6.10 10 ms loop")
+    if not {"stress", "loaded"} <= {row["id"] for row in model["scenarios"]}:
+        raise ValueError("Missing linked compute scenarios")
+    for row in model["modes"]:
+        key = row["id"]
+        peak = row["peak"]
+        floor, budget = peak["floor_us"], peak["budget_us"]
+        if profiles.pop(key, None) != row["profile"] or not (
+            0 <= floor <= period and abs(floor + budget - period) < 1e-6
+        ):
+            raise ValueError(f"Unexpected timing window {key}")
+        sample = next(p for p in row["scenarios"] if p["id"] == "loaded")
+        if not (sample["floor_us"] <= sample["peak_us"] <= period and
+                abs(sample["peak_us"] + sample["slack_us"] - period) < 1e-6):
+            raise ValueError(f"Review medium-load bounds for {key}")
+        modes.append(dict(id=key, label=row["label"], profile=row["profile"],
+                          floor_us=sample["floor_us"], peak_us=sample["peak_us"],
+                          slack_us=sample["slack_us"], events=row["algorithm"]["total_ops"]))
+    if profiles:
+        raise ValueError("Missing compute modes")
+    return dict(period_us=period, modes=modes)
+
+
+def movie_assets(copy, put):
+    """The new inline cut uses the same timing and captions as the full cut."""
+    for folder, edition in ((V, ""), (VOICE, "-voice")):
+        for role, suffix in (("promo", ""), ("lite", "-inline"), ("short", "-short")):
+            source = film + edition
+            target = f"media/{role}-v0.6.10{edition}"
+            copy(folder / f"{source}{suffix}.mp4", target + ".mp4")
+            if role == "lite" and not edition:
+                continue
+            timing = "-short" if role == "short" else ""
+            for lang in (("zh-CN", "en") if edition else ("zh-CN",)):
+                path = folder / f"{source}{timing}.{lang}.srt"
+                text = path.read_text(encoding="utf-8-sig")
+                cues = re.sub(r"(?<=\d\d:\d\d:\d\d),(?=\d\d\d)", ".", text)
+                # The new shots have lower-third type. Place their optional captions above it.
+                if edition:
+                    start = 25.4 if timing else 44.0
+                    def place(match):
+                        at = float(match[1])
+                        return match[0] + (" line:1%" if start <= at < start + 10 else "")
+                    cues = re.sub(r"^00:00:(\d\d\.\d{3}) --> 00:00:\d\d\.\d{3}$", place, cues, flags=re.M)
+                put(f"{target}.{lang}.vtt", "WEBVTT\n\n" + cues)
+
+
 def hardware_bundles():
     """Package only files listed in the hardware manifest, excluding editor caches."""
     name = "LightRing-" + (ROOT / "VERSION").read_text().strip()
@@ -149,17 +207,14 @@ def render_pages(out, kits):
         put(f"{name}.js", "window." + name + "=" + json.dumps(data, ensure_ascii=False,
                                                                separators=(",", ":")) + ";\n")
     data = read_data()
+    data["compute"] = read_compute()
     heat = read_thermal()
     for name in ["index.html", "ring610.css", "ring610.js", "mark610.svg"]:
         copy(HERE / name, name)
     js("ringData610", data)
     js("temperatures610", heat)
-    copy(V / (film+"-inline.mp4"), "media/lite-v0.6.10.mp4")
-    for suffix, key in [("", "promo"), ("-short", "short")]:
-        copy(V / (film+suffix+".mp4"), f"media/{key}-v0.6.10.mp4")
-        subtitles = (V / (film+suffix+".zh-CN.srt")).read_text(encoding="utf-8-sig")
-        put(f"media/{key}-v0.6.10.zh-CN.vtt", "WEBVTT\n\n" + re.sub(
-            r"(?<=\d\d:\d\d:\d\d),(?=\d\d\d)", ".", subtitles))
+    movie_assets(copy, put)
+    copy(COMPUTE, "compute/v0.6.10/index.html")
     for key in ("cover", "exploded", "short"):
         copy(HERE / f"{key}-v0.6.10.jpg", f"media/{key}-v0.6.10.jpg")
     for key in ("thermal-v0.6.10.svg", "pcb.png"):

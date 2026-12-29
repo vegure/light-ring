@@ -248,7 +248,7 @@ def gate(reports):
         "assembly",
     )
     require(
-        release["pages_files"] == 89
+        release["pages_files"] == audit.PAGES_FILES
         and set(release["files"]) == audit.EXPECTED
         and release["files"][NAME + "-firmware-stock.zip"] == firmware["stock_sha256"]
         and release["files"][NAME + "-3D.html"] == view["html_sha256"],

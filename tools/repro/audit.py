@@ -18,6 +18,8 @@ ROOT = HERE.parents[1]
 BASE = "f5132fb6f371051d0934a57cd0e1a8f9060aa7fc"
 PRICING = "91903d29c935c01b2aaec92f1a8cf1cb72505fe3"
 PCB = "95dd321e9ebe09c1aea18859100b8ad3ade1e78a"
+PUBLISHED = "fd64f76725128acc31b1d1b614aae5ef21d723aa"
+REVIEWED = "693f1dfaf55624f91b5f597e84f1d2cac20a80d5"
 RELEASE = "v0.6.10"
 NAME = "LightRing-" + RELEASE
 HW = ROOT / "hardware/lceda"
@@ -43,6 +45,34 @@ EXPECTED = {
     )
 }
 PROOF = NAME + "-rebuild.json"
+PAGES_FILES = 89 + 1 + 3 + 6  # Original payloads, compute, voice cuts, VTT. Excludes checksums.
+MANIFEST = "tools/repro/presentation.json"
+# Exact source names. The checksum file may never extend this set.
+PRESENTATION = {
+    "README.md",
+    *("docs/industrial-design/" + f for f in (
+        "README.md", "check_release.py", "site/README.md", "site/build.py",
+        "site/index.html", "site/ring610.css", "site/ring610.js",
+    )),
+    *("docs/compute-v0.6.10/" + f for f in (
+        "build.py", "README.md", "index.html", "lab.html.in", "lab.css", "lab.js", "budget.svg",
+    )),
+    *("video/v0.6.10-voice/" + f for f in (
+        "README.md", "verify.py", "checks.json", "captions.py", "dialogue.wav", "edit.py",
+        "overlay.py", "render/README.md", "render/render.py", "render/stage.py",
+        "render/verify.py", "render/voice.c",
+    )),
+    *("video/v0.6.10-voice/Light-Ring-v0.6.10-voice" + f for f in (
+        ".mp4", "-inline.mp4", "-short.mp4", ".en.srt", ".zh-CN.srt", "-short.en.srt", "-short.zh-CN.srt",
+    )),
+    *("tools/repro/compute/" + f for f in (
+        "MEMORY.md", "METHOD.md", "memory.py", "memory.json", "model.py", "probes.py",
+        "replay.c.in", "replay.py", "xtensa.py", "test_memory.py", "test_model.py",
+        "inputs/probes.json", "inputs/xtensa.json", "inputs/sensitivity.json",
+        "results/leds.json", "results/model.json", "results/ticks.csv",
+    )),
+    *("tools/repro/" + f for f in ("README.md", "audit.py", "build.py", "test_repro.py")),
+}
 
 REJECT = {
     "workstation": rb"(?i)/(?:Users|home)/[\w.-]{2,}[/\\]|/private/(?:tmp|var)/[\w.-]{2,}|file:///(?:Users|home|private|tmp)/",
@@ -136,10 +166,43 @@ def safe_tool_files():
     return selected
 
 
+def presentation():
+    """Canonical manifest of the reviewed additions. Never discover names from the worktree."""
+    hashes = {}
+    for name in sorted(PRESENTATION):
+        file = ROOT / name
+        require(file.is_file() and file.resolve() == file, f"missing or linked source: {name}")
+        limit = 40_000_000 if file.suffix == ".mp4" else 2_000_000
+        require(0 < file.stat().st_size < limit, f"presentation size: {name}")
+        data = file.read_bytes()
+        inspect_data(name, data)
+        if file.suffix == ".mp4":
+            require(data[4:8] == b"ftyp", name)
+        elif file.suffix == ".wav":
+            require(data[:4] == b"RIFF" and data[8:12] == b"WAVE", name)
+        else:
+            require("\0" not in data.decode("utf-8"), f"unexpected binary: {name}")
+            if file.suffix == ".py":
+                compile(data, name, "exec")
+            if file.suffix == ".json":
+                json.loads(data)
+        hashes[name] = hashlib.sha256(data).hexdigest()
+    info = {"version": RELEASE, "reference": REVIEWED, "sha256": hashes}
+    return (json.dumps(info, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+
+
+def check_presentation(changes):
+    for name in changes:
+        require(name == MANIFEST or name in PRESENTATION, f"outside presentation scope: {name}")
+    manifest = ROOT / MANIFEST
+    require(manifest.is_file() and manifest.resolve() == manifest, "missing or linked presentation.json")
+    require(manifest.read_bytes() == presentation(), "presentation.json differs from reviewed files")
+
+
 def baseline():
     require(__debug__ and sys.version_info >= (3, 11), "use Python 3.11+ with assertions")
     require((ROOT / "VERSION").read_text().strip() == RELEASE, "not v0.6.10")
-    for ref in (BASE, PRICING, PCB):
+    for ref in (BASE, PRICING, PCB, PUBLISHED, REVIEWED):
         require(
             subprocess.run(
                 ["git", "-C", ROOT, "merge-base", "--is-ancestor", ref, "HEAD"], check=False
@@ -149,10 +212,14 @@ def baseline():
         )
     paths = git("ls-tree", "-r", "--name-only", "-z", BASE).rstrip("\0").split("\0")
     require(len(paths) == 916, "baseline file count")
+    delta = git("diff", "--name-only", "--no-renames", "-z", REVIEWED, "--")
+    new = git("ls-files", "--others", "--exclude-standard", "-z", "--",
+              "docs/industrial-design", "docs/compute-v0.6.10", "video/v0.6.10-voice", "tools/repro")
+    check_presentation(filter(None, delta.split("\0") + new.split("\0")))
     changes = git("diff", "--name-only", "--no-renames", "-z", BASE, "--").rstrip("\0").split("\0")
     for file in filter(None, changes):
         require(
-            file == "README.md" or file.startswith("tools/repro/"),
+            file in PRESENTATION or file.startswith("tools/repro/"),
             f"design or published reference changed: {file}",
         )
     for name in paths:
@@ -164,7 +231,8 @@ def baseline():
     require(
         not any(p.startswith("tools/") and p not in allowed for p in changes), "unexpected tool source"
     )
-    return {"base": BASE, "unchanged_excluding_readme": len(paths) - 1, "repro_sources": len(tools)}
+    return {"base": BASE, "protected_baseline_files": len(set(paths) - PRESENTATION),
+            "presentation_files": len(PRESENTATION), "repro_sources": len(tools)}
 
 
 def quick():
@@ -237,8 +305,14 @@ def downloads(folder):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--downloads", type=Path)
+    action = parser.add_mutually_exclusive_group()
+    action.add_argument("--downloads", type=Path)
+    action.add_argument("--print-presentation", action="store_true",
+                        help="print candidate digests for review only, without running checks")
     args = parser.parse_args()
+    if args.print_presentation:
+        sys.stdout.buffer.write(presentation())
+        return
     quick()
     if args.downloads:
         downloads(args.downloads.resolve())

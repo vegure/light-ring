@@ -1,0 +1,196 @@
+{
+  "stock.lr_audio_rms": {
+    "3": [
+      "nonempty"
+    ],
+    "7": [
+      "jump",
+      21
+    ],
+    "11": [
+      "call",
+      "__floatsidf"
+    ],
+    "17": [
+      "call",
+      "__adddf3"
+    ],
+    "21": [
+      "repeat",
+      8
+    ],
+    "24": [
+      "call",
+      "__floatunsidf"
+    ],
+    "32": [
+      "call",
+      "__divdf3"
+    ],
+    "38": [
+      "jump",
+      60
+    ],
+    "42": [
+      "call",
+      "__floatsidf"
+    ],
+    "46": [
+      "call",
+      "__subdf3"
+    ],
+    "50": [
+      "call",
+      "__muldf3"
+    ],
+    "56": [
+      "call",
+      "__adddf3"
+    ],
+    "60": [
+      "repeat",
+      39
+    ],
+    "66": [
+      "call",
+      "__divdf3"
+    ],
+    "67": [
+      "call",
+      "sqrt"
+    ],
+    "71": [
+      "call",
+      "__muldf3"
+    ],
+    "73": [
+      "call",
+      "__truncdfsf2"
+    ],
+    "75": [
+      "jump",
+      78
+    ],
+    "78": [
+      "return"
+    ]
+  },
+  "voice.lr_audio_rms": {
+    "3": [
+      "nonempty"
+    ],
+    "7": [
+      "jump",
+      21
+    ],
+    "11": [
+      "call",
+      "__floatsidf"
+    ],
+    "17": [
+      "call",
+      "__adddf3"
+    ],
+    "21": [
+      "repeat",
+      8
+    ],
+    "24": [
+      "call",
+      "__floatunsidf"
+    ],
+    "32": [
+      "call",
+      "__divdf3"
+    ],
+    "38": [
+      "jump",
+      60
+    ],
+    "42": [
+      "call",
+      "__floatsidf"
+    ],
+    "46": [
+      "call",
+      "__subdf3"
+    ],
+    "50": [
+      "call",
+      "__muldf3"
+    ],
+    "56": [
+      "call",
+      "__adddf3"
+    ],
+    "60": [
+      "repeat",
+      39
+    ],
+    "66": [
+      "call",
+      "__divdf3"
+    ],
+    "68": [
+      "call",
+      "sqrt"
+    ],
+    "72": [
+      "call",
+      "__muldf3"
+    ],
+    "74": [
+      "call",
+      "__truncdfsf2"
+    ],
+    "76": [
+      "jump",
+      79
+    ],
+    "79": [
+      "return"
+    ]
+  },
+  "voice.lr_voice_sample": {
+    "2": [
+      "jump",
+      12
+    ],
+    "12": [
+      "repeat",
+      3
+    ],
+    "16": [
+      "jump",
+      45
+    ],
+    "46": [
+      "repeat",
+      17
+    ],
+    "51": [
+      "optional-carry",
+      53
+    ],
+    "63": [
+      "call",
+      "lr_mulaw"
+    ],
+    "65": [
+      "return"
+    ]
+  },
+  "voice.lr_speaker_frames": {
+    "2": [
+      "jump",
+      29
+    ],
+    "29": [
+      "repeat",
+      3
+    ],
+    "30": [
+      "return"
+    ]
+  }
+}

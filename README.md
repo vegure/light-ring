@@ -2,17 +2,21 @@
 
 一枚直径 84 mm 的桌面光环。按中心键切换氛围、音乐律动、水平提示、转盘和指南针。三圈共 76 颗 RGB 灯，声音和倾斜都能改变灯效。
 
-**[播放 48 秒宣传片](https://vegure.github.io/light-ring/#product)**　·　[28 秒竖版](https://vegure.github.io/light-ring/media/short-v0.6.10.mp4)　·　[在线分解整机](https://vegure.github.io/light-ring/v0.6.10/#explode)　·　[查物料与五套预算](docs/industrial-design/electronics/pricing/README.md)
+**[播放 58 秒宣传片](https://vegure.github.io/light-ring/#product)**　·　[直达英文问答 · 00:44](https://vegure.github.io/light-ring/#voice)　·　[38 秒竖版](https://vegure.github.io/light-ring/media/short-v0.6.10-voice.mp4)　·　[在线分解整机](https://vegure.github.io/light-ring/v0.6.10/#explode)　·　[查物料与五套预算](docs/industrial-design/electronics/pricing/README.md)
 
-[![播放 Light Ring v0.6.10 宣传片，含中文字幕](docs/industrial-design/site/cover-v0.6.10.jpg)](https://vegure.github.io/light-ring/#product)
+[![播放 Light Ring v0.6.10 宣传片，含英文问答和中英字幕](docs/industrial-design/site/cover-v0.6.10.jpg)](https://vegure.github.io/light-ring/#product)
 
-[横版 1080p](https://vegure.github.io/light-ring/media/promo-v0.6.10.mp4)　·　[轻量横版 720p · 9 MB](https://vegure.github.io/light-ring/media/lite-v0.6.10.mp4)　·　[在线切换画幅与字幕](https://vegure.github.io/light-ring/#product)　·　[分镜与 4K 原图](video/v0.6.10/README.md)　·　[固件与按键操作](firmware/README.md)　·　[历史演示](video/history/README.md)
+[横版 1080p](https://vegure.github.io/light-ring/media/promo-v0.6.10-voice.mp4)　·　[轻量横版 720p · 8.73 MB](https://vegure.github.io/light-ring/media/lite-v0.6.10-voice.mp4)　·　[在线切换画幅与字幕](https://vegure.github.io/light-ring/#product)　·　[分镜、字幕与 4K 原图](video/v0.6.10-voice/README.md)　·　[固件与按键操作](firmware/README.md)　·　[原版 48 秒](https://vegure.github.io/light-ring/media/promo-v0.6.10.mp4)　·　[历史演示](video/history/README.md)
+
+**[可选语音问答](https://vegure.github.io/light-ring/#voice)**　轻点一下，再按住说话，松开发送。青色表示录音，琥珀色表示等待，蓝色表示播放。影片使用合成英文对白，等待时间已压缩。实际对话需要另配扬声器、天线，并配置[语音固件](firmware/README.md)和[网关](voice-gateway/README.md)。
 
 > **v0.6.10 · 首件试制前**　主板、结构、固件和生产文件统一使用 [v0.6.10](VERSION)。影片由装配模型、固件灯帧与模拟光场渲染。装配、温升和光效均待实物验证。音乐模式使用麦克风，当前装配不含扬声器。水平提示用于粗略找平，指南针需校准后在电池供电、远离磁扰、静置时观察。
 
-[四层主板](#四层主板)　/　[结构与装配](#结构与装配)　/　[嘉立创打样预算](#嘉立创打样预算)　/　[热仿真](#热仿真)　/　[光学仿真](#光学仿真)　/　[制造文件](#制造文件)
+[四层主板](#四层主板)　/　[结构与装配](#结构与装配)　/　[嘉立创打样预算](#嘉立创打样预算)　/　[热仿真](#热仿真)　/　[光学仿真](#光学仿真)　/　[算力仿真](#算力仿真)　/　[制造文件](#制造文件)
 
 **[从全新克隆重建 v0.6.10](tools/repro/README.md)**　·　[下载发布包和校验值](https://github.com/vegure/light-ring/releases/tag/v0.6.10)　·　[生产文件复现范围](tools/repro/manufacturing/README.md)
+
+英文语音演示和算力仿真随 `main` 与 [GitHub Pages](https://vegure.github.io/light-ring/) 提供。原 [v0.6.10 标签](https://github.com/vegure/light-ring/tree/v0.6.10)与 Release 仍保留发布时的内容。
 
 ## 四层主板
 
@@ -30,7 +34,7 @@
 
 **核对背面丝印 LIGHT RING v0.6.10 和同版物料表。** 本版沿用降本方案 D，机贴料从 48 种合并至 46 种。保留 76 颗灯的位置、顺序、型号和原有灯效逻辑。5 种富捷 FRP 共用在 31 个位置。R24 改用 R27 的 249 kΩ，R25 改用 R6 的 100 kΩ，两处都须贴装，勿混用原阻值。分压倍率仍为 3.49，3.7 V 时分压电流增加约 9.54 µA，首件需测静态电流与欠压动作。[32 个位号的变化](hardware/lceda/verification/changes-D.csv) · [电池采样验收](hardware/lceda/assembly/charge.md)
 
-原生工程 10 页、290 个板端位置，严格 ERC、DRC 及飞线为零。46 种机贴料逐位匹配 250 个实装位。四层铜与钻孔按成品文件独立复核，150 个网络未发现开短路。详见[核查报告](hardware/lceda/verification/CHECK_D.md)及[生产文件](hardware/lceda/release/)。送厂须附[工艺确认单](hardware/lceda/release/LightRing-v0.6.10-process.txt)，本分支以同批文件为准。公开 Pages 上的展示和早期归档可能仍对应原装配。
+原生工程 10 页、290 个板端位置，严格 ERC、DRC 及飞线为零。46 种机贴料逐位匹配 250 个实装位。四层铜与钻孔按成品文件独立复核，150 个网络未发现开短路。详见[核查报告](hardware/lceda/verification/CHECK_D.md)及[生产文件](hardware/lceda/release/)。送厂须附[工艺确认单](hardware/lceda/release/LightRing-v0.6.10-process.txt)，并使用本版同批生产文件。历史归档可能对应早期装配。
 
 **2026-12-29 [嘉立创 EDA 重铺与重导复核](tools/repro/manufacturing/native-audit-v0.6.10/)**　重新打开工程后，六份文件的制造内容与 Release 一致。裸板可送工程审单。贴片前仍须确认 R3 客供、U9 钢网和 C26/C27 软端头批次，详见[工厂复核清单](tools/repro/manufacturing/native-audit-v0.6.10/factory-checklist.txt)。
 
@@ -118,6 +122,22 @@
 
 **上盖和白色隔光壁要一起试。** 按一般尺寸公差 ±0.20 mm 扫描，高透 B 的上盖由 1.30 增至 1.70 mm 时，中圈串光由 2.74% 增至 4.32%。薄端对应的 0.60 mm 槽底低于制造建议，只作风险试算。名义厚度下给 9600 白件增加 5% 透射通道，串光升至 4.86%。首件应测同批试片的总透射、直透和角分布，再以固定曝光校准单灯与单圈效果。[公差敏感性图](enclosure/product/v0.6.10/optics/images/tolerance.png) · [逐灯收支](enclosure/product/v0.6.10/optics/data/ledger.csv)
 
+## 算力仿真
+
+**[打开交互仿真](https://vegure.github.io/light-ring/compute/v0.6.10/) · [比较播放时序](https://vegure.github.io/light-ring/compute/v0.6.10/?mode=play&load=stress&phase=10) · [试玩截住流光](https://vegure.github.io/light-ring/compute/v0.6.10/#ideas)**
+
+这套固件在 ESP32-S3 上配置为双核 160 MHz。主任务每 10 ms 读传感器、检查供电并更新状态，灯带每 20 ms 刷新一帧。把五种玩法和按键问答的三个阶段分别回放，就能看到新任务适合放在哪一拍。
+
+[![每拍预算 10 ms。五种默认玩法在两档假设下均有余量，高开销下可选语音有越限风险](docs/compute-v0.6.10/budget.svg)](https://vegure.github.io/light-ring/compute/v0.6.10/)
+
+**五种默认玩法在三档稳态仿真中都未越限。** 中等开销下，最紧的一拍用时 5.588–6.060 ms。高开销时，音乐律动仅剩 0.458 ms。先复用现有按键、姿态和音量输入，适合做反应挑战、专注计时、重力追光或节拍配色。
+
+**语音要优先验证录音和播放调度。** 录音平均每拍约 21,055 次 C 源运算。高开销下，同一批播放工作错开 10 ms，越限从 100/200 拍降至 20/200 拍。回答由网关接入的服务生成。实际联网、峰值堆和连续播放仍需上板验证。
+
+图中用时含硬件等待、算法和后台开销假设。每种场景取 200 拍，越限计数不能当作实际丢帧率。页面可逐拍查看，或每拍追加 0–5 ms 同步任务试算余量。
+
+[八个场景与扩展方案](docs/compute-v0.6.10/README.md) · [固件回放与计算依据](tools/repro/compute/METHOD.md) · [四套构建的内存预算](tools/repro/compute/MEMORY.md) · [逐拍数据](tools/repro/compute/results/ticks.csv)
+
 ## 制造文件
 
 | 用途 | 下载与复核 |
@@ -127,6 +147,6 @@
 | 贴片 | [嘉立创 BOM](hardware/lceda/release/LightRing-v0.6.10-BOM.xlsx) · [CPL 坐标](hardware/lceda/release/LightRing-v0.6.10-CPL.xlsx) · [后焊 NTC](hardware/lceda/release/LightRing-v0.6.10-Manual_NTC.csv) · [备料与报价](docs/industrial-design/electronics/pricing/five.csv) |
 | 结构打样 | [总装与零件 STEP](https://vegure.github.io/light-ring/files/LightRing-v0.6.10-STEP.zip) · [正式件 STL](https://vegure.github.io/light-ring/files/LightRing-v0.6.10-SLA.zip) · [工装、试片与选配件](https://vegure.github.io/light-ring/files/LightRing-v0.6.10-Fitting.zip) · [打印工艺卡](enclosure/product/v0.6.10/print.txt) |
 | 整机装配 | [结构与外购件 BOM](enclosure/product/v0.6.10/BOM.csv) · [打印件报价](enclosure/product/v0.6.10/production/quote.csv) · [侧壁实测表](enclosure/product/v0.6.10/output/edge-measure.csv) · [裁片图](enclosure/product/v0.6.10/output/drawings/) |
-| 仿真与复核 | [热仿真原始曲线与热点场](https://vegure.github.io/light-ring/thermal/v0.6.10/reference/histories.zip) · [光学试验台与数据](https://vegure.github.io/light-ring/files/LightRing-v0.6.10-Optics.zip) · [文件 SHA-256](https://vegure.github.io/light-ring/checksums-v0.6.10.txt) · [工程索引](docs/industrial-design/README.md) |
+| 仿真与复核 | [热仿真原始曲线与热点场](https://vegure.github.io/light-ring/thermal/v0.6.10/reference/histories.zip) · [光学试验台与数据](https://vegure.github.io/light-ring/files/LightRing-v0.6.10-Optics.zip) · [算力数据与方法](docs/compute-v0.6.10/README.md) · [文件 SHA-256](https://vegure.github.io/light-ring/checksums-v0.6.10.txt) · [工程索引](docs/industrial-design/README.md) |
 
 [返回在线工业设计首页](https://vegure.github.io/light-ring/) · [查看历史演示](video/history/README.md)

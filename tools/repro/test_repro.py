@@ -1,11 +1,13 @@
 """Fail-closed tests for the cross-stage checks and the export boundary."""
 
 import io
+import json
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 import zipfile
 
 import audit
@@ -62,7 +64,7 @@ def fixtures():
             geometry=dict(arrays_per_grid={"70": 61, "84": 61, "112": 61}),
         ),
         dict(sheets=6, image_rms_8bit=dict.fromkeys(range(5), 0.0), html_sha256="sample"),
-        dict(pages_files=89, files=dict.fromkeys(audit.EXPECTED, "sample")),
+        dict(pages_files=99, files=dict.fromkeys(audit.EXPECTED, "sample")),
     ]
 
 
@@ -78,7 +80,9 @@ class Contracts(unittest.TestCase):
             (3, "same_chart_pixels", 3),
             (4, "frames", 4999),
             (6, "sheets", 5),
-            (7, "pages_files", 88),
+            (7, "pages_files", 89),
+            (7, "pages_files", 98),
+            (7, "pages_files", 100),
         ]
         for stage, key, bad in values:
             reports = fixtures()
@@ -108,6 +112,36 @@ class Contracts(unittest.TestCase):
         reports[7]["files"]["extra.log"] = "not-for-download"
         with self.assertRaises(ValueError):
             build.gate(reports)
+
+    def test_exact_presentation_scope(self):
+        self.assertEqual(len(audit.PRESENTATION), 55)
+        for name in ("hardware/lceda/README.md", "firmware/main/main.c", "video/v0.6.10/edit.py",
+                     "docs/industrial-design/site/figure.py", "tools/repro/manufacturing/build.py",
+                     "docs/compute-v0.6.10/extra.html", "video/v0.6.10-voice/extra.mp4"):
+            with self.subTest(source=name), self.assertRaisesRegex(ValueError, "outside presentation"):
+                audit.check_presentation([name])
+
+    def test_presentation_rejects_drift_and_extra_hash(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            source = root / "README.md"
+            manifest = root / audit.MANIFEST
+            manifest.parent.mkdir(parents=True)
+            with patch.object(audit, "ROOT", root), patch.object(audit, "PRESENTATION", {"README.md"}):
+                source.write_bytes(b"Reviewed")
+                manifest.write_bytes(audit.presentation())
+                audit.check_presentation(["README.md", audit.MANIFEST])
+                source.write_bytes(b"Changed")
+                with self.assertRaisesRegex(ValueError, "differs"):
+                    audit.check_presentation([])
+                candidate = json.loads(audit.presentation())
+                candidate["sha256"]["firmware/main/main.c"] = "0" * 64
+                manifest.write_text(json.dumps(candidate, indent=2) + "\n")
+                with self.assertRaisesRegex(ValueError, "differs"):
+                    audit.check_presentation([])
+                source.write_bytes(b"alice" + b"@" + b"example.org")
+                with self.assertRaisesRegex(ValueError, "review account"):
+                    audit.presentation()
 
     def test_path_escape(self):
         for name in ("../test", "/file", "X:/temp/", "dir/../file", ".env", "x\\y", "a//b"):

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-labelledby="a b">
+<title id="a">Light Ring 算力仿真</title><desc id="b">每拍十毫秒。五种本地模式在中、高两档均有余量。高开销假设下三个语音阶段存在越限风险。</desc>
+<rect width="1200" height="720" rx="22" fill="#071821"/>
+<g font-family="-apple-system,Segoe UI,PingFang SC,Microsoft YaHei,sans-serif">
+<text x="50" y="67" fill="#f5fbff" font-size="37" font-weight="650" text-anchor="start">一拍 10 毫秒，够用吗？</text>
+<text x="50" y="106" fill="#b5d1dd" font-size="20" font-weight="500" text-anchor="start">ESP32-S3   /   双核 160 MHz    ·    每个场景取 200 拍稳态窗口</text>
+<rect x="802" y="60" width="23.00" height="11" rx="4" fill="#7af1cd"/>
+<text x="837" y="74" fill="#f5fbff" font-size="21" font-weight="500" text-anchor="start">中等开销</text>
+<rect x="978" y="60" width="23.00" height="11" rx="4" fill="#9fd7ff"/>
+<text x="1013" y="74" fill="#f5fbff" font-size="21" font-weight="500" text-anchor="start">高开销</text>
+<text x="226" y="163" fill="#b6cddd" font-size="18" font-weight="500" text-anchor="middle">0</text>
+<path d="M226 180V622" stroke="#26414e" fill="none"/>
+<text x="328" y="163" fill="#b6cddd" font-size="18" font-weight="500" text-anchor="middle">2</text>
+<path d="M328 180V622" stroke="#26414e" fill="none"/>
+<text x="430" y="163" fill="#b6cddd" font-size="18" font-weight="500" text-anchor="middle">4</text>
+<path d="M430 180V622" stroke="#26414e" fill="none"/>
+<text x="532" y="163" fill="#b6cddd" font-size="18" font-weight="500" text-anchor="middle">6</text>
+<path d="M532 180V622" stroke="#26414e" fill="none"/>
+<text x="634" y="163" fill="#b6cddd" font-size="18" font-weight="500" text-anchor="middle">8</text>
+<path d="M634 180V622" stroke="#26414e" fill="none"/>
+<text x="736" y="163" fill="#ffbd9c" font-size="18" font-weight="500" text-anchor="middle">10 ms</text>
+<path d="M736 180V622" stroke="#26414e" fill="none"/>
+<text x="838" y="163" fill="#b6cddd" font-size="18" font-weight="500" text-anchor="middle">12</text>
+<path d="M838 180V622" stroke="#26414e" fill="none"/>
+<text x="50" y="163" fill="#b6cddd" font-size="18" font-weight="500" text-anchor="start">峰值时间</text>
+<text x="1004" y="163" fill="#7af1cd" font-size="18" font-weight="500" text-anchor="end">中等</text>
+<text x="1135" y="163" fill="#9fd7ff" font-size="18" font-weight="500" text-anchor="end">高  /  ms</text>
+<text x="50" y="213" fill="#f5fbff" font-size="22" font-weight="500" text-anchor="start">氛围灯</text>
+<rect x="226" y="194" width="299.49" height="10" rx="4" fill="#7af1cd"/>
+<text x="1004" y="213" fill="#7af1cd" font-size="22" font-weight="570" text-anchor="end">5.872</text>
+<rect x="226" y="210" width="413.72" height="10" rx="4" fill="#9fd7ff"/>
+<text x="1135" y="213" fill="#9fd7ff" font-size="22" font-weight="570" text-anchor="end">8.112</text>
+<text x="50" y="266" fill="#f5fbff" font-size="22" font-weight="500" text-anchor="start">音乐律动</text>
+<rect x="226" y="247" width="309.08" height="10" rx="4" fill="#7af1cd"/>
+<text x="1004" y="266" fill="#7af1cd" font-size="22" font-weight="570" text-anchor="end">6.060</text>
+<rect x="226" y="263" width="486.66" height="10" rx="4" fill="#9fd7ff"/>
+<text x="1135" y="266" fill="#9fd7ff" font-size="22" font-weight="570" text-anchor="end">9.542</text>
+<text x="50" y="319" fill="#f5fbff" font-size="22" font-weight="500" text-anchor="start">水平仪</text>
+<rect x="226" y="300" width="284.99" height="10" rx="4" fill="#7af1cd"/>
+<text x="1004" y="319" fill="#7af1cd" font-size="22" font-weight="570" text-anchor="end">5.588</text>
+<rect x="226" y="316" width="370.85" height="10" rx="4" fill="#9fd7ff"/>
+<text x="1135" y="319" fill="#9fd7ff" font-size="22" font-weight="570" text-anchor="end">7.271</text>
+<text x="50" y="372" fill="#f5fbff" font-size="22" font-weight="500" text-anchor="start">转盘</text>
+<rect x="226" y="353" width="301.85" height="10" rx="4" fill="#7af1cd"/>
+<text x="1004" y="372" fill="#7af1cd" font-size="22" font-weight="570" text-anchor="end">5.919</text>
+<rect x="226" y="369" width="421.26" height="10" rx="4" fill="#9fd7ff"/>
+<text x="1135" y="372" fill="#9fd7ff" font-size="22" font-weight="570" text-anchor="end">8.260</text>
+<text x="50" y="425" fill="#f5fbff" font-size="22" font-weight="500" text-anchor="start">指南针</text>
+<rect x="226" y="406" width="303.81" height="10" rx="4" fill="#7af1cd"/>
+<text x="1004" y="425" fill="#7af1cd" font-size="22" font-weight="570" text-anchor="end">5.957</text>
+<rect x="226" y="422" width="390.62" height="10" rx="4" fill="#9fd7ff"/>
+<text x="1135" y="425" fill="#9fd7ff" font-size="22" font-weight="570" text-anchor="end">7.659</text>
+<text x="50" y="496" fill="#f5fbff" font-size="22" font-weight="500" text-anchor="start">语音录音</text>
+<rect x="226" y="477" width="332.16" height="10" rx="4" fill="#7af1cd"/>
+<text x="1004" y="496" fill="#7af1cd" font-size="22" font-weight="570" text-anchor="end">6.513</text>
+<rect x="226" y="493" width="510.00" height="10" rx="4" fill="#9fd7ff"/>
+<rect x="736" y="493" width="149.16" height="10" rx="4" fill="#ffaf85"/>
+<text x="1135" y="496" fill="#ffaf85" font-size="22" font-weight="570" text-anchor="end">12.925</text>
+<text x="50" y="549" fill="#f5fbff" font-size="22" font-weight="500" text-anchor="start">等待回复</text>
+<rect x="226" y="530" width="353.25" height="10" rx="4" fill="#7af1cd"/>
+<text x="1004" y="549" fill="#7af1cd" font-size="22" font-weight="570" text-anchor="end">6.926</text>
+<rect x="226" y="546" width="510.00" height="10" rx="4" fill="#9fd7ff"/>
+<rect x="736" y="546" width="14.60" height="10" rx="4" fill="#ffaf85"/>
+<text x="1135" y="549" fill="#ffaf85" font-size="22" font-weight="570" text-anchor="end">10.286</text>
+<text x="50" y="602" fill="#f5fbff" font-size="22" font-weight="500" text-anchor="start">语音播放</text>
+<rect x="226" y="583" width="359.62" height="10" rx="4" fill="#7af1cd"/>
+<text x="1004" y="602" fill="#7af1cd" font-size="22" font-weight="570" text-anchor="end">7.051</text>
+<rect x="226" y="599" width="510.00" height="10" rx="4" fill="#9fd7ff"/>
+<rect x="736" y="599" width="51.18" height="10" rx="4" fill="#ffaf85"/>
+<text x="1135" y="602" fill="#ffaf85" font-size="22" font-weight="570" text-anchor="end">11.004</text>
+<path d="M50 453H1150" stroke="#284854"/>
+<path d="M736 176V625" stroke="#ffc4a2" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="50" y="675" fill="#c1d5df" font-size="20" font-weight="500" text-anchor="start">每拍峰值包含外设等待和假设的任务开销。橙色标出越限时间。语音为选配，数据待上板校准。</text>
+</g></svg>

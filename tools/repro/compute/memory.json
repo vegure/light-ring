@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "version": "v0.6.10",
+  "idf": "v6.1.1",
+  "target": "esp32s3",
+  "hardware": {
+    "cpu_mhz": 160,
+    "cores": 2,
+    "tick_hz": 1000,
+    "main_core": 0,
+    "wifi_core": 0,
+    "main_stack_config_bytes": 8192,
+    "main_stack_request_bytes": 8704,
+    "psram_enabled": false,
+    "flash_bytes": 8388608,
+    "flash_mhz": 80,
+    "flash_mode": "DIO",
+    "trace_enabled": false,
+    "runtime_stats_enabled": false
+  },
+  "tasks": {
+    "main": {
+      "priority": 1,
+      "core": 0,
+      "stack_bytes": 8704
+    },
+    "mic": {
+      "priority": 5,
+      "core": null,
+      "stack_bytes": 3072
+    },
+    "speaker": {
+      "priority": 4,
+      "core": null,
+      "stack_bytes": 4096,
+      "voice_stack_bytes": 10240
+    }
+  },
+  "i2s_rx": {
+    "rate_hz": 32000,
+    "channels": 1,
+    "bits": 32,
+    "dma_descriptors": 6,
+    "frames_per_descriptor": 240,
+    "payload_bytes": 5760,
+    "block_frames": 512,
+    "block_bytes": 2048
+  },
+  "i2s_tx": {
+    "rate_hz": 48000,
+    "channels": 2,
+    "bits": 16,
+    "dma_descriptors": 4,
+    "frames_per_descriptor": 240,
+    "payload_bytes": 3840
+  },
+  "rmt_tx": {
+    "symbols": 1024,
+    "symbol_bytes": 4,
+    "payload_bytes": 4096,
+    "queue_depth": 1
+  },
+  "profiles": {
+    "stock": {
+      "app_bytes": 327296,
+      "app_partition_bytes": 1048576,
+      "app_free_bytes": 721280,
+      "dram_data_bytes": 13624,
+      "dram_bss_bytes": 11016,
+      "dram_static_bytes": 24640,
+      "diram_total_bytes": 341760,
+      "diram_used_bytes": 69611,
+      "diram_free_bytes": 272149,
+      "iram_dedicated_bytes": 16384,
+      "iram_shared_bytes": 44971,
+      "recording_bytes": 0,
+      "task_stack_request_bytes": 11776,
+      "i2s_dma_payload_bytes": 5760,
+      "rmt_dma_payload_bytes": 4096,
+      "dma_payload_bytes": 9856,
+      "sections": {
+        ".iram0.vectors": 1028,
+        ".iram0.text": 60327,
+        ".iram0.data": 0,
+        ".iram0.bss": 0,
+        ".dram0.data": 13624,
+        ".dram0.bss": 11016,
+        ".noinit": 0,
+        ".flash.text": 187970,
+        ".flash.rodata": 63796,
+        ".flash.appdesc": 256,
+        ".flash.tdata": 16
+      },
+      "symbols": {
+        "grb": 228,
+        "block$0": 2048
+      }
+    },
+    "led-test": {
+      "app_bytes": 327504,
+      "app_partition_bytes": 1048576,
+      "app_free_bytes": 721072,
+      "dram_data_bytes": 13624,
+      "dram_bss_bytes": 11016,
+      "dram_static_bytes": 24640,
+      "diram_total_bytes": 341760,
+      "diram_used_bytes": 69611,
+      "diram_free_bytes": 272149,
+      "iram_dedicated_bytes": 16384,
+      "iram_shared_bytes": 44971,
+      "recording_bytes": 0,
+      "task_stack_request_bytes": 11776,
+      "i2s_dma_payload_bytes": 5760,
+      "rmt_dma_payload_bytes": 4096,
+      "dma_payload_bytes": 9856,
+      "sections": {
+        ".iram0.vectors": 1028,
+        ".iram0.text": 60327,
+        ".iram0.data": 0,
+        ".iram0.bss": 0,
+        ".dram0.data": 13624,
+        ".dram0.bss": 11016,
+        ".noinit": 0,
+        ".flash.text": 188078,
+        ".flash.rodata": 63892,
+        ".flash.appdesc": 256,
+        ".flash.tdata": 16
+      },
+      "symbols": {
+        "grb": 228,
+        "block$0": 2048
+      }
+    },
+    "speaker": {
+      "app_bytes": 345504,
+      "app_partition_bytes": 1048576,
+      "app_free_bytes": 703072,
+      "dram_data_bytes": 13624,
+      "dram_bss_bytes": 11032,
+      "dram_static_bytes": 24656,
+      "diram_total_bytes": 341760,
+      "diram_used_bytes": 69627,
+      "diram_free_bytes": 272133,
+      "iram_dedicated_bytes": 16384,
+      "iram_shared_bytes": 44971,
+      "recording_bytes": 0,
+      "task_stack_request_bytes": 15872,
+      "i2s_dma_payload_bytes": 9600,
+      "rmt_dma_payload_bytes": 4096,
+      "dma_payload_bytes": 13696,
+      "sections": {
+        ".iram0.vectors": 1028,
+        ".iram0.text": 60327,
+        ".iram0.data": 0,
+        ".iram0.bss": 0,
+        ".dram0.data": 13624,
+        ".dram0.bss": 11032,
+        ".noinit": 0,
+        ".flash.text": 190058,
+        ".flash.rodata": 79908,
+        ".flash.appdesc": 256,
+        ".flash.tdata": 16
+      },
+      "symbols": {
+        "zeros$1": 960,
+        "grb": 228,
+        "block$0": 2048
+      }
+    },
+    "voice": {
+      "app_bytes": 1133760,
+      "app_partition_bytes": 1536000,
+      "app_free_bytes": 402240,
+      "dram_data_bytes": 21536,
+      "dram_bss_bytes": 91024,
+      "dram_static_bytes": 112560,
+      "diram_total_bytes": 341760,
+      "diram_used_bytes": 185739,
+      "diram_free_bytes": 156021,
+      "iram_dedicated_bytes": 16384,
+      "iram_shared_bytes": 73179,
+      "recording_bytes": 64000,
+      "task_stack_request_bytes": 22016,
+      "i2s_dma_payload_bytes": 9600,
+      "rmt_dma_payload_bytes": 4096,
+      "dma_payload_bytes": 13696,
+      "sections": {
+        ".iram0.vectors": 1028,
+        ".iram0.text": 88535,
+        ".iram0.data": 0,
+        ".iram0.bss": 0,
+        ".dram0.data": 21536,
+        ".dram0.bss": 91024,
+        ".noinit": 0,
+        ".flash.text": 782582,
+        ".flash.rodata": 239484,
+        ".flash.appdesc": 256,
+        ".flash.tdata": 52
+      },
+      "symbols": {
+        "zeros$1": 960,
+        "filter": 72,
+        "recording": 64000,
+        "grb": 228,
+        "block$0": 2048
+      }
+    }
+  },
+  "runtime_measured": false
+}

@@ -1,0 +1,230 @@
+/* Offline deterministic driver doubles, only for host replay of the unedited control loop. */
+#include <assert.h>
+#include <inttypes.h>
+#include <math.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include "lr/app.h"
+#include "lr/ring.h"
+#include "lr/sense.h"
+
+#define RTC_DATA_ATTR
+#define ESP_OK 0
+#define ESP_LOGI(...) ((void)0)
+#define ESP_LOGW(...) ((void)0)
+#define pdMS_TO_TICKS(t) (t)
+#define portENTER_CRITICAL(x) ((void)0)
+#define portEXIT_CRITICAL(x) ((void)0)
+#define xTaskNotify(...) ((void)0)
+#define SAMPLES @SAMPLES@
+#define POWER_ON_MS @POWER_MS@
+#define DMA_FRAMES (LR_SPEAKER_RATE / 200)
+typedef int esp_err_t;
+typedef int adc_channel_t;
+typedef uint32_t TickType_t;
+enum { ADC_CH_CC1, ADC_CH_CC2, ADC_CH_RT1, ADC_CH_RT2, ADC_CH_VBAT };
+enum { PIN_LED_EN, PIN_SPK_SD };
+enum { CATEGORIES = @CATEGORIES@ };
+
+static unsigned probe[2][CATEGORIES], work;
+void lr_probe(unsigned event) { probe[work][event]++; }
+static int ms, mode;
+static bool ready = true, powered, wanted;
+static unsigned sample_phase, warmup, send_tick;
+static uint8_t grb[LR_LED_COUNT * 3];
+static lr_rgb screen[LR_LED_COUNT];
+static lr_audio_state state;
+static float rms;
+static uint32_t check = 2166136261u;
+static struct {
+    int adc, cal, cc, settle, led, imu, trigger, mag, rx, tx, rms;
+} events;
+
+static void hash_value(unsigned v) { check = (check ^ v) * 16777619u; }
+static int unit, cali = 1;
+static int adc_oneshot_read(int u, int pin, int *raw)
+{
+    static const int volts[] = {0, 0, 641, 258, 1150};
+    events.adc++;
+    *raw = volts[pin];
+    return 0;
+}
+static int adc_cali_raw_to_voltage(int c, int raw, int *mv)
+{
+    events.cal++;
+    *mv = raw;
+    return 0;
+}
+static void esp_rom_delay_us(int us) { events.cc += us; }
+static void vTaskDelay(int ticks) { events.settle += ticks * 1000; }
+static void vTaskDelayUntil(TickType_t *tick, int interval);
+static TickType_t xTaskGetTickCount(void) { return ms; }
+static int64_t esp_timer_get_time(void) { return (int64_t)ms * 1000; }
+static void gpio_set_level(int pin, int value) { }
+static bool send(void)
+{
+    events.led++;
+    for (int i=0; i<LR_LED_COUNT; ++i) {
+        screen[i]=(lr_rgb){grb[3*i+1], grb[3*i], grb[3*i+2]};
+    }
+    return true;
+}
+@ADC@
+@LEDS@
+
+#define OK(name) static int name(void) { return ESP_OK; }
+OK(i2c_bus_init) OK(imu_init) OK(adc_init) OK(mag_init) OK(leds_init) OK(mic_init)
+static void board_init(void) { }
+static bool board_power_good(void) { return false; }
+static bool board_charging(void) { return false; }
+static bool board_key_down(void)
+{
+    return mode == 5 && ((ms >= 100 && ms < 220) || (ms >= 320 && ms < 4200));
+}
+static void board_charger_set(lr_charger_pins pins) { }
+static void optional_init(void) { }
+static void optional_log(void) { }
+static lr_wake power_wake_reason(void) { return LR_WAKE_COLD; }
+static void power_sleep(lr_sleep kind) { abort(); }
+static void storage_init(void) { }
+static bool storage_save(const lr_settings *s) { return true; }
+static void storage_load(lr_settings *s)
+{
+    lr_settings_default(s);
+    s->play = mode == 5 ? LR_PLAY_AMBIENT : mode;
+    s->mag.valid = true;
+    s->mag.ref_field = 45.0f;
+    s->mag.ref_dip_deg = 0.0f;
+}
+static bool imu_read(lr_vec3 *accel, lr_vec3 *gyro)
+{
+    events.imu++;
+    float x = ((ms/10)%120-60)/120.0f;
+    *accel = mode==2 ? lr_v3(-x,0.27f,-0.87f) : lr_v3(0,0,-1);
+    *gyro = lr_v3(0,0,mode==3 ? -210.0f : 0.0f);
+    return true;
+}
+static void mag_trigger(void) { events.trigger++; }
+static bool mag_read(lr_vec3 *v)
+{
+    events.mag++;
+    float y = ((ms/10)%200-100)/5.0f;
+    *v = lr_v3(y,42,0);
+    return true;
+}
+static void mic_set(bool on)
+{
+    if (on && !wanted) {
+        sample_phase = 0;
+        warmup = @WARMUP@;
+    }
+    if (!on) rms=0;
+    wanted=on;
+}
+static float mic_rms(void) { return rms; }
+
+#ifdef CONFIG_LR_VOICE
+OK(speaker_init)
+static bool voice_init(void) { return true; }
+static void voice_disconnect(void) { }
+static const int worker=1;
+static bool playing=true;
+static int16_t previous;
+static bool start_playback(void) { abort(); }
+static bool write_frames(const int16_t *stereo, size_t frames)
+{
+    assert(frames==DMA_FRAMES);
+    events.tx++;
+    for (size_t i=0; i<2*frames; ++i) hash_value((uint16_t)stereo[i]);
+    return true;
+}
+@CAPTURE@
+@SPEAKER@
+@COMMAND@
+#else
+static size_t recorded;
+#endif
+
+/* Only platform includes have been removed from main.c. */
+@MAIN@
+
+/* Synthetic, non-musical test vectors. No network, sound file, or peripheral access. */
+static void audio_jobs(void)
+{
+    work=1;
+    if (wanted && (sample_phase+=TICK_MS)>=16) {
+        sample_phase-=16;
+        events.rx++;
+        int32_t block[512];
+        unsigned x=(unsigned)ms;
+        int amp=ms<200 ? 1 : (5+abs((ms%700)-350)/25);
+        for (int i=0; i<512; ++i) {
+            x=1664525u*x+1013904223u;
+            block[i]=((int)(x>>24)-128)*amp*65536;
+        }
+#ifdef CONFIG_LR_VOICE
+        size_t prior = recorded;
+        speaker_capture(block,512);
+        for (size_t i=prior; i<recorded; ++i) hash_value(recording[i]);
+#endif
+        if (warmup) {
+            --warmup;
+        } else {
+            rms=lr_audio_rms(block,512);
+            hash_value((uint32_t)(rms * 1000000.0f));
+            events.rms++;
+        }
+    }
+#ifdef CONFIG_LR_VOICE
+    if (state==LR_AUDIO_SPEAKING && ms%20==0) {
+        int16_t chunk[480];
+        for (int i=0; i<480; ++i) chunk[i]=(int16_t)(i*59-14000);
+        assert(speaker_stream(chunk,480));
+    }
+#endif
+    work=0;
+}
+
+static void report_tick(void)
+{
+    audio_jobs();
+    /* Check unsent frames and action flags against the plain build. */
+    for (int i=0; i<LR_LED_COUNT; ++i) {
+        hash_value(out.frame[i].r);
+        hash_value(out.frame[i].g);
+        hash_value(out.frame[i].b);
+    }
+    hash_value(out.mag_on + 2*out.mic_on + 4*out.save + 8*out.sleep);
+    printf("%d %d %d %d %d %d %d %d %d %d %d %d %d %d %zu %" PRIu32,
+           ms,state,events.adc,events.cal,events.cc,events.settle,events.led,events.imu,
+           events.trigger,events.mag,events.rx,events.tx,events.rms,out.audio,recorded,check);
+    putchar(' ');
+    for (int i=0; i<LR_LED_COUNT; ++i) {
+        lr_rgb c=powered ? screen[i] : (lr_rgb){0,0,0};
+        printf("%02x%02x%02x",c.r,c.g,c.b);
+    }
+    for (int t=0; t<2; ++t)
+        for (int i=0; i<CATEGORIES; ++i) printf(" %u",probe[t][i]);
+    putchar('\n');
+}
+static void vTaskDelayUntil(TickType_t *tick, int interval)
+{
+    if (ms) report_tick();
+    if (ms>=(mode==5 ? 10000 : 3200)) exit(0);
+    ms+=interval;
+    *tick+=interval;
+    if (mode==5 && ms==7200) {
+        assert(state==LR_AUDIO_WAITING);
+        state=LR_AUDIO_SPEAKING;
+    }
+    memset(&events,0,sizeof(events));
+    memset(probe,0,sizeof(probe));
+}
+int main(int argc, char **argv)
+{
+    assert(argc==2);
+    mode=atoi(argv[1]);
+    app_main();
+    abort();
+}

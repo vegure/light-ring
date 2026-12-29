@@ -11,6 +11,7 @@ import csv
 import hashlib
 import json
 import re
+import struct
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -23,6 +24,9 @@ PCB = HW / NAME
 MECH = ROOT / "enclosure/product" / VERSION
 THERMAL = ROOT / "docs" / ("thermal-assembly-" + VERSION)
 MOVIE = ROOT / "video" / VERSION
+VOICE = MOVIE.with_name(VERSION + "-voice")
+COMPUTE = ROOT / "docs" / ("compute-" + VERSION) / "index.html"
+MODEL = ROOT / "tools/repro/compute/results/model.json"
 
 
 def check(condition, what):
@@ -64,6 +68,65 @@ def label(path, expected=VERSION):
     )
 
 
+def movie_seconds(path):
+    """Read the ISO BMFF movie clock without an external decoder."""
+    with path.open("rb") as stream:
+        end = path.stat().st_size
+        while stream.tell() + 8 <= end:
+            pos = stream.tell()
+            size, tag = struct.unpack(">I4s", stream.read(8))
+            if size == 1:
+                size = int.from_bytes(stream.read(8), "big")
+            check(stream.tell() <= pos + size <= end, "MP4 box size")
+            if tag == b"moov":
+                end = pos + size
+            elif tag == b"mvhd":
+                version = stream.read(1)
+                check(version in (b"\0", b"\1"), "movie header version")
+                width = 8 if version == b"\1" else 4
+                stream.seek(3 + 2 * width, 1)
+                scale = int.from_bytes(stream.read(4), "big")
+                duration = int.from_bytes(stream.read(width), "big")
+                check(scale and duration, "movie clock")
+                return duration / scale
+            else:
+                stream.seek(pos + size)
+    raise ValueError("Missing MP4 movie header " + path.name)
+
+
+def check_voice():
+    for suffix, seconds in (("", 58), ("-inline", 58), ("-short", 38)):
+        stem = f"Light-Ring-{VERSION}-voice{suffix}"
+        check(abs(movie_seconds(VOICE / (stem + ".mp4")) - seconds) < 0.125, stem)
+        if suffix == "-inline":
+            continue
+        intro = 25.4 if suffix == "-short" else 44
+        for lang in ("zh-CN", "en"):
+            srt = VOICE / f"{stem}.{lang}.srt"
+            text = srt.read_text(encoding="utf-8-sig")
+            cues = re.findall(r"^00:00:(\d{2}),(\d{3}) --> 00:00:(\d{2}),(\d{3})\s*$", text, re.M)
+            times = [(int(a)+int(b)/1000, int(c)+int(d)/1000) for a, b, c, d in cues]
+            check(len(times) == text.count("-->") and times == sorted(times)
+                  and all(0 <= t < u <= seconds for t, u in times)
+                  and any(t < intro + 10 and u > intro for t, u in times), srt.name)
+
+
+def compute_data():
+    model = data(MODEL)
+    modes = model["modes"]
+    check(model["version"] == VERSION and model["period_us"] == 10000, "compute period")
+    check(len(modes) == 8 and {m["id"] for m in modes} == {
+        "ambient", "sound", "level", "spin", "compass", "record", "wait", "play",
+    }, "compute scenarios")
+    check({"loaded", "stress"} <= {m["id"] for m in model["scenarios"]}, "linked loads")
+    return {"period_us": model["period_us"], "modes": [
+        {k: m[k] for k in ("id", "label", "profile")}
+        | {k: next(p for p in m["scenarios"] if p["id"] == "loaded")[k]
+           for k in ("floor_us", "peak_us", "slack_us")}
+        | {"events": m["algorithm"]["total_ops"]} for m in modes
+    ]}
+
+
 def sources():
     check(re.fullmatch(r"v\d+\.\d+\.\d+", VERSION), "VERSION")
     for path in (
@@ -77,6 +140,7 @@ def sources():
         MECH / "preview/assembly.html",
         MECH / "optics/bench.html",
         THERMAL / "index.html",
+        COMPUTE,
         MOVIE / "README.md",
         ROOT / "firmware/README.md",
     ):
@@ -208,6 +272,13 @@ def sources():
         "-short.zh-CN.srt",
     ):
         check((MOVIE / f"Light-Ring-{VERSION}{suffix}").stat().st_size > 0, suffix)
+    check_voice()
+    compute_data()
+    home = (HERE / "site/index.html").read_text()
+    for token in ('id="voice"', 'id="compute"', 'href="#compute"', 'href="#voice"',
+                  'data-time="44"', 'data-vertical="25.4"', f'href="compute/{VERSION}/"',
+                  f'<source src="media/promo-{VERSION}-voice.mp4"'):
+        check(token in home, "missing homepage entry " + token)
     for page in (ROOT / "README.md", HERE / "site/index.html"):
         other = set(re.findall(r"v\d+\.\d+\.\d+", page.read_text())) - {VERSION}
         check(not other, f"Unexpected active version in {page}: {other}")
@@ -225,6 +296,7 @@ def pages(web):
         f"{VERSION}/index.html",
         f"{VERSION}/optics/bench.html",
         f"thermal/{VERSION}/index.html",
+        f"compute/{VERSION}/index.html",
     ):
         check(path in current, path)
         label(web / path)
@@ -257,6 +329,9 @@ def pages(web):
                     check(link in current and raw == (web / link).read_bytes(), link)
     for link, src in {
         "index.html": HERE / "site/index.html",
+        "ring610.css": HERE / "site/ring610.css",
+        "ring610.js": HERE / "site/ring610.js",
+        f"compute/{VERSION}/index.html": COMPUTE,
         f"{VERSION}/index.html": MECH / "preview/assembly.html",
         f"{VERSION}/inspection.pdf": MECH / "inspection.pdf",
         f"thermal/{VERSION}/reference/histories.zip": THERMAL
@@ -264,9 +339,35 @@ def pages(web):
         f"media/promo-{VERSION}.mp4": MOVIE / f"Light-Ring-{VERSION}.mp4",
         f"media/lite-{VERSION}.mp4": MOVIE / f"Light-Ring-{VERSION}-inline.mp4",
         f"media/short-{VERSION}.mp4": MOVIE / f"Light-Ring-{VERSION}-short.mp4",
+        f"media/promo-{VERSION}-voice.mp4": VOICE / f"Light-Ring-{VERSION}-voice.mp4",
+        f"media/lite-{VERSION}-voice.mp4": VOICE / f"Light-Ring-{VERSION}-voice-inline.mp4",
+        f"media/short-{VERSION}-voice.mp4": VOICE / f"Light-Ring-{VERSION}-voice-short.mp4",
         "electronics/pricing/budget.json": HERE / "electronics/pricing/budget.json",
     }.items():
         check(link in current and sha(web / link) == sha(src), link)
+    check("ringData610.js" in current, "homepage data")
+    script = (web / "ringData610.js").read_text()
+    payload = json.loads(script.removeprefix("window.ringData610=").strip().removesuffix(";"))
+    check(payload["compute"] == compute_data(), "stale homepage timing data")
+    for folder, suffix, languages in ((MOVIE, "", ("zh-CN",)), (VOICE, "-voice", ("zh-CN", "en"))):
+        for role in ("promo", "short", "lite"):
+            if role == "lite" and not suffix:
+                continue
+            cut = "-short" if role == "short" else ""
+            for lang in languages:
+                link = f"media/{role}-{VERSION}{suffix}.{lang}.vtt"
+                source = folder / f"Light-Ring-{VERSION}{suffix}{cut}.{lang}.srt"
+                text = source.read_text(encoding="utf-8-sig")
+                expected = "WEBVTT\n\n" + re.sub(r"(\d\d:\d\d:\d\d),(\d{3})", r"\1.\2", text)
+                track = (web / link).read_text()
+                if suffix:
+                    check(track.count(" line:1%") == 5, "voice subtitle placement")
+                    first = 25.4 if cut else 44
+                    cues = [line for line in track.splitlines() if " --> " in line]
+                    check(all(line.endswith(" line:1%") == (first <= float(line[6:12]) < first+10)
+                              for line in cues), "caption location " + link)
+                    track = track.replace(" line:1%\n", "\n")
+                check(link in current and track == expected, link)
     print(
         f"Pages | {len(current)} payloads matched. Both hardware packages match their sources."
     )

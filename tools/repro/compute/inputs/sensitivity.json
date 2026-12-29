@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "description": "Conditional service demands for sensitivity testing only. No measured ESP32-S3 costs.",
+  "scenarios": [
+    {"id":"gentle","label":"低开销","cycles":{"scalar":2,"wide":5,"float":2,"double":25,"fdiv":12,"ddiv":60,"call":4,"simple":2,"mod":30,"sqrtf":20,"sqrt":65,"transcend":80},"adc_us":5,"background_us":100,"radio_us":300,"worker_share":0.0},
+    {"id":"loaded","label":"中等开销","cycles":{"scalar":7,"wide":15,"float":8,"double":75,"fdiv":40,"ddiv":180,"call":15,"simple":8,"mod":100,"sqrtf":90,"sqrt":250,"transcend":230},"adc_us":15,"background_us":500,"radio_us":1400,"worker_share":0.5},
+    {"id":"stress","label":"高开销","cycles":{"scalar":20,"wide":42,"float":24,"double":170,"fdiv":125,"ddiv":500,"call":45,"simple":24,"mod":300,"sqrtf":230,"sqrt":530,"transcend":780},"adc_us":35,"background_us":1300,"radio_us":3200,"worker_share":1.0}
+  ]
+}

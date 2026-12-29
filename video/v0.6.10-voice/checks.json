@@ -1,0 +1,94 @@
+{
+  "version": "v0.6.10",
+  "kind": "simulated voice interaction",
+  "films": [
+    {
+      "name": "Light-Ring-v0.6.10-voice.mp4",
+      "size": [
+        1920,
+        1080
+      ],
+      "bytes": 32780434,
+      "fps": 50,
+      "duration_s": 58,
+      "frames": 2900,
+      "voice_start_s": 44,
+      "chapters": 13,
+      "min_thumbnail_psnr_db": 52.68,
+      "dialogue": [
+        {
+          "at_s": 45.23,
+          "delay_samples": 0,
+          "correlation": 0.9883
+        },
+        {
+          "at_s": 49.36,
+          "delay_samples": 0,
+          "correlation": 0.9653
+        }
+      ]
+    },
+    {
+      "name": "Light-Ring-v0.6.10-voice-inline.mp4",
+      "size": [
+        1280,
+        720
+      ],
+      "bytes": 8728196,
+      "fps": 25,
+      "duration_s": 58,
+      "frames": 1450,
+      "voice_start_s": 44,
+      "chapters": 13,
+      "min_thumbnail_psnr_db": 47.13,
+      "dialogue": [
+        {
+          "at_s": 45.23,
+          "delay_samples": 0,
+          "correlation": 0.9873
+        },
+        {
+          "at_s": 49.36,
+          "delay_samples": 0,
+          "correlation": 0.9639
+        }
+      ]
+    },
+    {
+      "name": "Light-Ring-v0.6.10-voice-short.mp4",
+      "size": [
+        1080,
+        1920
+      ],
+      "bytes": 18969038,
+      "fps": 50,
+      "duration_s": 38,
+      "frames": 1900,
+      "voice_start_s": 25.4,
+      "chapters": 10,
+      "min_thumbnail_psnr_db": 53.93,
+      "dialogue": [
+        {
+          "at_s": 26.63,
+          "delay_samples": 0,
+          "correlation": 0.9826
+        },
+        {
+          "at_s": 30.76,
+          "delay_samples": 0,
+          "correlation": 0.9804
+        }
+      ]
+    }
+  ],
+  "sha256": {
+    "Light-Ring-v0.6.10-voice.mp4": "a5113f034d248898b39fb538fe234a50af46628311d7e66cc4c5d88106bc9f14",
+    "Light-Ring-v0.6.10-voice-inline.mp4": "6d32008c049ad1b9767e71ddd9977b8155f0518ec4e4bb5be5452a6445e12ba3",
+    "Light-Ring-v0.6.10-voice-short.mp4": "c9b5570702e4e186be3fa9e0657c2ee190e949eef3c03fd4d53d4ed959e9eb58",
+    "Light-Ring-v0.6.10-voice.en.srt": "12e15a8d2499f1c5f8e17cbf75c382e66882df545b51b255563cbad5387c0156",
+    "Light-Ring-v0.6.10-voice.zh-CN.srt": "f68def8d1490524db4ad5708bca11f2ba5b7baf59e2211d51b1794b2ec169d42",
+    "Light-Ring-v0.6.10-voice-short.en.srt": "1ca0d065ce3d62d4f6e14717584e3a5209f7498d7a0e6e54bb57fd28f90b0119",
+    "Light-Ring-v0.6.10-voice-short.zh-CN.srt": "e0ae5d0d55f76d93c718b5471ee9cbd7fe0e2bb558f1b344ed55d123fac71689",
+    "dialogue.wav": "85f01974494b33db979b97cc6a329ea609d192e96885851dfd020367677fbc1e"
+  }
+}
