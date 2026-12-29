@@ -11,56 +11,155 @@ const element = (type,text="",style="") => {
 
 function startFilm(){
   const film=$("film"), trigger=$("play"), box=film.parentElement;
-  const chapters=all("#chapters button");
-  let portrait=false;
-  const showPlay = () => { trigger.hidden = false; film.controls=false; };
-  showPlay();
+  const chapters=all("#chapters button"), voice=$("voice-chapter");
+  let tracks=all("#film track");
+  const language=$("film-language");
+  const status=$("film-status");
+  let portrait=false, pending=null, fallback=null, request=0;
+  const voiceTime=()=>Number(portrait?voice.dataset.vertical:voice.dataset.time);
+  const voiceLabel=()=>portrait?"00:25.4":"00:44";
+  function showPlay(at=null){
+    fallback=at;
+    trigger.hidden=false;
+    film.controls=false;
+    const chapter=at===voiceTime();
+    trigger.querySelector(".play-label").textContent=chapter?"播放英语示例":"播放影片";
+    trigger.querySelector("b").textContent=chapter?voiceLabel():(portrait?"00:38":"00:58");
+  }
   function highlight(){
     const now=film.currentTime;
     chapters.forEach((node,i)=>{
-      const active=now>=Number(node.dataset.time) && now<(Number(chapters[i+1]?.dataset.time)||44);
+      const start=node===voice?voiceTime():Number(node.dataset.time);
+      const end=node===voice?start+10:Number(chapters[i+1].dataset.time);
+      const active=(!portrait || node===voice) && now>=start && now<end;
       node.classList.toggle("current",active);
       node.setAttribute("aria-pressed",String(active));
     });
   }
-  function playAt(seconds){
-    $("film-status").textContent="";
-    if (seconds!==undefined) film.currentTime=seconds;
+  function seek(){
+    if(pending!==null && film.readyState>=1){
+      film.currentTime=pending;
+      pending=null;
+      highlight();
+    }
+  }
+  function playAt(seconds=null){
+    const ticket=++request;
+    status.textContent="";
+    pending=seconds;
+    if(pending!==null && film.readyState===0) film.preload="metadata";
+    seek();
+    // Keep play() in the click handler. A pasted #voice link may need a gesture.
     film.play().catch(err=>{
-      if(err.name!=="AbortError") {
+      if(ticket!==request || err.name==="AbortError")return;
+      if(err.name==="NotAllowedError"){
+        showPlay(seconds);
+        status.textContent=seconds===voiceTime()
+          ?"点击“播放英语示例”，从 "+voiceLabel()+" 开始。":"请点击播放器中的播放按钮。";
+      }else{
+        trigger.hidden=true;
         film.controls=true;
-        $("film-status").textContent="当前浏览器未能播放。可用单独播放入口打开 MP4。";
+        status.textContent="当前浏览器未能播放。可用单独播放入口打开 MP4。";
       }
     });
   }
-  trigger.addEventListener("click",()=>playAt());
+  function playVoice(){
+    if(location.hash!=="#voice")history.pushState(null,"","#voice");
+    box.scrollIntoView({block:"start"});
+    playAt(voiceTime());
+  }
+  function chooseLanguage(code){
+    for(const track of tracks)track.track.mode=track.srclang===code?"showing":"disabled";
+    language.value=code;
+  }
+  language.addEventListener("change",()=>chooseLanguage(language.value));
+  film.textTracks?.addEventListener("change",()=>{
+    language.value=tracks.find(t=>t.track.mode==="showing")?.srclang || "";
+  });
+  trigger.addEventListener("click",()=>playAt(fallback));
   film.addEventListener("play",()=>{trigger.hidden=true;film.controls=true;});
-  film.addEventListener("click",()=>{ if(!film.controls && (film.paused||film.ended)) playAt(); });
-  film.addEventListener("ended",showPlay);
+  film.addEventListener("click",()=>{ if(!film.controls && (film.paused||film.ended)) playAt(fallback); });
+  film.addEventListener("loadedmetadata",seek);
+  film.addEventListener("ended",()=>showPlay());
   film.addEventListener("timeupdate",highlight);
-  chapters.forEach(btn=>btn.addEventListener("click",()=>playAt(Number(btn.dataset.time))));
+  chapters.forEach(btn=>btn.addEventListener("click",()=>{
+    if(btn===voice)return playVoice();
+    if(location.hash==="#voice")history.replaceState(null,"","#product");
+    playAt(Number(btn.dataset.time));
+  }));
   $("vertical").addEventListener("click",()=>{
+    ++request;
+    pending=null;
     film.pause();
+    const code=language.value;
     portrait=!portrait;
-    const type=portrait?"short":"promo", base="media/"+type+"-v0.6.10";
-    const captions=film.querySelector("track");
-    const showing=captions.track.mode==="showing";
+    const base="media/"+(portrait?"short":"promo")+"-v0.6.10-voice";
     box.classList.toggle("short",portrait);
-    $("chapters").hidden=portrait;
+    chapters.forEach(btn=>{btn.hidden=portrait && btn!==voice;});
+    voice.querySelector("i").textContent=voiceLabel();
     film.poster="media/"+(portrait?"short":"cover")+"-v0.6.10.jpg";
     film.setAttribute("aria-label","Light Ring v0.6.10 "+(portrait?"竖版":"横版")+"宣传片");
     $("openfilm").href=base+".mp4";
-    trigger.querySelector("b").textContent=portrait?"00:28":"00:48";
-    $("vertical").textContent=portrait?"切换横版 · 48 秒":"切换竖版 · 28 秒";
-    captions.src=base+".zh-CN.vtt";
+    $("vertical").textContent=portrait?"切换横版 · 58 秒":"切换竖版 · 38 秒";
+    // A disabled track can retain its old parsed cues after a src change.
+    // Replace both nodes so the other cut never inherits the previous timeline.
+    tracks=tracks.map(old=>{
+      old.track.mode="disabled";
+      const fresh=old.cloneNode(false);
+      fresh.src=base+"."+fresh.srclang+".vtt";
+      old.replaceWith(fresh);
+      return fresh;
+    });
     film.querySelector("source").src=base+".mp4";
+    film.preload="none";
     film.load();
-    if(showing) captions.track.mode="showing";
-    showPlay();
-    $("film-status").textContent="";
+    chooseLanguage(code);
+    showPlay(location.hash==="#voice"?voiceTime():null);
+    status.textContent="";
+    highlight();
     $("product").scrollIntoView();
   });
+  $("chapters").hidden=false;
+  $("vertical").hidden=false;
+  $("subtitle-tools").hidden=false;
+  showPlay();
   highlight();
+  all('a[href="#voice"]').forEach(link=>link.addEventListener("click",event=>{
+    if(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)return;
+    event.preventDefault();
+    playVoice();
+    (trigger.hidden?film:trigger).focus({preventScroll:true});
+  }));
+  addEventListener("hashchange",()=>{if(location.hash==="#voice")playVoice();});
+  if(location.hash==="#voice")playVoice();
+}
+
+function initTiming(data){
+  const select=$("timing-mode"), chart=$("timing");
+  const ms=value=>(value/1000).toFixed(3)+" ms";
+  for(const id of ["stock","voice"]){
+    const group=document.createElement("optgroup");
+    group.label=id==="stock"?"默认玩法":"可选语音";
+    for(const mode of data.modes.filter(m=>m.profile===id)){
+      group.append(new Option(mode.label,mode.id));
+    }
+    select.append(group);
+  }
+  function update(){
+    const mode=data.modes.find(m=>m.id===select.value);
+    $("timing-floor").textContent=ms(mode.floor_us);
+    $("timing-extra").textContent=ms(mode.peak_us-mode.floor_us);
+    $("timing-budget").textContent=ms(mode.slack_us);
+    $("timing-peak").textContent=ms(mode.peak_us);
+    $("timing-ops").textContent=Math.round(mode.events).toLocaleString("en-US");
+    chart.style.setProperty("--peak",100*mode.peak_us/data.period_us+"%");
+    chart.style.setProperty("--floor",100*mode.floor_us/data.period_us+"%");
+    $("timing-open").href="compute/v0.6.10/?mode="+mode.id+"&load=loaded";
+  }
+  select.value="sound";
+  select.addEventListener("change",update);
+  update();
+  chart.hidden=false;
 }
 
 function initParts(data) {
@@ -260,6 +359,7 @@ function markLink(){
 startFilm();
 if(window.ringData610){ initParts(ringData610.parts); initPrint(ringData610); }
 if(window.temperatures610) initHeat(temperatures610);
+if(window.ringData610?.compute) initTiming(ringData610.compute);
 addEventListener("scroll",markLink,{passive:true});
 addEventListener("resize",markLink);
 markLink();
