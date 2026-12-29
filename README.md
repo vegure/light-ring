@@ -2,7 +2,7 @@
 
 一枚直径 84 mm 的桌面光环。按中心键切换氛围、音乐律动、水平提示、转盘和指南针。三圈共 76 颗 RGB 灯，声音和倾斜都能改变灯效。
 
-**[播放 58 秒宣传片](https://vegure.github.io/light-ring/#product)**　·　[直达英文问答 · 00:44](https://vegure.github.io/light-ring/#voice)　·　[38 秒竖版](https://vegure.github.io/light-ring/media/short-v0.6.10-voice.mp4)　·　[在线分解整机](https://vegure.github.io/light-ring/v0.6.10/#explode)　·　[查物料与五套预算](docs/industrial-design/electronics/pricing/README.md)
+**[播放 58 秒宣传片](https://vegure.github.io/light-ring/#product)**　·　[只看英文问答 · 10 秒 / 363 KB](https://vegure.github.io/light-ring/media/voice-v0.6.10.mp4)　·　[38 秒竖版](https://vegure.github.io/light-ring/media/short-v0.6.10-voice.mp4)　·　[在线分解整机](https://vegure.github.io/light-ring/v0.6.10/#explode)　·　[查物料与五套预算](docs/industrial-design/electronics/pricing/README.md)
 
 [![播放 Light Ring v0.6.10 宣传片，含英文问答和中英字幕](docs/industrial-design/site/cover-v0.6.10.jpg)](https://vegure.github.io/light-ring/#product)
 

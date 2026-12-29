@@ -244,6 +244,71 @@ def light(src, out):
     assert out.stat().st_size < 10_000_000
 
 
+def excerpt(src, out):
+    """Keep the whole interaction accessible without fetching the surrounding film."""
+    sp.run(
+        [
+            *FF,
+            "-ss",
+            "44",
+            "-i",
+            src,
+            "-t",
+            "10",
+            "-map",
+            "0:v:0",
+            "-map",
+            "0:a:0",
+            "-map_chapters",
+            "-1",
+            "-map_metadata",
+            "-1",
+            "-vf",
+            "fps=25:start_time=0:round=up,scale=960:540:flags=lanczos:in_color_matrix=bt709:out_color_matrix=bt709",
+            "-af",
+            "atrim=end_sample=480000",
+            "-c:v",
+            "libx264",
+            "-threads:v",
+            "1",
+            "-preset",
+            "slow",
+            "-profile:v",
+            "high",
+            "-pix_fmt",
+            "yuv420p",
+            *COLOUR,
+            "-g",
+            "50",
+            "-force_key_frames",
+            "0,1,3.8,5,9.4",
+            "-crf",
+            "22",
+            "-maxrate",
+            "192k",
+            "-bufsize",
+            "288k",
+            "-x264-params",
+            "lookahead-threads=1",
+            "-c:a",
+            "aac",
+            "-ac",
+            "1",
+            "-ar",
+            "48000",
+            "-b:a",
+            "80k",
+            "-movflags",
+            "+faststart",
+            "-metadata",
+            "title=Light Ring · English Q&A · v0.6.10",
+            out,
+        ],
+        check=True,
+    )
+    assert out.stat().st_size < 800_000
+
+
 def main():
     a = argparse.ArgumentParser(description=__doc__)
     a.add_argument(
@@ -264,6 +329,7 @@ def main():
                 ORIGINAL / (BASE + tail + ".mp4"), shot, args.out / (NAME + tail + ".mp4"), folder, bool(tail)
             )
     light(args.out / (NAME + ".mp4"), args.out / (NAME + "-inline.mp4"))
+    excerpt(args.out / (NAME + ".mp4"), args.out / (NAME + "-excerpt.mp4"))
 
 
 if __name__ == "__main__":

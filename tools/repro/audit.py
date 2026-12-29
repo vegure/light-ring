@@ -45,7 +45,7 @@ EXPECTED = {
     )
 }
 PROOF = NAME + "-rebuild.json"
-PAGES_FILES = 89 + 1 + 3 + 6  # Original payloads, compute, voice cuts, VTT. Excludes checksums.
+PAGES_FILES = 89 + 1 + 4 + 6  # Original payloads, compute, voice cuts (including excerpt), VTT. Excludes checksums.
 MANIFEST = "tools/repro/presentation.json"
 # Exact source names. The checksum file may never extend this set.
 PRESENTATION = {
@@ -63,7 +63,8 @@ PRESENTATION = {
         "render/verify.py", "render/voice.c",
     )),
     *("video/v0.6.10-voice/Light-Ring-v0.6.10-voice" + f for f in (
-        ".mp4", "-inline.mp4", "-short.mp4", ".en.srt", ".zh-CN.srt", "-short.en.srt", "-short.zh-CN.srt",
+        ".mp4", "-inline.mp4", "-short.mp4", "-excerpt.mp4",
+        ".en.srt", ".zh-CN.srt", "-short.en.srt", "-short.zh-CN.srt",
     )),
     *("tools/repro/compute/" + f for f in (
         "MEMORY.md", "METHOD.md", "memory.py", "memory.json", "model.py", "probes.py",

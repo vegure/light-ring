@@ -25,6 +25,8 @@ MECH = ROOT / "enclosure/product" / VERSION
 THERMAL = ROOT / "docs" / ("thermal-assembly-" + VERSION)
 MOVIE = ROOT / "video" / VERSION
 VOICE = MOVIE.with_name(VERSION + "-voice")
+EXCERPT = VOICE / f"Light-Ring-{VERSION}-voice-excerpt.mp4"
+EXCERPT_LINK = f"media/voice-{VERSION}.mp4"
 COMPUTE = ROOT / "docs" / ("compute-" + VERSION) / "index.html"
 MODEL = ROOT / "tools/repro/compute/results/model.json"
 
@@ -94,7 +96,13 @@ def movie_seconds(path):
     raise ValueError("Missing MP4 movie header " + path.name)
 
 
+def check_excerpt(path):
+    check(0 < path.stat().st_size < 800_000, f"Short clip size {path.name}")
+    check(abs(movie_seconds(path) - 10) < 0.001, f"Short clip duration {path.name}")
+
+
 def check_voice():
+    check_excerpt(EXCERPT)
     for suffix, seconds in (("", 58), ("-inline", 58), ("-short", 38)):
         stem = f"Light-Ring-{VERSION}-voice{suffix}"
         check(abs(movie_seconds(VOICE / (stem + ".mp4")) - seconds) < 0.125, stem)
@@ -277,6 +285,7 @@ def sources():
     home = (HERE / "site/index.html").read_text()
     for token in ('id="voice"', 'id="compute"', 'href="#compute"', 'href="#voice"',
                   'data-time="44"', 'data-vertical="25.4"', f'href="compute/{VERSION}/"',
+                  f'href="{EXCERPT_LINK}"', '英语问答短片 · 10 秒',
                   f'<source src="media/promo-{VERSION}-voice.mp4"'):
         check(token in home, "missing homepage entry " + token)
     for page in (ROOT / "README.md", HERE / "site/index.html"):
@@ -342,9 +351,11 @@ def pages(web):
         f"media/promo-{VERSION}-voice.mp4": VOICE / f"Light-Ring-{VERSION}-voice.mp4",
         f"media/lite-{VERSION}-voice.mp4": VOICE / f"Light-Ring-{VERSION}-voice-inline.mp4",
         f"media/short-{VERSION}-voice.mp4": VOICE / f"Light-Ring-{VERSION}-voice-short.mp4",
+        EXCERPT_LINK: EXCERPT,
         "electronics/pricing/budget.json": HERE / "electronics/pricing/budget.json",
     }.items():
         check(link in current and sha(web / link) == sha(src), link)
+    check_excerpt(web / EXCERPT_LINK)
     check("ringData610.js" in current, "homepage data")
     script = (web / "ringData610.js").read_text()
     payload = json.loads(script.removeprefix("window.ringData610=").strip().removesuffix(";"))

@@ -125,6 +125,8 @@ def read_compute():
 
 def movie_assets(copy, put):
     """The new inline cut uses the same timing and captions as the full cut."""
+    # The standalone dialogue clip has bilingual text in the picture.
+    copy(VOICE / f"{film}-voice-excerpt.mp4", "media/voice-v0.6.10.mp4")
     for folder, edition in ((V, ""), (VOICE, "-voice")):
         for role, suffix in (("promo", ""), ("lite", "-inline"), ("short", "-short")):
             source = film + edition

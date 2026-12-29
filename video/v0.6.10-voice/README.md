@@ -1,6 +1,6 @@
 # Light Ring v0.6.10 · 英语语音演示版
 
-**[播放 58 秒横版](https://vegure.github.io/light-ring/#product) · [直接看英文问答](https://vegure.github.io/light-ring/#voice) · [38 秒竖版](https://vegure.github.io/light-ring/media/short-v0.6.10-voice.mp4) · [算力仿真](https://vegure.github.io/light-ring/compute/v0.6.10/?mode=record&load=loaded)**
+**[播放 58 秒横版](https://vegure.github.io/light-ring/#product) · [只看 10 秒英文问答](https://vegure.github.io/light-ring/media/voice-v0.6.10.mp4) · [38 秒竖版](https://vegure.github.io/light-ring/media/short-v0.6.10-voice.mp4) · [算力仿真](https://vegure.github.io/light-ring/compute/v0.6.10/?mode=record&load=loaded)**
 
 [![Light Ring 三圈彩虹光环，点击播放含英文对话的演示片](../../docs/industrial-design/site/cover-v0.6.10.jpg)](https://vegure.github.io/light-ring/#product)
 
@@ -26,8 +26,9 @@
 | [横版主片](Light-Ring-v0.6.10-voice.mp4) | 1920 × 1080，50 fps，32.78 MB | 58 s | [简中](Light-Ring-v0.6.10-voice.zh-CN.srt) · [English](Light-Ring-v0.6.10-voice.en.srt) |
 | [轻量横版](Light-Ring-v0.6.10-voice-inline.mp4) | 1280 × 720，25 fps，8.73 MB | 58 s | 与横版主片共用 |
 | [竖屏短片](Light-Ring-v0.6.10-voice-short.mp4) | 1080 × 1920，50 fps，18.97 MB | 38 s | [简中](Light-Ring-v0.6.10-voice-short.zh-CN.srt) · [English](Light-Ring-v0.6.10-voice-short.en.srt) |
+| [单独问答](Light-Ring-v0.6.10-voice-excerpt.mp4) | 960 × 540，25 fps，363 KB | 10 s | 画面保留中英对照 |
 
-轻量版采用单线程视频编码，避免并行码率控制造成重复编码差异。视频为 H.264、BT.709、YUV 4:2:0、48 kHz 双声道 AAC，前置索引，支持渐进播放。各版保留原有章节并新增英语语音章节。浏览器若禁止有声自动播放，[章节入口](https://vegure.github.io/light-ring/#voice)会提供一次点击开播。
+四个文件都采用 H.264、BT.709、YUV 4:2:0 和前置索引，支持渐进播放。三部完整影片含 48 kHz 双声道 AAC，保留原有章节并新增英语语音章节。独立问答截取主片 44 至 54 秒，使用 48 kHz 单声道 AAC。轻量版和独立问答采用单线程视频编码，避免并行码率控制造成重复编码差异。浏览器若禁止有声自动播放，[章节入口](https://vegure.github.io/light-ring/#voice)会提供一次点击开播。
 
 [原版横屏 48 秒](https://vegure.github.io/light-ring/media/promo-v0.6.10.mp4) · [原版竖屏 28 秒](https://vegure.github.io/light-ring/media/short-v0.6.10.mp4) · [4K 封面](../v0.6.10/Light-Ring-v0.6.10-cover-4K.png) · [4K 分解图](../v0.6.10/Light-Ring-v0.6.10-exploded-4K.png) · [原 Release](https://github.com/vegure/light-ring/releases/tag/v0.6.10)
 
@@ -59,6 +60,6 @@ python3 -B "$D/captions.py" --out "$W/subtitles"
 python3 -B "$D/verify.py" --films "$W/finished" --subtitles "$W/subtitles"
 ```
 
-[核验脚本](verify.py)完整解码并检查帧数、时间戳、关键帧、色彩阶段、保留镜头的缩图差异、原声与两句对白的对齐，以及字幕和文件摘要。[核验记录](checks.json)对应当前三片。三片合计 6,250 帧，其中原片 5,000 帧，新增 1,250 帧。不同的渲染器、字体和编码器允许有像素与码流差异，重新编码时按内容校验。
+[核验脚本](verify.py)完整解码并检查帧数、时间戳、关键帧、色彩阶段、保留镜头的缩图差异、原声与两句对白的对齐，以及字幕和文件摘要。[核验记录](checks.json)覆盖四个文件。三部完整影片合计 6,250 帧，其中原片 5,000 帧，新增 1,250 帧。独立问答另有 250 帧。脚本将其与主片同一段的隔帧缩图和单声道混音比对，检查灯效顺序及音频偏移。不同的渲染器、字体和编码器允许有像素与码流差异，重新编码时按内容校验。
 
 [返回 Light Ring](../../README.md)

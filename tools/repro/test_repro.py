@@ -64,7 +64,7 @@ def fixtures():
             geometry=dict(arrays_per_grid={"70": 61, "84": 61, "112": 61}),
         ),
         dict(sheets=6, image_rms_8bit=dict.fromkeys(range(5), 0.0), html_sha256="sample"),
-        dict(pages_files=99, files=dict.fromkeys(audit.EXPECTED, "sample")),
+        dict(pages_files=100, files=dict.fromkeys(audit.EXPECTED, "sample")),
     ]
 
 
@@ -82,7 +82,8 @@ class Contracts(unittest.TestCase):
             (6, "sheets", 5),
             (7, "pages_files", 89),
             (7, "pages_files", 98),
-            (7, "pages_files", 100),
+            (7, "pages_files", 99),
+            (7, "pages_files", 101),
         ]
         for stage, key, bad in values:
             reports = fixtures()
@@ -114,7 +115,7 @@ class Contracts(unittest.TestCase):
             build.gate(reports)
 
     def test_exact_presentation_scope(self):
-        self.assertEqual(len(audit.PRESENTATION), 55)
+        self.assertEqual(len(audit.PRESENTATION), 56)
         for name in ("hardware/lceda/README.md", "firmware/main/main.c", "video/v0.6.10/edit.py",
                      "docs/industrial-design/site/figure.py", "tools/repro/manufacturing/build.py",
                      "docs/compute-v0.6.10/extra.html", "video/v0.6.10-voice/extra.mp4"):

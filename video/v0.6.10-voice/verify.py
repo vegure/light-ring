@@ -112,7 +112,7 @@ def sound(base, new, start, length):
     return timings
 
 
-def metadata(base, new, size, start, fps, length):
+def tracks(new, size, fps, length, channels):
     info = probe(new)
     v, a = info["streams"][:2]
     require((v["width"], v["height"]) == size and v["avg_frame_rate"] == f"{fps}/1", "size and rate")
@@ -123,30 +123,12 @@ def metadata(base, new, size, start, fps, length):
         and all(v[k] == "bt709" for k in ("color_space", "color_primaries", "color_transfer")),
         "colour",
     )
-    require(a["codec_name"] == "aac" and int(a["sample_rate"]) == SR and a["channels"] == 2, "stereo AAC")
+    require(a["codec_name"] == "aac" and int(a["sample_rate"]) == SR and a["channels"] == channels, "AAC")
     require(
         all(abs(float(i["duration"]) - length) < 0.001 for i in (v, a, info["format"])), "track durations"
     )
     body = new.read_bytes()
     require(0 < body.index(b"moov") < body.index(b"mdat"), "progressive playback")
-    if fps == 25:
-        require(len(body) < 10_000_000, "inline size")
-    before, after = probe(base)["chapters"], info["chapters"]
-    require(
-        len(after) == len(before) + 1
-        and float(after[-2]["start_time"]) == start
-        and float(after[-2]["end_time"]) == start + 10,
-        "chapter",
-    )
-    for i, ch in enumerate(before):
-        c = after[i] if i != len(before) - 1 else after[-1]
-        require(
-            ch["tags"] == c["tags"]
-            and all(
-                int(ch[k]) + (10000 if i == len(before) - 1 else 0) == int(c[k]) for k in ("start", "end")
-            ),
-            "chapter order",
-        )
     frames = json.loads(
         sp.check_output(
             [
@@ -171,9 +153,63 @@ def metadata(base, new, size, start, fps, length):
         ),
         "presentation timestamps",
     )
+    return info["chapters"], frames
+
+
+def metadata(base, new, size, start, fps, length):
+    after, frames = tracks(new, size, fps, length, 2)
+    if fps == 25:
+        require(new.stat().st_size < 10_000_000, "inline size")
+    before = probe(base)["chapters"]
+    require(
+        len(after) == len(before) + 1
+        and float(after[-2]["start_time"]) == start
+        and float(after[-2]["end_time"]) == start + 10,
+        "chapter",
+    )
+    for i, ch in enumerate(before):
+        c = after[i] if i != len(before) - 1 else after[-1]
+        require(
+            ch["tags"] == c["tags"]
+            and all(
+                int(ch[k]) + (10000 if i == len(before) - 1 else 0) == int(c[k]) for k in ("start", "end")
+            ),
+            "chapter order",
+        )
     for t in (start, start + 1, start + 3.8, start + 5, start + 10):
         require(frames[round(t * fps)]["key_frame"], f"seek {t}")
     return len(after)
+
+
+def excerpt(master, new):
+    chapters, frames = tracks(new, (960, 540), 25, 10, 1)
+    require(not chapters and new.stat().st_size < 800_000, "standalone excerpt")
+    for t in (0, 1, 3.8, 5, 9.4):
+        require(frames[round(t * 25)]["key_frame"], f"excerpt seek {t}")
+    expected = sample_strip(master, (160, 90), at=44)[::2]
+    actual = sample_strip(new, (160, 90))
+    require(len(expected) == len(actual) == 250, "excerpt frame count")
+    worst = np.square(expected.astype(np.float32) - actual).mean(axis=(1, 2, 3)).max()
+    psnr = 10 * math.log10(255**2 / max(float(worst), 1e-12))
+    require(psnr > 28, f"excerpt picture {psnr:.2f} dB")
+    reference = pcm(master)[44 * SR : 54 * SR].mean(1)
+    audio = pcm(new)[: 10 * SR].mean(1)
+    require(len(audio) == 10 * SR and np.max(np.abs(audio)) < 1, "excerpt audio")
+    similarity = float(np.corrcoef(audio, reference)[0, 1])
+    delay = int(correlate(audio, reference, method="fft").argmax() - len(reference) + 1)
+    require(similarity > 0.95 and abs(delay) < 48, "excerpt sound and alignment")
+    print(f"PASS {new.name} | 250 frames | {psnr:.2f} dB | correlation {similarity:.4f} | offset {delay}")
+    return dict(
+        name=new.name,
+        size=[960, 540],
+        bytes=new.stat().st_size,
+        fps=25,
+        duration_s=10,
+        frames=len(frames),
+        min_thumbnail_psnr_db=round(psnr, 2),
+        correlation=round(similarity, 4),
+        delay_samples=delay,
+    )
 
 
 def verify(folder, subtitles):
@@ -206,6 +242,9 @@ def verify(folder, subtitles):
         )
         result["sha256"][dst.name] = sha256(dst.read_bytes()).hexdigest()
         print(f"PASS {dst.name} | {length * fps} frames | {psnr:.2f} dB | {timing}", flush=True)
+    clip = folder / (NAME + "-excerpt.mp4")
+    result["excerpt"] = excerpt(folder / (NAME + ".mp4"), clip)
+    result["sha256"][clip.name] = sha256(clip.read_bytes()).hexdigest()
     for tail in ("", "-short"):
         for lang in ("en", "zh-CN"):
             file = subtitles / (NAME + tail + "." + lang + ".srt")
@@ -228,6 +267,8 @@ if __name__ == "__main__":
     elif not opts.films:
         reference = json.loads((HERE / "checks.json").read_text())
         require(data["sha256"] == reference["sha256"], "media hashes")
+        for key in ("name", "size", "bytes", "fps", "duration_s", "frames"):
+            require(data["excerpt"][key] == reference["excerpt"][key], f"excerpt {key}")
         for measured, saved in zip(data["films"], reference["films"], strict=True):
             for key in ("name", "size", "bytes", "fps", "duration_s", "frames", "voice_start_s", "chapters"):
                 require(measured[key] == saved[key], f"metadata {key}")
