@@ -262,6 +262,7 @@ def pages(web):
         f"thermal/{VERSION}/reference/histories.zip": THERMAL
         / "reference/histories.zip",
         f"media/promo-{VERSION}.mp4": MOVIE / f"Light-Ring-{VERSION}.mp4",
+        f"media/lite-{VERSION}.mp4": MOVIE / f"Light-Ring-{VERSION}-inline.mp4",
         f"media/short-{VERSION}.mp4": MOVIE / f"Light-Ring-{VERSION}-short.mp4",
         "electronics/pricing/budget.json": HERE / "electronics/pricing/budget.json",
     }.items():

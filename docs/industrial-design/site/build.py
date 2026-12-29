@@ -154,6 +154,7 @@ def render_pages(out, kits):
         copy(HERE / name, name)
     js("ringData610", data)
     js("temperatures610", heat)
+    copy(V / (film+"-inline.mp4"), "media/lite-v0.6.10.mp4")
     for suffix, key in [("", "promo"), ("-short", "short")]:
         copy(V / (film+suffix+".mp4"), f"media/{key}-v0.6.10.mp4")
         subtitles = (V / (film+suffix+".zh-CN.srt")).read_text(encoding="utf-8-sig")

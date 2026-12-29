@@ -6,7 +6,7 @@
 
 [![播放 Light Ring v0.6.10 宣传片，含中文字幕](docs/industrial-design/site/cover-v0.6.10.jpg)](https://vegure.github.io/light-ring/#product)
 
-[横版 MP4](https://vegure.github.io/light-ring/media/promo-v0.6.10.mp4)　·　[在线切换画幅与字幕](https://vegure.github.io/light-ring/#product)　·　[分镜与 4K 原图](video/v0.6.10/README.md)　·　[固件与按键操作](firmware/README.md)　·　[历史演示](video/history/README.md)
+[横版 1080p](https://vegure.github.io/light-ring/media/promo-v0.6.10.mp4)　·　[轻量横版 720p · 9 MB](https://vegure.github.io/light-ring/media/lite-v0.6.10.mp4)　·　[在线切换画幅与字幕](https://vegure.github.io/light-ring/#product)　·　[分镜与 4K 原图](video/v0.6.10/README.md)　·　[固件与按键操作](firmware/README.md)　·　[历史演示](video/history/README.md)
 
 > **v0.6.10 · 首件试制前**　主板、结构、固件和生产文件统一使用 [v0.6.10](VERSION)。影片由装配模型、固件灯帧与模拟光场渲染。装配、温升和光效均待实物验证。音乐模式使用麦克风，当前装配不含扬声器。水平提示用于粗略找平，指南针需校准后在电池供电、远离磁扰、静置时观察。
 
