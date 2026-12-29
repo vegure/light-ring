@@ -107,16 +107,20 @@
     "via_via": 0.325
   },
   "evidence": {
-    "basis": "Placement, drawing and drill operations identical to 95dd321 with unused apertures and timestamps excluded. Unchanged local geometry metrics (LED, U9, USB reference plane, silkscreen, VBUS and C26/C27) retained from that measurement. New four-layer connectivity, clearance and independent repour in independent-d/result.json. Minor numerical differences depend on polygon tessellation.",
+    "basis": "Compared to 95dd321, only bottom silkscreen version text changed in the 13 manufacturing files. Copper, mask, paste, drills, outline and placements unchanged. Original unchanged local measurements retained for LED, U9, USB reference, VBUS and C26/C27. Current four-layer connectivity, clearance and independent repour in independent-d/result.json. Minor numerical differences depend on polygon tessellation. See silkscreen.txt for current silk gaps.",
     "before_pcb_sha256": "90cf9fbcf522c715ccf3e514f39c92ea306aad6eee95e17f7c56bcf7b275e2b6",
     "independent_d": "independent-d/result.json",
     "native_rules": "rules.json",
     "per_site_and_paste": "audit46.json",
-    "variant": "D"
+    "variant": "D",
+    "version": "v0.6.10"
   },
   "geometry_comparison": {
+    "change": "Bottom legend only: LIGHT RING v0.6.10",
     "led_placements_unchanged": 76,
-    "manufacturing_layers_changed": [],
+    "manufacturing_layers_changed": [
+      "GBO"
+    ],
     "net_name_mapping": {},
     "normalization": "Compare draw operations after removing export header time, resolving tool names and excluding unused apertures. Repour: all non-copper operations identical. Geometric XOR of copper below. Coordinates in mm.",
     "numbered_pin_connectivity_differences": 0,
@@ -231,7 +235,7 @@
   },
   "open_nets": 0,
   "pads": 883,
-  "pcb_sha256": "e3fea03517a355a7eff532ed564a403edbc1fab73627367b9dbe5e55417ddde5",
+  "pcb_sha256": "230203f6ca36705b4dbce3e68bf64fc52d0228398c0307a8bf753cfd9d35a80e",
   "plated_slots": 4,
   "pth": 647,
   "reference_ground": [

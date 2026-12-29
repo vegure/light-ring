@@ -1,6 +1,6 @@
 {
-  "mechanical_version": "0.6.9",
-  "pcb_version": "0.6.2",
+  "mechanical_version": "0.6.10",
+  "pcb_version": "0.6.10",
   "params": {
     "gap": 5.0,
     "skin": 1.5,

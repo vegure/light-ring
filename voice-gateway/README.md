@@ -1,4 +1,4 @@
-# Light Ring 语音网关
+# Light Ring v0.6.10 可选语音网关
 
 这是一台灯环的按键对讲原型。固件把单次录音发给你部署的 HTTPS 网关。网关调用 [OpenAI Chat Completions](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create/)，将回答解包成扬声器可播放的 PCM。灯环不需要保存模型 API 密钥。只使用本地音效时，无需部署网关。
 

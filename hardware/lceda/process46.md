@@ -1,6 +1,6 @@
-# 从嘉立创 EDA 专业版导出 Light Ring 方案 D 生产表
+# 从嘉立创 EDA 专业版导出 Light Ring v0.6.10 生产表
 
-适用于 v0.6.2 四层板的方案 D，同一位置、网络、叠层与钢网几何。保留 250 个机贴位置，合并为 46 种。脚本只在本地工作，不启动编辑器，不访问网络或下单。输出到新文件夹，完成后仍须独立检查并配套发送工艺确认单。
+适用于 v0.6.10 四层板的方案 D，同一位置、网络、叠层与钢网几何。保留 250 个机贴位置，合并为 46 种。脚本只在本地工作，不启动编辑器，不访问网络或下单。输出到新文件夹，完成后仍须独立检查并配套发送工艺确认单。
 
 ## 重建步骤
 
@@ -24,10 +24,10 @@ python3 hardware/lceda/process46.py \
   --out export/checked-D
 ```
 
-默认从脚本旁的 `LightRing-v0.6.2`、`check_v062.py`、`baseline`、`verification` 和 `release` 核对。可用 `--project` 指向新保存的独立工程目录，用 `--baseline` 指向已复核的同版 `hardware/lceda` 目录。请保留已批准的发布包作为几何参考，避免检查时以待审文件覆盖参考。目标目录必须尚未创建。
+默认从脚本旁的 `LightRing-v0.6.10`、`check_v0610.py`、`baseline`、`verification` 和 `release` 核对。可用 `--project` 指向新保存的独立工程目录，用 `--baseline` 指向已复核的同版 `hardware/lceda` 目录。请保留已批准的发布包作为几何参考，避免检查时以待审文件覆盖参考。目标目录必须尚未创建。
 
-- 输出 `release/Main_BOM.xlsx` 和 `release/Main_CPL.xlsx`。厂家型号和立创编号来自本次原生工程的实例属性，同一器件模板可对应多个采购型号。按厂家、型号、编号、规范封装及 TDK 卷标归组。预期按 Manufacturer Part 与 LCSC 对照分组时，PCB 为 46 组，原理图含 RT2 共 47 组。旧版 BOM 和坐标仅用于交叉核对、读取封装规范名和表格样式。
-- 输出 `release/LightRing-v0.6.2-Gerber.zip` 与 `release/LightRing-v0.6.2-Stencil.zip`，后者仅含两面实装锡膏和相同的板框。另保留工程现有的 `release/Manual_NTC.csv` 及工艺确认单，脚本不改写它们。
+- 输出 `release/LightRing-v0.6.10-BOM.xlsx` 和 `release/LightRing-v0.6.10-CPL.xlsx`。厂家型号和立创编号来自本次原生工程的实例属性，同一器件模板可对应多个采购型号。按厂家、型号、编号、规范封装及 TDK 卷标归组。预期按 Manufacturer Part 与 LCSC 对照分组时，PCB 为 46 组，原理图含 RT2 共 47 组。旧版 BOM 和坐标仅用于交叉核对、读取封装规范名和表格样式。
+- 输出 `release/LightRing-v0.6.10-Gerber.zip` 与 `release/LightRing-v0.6.10-Stencil.zip`，后者仅含两面实装锡膏和相同的板框。另保留工程现有的 `release/LightRing-v0.6.10-Manual_NTC.csv` 及工艺确认单，脚本不改写它们。
 - 输出 `verification/placements.csv`、`verification/sourcing.csv` 和 `audit46.json`。核查摘要包含原生输入与输出摘要值、逐面开口数量、库存缺口及坐标特例。若输入参数或制造几何有变化，先排查差异，禁止跳过检查强制发布。
 - `--self-test` 只做内存映射和基线校验，不生成生产文件。它不能代替核对新导出的全量数据。
 

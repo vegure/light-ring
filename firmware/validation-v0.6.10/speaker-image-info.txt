@@ -1,0 +1,48 @@
+esptool v5.7.0
+Image size: 345504 bytes
+
+ESP32-S3 Image Header
+=====================
+Image version: 1
+Entry point: 0x40375824
+Segments: 7
+Flash size: 8MB
+Flash freq: 80m
+Flash mode: DIO
+
+ESP32-S3 Extended Image Header
+==============================
+WP pin: 0xee (disabled)
+Flash pins drive settings: clk_drv: 0x0, q_drv: 0x0, d_drv: 0x0, cs0_drv: 0x0, hd_drv: 0x0, wp_drv: 0x0
+Chip ID: 9 (ESP32-S3)
+Minimal chip revision: v0.0, (legacy min_rev = 0)
+Maximal chip revision: v0.99
+
+Segments Information
+====================
+Segment   Length   Load addr   File offs  Memory types
+-------  -------  ----------  ----------  ------------
+      0  0x13934  0x3c030020  0x00000018  DROM
+      1  0x03538  0x3fc93000  0x00013954  BYTE_ACCESSIBLE, MEM_INTERNAL, DRAM
+      2  0x0917c  0x40374000  0x00016e94  MEM_INTERNAL, IRAM
+      3  0x2e66c  0x42000020  0x00020018  IROM
+      4  0x05e30  0x4037d17c  0x0004e68c  MEM_INTERNAL, IRAM
+      5  0x00034  0x50000000  0x000544c4  RTC_DATA
+      6  0x0006c  0x600fe000  0x00054500  RTC_DRAM, RTC_IRAM
+
+ESP32-S3 Image Footer
+=====================
+Checksum: 0xee (valid)
+Validation hash: ed95adf1c8945ddbea1c2254d80a76b9777edbeda4da6d7b0441e4b407d90649 (valid)
+
+Application Information
+=======================
+Project name: light_ring
+App version: v0.6.10
+Compile time: Dec 29 2026 14:45:00
+ELF file SHA256: 9c38e1acb37ea10b50088d4759c5c9ce1d3f7c38073bd29a6e2a29500be8c928
+ESP-IDF: v6.1.1
+Minimal eFuse block revision: 0.0
+Maximal eFuse block revision: 1.99
+MMU page size: 64 KB
+Secure version: 0

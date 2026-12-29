@@ -29,7 +29,7 @@ from openpyxl.utils import get_column_letter
 sys.dont_write_bytecode = True
 
 HERE = Path(__file__).resolve().parent
-PROJECT = "LightRing-v0.6.2"
+PROJECT = "LightRing-v0.6.10"
 BARE = {
     f"{p}{i}" for p, start, last in [("TP", 1, 12), ("H", 1, 4), ("J", 2, 16)] for i in range(start, last + 1)
 }
@@ -792,7 +792,7 @@ def old_tables(base):
             unique(orig, r, t)
     pos = {v["Reference"]: v for v in pl}
     must(len(src) in (46, 48) and len(orig) == len(pl) == 250 and set(orig) == set(pos), "baseline tables")
-    for f, tag, headers in [("Main_BOM.xlsx", "BOM", BOM), ("Main_CPL.xlsx", "CPL", CPL)]:
+    for f, tag, headers in [("LightRing-v0.6.10-BOM.xlsx", "BOM", BOM), ("LightRing-v0.6.10-CPL.xlsx", "CPL", CPL)]:
         wb = xl.load_workbook(base / "release" / f, read_only=True)
         sh = wb.active
         must(sh.title == tag and len(wb.sheetnames) == 1, f"baseline sheet {f}")
@@ -1059,6 +1059,7 @@ def product_xlsx(template, path, headers, rows, stamp):
             h = max(22, math.ceil(len(vals[1]) / 50) * 16)
         s.row_dimensions[i].height = h
     w.properties.creator = "Light Ring"
+    w.properties.title = f"{PROJECT} {sheet.title}"
     w.properties.created = stamp
     buf = io.BytesIO()
     w.save(buf)
@@ -1108,7 +1109,7 @@ def save(args, data, log, archives):
         v = stage / "verification"
         rel.mkdir()
         v.mkdir()
-        for fname, h, values in [("Main_BOM.xlsx", BOM, bom), ("Main_CPL.xlsx", CPL, cpl)]:
+        for fname, h, values in [("LightRing-v0.6.10-BOM.xlsx", BOM, bom), ("LightRing-v0.6.10-CPL.xlsx", CPL, cpl)]:
             product_xlsx(args.baseline / "release" / fname, rel / fname, h, values, stamp)
         for fname, values in [("sourcing.csv", src), ("placements.csv", pl)]:
             write_csv(v / fname, values)
@@ -1136,7 +1137,7 @@ def main():
         "--baseline",
         type=Path,
         default=HERE,
-        help="approved hardware/lceda folder with release, verification, baseline and check_v062.py",
+        help="approved hardware/lceda folder with release, verification, baseline and check_v0610.py",
     )
     ap.add_argument(
         "--project", type=Path, help="native project folder, defaults to the D project inside --baseline"
@@ -1158,7 +1159,7 @@ def main():
         "--self-test", action="store_true", help="isolated in-memory mapping using historical inputs only"
     )
     a = ap.parse_args()
-    log = {"headers": {}, "self_test": a.self_test}
+    log = {"release": PROJECT, "headers": {}, "self_test": a.self_test}
     if a.project is None:
         a.project = a.baseline / PROJECT
     exports = [a.pcb_bom, a.sch_bom, a.cpl, a.raw_gerber]
@@ -1184,7 +1185,7 @@ def main():
         )
 
     stamps = fingerprints()
-    qc = module("source_validator", a.baseline / "check_v062.py")
+    qc = module("source_validator", a.baseline / "check_v0610.py")
     d, items, sch, active = source(a.project, a.baseline, qc, a.self_test, log)
     counts = source_paste(a.project, d, items, active, log)
     if a.self_test:

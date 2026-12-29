@@ -13,7 +13,7 @@
       "unused_tools_native": [
         "15"
       ],
-      "updated_sha256_no_comments": "91f1f55ee82d924a4e32bda2ee6094368dc65178b1d0c93a41abd4849bd69759"
+      "updated_sha256_no_comments": "134ba8aa591862c4dc5191047138c86da9f2337f560b489c46c37cef9c0323f6"
     },
     "G2": {
       "identical_no_comments": false,
@@ -25,9 +25,9 @@
         "19"
       ],
       "unused_tools_native": [
-        "18"
+        "16"
       ],
-      "updated_sha256_no_comments": "ff8dcd6296b63929627d18c450875c4c4ab49ce0f34b8e73e7097b1b89bc5f9d"
+      "updated_sha256_no_comments": "2142ae7b77426ec9aa49375bb59a101de49500cf21e8d62fcaa095cb81e700a2"
     },
     "GBL": {
       "identical_no_comments": false,
@@ -39,23 +39,50 @@
         "19"
       ],
       "unused_tools_native": [
-        "17"
+        "19"
       ],
-      "updated_sha256_no_comments": "cb126613812373b76c43bb1736fb3b517f249a36dde853e2aa8da8e578c00cb7"
+      "updated_sha256_no_comments": "59b0b47daa4bfeae61ba222474afb0f5f716d4eebde7500e7b1b82a9d5348b18"
     },
     "GBO": {
       "identical_no_comments": false,
       "original_sha256_no_comments": "fb5316e124d91899a4711badf9ec9365593456dca4c1c809327c73e80dc4d311",
-      "selected_commands_match": true,
+      "selected_commands_match": false,
       "selected_original_sha256": "42c7c7415fb49290f6e342aceac058d2372e1e97162dbf68f843b1caf356db85",
-      "selected_sha256": "42c7c7415fb49290f6e342aceac058d2372e1e97162dbf68f843b1caf356db85",
+      "selected_sha256": "d2f9d3af1547e804c7176a8f28331ec8dcd4bb76849eb526404071adfc863334",
       "unused_tools_base": [
         "12"
       ],
       "unused_tools_native": [
         "12"
       ],
-      "updated_sha256_no_comments": "a4fb35cd951661925cf99965dc12642f7c85dacd1c60cf1dd55fc42159a5023e"
+      "updated_sha256_no_comments": "0e6a8543fe4f50b681cbef8dab7059f340d4c5627af8b459748569f154d419b6",
+      "version_change": {
+        "centreline_bounds_mm": [
+          [
+            92.06698,
+            -91.66312,
+            107.93182,
+            -90.58108
+          ],
+          [
+            91.73932,
+            -91.66312,
+            108.25948,
+            -90.58108
+          ]
+        ],
+        "command_counts": [
+          148,
+          155
+        ],
+        "current": "v0.6.10",
+        "previous": "v0.6.2",
+        "sha256": [
+          "db2830a4b54ad102afac4e3954e376f577f2ef30a8fbc46c2af1dc48f9673373",
+          "c995dbc47a44ac2d05aab4345c30f8fe245f33f696e2aca365d1576d6ed74fc8"
+        ],
+        "stroke_mm": 0.15
+      }
     },
     "GBP": {
       "identical_no_comments": false,
@@ -67,9 +94,9 @@
         "16"
       ],
       "unused_tools_native": [
-        "17"
+        "19"
       ],
-      "updated_sha256_no_comments": "c5dd1cc18ca6bd78318067d4ac59ae54cc1e6cfc99c0751145968c185cc93f54"
+      "updated_sha256_no_comments": "ebf1325a3331df3a522414dbe3302b6671e2246e6b55c89fcd1bf172ab19fd6a"
     },
     "GBS": {
       "identical_no_comments": false,
@@ -81,9 +108,9 @@
         "19"
       ],
       "unused_tools_native": [
-        "18"
+        "16"
       ],
-      "updated_sha256_no_comments": "37a5ea43282be3eac0a0d525b9adec8e46dc5a2e27944127fee0a3984dc597ab"
+      "updated_sha256_no_comments": "f8a402363540ffb23a69252922945020ab92fe3400cb0724359d314fdcc91f10"
     },
     "GKO": {
       "identical_no_comments": false,
@@ -97,7 +124,7 @@
       "unused_tools_native": [
         "11"
       ],
-      "updated_sha256_no_comments": "14f22b260280794cbcc41eff067ee1c37d00f8f8ff54dee7f03765268bd76e87"
+      "updated_sha256_no_comments": "cb9cee48d2f91a44ccd9ab1c9afa37f4124b22ada63a73076016e97b0e7d6448"
     },
     "GTL": {
       "identical_no_comments": false,
@@ -109,9 +136,9 @@
         "16"
       ],
       "unused_tools_native": [
-        "15"
+        "18"
       ],
-      "updated_sha256_no_comments": "ab9294a1a60451877e4cb4666d1e524564eae40bac66eb3666e9138804956105"
+      "updated_sha256_no_comments": "749901bb1c74ce0de937be3e09871cb5db1b4ee669f6a5f73877e7d6095aea43"
     },
     "GTO": {
       "identical_no_comments": false,
@@ -125,7 +152,7 @@
       "unused_tools_native": [
         "11"
       ],
-      "updated_sha256_no_comments": "ff9b16a7941a1b22a7092160820183c56619697a0b3faec06d2399035ca3275f"
+      "updated_sha256_no_comments": "fce843d418aadf01ddbf97fa259d146e155491e62c7055ab2ca9c7e9e13e4188"
     },
     "GTP": {
       "identical_no_comments": false,
@@ -137,9 +164,9 @@
         "19"
       ],
       "unused_tools_native": [
-        "19"
+        "16"
       ],
-      "updated_sha256_no_comments": "d9de6d879ec652d06d713d64b25ec7436fe1730cf485d2d8b359742b78661eb8"
+      "updated_sha256_no_comments": "c318d2c746cf7cc0c5f0159a46002dc6243340dd61751aa6b6b56456982f9306"
     },
     "GTS": {
       "identical_no_comments": false,
@@ -151,9 +178,9 @@
         "16"
       ],
       "unused_tools_native": [
-        "17"
+        "16"
       ],
-      "updated_sha256_no_comments": "adf86f37e2115fb9a5ffd04d4877347889914ab0b987b4fefe59c6f038c27444"
+      "updated_sha256_no_comments": "5d3492ae2858fde81c90cc7cd1b70d74d00342b83dc52a87ccb91f233473cf69"
     },
     "NPTH": {
       "identical_no_comments": true,
@@ -413,9 +440,9 @@
       "data_sha256": "937e766199678f5b93343d1b7f33e06859b04e79fb5ade8c14688f7a04c017ae"
     },
     "PCB.STRING": {
-      "changed_record_count": 0,
+      "changed_record_count": 1,
       "count": 29,
-      "data_sha256": "900c18dafae8d055e9bfb75bd83ed5e943d048472d099faf72081ffec3eaee85"
+      "data_sha256": "08052553ded8149f0b9c40717188eeb8ebee444ae956a9ce4101350f9966bb81"
     },
     "PCB.VIA": {
       "changed_record_count": 0,
@@ -470,10 +497,10 @@
     "rt2_terminal_1": "J6 RT2_BIAS",
     "rt2_terminal_2": "J7 RT2_ADC"
   },
-  "project_name": "LightRing-v0.6.2",
+  "project_name": "LightRing-v0.6.10",
   "project_sha256": {
-    "LightRing-v0.6.2.eprj3": "144f13cc5f1bfa94939115dcdbdd5a5209f36b2b8751cf7403155201b05d7c99",
-    "pcb/light-ring.epcb2": "e3fea03517a355a7eff532ed564a403edbc1fab73627367b9dbe5e55417ddde5",
+    "LightRing-v0.6.10.eprj3": "6b68bc6f62b369d25aa0da280a98e47ab441b9d6d4f93bf802dd45e6c4058199",
+    "pcb/light-ring.epcb2": "230203f6ca36705b4dbce3e68bf64fc52d0228398c0307a8bf753cfd9d35a80e",
     "sch/light-ring-audio/light-ring-audio.ecfg": "0822d61823d6421d0ef921b5fae55a8872dddd17957fdacee57e6d1608757db1",
     "sch/light-ring-audio/light-ring-audio.esch2": "55d2a30e45e198ef82e00819e6406efc9f302088d5548e8fd3dcfaf1233d5d3b",
     "sch/light-ring-inner/light-ring-inner.ecfg": "092f85a999d57d1ad0f7c6526c7c7be41e2e347ee8a3b9b34eb4ca842c3bdd33",
@@ -493,11 +520,11 @@
     "sch/light-ring-usb/light-ring-usb.ecfg": "98718ff071be8fed5c377ad36ce9bf37c60d35b34a69f03573875d0692326137",
     "sch/light-ring-usb/light-ring-usb.esch2": "4656f75d6430f2960a84bbba84030a55c446e914f2b76f33f86fb4b08564978d",
     "sch/light-ring/light-ring.ecfg": "703d2095d0436e298998a4b1714e05bfa3d4772080214134ea46e468da2dd777",
-    "sch/light-ring/light-ring.esch2": "d0614ea7e99e013569e1af840a8be182b40a62ec7b2061c1ace4749841f7dcb8"
+    "sch/light-ring/light-ring.esch2": "cc96467019ae03ad039a5965edcf3135d15639e7c4ec56de9aff62d69a0f93ab"
   },
   "raw_gerber": {
     "nonpaste_unchanged": 11,
-    "sha256": "4ef23df907b8acbfb1bfe3e7748743e202ebb7811d5dccc72f48b4a8060fc66e"
+    "sha256": "efcf2de3c819c46c66ec784902c92b1614f9daac1b512e9a1d0f86acf87a9321"
   },
   "reference_files": {
     "arcgeom.py": "683ac0a1196ba40d3ee4298e7a99044afcbf48d8e8e4aecdf260287ac550fc25",
@@ -514,11 +541,11 @@
     "max_angle_delta_deg": 5.684341886080802e-14,
     "max_distance_from_board_mm": 2.0097183471152322e-14,
     "sha256": {
-      "LightRing-v0.6.2-Gerber.zip": "696edcb69794461ab68515b202322eca959a07cdd886eda4b4a671ac0fb16000",
-      "LightRing-v0.6.2-Stencil.zip": "cee12e45eecb617e385a719975ec15aee6829bfff252c71fe74d3f139cc965c2",
-      "Main_BOM.xlsx": "7b7b7c075a9ebc5a1ea960e0420ef85f6238dfbab7dd510656ba21fa1ed6606f",
-      "Main_CPL.xlsx": "c65ee516b1985d2f6eab71c8713f004dda074386437805c8086a90aa4dbb4369",
-      "Manual_NTC.csv": "6366d18f8ec9c3a4a178759f2b6087ce9d1f53b8623685b59ba83fe49782490d"
+      "LightRing-v0.6.10-BOM.xlsx": "cbfe25cb98553f36882ee464a7962803824bb92fa69cfe672f17374721fa4483",
+      "LightRing-v0.6.10-CPL.xlsx": "795347f9f8afd462f8069516a0525cdbf26fcd8e13eb1c9caaff87f641973f83",
+      "LightRing-v0.6.10-Gerber.zip": "37122906233a874b5591eb072dd4eff2d49d4fad18ce4c4244d4e08afc412b13",
+      "LightRing-v0.6.10-Manual_NTC.csv": "6366d18f8ec9c3a4a178759f2b6087ce9d1f53b8623685b59ba83fe49782490d",
+      "LightRing-v0.6.10-Stencil.zip": "57082bc9396070c0ea12c143e1eafc538e2622d72946087cf21306731dedc736"
     },
     "sides": {
       "Bottom": 97,
@@ -542,7 +569,7 @@
       },
       "GBO": {
         "identical_no_comments": false,
-        "selected_commands_match": true
+        "selected_commands_match": false
       },
       "GBS": {
         "identical_no_comments": false,
@@ -704,7 +731,7 @@
       "NPTH",
       "PTH"
     ],
-    "raw_sha256": "06508e0f4c285ed168cbc01ef7fb884bea8c6a1cb2fb69d655a36904a6f3639a",
+    "raw_sha256": "769ec9e232f86bd7851a39e841933d8dedfbc369bdefb14296d5f85cfb2025b9",
     "result": "PASS",
     "selected_sizes": {
       "C26.1": [

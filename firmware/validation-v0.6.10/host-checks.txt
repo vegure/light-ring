@@ -1,0 +1,13 @@
+Light Ring v0.6.10 | Host tests, 2026-12-29 UTC | Debug + ASan + UBSan
+1: all checks passed
+1/1 Test #1: core .............................   Passed   11.21 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =  11.22 sec
+PASS: 36 exact and adjacent float temperature cases, 2 dim timeout/recovery sequences, 8 USB lock/wake/replug sequences (10,000 samples each)
+ADC inputs -1..1601 mV validated, including 1601 calibrated in-range values, 3206 power states correct.
+VBAT plausible at pin 574..1317 mV, reconstructed 2003..4596 mV.
+First pin mV at >=3550 = 1018 -> 3553 (previous 3549). >=3650 = 1046 -> 3651 (previous 3647). >3750 = 1075 -> 3752 (previous 3748).
+PASS battery 500 ms recovery, 5 s hysteresis exit, 2 s critical shutdown, >150 ms sampling-gap reset, USB default vs RILIM.
+Host sanitizer checks passed, all inputs verified

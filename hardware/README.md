@@ -1,10 +1,10 @@
-# Light Ring 硬件 · v0.6.2 主板 · 装配 D
+# Light Ring v0.6.10 · 硬件与制造
 
-**[嘉立创 EDA 专业版工程](lceda/LightRing-v0.6.2/) · [Gerber、钢网、BOM、坐标与工艺单](lceda/release/) · [电路设计和首件试验](../docs/industrial-design/electronics/README.md)**
+**[嘉立创 EDA 专业版工程](lceda/LightRing-v0.6.10/) · [Gerber、钢网、BOM、坐标与工艺单](lceda/release/) · [电路设计和首件试验](../docs/industrial-design/electronics/README.md)**
 
-与 [v0.6.9 结构](../enclosure/product/v0.6.9/README.md)和 [v0.6.9 固件](../firmware/README.md)配套。[10 页原理图](lceda/verification/LightRing-v0.6.2-D-Schematic.pdf) · [装配 D 的 32 个位号变化](lceda/verification/changes-D.csv) · [独立电气与制造复核](lceda/verification/CHECK_D.md)。复核可运行 `python3 -B hardware/lceda/check_v062.py`。本批版本仍印 v0.6.2，装配用料以本分支 46 种料、250 个机贴位为准。
+与 [v0.6.10 结构](../enclosure/product/v0.6.10/README.md)和 [v0.6.10 固件](../firmware/README.md)配套。[10 页原理图](lceda/verification/LightRing-v0.6.10-Schematic.pdf) · [装配 D 的 32 个位号变化](lceda/verification/changes-D.csv) · [独立电气与制造复核](lceda/verification/CHECK_D.md)。复核可运行 `python3 -B hardware/lceda/check_v0610.py`。本批版本仍印 v0.6.10，装配用料以本分支 46 种料、250 个机贴位为准。
 
-> **投产前请看[工艺确认单](lceda/release/LightRing-v0.6.2-process.txt)。** 使用四层沉金与免费叠层，取消付费阻抗管控。R24 / R25 同时装 249 kΩ / 100 kΩ，勿与旧值混用。R3 的 SMT 料库快照只有 1 颗，计划另购同型号剪带。查看[五套预算与备料](../docs/industrial-design/electronics/pricing/README.md)和[整机热模型](../docs/thermal-assembly-v0.6.9/README.md)。
+> **投产前请看[工艺确认单](lceda/release/LightRing-v0.6.10-process.txt)。** 使用四层沉金与免费叠层，取消付费阻抗管控。R24 / R25 同时装 249 kΩ / 100 kΩ，勿与旧值混用。R3 的 SMT 料库快照只有 1 颗，计划另购同型号剪带。查看[五套预算与备料](../docs/industrial-design/electronics/pricing/README.md)和[整机热模型](../docs/thermal-assembly-v0.6.10/README.md)。
 
 ## 历史资料 · KiCad 原型
 

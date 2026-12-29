@@ -1,0 +1,73 @@
+Light Ring v0.6.10 | Offline builds, ESP-IDF v6.1.1, 2026-12-29 UTC
+
+[stock]
+target = esp32s3
+project = light_ring
+app_version = v0.6.10
+build_inputs_manifest_sha256 = ac0c68a500357a7ac6266f27e2ee200f8fd07fc9431071d2594e5d3770ecd2bf
+profile_overlay = none
+sdkconfig_sha256 = 90c8030a567a2df6c2a149a17c473c5ea203086c748a372bc8b2c005404fc08a
+partition_table_sha256 = 7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820
+bootloader_sha256 = d2ab4acbe43ead7fe8f12b54ed387c171481a7f88f10dfc9b7b1a9acf4ae1117
+app_partition_offset = 0x10000
+app_partition_bytes = 1048576
+app_bytes = 327296
+app_free_bytes = 721280
+app_sha256 = f04fe99c70a51882b9bffa0ecb4ea158f82b3eadc8fec90cc03b34e307342638
+app_elf_sha256 = dcaaedd60420cab885d6ca1294469e291740031cf776a34dba143b9da572c21d
+app_image_checksum = 0xc8
+app_embedded_digest = 6d44a1b82e840e7722fea92293a048ff92ecbcbe703b4d0f71ac4e161d12dbdd
+
+[led-test]
+target = esp32s3
+project = light_ring
+app_version = v0.6.10
+build_inputs_manifest_sha256 = ac0c68a500357a7ac6266f27e2ee200f8fd07fc9431071d2594e5d3770ecd2bf
+profile_overlay = sdkconfig.led-test
+sdkconfig_sha256 = 31d9ace0817593e02b2b17a01642e751f6347636d12482319198fc4460447195
+partition_table_sha256 = 7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820
+bootloader_sha256 = c8687809816dbe217834107e51ac74cd4e6007c4a0a1eeab2c149b1555174fa5
+app_partition_offset = 0x10000
+app_partition_bytes = 1048576
+app_bytes = 327504
+app_free_bytes = 721072
+app_sha256 = 467311b4ae9188e295e46ffed45e391fd99ca9398b1af10812df2e3b221576eb
+app_elf_sha256 = 1dd9787e1454f65c4e84e09e9ee1edc3146caadf16a69a17bf26552efb7a52d7
+app_image_checksum = 0x24
+app_embedded_digest = 8658ea13e82352cc8c9d25f5d0d5190d3bdbc73e2d7eb98a3989ae23701ac114
+
+[speaker]
+target = esp32s3
+project = light_ring
+app_version = v0.6.10
+build_inputs_manifest_sha256 = ac0c68a500357a7ac6266f27e2ee200f8fd07fc9431071d2594e5d3770ecd2bf
+profile_overlay = sdkconfig.speaker
+sdkconfig_sha256 = caccf55cc5e6d1f76db5db636ba1075a7f93df193916187299d3837ff1914cb3
+partition_table_sha256 = 7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820
+bootloader_sha256 = b533e475aa895cc1fb0c7bc77c49c7fa84485da288481cf9837e7d622e47503d
+app_partition_offset = 0x10000
+app_partition_bytes = 1048576
+app_bytes = 345504
+app_free_bytes = 703072
+app_sha256 = a1fd3705538541de8c36b115d842344ad57f24f1b6e93cd88fadad0482fb89cf
+app_elf_sha256 = 9c38e1acb37ea10b50088d4759c5c9ce1d3f7c38073bd29a6e2a29500be8c928
+app_image_checksum = 0xee
+app_embedded_digest = ed95adf1c8945ddbea1c2254d80a76b9777edbeda4da6d7b0441e4b407d90649
+
+[voice]
+target = esp32s3
+project = light_ring
+app_version = v0.6.10
+build_inputs_manifest_sha256 = ac0c68a500357a7ac6266f27e2ee200f8fd07fc9431071d2594e5d3770ecd2bf
+profile_overlay = sdkconfig.voice
+sdkconfig_sha256 = f0ca6613902841f4ae05c9df10d4ae60f576e3a6d1ec74725ddfeb01d008ba66
+partition_table_sha256 = 5295e8c42d6fb5f95e4e8a185932c6191d27cfc5078322475347e40e71af815a
+bootloader_sha256 = 10b953530f04c8ccefbac47c7e8b1ea4e9212acf4e6d17ee0b6014764cc4bc6e
+app_partition_offset = 0x10000
+app_partition_bytes = 1536000
+app_bytes = 1133760
+app_free_bytes = 402240
+app_sha256 = 828349d0f725065ccbaf57777c3765d80b480dce4ec56e75f0427235fa320ad4
+app_elf_sha256 = dd7c8b52fd6d41b0834886750e66b3a3670edee02170e61fa1b2b7f383a547ca
+app_image_checksum = 0x1c
+app_embedded_digest = 556f7ced86a6c52a2ebd7ec29bfc266fb9b931fcafa0baf4c38b9e8b57e949de

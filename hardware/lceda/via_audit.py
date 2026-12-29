@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Offline Light Ring v0.6.2 via-to-solder-mask audit.
+"""Offline Light Ring v0.6.10 via-to-solder-mask audit.
 
-Place next to check_v062.py and run python3 -B via_audit.py --output vias.csv.
+Place next to check_v0610.py and run python3 -B via_audit.py --output vias.csv.
 Coordinates are in millimetres, with the Gerber coordinate origin. The script
 accepts only this version's drill/mask shapes. This is a layout screen, not a
 CAM check or guarantee that each hole can be ink-plugged. Positive *_drill_mm
@@ -23,18 +23,18 @@ parser.add_argument(
     default=Path(os.environ.get("HW", Path(__file__).resolve().parent)),
 )
 parser.add_argument(
-    "--release", type=Path, help="Directory containing LightRing-v0.6.2-Gerber.zip"
+    "--release", type=Path, help="Directory containing LightRing-v0.6.10-Gerber.zip"
 )
 parser.add_argument("--output", type=Path, default=Path("vias.csv"))
 args = parser.parse_args()
 hw = args.hardware.resolve()
 release = args.release or Path(os.environ.get("OUT", hw)) / "release"
 sys.path.insert(0, str(hw))
-import check_v062 as qc
+import check_v0610 as qc
 
 d = qc.load(hw / qc.PROJECT / "pcb/light-ring.epcb2")
 (b,) = d["PCB"].values()
-z = zipfile.ZipFile(release / "LightRing-v0.6.2-Gerber.zip")
+z = zipfile.ZipFile(release / "LightRing-v0.6.10-Gerber.zip")
 
 
 def layer(ext):

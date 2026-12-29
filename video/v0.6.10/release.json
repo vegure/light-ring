@@ -1,0 +1,123 @@
+{
+  "mechanical": "0.6.10",
+  "firmware": "0.6.10",
+  "board": "0.6.10",
+  "variant": "closed",
+  "assembly_groups": 47,
+  "scene_sha256": "4463c32f5e426d57a792063035cf3c446a57da9fb6109347e9d9f8eba1cc39e3",
+  "scope": "Simulated relative light field with an assumed scattering model, no measured resin constants. Image checks only.",
+  "optics_sha256": "d98df9646de01cd4e766554fbabf1397c2f85d02458a63ef5fb840006d7c3eef",
+  "aac_source_sha256": "cbb9268e720478fe6b0e3360d379c2ae19acfca54dc9bcf2880b8df5023223e5",
+  "inputs": {
+    "gerber_sha256": "37122906233a874b5591eb072dd4eff2d49d4fad18ce4c4244d4e08afc412b13",
+    "board_texture_sha256": {
+      "board_top.png": "7c799eea7123b396f1be9e89b3b363084e86e473e92428760eddbd43b5ed0acb",
+      "board_bottom.png": "c838b7f362668815125826fbda0780acccd4cb4f10dc31001481c10f1df9f14e"
+    },
+    "stimulus_frames": 1800,
+    "rgb_values": 410400
+  },
+  "media": {
+    "Light-Ring-v0.6.10-short.mp4": {
+      "title": "Light Ring v0.6.10 · 竖屏短片",
+      "size": [
+        1080,
+        1920
+      ],
+      "frames": 1400,
+      "fps": 50,
+      "video_bps": 4002747,
+      "audio_bps": 236527,
+      "duration": 28,
+      "chapters": 9,
+      "faststart": true,
+      "aac_middle_correlation": 0.99968,
+      "sha256": "57ba8d66ae698526bc1420560ed41050dc31e1c955ec743ffbb457461bdfc461",
+      "bytes": 14875215,
+      "unintended_dark_frames": 0,
+      "longest_static_run": 1,
+      "decoded_frames": 1400,
+      "sampled_frames": 28,
+      "sampled_positions": 2128,
+      "min_cosine": 0.94671,
+      "median_cosine": 0.98845,
+      "compass_error_deg_max": 0.055
+    },
+    "Light-Ring-v0.6.10.mp4": {
+      "title": "Light Ring v0.6.10 · 三圈光，五种玩法",
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 2400,
+      "fps": 50,
+      "video_bps": 4437739,
+      "audio_bps": 269489,
+      "duration": 48,
+      "chapters": 12,
+      "faststart": true,
+      "aac_packet_digest": "SHA256=0549396ea91471367e68f8f7d0d1bb5b7feba0a3aea71031974ace20d03dbaad",
+      "sha256": "47b094e21d7f374885d0f5fa98a403ce69b7ac7e1e4d0fcc547e85e18dee8a49",
+      "bytes": 28305844,
+      "unintended_dark_frames": 0,
+      "longest_static_run": 0,
+      "decoded_frames": 2400,
+      "sampled_frames": 45,
+      "sampled_positions": 3420,
+      "min_cosine": 0.9495,
+      "median_cosine": 0.98935,
+      "compass_error_deg_max": 0.55
+    },
+    "Light-Ring-v0.6.10-inline.mp4": {
+      "title": "Light Ring v0.6.10 · 三圈光，五种玩法",
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1200,
+      "fps": 25,
+      "video_bps": 1380083,
+      "audio_bps": 131090,
+      "duration": 48,
+      "chapters": 12,
+      "faststart": true,
+      "aac_middle_correlation": 0.99858,
+      "sha256": "886a50215e23a7d7b5e3f5260c4099d30fa240e808d62747700b266114361fc6",
+      "bytes": 9106471,
+      "unintended_dark_frames": 0,
+      "longest_static_run": 0,
+      "decoded_frames": 1200,
+      "sampled_frames": 45,
+      "sampled_positions": 3420,
+      "min_cosine": 0.94984,
+      "median_cosine": 0.98926,
+      "compass_error_deg_max": 0.574
+    },
+    "Light-Ring-v0.6.10-cover-4K.png": {
+      "size": [
+        3840,
+        2160
+      ],
+      "sha256": "db4c1fd45e70d6c6a6233f883efa9596e3aeacb0995f05bfe07fbbdad05cd7ca",
+      "bytes": 4227571
+    },
+    "Light-Ring-v0.6.10-exploded-4K.png": {
+      "size": [
+        3840,
+        2160
+      ],
+      "sha256": "18dbafb448762a656cb5d4cc60bac3bd9b80469ca03b94ff3425ac69824f79f3",
+      "bytes": 4455177
+    },
+    "Light-Ring-v0.6.10.zh-CN.srt": {
+      "cues": 15,
+      "sha256": "2a8dbb2bf1597101bd5dffdecd713e8bf4a8f42de7045b8c573d58392bef4203",
+      "bytes": 1382
+    },
+    "Light-Ring-v0.6.10-short.zh-CN.srt": {
+      "cues": 9,
+      "sha256": "c857e95322123dd5daeda61f6a8ced2cce1b9d140ee0ee88d6ebbca267db27d9",
+      "bytes": 827
+    }
+  }
+}

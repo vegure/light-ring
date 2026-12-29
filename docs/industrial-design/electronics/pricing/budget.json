@@ -2,6 +2,7 @@
   "date_CN": "2026-12-29",
   "currency": "CNY",
   "boards": 5,
+  "version": "v0.6.10",
   "assembly": "D",
   "materials": 46,
   "planned_qty": 1895,

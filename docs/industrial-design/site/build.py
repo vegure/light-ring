@@ -1,4 +1,4 @@
-"""Build the v0.6.9 Pages entry from repository data. Keep earlier deployments intact."""
+"""Build the v0.6.10 Pages entry from repository data. Keep earlier deployments intact."""
 from pathlib import Path
 from hashlib import sha256
 from decimal import Decimal as D
@@ -13,12 +13,12 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 E = HERE.parent / "electronics"
 P = E / "pricing"
-M = ROOT / "enclosure/product/v0.6.9"
-O = M / "optics"
-T = ROOT / "docs/thermal-assembly-v0.6.9"
-V = ROOT / "video/v0.6.9"
+M = ROOT / "enclosure/product/v0.6.10"
+OPTICS = M / "optics"
+T = ROOT / "docs/thermal-assembly-v0.6.10"
+V = ROOT / "video/v0.6.10"
 GH = "https://github.com/vegure/light-ring/blob/main/"
-film = "Light-Ring-v0.6.9"
+film = "Light-Ring-v0.6.10"
 
 
 def rows(path):
@@ -54,7 +54,7 @@ def read_data():
     budget = load(P / "budget.json")
     assert sum(D(p["cost"]) for p in items) == D(budget["plan"]["total_CNY"])
     assert [p["code"] for p in items if p["missing"]] == budget["customer_supplied_codes"] == ["C543790"]
-    assert budget["assembly"] == "D" and sum(p["qty"] for p in items) == 1250
+    assert budget["version"] == "v0.6.10" and budget["assembly"] == "D" and sum(p["qty"] for p in items) == 1250
     assert all(p["plan"] <= p["pricingStock"] for p in items)
     assert D(budget["pcb_items"]["impedance"]) == 0
     html = (HERE / "index.html").read_text()
@@ -89,6 +89,53 @@ def read_thermal():
     return data
 
 
+def hardware_bundles():
+    """Package only files listed in the hardware manifest, excluding editor caches."""
+    name = "LightRing-" + (ROOT / "VERSION").read_text().strip()
+    if name != "LightRing-v0.6.10":
+        raise ValueError("Release version and site input disagree")
+    hw = ROOT / "hardware/lceda"
+    checked = {}
+    for line in (hw / "verification/SHA256SUMS").read_text().splitlines():
+        checksum, rel = line.split(maxsplit=1)
+        path = ROOT / rel
+        if path in checked or path.is_symlink() or not path.resolve().is_relative_to(ROOT):
+            raise ValueError(f"Invalid manifest path {rel}")
+        checked[path] = checksum
+    reports = load(hw / "verification/independent-d/result.json")
+    if reports["result"] != "PASS" or reports["project_name"] != name:
+        raise ValueError("EDA verification is missing or from a different version")
+    expected = {f"{name}-{f}" for f in (
+        "BOM.xlsx", "CPL.xlsx", "Gerber.zip", "Stencil.zip", "Manual_NTC.csv", "process.txt")}
+    out = {}
+    for kind, base in (("EDA", hw / name), ("production", hw / "release")):
+        paths = sorted(p for p in checked if p.is_relative_to(base))
+        names = {p.relative_to(base).as_posix() for p in paths}
+        if kind == "EDA":
+            if (len(paths) != 22 or names != set(reports["project_sha256"])
+                    or any(p.suffix not in (".ecfg", ".eprj3", ".epcb2", ".esch2") for p in paths)):
+                raise ValueError("Unexpected files in project")
+        elif names != expected:
+            raise ValueError("Unexpected production files")
+        contents = {}
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w") as z:
+            for src in paths:
+                key = src.relative_to(hw if kind == "EDA" else base).as_posix()
+                raw = src.read_bytes()
+                digest = sha256(raw).hexdigest()
+                if checked[src] != digest:
+                    raise ValueError(f"Digest failure {key}")
+                if kind == "EDA" and reports["project_sha256"][src.relative_to(base).as_posix()] != digest:
+                    raise ValueError(f"EDA audit differs for {key}")
+                info = zipfile.ZipInfo(key, (2026, 12, 29, 0, 0, 0))
+                info.external_attr = 0o100644 << 16
+                z.writestr(info, raw, compress_type=zipfile.ZIP_DEFLATED)
+                contents[key] = raw
+        out[kind] = (buf.getvalue(), contents)
+    return out
+
+
 def render_pages(out, kits):
     files = []
     def put(name, raw):
@@ -103,56 +150,58 @@ def render_pages(out, kits):
                                                                separators=(",", ":")) + ";\n")
     data = read_data()
     heat = read_thermal()
-    for name in ["index.html", "ring69.css", "ring69.js", "mark69.svg"]:
+    for name in ["index.html", "ring610.css", "ring610.js", "mark610.svg"]:
         copy(HERE / name, name)
-    js("ringData69", data)
-    js("temperatures69", heat)
+    js("ringData610", data)
+    js("temperatures610", heat)
     for suffix, key in [("", "promo"), ("-short", "short")]:
-        copy(V / (film+suffix+".mp4"), f"media/{key}-v0.6.9.mp4")
+        copy(V / (film+suffix+".mp4"), f"media/{key}-v0.6.10.mp4")
         subtitles = (V / (film+suffix+".zh-CN.srt")).read_text(encoding="utf-8-sig")
-        put(f"media/{key}-v0.6.9.zh-CN.vtt", "WEBVTT\n\n" + re.sub(
+        put(f"media/{key}-v0.6.10.zh-CN.vtt", "WEBVTT\n\n" + re.sub(
             r"(?<=\d\d:\d\d:\d\d),(?=\d\d\d)", ".", subtitles))
     for key in ("cover", "exploded", "short"):
-        copy(HERE / f"{key}-v0.6.9.jpg", f"media/{key}-v0.6.9.jpg")
-    for key in ("thermal-v0.6.9.svg", "pcb.png"):
+        copy(HERE / f"{key}-v0.6.10.jpg", f"media/{key}-v0.6.10.jpg")
+    for key in ("thermal-v0.6.10.svg", "pcb.png"):
         copy(HERE.parent / "images" / key, "media/" + key)
-    for src in sorted((ROOT / "hardware/lceda/release").glob("*")):
-        if src.is_file() and not src.name.startswith("."):
-            copy(src, "electronics/release/" + src.name)
-    for name in ("LightRing-v0.6.2-D-Schematic.pdf", "changes-D.csv"):
+    for kind, (archive, entries) in hardware_bundles().items():
+        put(f"files/LightRing-v0.6.10-{kind}.zip", archive)
+        if kind == "production":
+            for name, data in entries.items():
+                put("electronics/release/" + name, data)
+    for name in ("LightRing-v0.6.10-Schematic.pdf", "changes-D.csv"):
         copy(ROOT/"hardware/lceda/verification"/name, "electronics/" + name)
     for f in ("bom.csv", "placements.csv"):
         copy(E/f, "electronics/" + f)
     for f in ("budget.json", "smt-prices.json", "five.csv", "evidence/pcb.png", "evidence/R3.png",
               "evidence/setup.png", "evidence/R3-CT.png", "terms.json",
-              "LightRing-v0.6.2-D-cost-5.xlsx", "LightRing-v0.6.2-D-cost-5.pdf"):
+              "LightRing-v0.6.10-cost-5.xlsx", "LightRing-v0.6.10-cost-5.pdf"):
         copy(P/f, "electronics/pricing/" + f)
-    copy(M / "preview/assembly.html", "v0.6.9/index.html")
+    copy(M / "preview/assembly.html", "v0.6.10/index.html")
     gauge = (M/"gauges.html").read_text(encoding="utf-8")
     gauge = gauge.replace('href="index.html">本版首页', 'href="../#structure">本版首页')
     gauge = gauge.replace('href="mechanical.md"', 'href="'+GH+M.relative_to(ROOT).as_posix()+'/mechanical.md"')
-    put("v0.6.9/gauges.html", gauge)
+    put("v0.6.10/gauges.html", gauge)
     for f in [M/"output/stl/baffle.stl", *sorted((M/"output/adjust").glob("*.stl"))]:
-        copy(f, "v0.6.9/"+f.relative_to(M).as_posix())
+        copy(f, "v0.6.10/"+f.relative_to(M).as_posix())
     for f in ("print.txt", "output/fit.json", "BOM.csv", "acceptance.csv", "inspection.pdf",
               "production/five.csv", "production/quote.csv", "production/trial.csv", "production/quotes.json",
               "output/edge-layout.svg", "output/edge-measure.csv", "output/edge-dose.csv", "output/walls.csv"):
-        copy(M / f, "v0.6.9/" + f)
+        copy(M / f, "v0.6.10/" + f)
     for f in sorted((M / "production/evidence").glob("*.png")):
-        copy(f, "v0.6.9/production/evidence/" + f.name)
-    for f in (O / "bench.html", *sorted((O / "data").glob("*.csv")), *sorted((O / "images").glob("*.png"))):
-        copy(f, "v0.6.9/optics/" + f.relative_to(O).as_posix())
+        copy(f, "v0.6.10/production/evidence/" + f.name)
+    for f in (OPTICS / "bench.html", *sorted((OPTICS / "data").glob("*.csv")), *sorted((OPTICS / "images").glob("*.png"))):
+        copy(f, "v0.6.10/optics/" + f.relative_to(OPTICS).as_posix())
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED, compresslevel=7) as z:
-        for f in sorted(O.rglob("*")):
-            if f.is_file() and not any(p.startswith((".", "__")) for p in f.relative_to(O).parts):
-                entry = zipfile.ZipInfo("optics/"+f.relative_to(O).as_posix(), (2026,12,29,0,0,0))
+        for f in sorted(OPTICS.rglob("*")):
+            if f.is_file() and not any(p.startswith((".", "__")) for p in f.relative_to(OPTICS).parts):
+                entry = zipfile.ZipInfo("optics/"+f.relative_to(OPTICS).as_posix(), (2026,12,29,0,0,0))
                 z.writestr(entry, f.read_bytes(), compress_type=zipfile.ZIP_DEFLATED)
         for relative in ("print.txt", "output/walls.csv", "output/checks.json", "assembly-D.json"):
             entry = zipfile.ZipInfo(relative,(2026,12,29,0,0,0))
             z.writestr(entry,(M/relative).read_bytes(),compress_type=zipfile.ZIP_DEFLATED)
-    put("files/LightRing-v0.6.9-Optics.zip",buf.getvalue())
-    chosen = {"LightRing-v0.6.9-" + postfix for postfix in (
+    put("files/LightRing-v0.6.10-Optics.zip",buf.getvalue())
+    chosen = {"LightRing-v0.6.10-" + postfix for postfix in (
         "STEP.zip", "SLA.zip", "Fitting.zip", "inspection.pdf")}
     seen = set()
     for row in (kits / "SHA256SUMS").read_text().splitlines():
@@ -169,14 +218,14 @@ def render_pages(out, kits):
     if seen != chosen:
         raise ValueError(f"Missing delivery {chosen-seen}")
     web = (T / "index.html").read_text(encoding="utf-8")
-    web = web.replace("../../enclosure/product/v0.6.9/preview/assembly.html", "../../v0.6.9/")
+    web = web.replace("../../enclosure/product/v0.6.10/preview/assembly.html", "../../v0.6.10/")
     for item in ("README.md", "results.md"):
         web = web.replace('href="'+item+'"', 'href="'+GH+T.relative_to(ROOT).as_posix()+'/'+item+'"')
     assert "S.prior" not in web and "旧策略" not in web
-    put("thermal/v0.6.9/index.html", web)
+    put("thermal/v0.6.10/index.html", web)
     for f in ("summary.csv", "resolution.csv", "histories.zip", "audit.json"):
-        copy(T / "reference" / f, "thermal/v0.6.9/reference/" + f)
-    put("checksums-v0.6.9.txt", "".join(
+        copy(T / "reference" / f, "thermal/v0.6.10/reference/" + f)
+    put("checksums-v0.6.10.txt", "".join(
         f"{sha256(f.read_bytes()).hexdigest()}  {f.relative_to(out).as_posix()}\n" for f in sorted(files)))
     print(len(files), "files, max", max(f.stat().st_size for f in files), "bytes")
 

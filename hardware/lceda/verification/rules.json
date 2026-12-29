@@ -1,7 +1,7 @@
 {
   "airwires": 0,
   "assembly": "D",
-  "checked_at": "2026-12-29T13:12:19+08:00",
+  "checked_at": "2026-12-29T14:25:07+08:00",
   "device_records_matching_approved_per_side": 290,
   "drc": 0,
   "erc": 0,
@@ -87,9 +87,10 @@
     ]
   },
   "reduced": 0,
+  "release": "v0.6.10",
   "repour": {
     "airwires": 0,
-    "checked_at": "2026-12-29T13:18:58+08:00",
+    "checked_at": "2026-12-29T14:35:05+08:00",
     "count": 8,
     "drc": 0,
     "failed_items": 0

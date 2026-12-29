@@ -31,10 +31,10 @@ def tier(prices, qty):
 
 def count_pads(cpl):
     """Separate numbered copper records, unique lands and J1 shell slots."""
-    spec = spec_from_file_location("check_v062", EDA / "check_v062.py")
+    spec = spec_from_file_location("check_v0610", EDA / "check_v0610.py")
     reader = module_from_spec(spec)
     spec.loader.exec_module(reader)
-    docs = reader.load(EDA / "LightRing-v0.6.2/pcb/light-ring.epcb2")
+    docs = reader.load(EDA / "LightRing-v0.6.10/pcb/light-ring.epcb2")
     board, = docs["PCB"].values()
     placed = {x["位号"]: x for x in cpl}
     copper, lands, excess, slots, found = Counter(), Counter(), {}, [], set()
@@ -123,7 +123,7 @@ def board_and_smt(terms, cpl):
 
 def probe_cost(terms):
     installed = Counter()
-    for r in read(EDA / "release/Manual_NTC.csv"):
+    for r in read(EDA / "release/LightRing-v0.6.10-Manual_NTC.csv"):
         installed[r["型号"]] += int(r["5套净数量"])
     probes = terms["manual_probes"]
     assert len(probes) == len(installed) == 2 and {v["mpn"]: v["quantity"] for v in probes} == installed
@@ -191,7 +191,7 @@ def build():
     board_cost, smt_cost = sum(pcb.values()), sum(assembly.values())
     probes = probe_cost(terms)
     result = {"date_CN": "2026-12-29", "currency": "CNY", "boards": 5,
-              "assembly": "D", "materials": len(bill), "planned_qty": 1895,
+              "version": "v0.6.10", "assembly": "D", "materials": len(bill), "planned_qty": 1895,
               "pcb_items": pcb, "pcb": amount(board_cost),
               "smt_items": assembly, "smt": amount(smt_cost), "smt_exact": smt_cost,
               "pad_counts_per_board": counts, "missing": missing,

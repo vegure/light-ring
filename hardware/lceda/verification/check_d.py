@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independently compare Light Ring D with the published v0.6.2 four-layer board.
+"""Independently compare Light Ring v0.6.10 (assembly D) with the published v0.6.2 four-layer board.
 
 Read two trusted, already available local source trees. Never call the editor,
 network, Git, or an external fabricator. Imported geometry routines come from
@@ -74,7 +74,7 @@ def setup():
     )
     a = ap.parse_args()
     H = a.base.resolve()
-    P = a.target.resolve() / "LightRing-v0.6.2"
+    P = a.target.resolve() / ("LightRing-v0.6.10" if a.mode == "D" else "LightRing-v0.6.2")
     J = a.target.resolve() / "release"
     V = a.target.resolve() / "verification"
     base = H / "LightRing-v0.6.2"
@@ -322,7 +322,13 @@ def comparegeo(n, o):
                     for k, z in x.items()
                 )
 
-            if t == ("PCB", "POURED"):
+            if a.mode == "D" and t == ("PCB", "STRING"):
+                # One edited string only. Preserve its layer, position, font and stroke.
+                same(len(diff), 1, "single revision legend")
+                key = diff[0]
+                same(b1[key]["text"], "LIGHT RING v0.6.2", "reference legend")
+                same(b2[key], {**b1[key], "text": "LIGHT RING v0.6.10"}, "legend only")
+            elif t == ("PCB", "POURED"):
                 report["warnings"].append(
                     "Regenerated pour records differ. Actual copper XOR is verified separately."
                 )
@@ -372,6 +378,11 @@ def chkdesign():
     nets, counts = old.expected(H / "baseline/pins.csv")
     proj_info = single(P.glob("*.eprj3"))
     meta = json.loads(proj_info.read_text(encoding="utf-8-sig"))
+    same(meta["name"], P.name, "native project version")
+    same(proj_info.stem, P.name, "project filename")
+    root_page = P / "sch/light-ring/light-ring.esch2"
+    req(root_page.read_bytes().count(("Ø74 mm     /     " + P.name.split("-")[-1]).encode()) == 1,
+        "schematic system map revision")
     report["project_name"] = meta["name"]
     report["project_sha256"] = {
         str(s.relative_to(P)): sha(s)
@@ -610,8 +621,8 @@ def chkdesign():
 
 
 def assemblage():
-    bom = xl(J / "Main_BOM.xlsx")
-    cpl = xl(J / "Main_CPL.xlsx")
+    bom = xl(J / ("LightRing-v0.6.10-BOM.xlsx" if a.mode == "D" else "Main_BOM.xlsx"))
+    cpl = xl(J / ("LightRing-v0.6.10-CPL.xlsx" if a.mode == "D" else "Main_CPL.xlsx"))
     b0 = xl(H / "release/Main_BOM.xlsx")
     c0 = xl(H / "release/Main_CPL.xlsx")
     pkg = {k: r["Footprint"] for r in b0 for k in r["Designator"].split(",")}
@@ -660,7 +671,7 @@ def assemblage():
     same(set(actual_cc), active, "CPL set")
     sides = Counter(i["Layer"] for i in cpl)
     same(sides, {"Top": 153, "Bottom": 97}, "side counts")
-    t = csvget(J / "Manual_NTC.csv")
+    t = csvget(J / ("LightRing-v0.6.10-Manual_NTC.csv" if a.mode == "D" else "Manual_NTC.csv"))
     same(t, csvget(H / "release/Manual_NTC.csv"), "manual NTCs")
     same(sum(int(p["每套数量"]) for p in t), 3, "manual NTC positions")
     report["release"] = {
@@ -743,6 +754,33 @@ def resolved_drawing(ext, text):
     return "\n".join(out), sorted(set(table) - used)
 
 
+def revision_text(before, after):
+    """Pin the exact approved bottom legend strokes and compare all other commands."""
+    old, new = before.splitlines(), after.splitlines()
+    first = next(i for i, (u, v) in enumerate(zip(old, new)) if u != v)
+    tail = next(i for i, (u, v) in enumerate(zip(reversed(old), reversed(new))) if u != v)
+    same(old[:first] + old[-tail:], new[:first] + new[-tail:], "other GBO strokes")
+    same([v for v in new[:first] if v.startswith("SELECT:")][-1],
+         "SELECT:C,0.15", "bottom legend aperture")
+    segments = (old[first:-tail], new[first:-tail])
+    hashes = [digest("\n".join(part).encode()) for part in segments]
+    same(hashes, [
+        "db2830a4b54ad102afac4e3954e376f577f2ef30a8fbc46c2af1dc48f9673373",
+        "c995dbc47a44ac2d05aab4345c30f8fe245f33f696e2aca365d1576d6ed74fc8",
+    ], "approved version strokes")
+    bounds = []
+    for part in segments:
+        pts = []
+        for line in part:
+            m = re.fullmatch(r"G01X(-?\d+)Y(-?\d+)D0[12]\*", line)
+            req(m, "unexpected revision primitive")
+            pts.append((int(m[1]) / 1e5, int(m[2]) / 1e5))
+        lo, hi = zip(*pts)
+        bounds.append([min(lo), min(hi), max(lo), max(hi)])
+    return dict(previous="v0.6.2", current="v0.6.10", centreline_bounds_mm=bounds,
+                stroke_mm=0.15, command_counts=list(map(len, segments)), sha256=hashes)
+
+
 def zipcheck():
     global files, origfiles, rawfiles
     gerber = single(J.glob("*Gerber.zip"))
@@ -785,11 +823,14 @@ def zipcheck():
                 "selected_original_sha256": digest(sb.encode()),
             }
         )
-        same(
-            digest(sb.encode()),
-            digest(sn.encode()),
-            "selected primary fabrication commands " + s,
-        )
+        if s == "GBO" and a.mode == "D":
+            comments[s]["version_change"] = revision_text(sb, sn)
+        else:
+            same(
+                digest(sb.encode()),
+                digest(sn.encode()),
+                "selected primary fabrication commands " + s,
+            )
         if s not in ("PTH", "NPTH"):
             req(
                 "%FSLAX45Y45*%" in u and "%MOMM*%" in u and u.strip().endswith("M02*"),
@@ -803,9 +844,9 @@ def zipcheck():
         for f in (
             gerber,
             stencil,
-            J / "Main_BOM.xlsx",
-            J / "Main_CPL.xlsx",
-            J / "Manual_NTC.csv",
+            J / ("LightRing-v0.6.10-BOM.xlsx" if a.mode == "D" else "Main_BOM.xlsx"),
+            J / ("LightRing-v0.6.10-CPL.xlsx" if a.mode == "D" else "Main_CPL.xlsx"),
+            J / ("LightRing-v0.6.10-Manual_NTC.csv" if a.mode == "D" else "Manual_NTC.csv"),
         )
     }
 
@@ -1068,8 +1109,8 @@ def compare_csv():
                 "C543790": 50,
             }
         )
-    bom = xl(J / "Main_BOM.xlsx")
-    cpl = {i["Designator"]: i for i in xl(J / "Main_CPL.xlsx")}
+    bom = xl(J / ("LightRing-v0.6.10-BOM.xlsx" if a.mode == "D" else "Main_BOM.xlsx"))
+    cpl = {i["Designator"]: i for i in xl(J / ("LightRing-v0.6.10-CPL.xlsx" if a.mode == "D" else "Main_CPL.xlsx"))}
     refs = {
         k.strip(): (r["编号"], r["Comment"], r["Footprint"])
         for r in bom

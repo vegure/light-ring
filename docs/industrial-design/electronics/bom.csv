@@ -45,7 +45,7 @@ SMT,U9,MEMSIC,MMC5603NJ,C404328,https://www.lcsc.com/product-detail/C404328.html
 SMT,U13,Texas Instruments,TLV6700DDCR,C2868382,https://www.lcsc.com/product-detail/C2868382.html,https://www.jlc-smt.com/lcsc/search?q=C2868382,SOT-23-6,1,5,件,0,1,,电芯温度窗口
 SMT,U14,Texas Instruments,TLV803EA30DBZR,C5218924,https://www.lcsc.com/product-detail/C5218924.html,https://www.jlc-smt.com/lcsc/search?q=C5218924,SOT-23,1,5,件,0,1,,监控 3.3 V，确认尾码和脚序
 SMT,U15,Analog Devices,MAX98357AETE+T,C910544,https://www.lcsc.com/product-detail/C910544.html,https://www.jlc-smt.com/lcsc/search?q=C910544,TQFN-16 3x3mm,1,5,件,0,1,,板载功放，默认装配，扬声器另选
-裸板,PCB,,Light Ring v0.6.2 · 装配 D,,,../../../hardware/lceda/release/LightRing-v0.6.2-Gerber.zip,,1,5,片,,,,Ø74 mm 四层 1.6 mm，3313 叠层、沉金 1 µin，阻抗管控选「无要求」
+裸板,PCB,,Light Ring v0.6.10 · 装配 D,,,../../../hardware/lceda/release/LightRing-v0.6.10-Gerber.zip,,1,5,片,,,,Ø74 mm 四层 1.6 mm，3313 叠层、沉金 1 µin，阻抗管控选「无要求」
 手装,RT2 U2 顶面 · J6/J7,SEMITEC,104NT-4-R025H42G,,,https://www.semitec-global.com/uploads/2022/01/P18-NT-Thermistor.pdf,,1,5,只,,,,100 kΩ ±3% · B25/85 4267 K ±2%
 手装,电芯 TS · J4/J5,SEMITEC,103AT-2,,,https://www.semitec-global.com/uploads/2022/01/P12-13-AT-Thermistor.pdf,,1,5,只,,,,10 kΩ ±1% · B25/85 3435 K ±1%
 手装,电芯窗口 · J13/J14,SEMITEC,104NT-4-R025H42G,,,https://www.semitec-global.com/uploads/2022/01/P18-NT-Thermistor.pdf,,1,5,只,,,,100 kΩ ±3% · B25/85 4267 K ±2%

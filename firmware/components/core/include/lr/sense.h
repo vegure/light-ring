@@ -2,7 +2,7 @@
 
 #include <stdbool.h>
 
-/* v0.6.2, ADC1 at 6 dB. All inputs are calibrated millivolts at the ADC pin. */
+/* v0.6.10, ADC1 at 6 dB. All inputs are calibrated millivolts at the ADC pin. */
 int lr_vbat_from_adc_mv(int adc_mv);
 bool lr_vbat_plausible(int vbat_mv);
 /* CC connector voltage, preserving an ADC failure as -1. */

@@ -1,0 +1,397 @@
+{
+  "mechanical_version": "0.6.10",
+  "pcb_version": "0.6.10",
+  "variant": "closed",
+  "source_sha256": {
+    "LightRing-v0.6.10-Gerber.zip": "37122906233a874b5591eb072dd4eff2d49d4fad18ce4c4244d4e08afc412b13",
+    "placements.csv": "b98cf56e65bdee15753403714c112cfbb0ba65b0180a8ded4847c18af467941e",
+    "baffle.stl": "7a976e6dbc37f49d218c4a150ef794c7a42d99fc3b003f6dbe136f7d239d9e09",
+    "battery.stl": "52abb7b55caf00cbdf29ea53ca5633ead9cc6a54eac6e5c8b803743ac768215e",
+    "button.stl": "29fc8f4122a06f20fc0d98b4ee0237661e081df4702624f566ad6b908500470e",
+    "capacitors.stl": "0595920eaed4ab1de9c74d2197306029476282db6cfb47b2dc3e3886e03e64b6",
+    "cell_bond.stl": "c165297a7e233f2c0ed30b87435f6aab49056d40c714e3cefab6590fecc85bf0",
+    "cell_terminations.stl": "a5551bdbebfbd4f0ff935886eaa486e98aaf535553cca879fb3577af289c3c18",
+    "cushions.stl": "3d7614ca67155c002d91caacc56bfb618d6a6bc6947c1eb7627d3c5bdd457e0c",
+    "edge_1.stl": "46a57a28204bfdb1c8abcfedf5a82219ffc6ef7756499ace9b7245080c3b3346",
+    "edge_2.stl": "3a37b3037f96afd0b3b9c3527e3270f1d7785b00c8991feb6397c809a16dbbe8",
+    "edge_3.stl": "223210efee6a3dd37abeb1725d92e30c01f5df28de1e490774971d4529e61780",
+    "edge_4.stl": "710ff44f5f4e6ad2acdc90e57117494cbec7d407bec6892d8656bc45e9c621c7",
+    "electronics.stl": "21b172fec21e760fc33baf37febe8f29b50542627024656642b0c18906ee67ab",
+    "foot_1.stl": "d18a78539123843e5dcf8fddcc949cd2114da8957d5608affe58d627d51b3990",
+    "foot_2.stl": "cd508324bea92ba66300a6083411fbf553ad1602ac3bc7dc6a91ef8836e13b75",
+    "foot_3.stl": "957551e9cebc9e060980bd15166e56564b4ab69487d2b5bfcb2ae4525a855404",
+    "foot_4.stl": "328b2d727f13dfe777e6868ec53e6aad9045506722e6e2aa3e39850c8bd8e2b8",
+    "front.stl": "e01cafa3ff802fe4a65e789dc38cada6d63cda0872f873d642b4609803719b8a",
+    "insulator.stl": "8a6242b6ef2e9ece6989d13bca2903a74e7324ffe9a54e491dbc89d87805fdf3",
+    "lead_j13.stl": "ddf3271a52342494c9a8cf7813e3f60ced4242bc5c701165f5c3c892a80d9523",
+    "lead_j14.stl": "efcda1970e3b6254836f0033553457905566b96a59c7c310e9c8b13d2e0b741a",
+    "lead_j2.stl": "a683869ab6de92996ea5c351d973f68528d7069181079733ecce465d0d2d6522",
+    "lead_j3.stl": "0f743ef3b06bf0f95c1014dfd963f52124047e2c6500e78cefc07447d3bbee9d",
+    "lead_j4.stl": "76aa0cb6dd1105573b24d54bc4fd794dabb4e921a3950b253825e517f3a23646",
+    "lead_j5.stl": "817625a3474e626bbd2f4d629a7358e2b9a51114ce11b5107a9d029fe7f51c4a",
+    "leds.stl": "fc0043a6417ce7dcc4d08d942042230ba4fb2a0a2c21739754d32fde73b0257e",
+    "lenses.stl": "047d5731dd98a1fd632db6c3ad53cfb26c0ddb9412f555e455e273c3d50f5728",
+    "module.stl": "7f487999af0f5062059087f55193c800131fbc4e62747a684ed5bd0e60047526",
+    "ntc_100k.stl": "4df3fb283754b7d153716920d70900aaf1ccc5512c87b9663c4f6928c9cae6a1",
+    "ntc_10k.stl": "2fa4544134d86efeb84cffbc9bfa1afb1893a1eafb7684ca3b5b7f4b52c9394b",
+    "nuts.stl": "44cf58e9e785b9eb6cfd32c44680d6d63db9cced1ae52309b605bfc57505657e",
+    "pads.stl": "9bf9e3e088ab168ca025e881b00c054d0f8aa77fbe7cd32b5d085d45bf6f050a",
+    "pcb.stl": "7e414073d9d65dd9a27bb8da3c4b6a8313ca412e0540eb7b33f6f84c631106e5",
+    "power_amp.stl": "3d6524ea1062740dd683d7023efef3ee0d054694acd587e202a0905d973ba4e2",
+    "rear.stl": "3b007e68054ab457eba17f8a6e93fac766aa46356a5ad10f3021b8b0b9d0fba3",
+    "retainers.stl": "6576b7702f800f18e4ced6e72f88bc338dfae160e8de0ebf03bb7dd8cbd29981",
+    "rt2.stl": "4a7f87dc731b184964ddd63b0fed09a8fb53707ff4ad4672b72d9e6629d24a99",
+    "rt2_bond.stl": "2b26dba3d8d4a28b61562d2106e1e627c3bea9bfa7a65b5a0f9c6c8418194fe6",
+    "rt2_j6.stl": "9a52fa075e479c376b81cb1ff02bc96e0b764b6b98185ae3d6ee9f868c746e48",
+    "rt2_j7.stl": "3fbccd237a3d6e0235bb8a1ee5058470b62ae63b9006525c43b0e7af1ed58934",
+    "rt2_supports.stl": "72a900922600f0f6bc0822ae972182cc95883f8ef178abbb952cdeecb2636bbd",
+    "screws.stl": "8d6d297d57000c7958c15f13727406021eb324c982cd6adf7d852fb7c4ec057f",
+    "spacers.stl": "630f493dc208f30764bb7e1c6c10be372c3c03a0a090f1a78b353a11c9ac9f3e",
+    "switch.stl": "e01a26137fd44085f91792ff18a284d7b4d88479a0ffb32f784b191b807b5867",
+    "tube.stl": "8f87fe8b8b839accd3218fab2ebd3333b6a5c3fc0a313c2f5fd438001007b9ca",
+    "upper.stl": "1c3fd8a8d77370a424a642a808c7b306aa86f283bcfee647041a62a047ef3474",
+    "usb.stl": "501980438be425ad35b2c485d2e88c4d2e408129bd07fff04a37e4af3374ffb6",
+    "usb_tongue.stl": "b379dde5a99ac981a84cece106e3b24f7a2406963b50775eb5ebb790125edf67"
+  },
+  "sample": {
+    "angle_step_deg": 0.02,
+    "z_step_mm": 0.02,
+    "z_limits_mm": [
+      -3.1199,
+      -1e-05
+    ],
+    "guard_wall_deg": 1.9,
+    "guard_board_deg": 0.5,
+    "guard_min_r_mm": 36.1,
+    "guard_xy_each_axis_mm": 0.2,
+    "projections": 25
+  },
+  "counts": {
+    "parts": 97,
+    "solder_mask_openings": 422,
+    "rt2": 1039,
+    "pack": 1,
+    "battery_wiring": 6,
+    "usb": 1,
+    "mic": 1,
+    "posts": 4,
+    "rails": 6,
+    "antenna_reserve": 2,
+    "top_mask_openings": 479,
+    "via_lands": 643,
+    "bottom_legend": 1887
+  },
+  "service_tool": {
+    "radial_mm": 0.4,
+    "tangential_mm": 0.6,
+    "tracking_mm": 0.08,
+    "required_end_guard_deg": 1.869583,
+    "required_local_end_deg": 1.103125,
+    "pcb_local_guard_deg": 1.2,
+    "pcb_local_inner_mm": 37.05,
+    "section_guard_deg": 1.9,
+    "board_or_wall_gap_min_mm": 0.118753,
+    "board_depth_max_mm": 2.75,
+    "depth_plus_registration_mm": 3.05
+  },
+  "handling": {
+    "fixtures_sha256": {
+      "receiver.stl": "e7799cfccc491eeae89c23eb11bda13b1b20459849681c79c2fab7b1884af04f"
+    },
+    "nominal_mm": {
+      "lower_face_z": -12.0,
+      "deck_h": 3.4,
+      "receiver_to_edge_zone": 4.049999
+    },
+    "support_contact_mm": {
+      "receiver_seats": 4,
+      "receiver_pilots": 2
+    },
+    "scope": "接件治具只承托主板。正式粘接后不得靠提板拆出电池。"
+  },
+  "guided_insertion_group": {
+    "lateral_budget_mm": 1.0,
+    "end_guard_deg": 4.0,
+    "projected_parts": [
+      "cell_bond",
+      "battery",
+      "ntc_10k",
+      "ntc_100k",
+      "insulator",
+      "lead_j2",
+      "lead_j3",
+      "lead_j4",
+      "lead_j5",
+      "lead_j13",
+      "lead_j14"
+    ]
+  },
+  "segments": {
+    "edge_1": {
+      "deg": [
+        22,
+        28
+      ],
+      "nominal": {
+        "edge_length_mm": 3.874631,
+        "wall_mm2": 8.356636,
+        "edge_mm2": 5.03702,
+        "back_mm2": 3.066194,
+        "back_uL": 2.452956,
+        "side_uL": 8.246681,
+        "total_uL": 10.699636
+      },
+      "mesh_volume_error_pct": -0.011342,
+      "sampled_clear_interval_deg": [
+        19.7,
+        29.98
+      ],
+      "stl_radial_mm": {
+        "wall_min": 37.996762,
+        "wall_max": 38.0,
+        "pcb_min": 36.996013,
+        "pcb_max": 36.999981,
+        "gap_min": 0.996882,
+        "gap_max": 1.003975
+      },
+      "projected_outermost": [
+        "leds",
+        35.01162
+      ],
+      "guarded_clearance_mm": {
+        "parts": 2.845,
+        "solder_mask_openings": 2.711,
+        "rt2": 41.643,
+        "pack": 5.773,
+        "battery_wiring": 2.227,
+        "usb": 50.752,
+        "mic": 56.482,
+        "posts": 10.675,
+        "rails": 6.468,
+        "antenna_reserve": 31.971,
+        "top_mask_openings": 0.774,
+        "via_lands": 0.719,
+        "bottom_legend": 3.62,
+        "moving_group": 5.325
+      },
+      "tool_xy_clearance_mm": {
+        "parts": 3.795,
+        "solder_mask_openings": 3.661,
+        "rt2": 42.151,
+        "pack": 5.91,
+        "battery_wiring": 2.877,
+        "usb": 50.736,
+        "mic": 56.762,
+        "posts": 10.487,
+        "rails": 6.957,
+        "antenna_reserve": 31.71,
+        "top_mask_openings": 1.724,
+        "via_lands": 1.519,
+        "bottom_legend": 4.57,
+        "projected_solids": 1.455
+      }
+    },
+    "edge_2": {
+      "deg": [
+        50,
+        71
+      ],
+      "nominal": {
+        "edge_length_mm": 13.561208,
+        "wall_mm2": 29.248228,
+        "edge_mm2": 17.629571,
+        "back_mm2": 10.731681,
+        "back_uL": 8.585344,
+        "side_uL": 28.863383,
+        "total_uL": 37.448727
+      },
+      "mesh_volume_error_pct": -0.013251,
+      "sampled_clear_interval_deg": [
+        48.0,
+        73.3
+      ],
+      "stl_radial_mm": {
+        "wall_min": 37.996332,
+        "wall_max": 38.000001,
+        "pcb_min": 36.996012,
+        "pcb_max": 36.999994,
+        "gap_min": 0.996382,
+        "gap_max": 1.003934
+      },
+      "projected_outermost": [
+        "leds",
+        35.01162
+      ],
+      "guarded_clearance_mm": {
+        "parts": 3.403,
+        "solder_mask_openings": 3.852,
+        "rt2": 50.754,
+        "pack": 9.349,
+        "battery_wiring": 2.227,
+        "usb": 59.757,
+        "mic": 61.083,
+        "posts": 4.1,
+        "rails": 7.949,
+        "antenna_reserve": 9.451,
+        "top_mask_openings": 0.763,
+        "via_lands": 0.39,
+        "bottom_legend": 3.377,
+        "moving_group": 10.911
+      },
+      "tool_xy_clearance_mm": {
+        "parts": 3.29,
+        "solder_mask_openings": 3.785,
+        "rt2": 51.414,
+        "pack": 9.252,
+        "battery_wiring": 2.877,
+        "usb": 59.976,
+        "mic": 61.581,
+        "posts": 4.75,
+        "rails": 7.851,
+        "antenna_reserve": 8.804,
+        "top_mask_openings": 1.713,
+        "via_lands": 1.34,
+        "bottom_legend": 3.261,
+        "projected_solids": 1.455
+      }
+    },
+    "edge_3": {
+      "deg": [
+        200,
+        207
+      ],
+      "nominal": {
+        "edge_length_mm": 4.520403,
+        "wall_mm2": 9.749409,
+        "edge_mm2": 5.876524,
+        "back_mm2": 3.577227,
+        "back_uL": 2.861781,
+        "side_uL": 9.621128,
+        "total_uL": 12.482909
+      },
+      "mesh_volume_error_pct": -0.009965,
+      "sampled_clear_interval_deg": [
+        198.02,
+        210.3
+      ],
+      "stl_radial_mm": {
+        "wall_min": 37.996482,
+        "wall_max": 37.999997,
+        "pcb_min": 36.996013,
+        "pcb_max": 36.999981,
+        "gap_min": 0.996577,
+        "gap_max": 1.003956
+      },
+      "projected_outermost": [
+        "leds",
+        35.01162
+      ],
+      "guarded_clearance_mm": {
+        "parts": 7.518,
+        "solder_mask_openings": 0.676,
+        "rt2": 6.132,
+        "pack": 3.568,
+        "battery_wiring": 2.227,
+        "usb": 28.35,
+        "mic": 21.961,
+        "posts": 11.142,
+        "rails": 4.844,
+        "antenna_reserve": 22.048,
+        "top_mask_openings": 0.774,
+        "via_lands": 0.567,
+        "bottom_legend": 0.345,
+        "moving_group": 2.763
+      },
+      "tool_xy_clearance_mm": {
+        "parts": 7.708,
+        "solder_mask_openings": 1.324,
+        "rt2": 6.464,
+        "pack": 3.75,
+        "battery_wiring": 2.877,
+        "usb": 27.99,
+        "mic": 21.671,
+        "posts": 10.939,
+        "rails": 5.395,
+        "antenna_reserve": 21.415,
+        "top_mask_openings": 1.724,
+        "via_lands": 1.517,
+        "bottom_legend": 0.986,
+        "projected_solids": 0.912
+      }
+    },
+    "edge_4": {
+      "deg": [
+        328,
+        336
+      ],
+      "nominal": {
+        "edge_length_mm": 5.166175,
+        "wall_mm2": 11.142182,
+        "edge_mm2": 6.716027,
+        "back_mm2": 4.088259,
+        "back_uL": 3.270607,
+        "side_uL": 10.995574,
+        "total_uL": 14.266182
+      },
+      "mesh_volume_error_pct": -0.013054,
+      "sampled_clear_interval_deg": [
+        321.7,
+        338.46
+      ],
+      "stl_radial_mm": {
+        "wall_min": 37.996566,
+        "wall_max": 37.999982,
+        "pcb_min": 36.996013,
+        "pcb_max": 36.999997,
+        "gap_min": 0.996605,
+        "gap_max": 1.00392
+      },
+      "projected_outermost": [
+        "electronics",
+        35.30243
+      ],
+      "guarded_clearance_mm": {
+        "parts": 0.402,
+        "solder_mask_openings": 0.325,
+        "rt2": 18.691,
+        "pack": 4.96,
+        "battery_wiring": 2.227,
+        "usb": 25.731,
+        "mic": 38.366,
+        "posts": 8.869,
+        "rails": 5.39,
+        "antenna_reserve": 50.402,
+        "top_mask_openings": 0.774,
+        "via_lands": 0.196,
+        "bottom_legend": 0.229,
+        "moving_group": 1.727
+      },
+      "tool_xy_clearance_mm": {
+        "parts": 1.352,
+        "solder_mask_openings": 1.275,
+        "rt2": 19.077,
+        "pack": 5.561,
+        "battery_wiring": 2.877,
+        "usb": 25.35,
+        "mic": 38.238,
+        "posts": 8.756,
+        "rails": 5.693,
+        "antenna_reserve": 50.962,
+        "top_mask_openings": 1.724,
+        "via_lands": 1.146,
+        "bottom_legend": 0.303,
+        "projected_solids": 1.164
+      }
+    }
+  },
+  "total": {
+    "edge_length_mm": 27.122417,
+    "wall_mm2": 58.496455,
+    "edge_mm2": 35.259142,
+    "back_mm2": 21.463361,
+    "back_uL": 17.170689,
+    "side_uL": 57.726765,
+    "total_uL": 74.897454
+  },
+  "limits": "装配名义几何与投影筛查。未验证材料润湿、成形、拆除、绝缘、温度或实物。"
+}

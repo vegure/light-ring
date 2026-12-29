@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""用仓库内的 hardware/lceda 复现 v0.6.2 主板装配 D 的物料表。只用标准库。"""
+"""用仓库内的 hardware/lceda 复现 v0.6.10 主板装配 D 的物料表。只用标准库。"""
 import argparse
 import csv
 import hashlib
@@ -14,12 +14,12 @@ from zipfile import ZipFile
 BASE = "../../../hardware/lceda/"
 # Pin the actual production inputs, independent of changes to explanatory notes.
 RELEASE_INPUTS = {
-    "LightRing-v0.6.2/pcb/light-ring.epcb2": "e3fea03517a355a7eff532ed564a403edbc1fab73627367b9dbe5e55417ddde5",
-    "release/LightRing-v0.6.2-Gerber.zip": "696edcb69794461ab68515b202322eca959a07cdd886eda4b4a671ac0fb16000",
-    "release/LightRing-v0.6.2-Stencil.zip": "cee12e45eecb617e385a719975ec15aee6829bfff252c71fe74d3f139cc965c2",
-    "release/Main_BOM.xlsx": "7b7b7c075a9ebc5a1ea960e0420ef85f6238dfbab7dd510656ba21fa1ed6606f",
-    "release/Main_CPL.xlsx": "c65ee516b1985d2f6eab71c8713f004dda074386437805c8086a90aa4dbb4369",
-    "release/Manual_NTC.csv": "6366d18f8ec9c3a4a178759f2b6087ce9d1f53b8623685b59ba83fe49782490d",
+    "LightRing-v0.6.10/pcb/light-ring.epcb2": "230203f6ca36705b4dbce3e68bf64fc52d0228398c0307a8bf753cfd9d35a80e",
+    "release/LightRing-v0.6.10-Gerber.zip": "37122906233a874b5591eb072dd4eff2d49d4fad18ce4c4244d4e08afc412b13",
+    "release/LightRing-v0.6.10-Stencil.zip": "57082bc9396070c0ea12c143e1eafc538e2622d72946087cf21306731dedc736",
+    "release/LightRing-v0.6.10-BOM.xlsx": "cbfe25cb98553f36882ee464a7962803824bb92fa69cfe672f17374721fa4483",
+    "release/LightRing-v0.6.10-CPL.xlsx": "795347f9f8afd462f8069516a0525cdbf26fcd8e13eb1c9caaff87f641973f83",
+    "release/LightRing-v0.6.10-Manual_NTC.csv": "6366d18f8ec9c3a4a178759f2b6087ce9d1f53b8623685b59ba83fe49782490d",
     "verification/placements.csv": "b98cf56e65bdee15753403714c112cfbb0ba65b0180a8ded4847c18af467941e",
     "verification/sourcing.csv": "ed80cfe7899e31ee4e9f15ec4d12cd0fa03ec1da21f9a1d2c0697e804fbc0bc1",
 }
@@ -117,8 +117,8 @@ def pcb(data):
 
 
 def verify_gerber(read, paste):
-    with ZipFile(io.BytesIO(read("release/LightRing-v0.6.2-Gerber.zip"))) as g, \
-         ZipFile(io.BytesIO(read("release/LightRing-v0.6.2-Stencil.zip"))) as s:
+    with ZipFile(io.BytesIO(read("release/LightRing-v0.6.10-Gerber.zip"))) as g, \
+         ZipFile(io.BytesIO(read("release/LightRing-v0.6.10-Stencil.zip"))) as s:
         require((len(g.namelist()), len(s.namelist())) == (13, 3), "文件集合异常")
         for f in s.namelist():
             require(g.read(f) == s.read(f), f)
@@ -143,9 +143,9 @@ def short(refs):
 
 def build(base):
     read = files(base)
-    fitted = pcb(read("LightRing-v0.6.2/pcb/light-ring.epcb2"))
-    bom = sheet(read("release/Main_BOM.xlsx"), ["Comment", "Designator", "Footprint", "编号"])
-    cpl = sheet(read("release/Main_CPL.xlsx"), ["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
+    fitted = pcb(read("LightRing-v0.6.10/pcb/light-ring.epcb2"))
+    bom = sheet(read("release/LightRing-v0.6.10-BOM.xlsx"), ["Comment", "Designator", "Footprint", "编号"])
+    cpl = sheet(read("release/LightRing-v0.6.10-CPL.xlsx"), ["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
     source = table(read("verification/sourcing.csv"))
     positions = table(read("verification/placements.csv"))
     mpns = {r["LCSC"]: r for r in source}
@@ -219,9 +219,9 @@ def build(base):
     def extra(category, ref, brand, item, n, unit, desc, link):
         parts.append([category, ref, brand, item, "", "", link, "", n, n*5, unit, "", "", "", desc])
 
-    extra("裸板", "PCB", "", "Light Ring v0.6.2 · 装配 D", 1, "片", "Ø74 mm 四层 1.6 mm，3313 叠层、沉金 1 µin，阻抗管控选「无要求」",
-          BASE+"release/LightRing-v0.6.2-Gerber.zip")
-    manual = table(read("release/Manual_NTC.csv"))
+    extra("裸板", "PCB", "", "Light Ring v0.6.10 · 装配 D", 1, "片", "Ø74 mm 四层 1.6 mm，3313 叠层、沉金 1 µin，阻抗管控选「无要求」",
+          BASE+"release/LightRing-v0.6.10-Gerber.zip")
+    manual = table(read("release/LightRing-v0.6.10-Manual_NTC.csv"))
     for r in manual:
         require(int(r["每套数量"]) == 1 and int(r["5套净数量"]) == 5, r["型号"])
         extra("手装", r["安装位置"].replace("U2顶面", "U2 顶面").replace("芯 窗口", "芯窗口")+" · "+r["接线端"], r["厂家"], r["型号"], 1, "只",
@@ -240,12 +240,12 @@ def build(base):
 def markdown(parts):
     smt = [r for r in parts if r[0] == "SMT"]
     lines = [
-        "# 主板物料总表 · v0.6.2 · 装配 D", "",
+        "# Light Ring v0.6.10 · 主板物料总表", "",
         "[返回电路与制造](README.md) · [总表 CSV](bom.csv) · [逐位号 CSV](placements.csv) · "
-        "[生产 BOM]("+BASE+"release/Main_BOM.xlsx) · [贴片坐标]("+BASE+"release/Main_CPL.xlsx)", "",
+        "[生产 BOM]("+BASE+"release/LightRing-v0.6.10-BOM.xlsx) · [贴片坐标]("+BASE+"release/LightRing-v0.6.10-CPL.xlsx)", "",
         "每套用 **1 块裸板、250 件贴片和 3 只后焊探头**。五套净用 5 块板、1,250 件贴片和 15 只探头。"
         "另备线束、绝缘材料等。数量未加损耗、料带和起订量。见[五套用量与价格](pricing/README.md)。", "",
-        "**按装配 D 配料。** 丝印仍为 v0.6.2。R24 用 249 kΩ（C2076822），R25 用 100 kΩ（C7468291），"
+        "**按 v0.6.10 同版清单配料。** 核对背面版本丝印。R24 用 249 kΩ（C2076822），R25 用 100 kΩ（C7468291），"
         "两颗一起核对。R3 仍为松下原型号，五套按 [50 颗连续剪带客供](pricing/evidence/R3-CT.png)估价，入库后再上机。", "",
         "**工厂贴片请使用原始两张 XLSX。** 本页和两个 CSV 供核料。C 号链接到 LCSC，旁边的「贴片」进入嘉立创 SMT 查料。"
         "后焊探头按原厂完整型号采购，发布表未指定立创编号。", "",
@@ -276,7 +276,7 @@ def markdown(parts):
               "- 空贴 9 位为 "+"、".join(DNP)+"。保留 R15 直供，R5 不装。",
               "- 31 处焊盘和孔位为 J2–J16、TP1–TP12 和 H1–H4。J6、J7 已分配给 RT2。"
               "J12 第 5–8 脚与板载功放共用，不接旧功放板。",
-              "- [复算脚本](build_bom.py)只读 v0.6.2 主板工程和发布文件。"
+              "- [复算脚本](build_bom.py)只读 v0.6.10 主板工程和发布文件。"
               "[复核方法](README.md#复核物料表)列出了输入与适用范围。", ""]
     return "\n".join(lines).encode()
 

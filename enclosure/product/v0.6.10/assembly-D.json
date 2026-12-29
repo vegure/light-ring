@@ -1,0 +1,20 @@
+{
+  "variant": "v0.6.10-D",
+  "reference_commit": "91903d29c935c01b2aaec92f1a8cf1cb72505fe3",
+  "cad_checks_sha256": "f73de3af109dc8aeb89dd283370b53fa392205e7503f2829f25b4cb477451622",
+  "locked_sources": {
+    "hardware/lceda/release/LightRing-v0.6.10-Gerber.zip": "37122906233a874b5591eb072dd4eff2d49d4fad18ce4c4244d4e08afc412b13",
+    "hardware/lceda/LightRing-v0.6.10/pcb/light-ring.epcb2": "230203f6ca36705b4dbce3e68bf64fc52d0228398c0307a8bf753cfd9d35a80e",
+    "hardware/lceda/verification/placements.csv": "b98cf56e65bdee15753403714c112cfbb0ba65b0180a8ded4847c18af467941e",
+    "hardware/light-ring.kicad_pcb": "eaf132db668208e9ce3ed95cf598a19e68ff29f5caf6f923bf85ad3267663492"
+  },
+  "core_sha256": {
+    "src/power.c": "0458bb2cba8a80a029657b033784455ebd38e1be0d5bedaa69e710c9fa5c92d1",
+    "src/sense.c": "50821d207ace00ce0ab2c10763eb5cc262a6d07c2dbfc29ca54801b5c5f183db",
+    "include/lr/sense.h": "60b398c20ed126c7a761a78c5b733591af8ceee1ac7b1350c4ea61e81fe7cb4c"
+  },
+  "original_tag_sha256": "56ac7e48a676b80742ad1d9f991a809515fec64a9739f5c094779e8cb25e3d43",
+  "current_tag_sha256": "d00cbcdb84dcbfddaa700e3361d261bad4020cd80a4e9dcd9220d9ace5a66ab3",
+  "optics_archive_sha256": "bf145e6771d20805ad25be9bb63ccc62be50a54ef4a4b53dbca98390d251576d",
+  "optics_transport_sha256": "e2c47eb721f0d9da9e55374399c78a65d99e75ee02faf419dab6ab441808c6fa"
+}

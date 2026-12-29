@@ -21,7 +21,7 @@ def line(x1, y1, x2, y2, color, width=1.5, dash=""):
 data = read_thermal()["desk"]
 a = data["samples"]
 text(58,64,"25 °C 木桌上的一小时",38,navy,700)
-text(1380,62,"v0.6.9   /   满电起步   /   闭环热仿真",23,muted,500,"end")
+text(1380,62,"v0.6.10   /   满电起步   /   闭环热仿真",23,muted,500,"end")
 def X(t): return 106 + t * 0.258
 def Y(n): return 421 - (n - 25)*16
 svg.append('<rect x="106" y="119" width="232.2" height="302" fill="#f5e7cc" opacity=".62"/>')
@@ -76,4 +76,4 @@ with zipfile.ZipFile(T/"reference/histories.zip") as archive:
         svg.append('</g>')
         text(x+107,790,f"{title}   {mat.max()/100:.2f} °C",21,navy,600,"middle")
 svg.append('</g></svg>')
-(HERE.parent/"images"/"thermal-v0.6.9.svg").write_text("\n".join(svg)+"\n",encoding="utf-8")
+(HERE.parent/"images"/"thermal-v0.6.10.svg").write_text("\n".join(svg)+"\n",encoding="utf-8")

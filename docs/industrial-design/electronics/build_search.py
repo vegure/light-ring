@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build an offline BOM fragment from assembly D and enclosure/product/v0.6.9/production."""
+"""Build an offline BOM fragment from assembly D and enclosure/product/v0.6.10/production."""
 import argparse
 import csv
 import json
@@ -44,7 +44,7 @@ def compact(refs):
 
 
 def url(s):
-    if s in ("../../../hardware/lceda/release/LightRing-v0.6.2-Gerber.zip",
+    if s in ("../../../hardware/lceda/release/LightRing-v0.6.10-Gerber.zip",
              "../../../hardware/lceda/assembly/charge.md", "../../../hardware/lceda/assembly/rt2.md"):
         return s
     require(not s or (urlsplit(s).scheme == "https" and urlsplit(s).netloc), "无效资料链接 "+s)
@@ -103,15 +103,15 @@ def inventory(electronics, production):
                 match["memo"] = info+"。"+r["验收要点"]
         else:
             rows.append(dict(cat="五金软料", name=name, ref=info, qty=n, unit=r["单位"],
-                             note=r["验收要点"], link="v0.6.9/BOM.csv"))
+                             note=r["验收要点"], link="v0.6.10/BOM.csv"))
     require(not merged, "未找到结构参照行")
     for r in records(production / "five.csv"):
         if r["分组"] == "合计":
             continue
-        require(r["版本"] == "v0.6.9" and int(r["件数"]) == 5, "检查五套打印清单")
+        require(r["版本"] == "v0.6.10" and int(r["件数"]) == 5, "检查五套打印清单")
         rows.append(dict(cat="打印件", name=r["名称"], ref=r["文件名"], qty=int(r["件数"])//5,
                          unit="件", note=" · ".join([r["材料"],r["颜色"],r["可选后处理"]]),
-                         memo="封闭版正式件，试片和共用工具另计。", link="v0.6.9/production/five.csv"))
+                         memo="封闭版正式件，试片和共用工具另计。", link="v0.6.10/production/five.csv"))
     require(Counter(r["cat"] for r in rows) ==
             {"裸板":1,"贴片":46,"后焊":3,"另备":4,"选配":3,"打印件":5,"五金软料":10}, "检查分组与总数")
     # Show representative components first. Every remaining group follows its source order.
@@ -267,8 +267,8 @@ HTML = r'''<section id="bom" aria-label="交互物料清单">
 <div class="lrm-actions">
   <a download href="electronics/bom.csv">电子物料 CSV ↓</a>
   <a download href="electronics/placements.csv">贴装位号 CSV ↓</a>
-  <a download href="v0.6.9/BOM.csv">结构件 CSV ↓</a>
-  <a download href="v0.6.9/production/five.csv">五套打印件 CSV ↓</a>
+  <a download href="v0.6.10/BOM.csv">结构件 CSV ↓</a>
+  <a download href="v0.6.10/production/five.csv">五套打印件 CSV ↓</a>
   <a target="_blank" rel="noopener" href="electronics/README.md">电路与制造说明 ↗</a>
 </div>
 <p class="lrm-note">按物料整行显示净用量，已合并主板和电池的重复参照。选配件按启用该功能列量。未计损耗、工装与试片。电池型号待定，先用模拟器验证，严禁短接 J3 与 J5。</p>
@@ -446,11 +446,11 @@ def main():
         link = item.get("link", "")
         if link.startswith("../../../hardware/lceda/"):
             item["link"] = local_link(args.electronics / link)
-        elif link.startswith("v0.6.9/"):
+        elif link.startswith("v0.6.10/"):
             item["link"] = local_link(args.production.parent / link.split("/", 1)[1])
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
     fragment = HTML.replace("__DATA__", payload.replace("<", r"\u003c"))
-    for name, folder in (("electronics", args.electronics), ("v0.6.9", args.production.parent)):
+    for name, folder in (("electronics", args.electronics), ("v0.6.10", args.production.parent)):
         fragment = fragment.replace('href="' + name + '/', 'href="' + local_link(folder) + '/')
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(fragment + "\n", encoding="utf-8")

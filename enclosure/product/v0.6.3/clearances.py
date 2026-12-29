@@ -50,9 +50,12 @@ def _placements():
     return result
 
 
-def _openings():
+def _openings(gerber=None):
     """只接受本版量产 GBS 的 421 个焊盘闪绘及 U7 环形开窗。"""
-    with ZipFile(EDA / "release/LightRing-v0.6.2-Gerber.zip") as z:
+    # 旧算例沿用原输入，复用本模块的装配显式传入其配套铜图。
+    if gerber is None:
+        gerber = EDA / "release/LightRing-v0.6.2-Gerber.zip"
+    with ZipFile(gerber) as z:
         text = z.read(GBS).decode("ascii")
     _require("%FSLAX45Y45*%" in text and "%MOMM*%" in text, "请复核 GBS 坐标制")
     sizes, pads = {}, []
@@ -131,10 +134,10 @@ def _gap(sector, shapes):
                 push(x, y + sign * h / 4, w, h / 2, radius)
 
 
-def _obstacles():
+def _obstacles(gerber=None):
     # (中心 X、Y、宽、高、外扩半径)。最大电池按仓内 ±0.50 和壳板 ±0.20 合计。
     return {
-        "parts": list(_placements().values()), "solder_mask_openings": _openings(),
+        "parts": list(_placements().values()), "solder_mask_openings": _openings(gerber),
         "rt2": list(_rt2()), "pack": [(-1.25, .4, 54.4, 35.4, 0)],
         "battery_wiring": [(-3.15, -18.825, 20.7, 4.15, 0), (16.75, -18, 21.9, 2.7, 0),
                            (26.35, -15.1, 2.7, 6.6, 0), (1.5, -17.9, 4.2, 2.6, .7),

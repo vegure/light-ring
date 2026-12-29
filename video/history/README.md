@@ -1,8 +1,14 @@
 # Light Ring · 历史版本
 
-[返回当前首页](../../README.md) · [v0.6.9 影片与分镜](../v0.6.9/README.md) · [早期演示的工程快照](https://github.com/vegure/light-ring/tree/82f872d8900ae4c368bfb4142969a8f87195b494)
+[返回当前首页](../../README.md) · [v0.6.10 影片与分镜](../v0.6.10/README.md) · [早期演示的工程快照](https://github.com/vegure/light-ring/tree/82f872d8900ae4c368bfb4142969a8f87195b494)
 
 以下各片对应各自的几何和功能配置，语音与播放演示可能包含选配件。当前制造资料见[工程索引](../../docs/industrial-design/README.md)。
+
+## v0.6.9 · 封闭底座
+
+https://github.com/user-attachments/assets/0e024a7f-6521-4288-a5b4-ce4f2d986c9a
+
+[48 秒横版](https://vegure.github.io/light-ring/media/promo-v0.6.9.mp4) · [28 秒竖版](https://vegure.github.io/light-ring/media/short-v0.6.9.mp4) · [原版影片与分镜](https://github.com/vegure/light-ring/tree/95dd321e9ebe09c1aea18859100b8ad3ade1e78a/video/v0.6.9) · [在线装配](https://vegure.github.io/light-ring/v0.6.9/#explode)
 
 ## v0.6.7 · 通风底座
 

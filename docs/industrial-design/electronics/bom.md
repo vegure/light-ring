@@ -1,10 +1,10 @@
-# 主板物料总表 · v0.6.2 · 装配 D
+# Light Ring v0.6.10 · 主板物料总表
 
-[返回电路与制造](README.md) · [总表 CSV](bom.csv) · [逐位号 CSV](placements.csv) · [生产 BOM](../../../hardware/lceda/release/Main_BOM.xlsx) · [贴片坐标](../../../hardware/lceda/release/Main_CPL.xlsx)
+[返回电路与制造](README.md) · [总表 CSV](bom.csv) · [逐位号 CSV](placements.csv) · [生产 BOM](../../../hardware/lceda/release/LightRing-v0.6.10-BOM.xlsx) · [贴片坐标](../../../hardware/lceda/release/LightRing-v0.6.10-CPL.xlsx)
 
 每套用 **1 块裸板、250 件贴片和 3 只后焊探头**。五套净用 5 块板、1,250 件贴片和 15 只探头。另备线束、绝缘材料等。数量未加损耗、料带和起订量。见[五套用量与价格](pricing/README.md)。
 
-**按装配 D 配料。** 丝印仍为 v0.6.2。R24 用 249 kΩ（C2076822），R25 用 100 kΩ（C7468291），两颗一起核对。R3 仍为松下原型号，五套按 [50 颗连续剪带客供](pricing/evidence/R3-CT.png)估价，入库后再上机。
+**按 v0.6.10 同版清单配料。** 核对背面版本丝印。R24 用 249 kΩ（C2076822），R25 用 100 kΩ（C7468291），两颗一起核对。R3 仍为松下原型号，五套按 [50 颗连续剪带客供](pricing/evidence/R3-CT.png)估价，入库后再上机。
 
 **工厂贴片请使用原始两张 XLSX。** 本页和两个 CSV 供核料。C 号链接到 LCSC，旁边的「贴片」进入嘉立创 SMT 查料。后焊探头按原厂完整型号采购，发布表未指定立创编号。
 
@@ -12,7 +12,7 @@
 
 | 类别 | 部位 | 物料与资料 | 一套 | 五套 | 说明 |
 | --- | --- | --- | ---: | ---: | --- |
-| 裸板 | PCB | [Light Ring v0.6.2 · 装配 D](../../../hardware/lceda/release/LightRing-v0.6.2-Gerber.zip) | 1 片 | 5 片 | Ø74 mm 四层 1.6 mm，3313 叠层、沉金 1 µin，阻抗管控选「无要求」 |
+| 裸板 | PCB | [Light Ring v0.6.10 · 装配 D](../../../hardware/lceda/release/LightRing-v0.6.10-Gerber.zip) | 1 片 | 5 片 | Ø74 mm 四层 1.6 mm，3313 叠层、沉金 1 µin，阻抗管控选「无要求」 |
 | 手装 | RT2 U2 顶面 · J6/J7 | [SEMITEC 104NT-4-R025H42G](https://www.semitec-global.com/uploads/2022/01/P18-NT-Thermistor.pdf) | 1 只 | 5 只 | 100 kΩ ±3% · B25/85 4267 K ±2% |
 | 手装 | 电芯 TS · J4/J5 | [SEMITEC 103AT-2](https://www.semitec-global.com/uploads/2022/01/P12-13-AT-Thermistor.pdf) | 1 只 | 5 只 | 10 kΩ ±1% · B25/85 3435 K ±1% |
 | 手装 | 电芯窗口 · J13/J14 | [SEMITEC 104NT-4-R025H42G](https://www.semitec-global.com/uploads/2022/01/P18-NT-Thermistor.pdf) | 1 只 | 5 只 | 100 kΩ ±3% · B25/85 4267 K ±2% |
@@ -85,4 +85,4 @@
 
 - 空贴 9 位为 C5、C25、C30、C31、D2、Q4、R5、U10、U11。保留 R15 直供，R5 不装。
 - 31 处焊盘和孔位为 J2–J16、TP1–TP12 和 H1–H4。J6、J7 已分配给 RT2。J12 第 5–8 脚与板载功放共用，不接旧功放板。
-- [复算脚本](build_bom.py)只读 v0.6.2 主板工程和发布文件。[复核方法](README.md#复核物料表)列出了输入与适用范围。
+- [复算脚本](build_bom.py)只读 v0.6.10 主板工程和发布文件。[复核方法](README.md#复核物料表)列出了输入与适用范围。

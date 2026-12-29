@@ -1,12 +1,12 @@
-# light-ring v0.6.9 固件
+# Light Ring v0.6.10 ESP32-S3 固件
 
-面向 v0.6.2 四层一体式主板，使用 ESP32-S3-MINI-1U-N8、ICS-43434 和板载 MAX98357AETE+T。基础版保留五种离线玩法和麦克风律动，**默认关断功放**。只有选装语音功能并发起对话时才使用 Wi-Fi。
+面向 v0.6.10 四层一体式主板，使用 ESP32-S3-MINI-1U-N8、ICS-43434 和板载 MAX98357AETE+T。基础版保留五种离线玩法和麦克风律动，**默认关断功放**。只有选装语音功能并发起对话时才使用 Wi-Fi。
 
 **刷写前核对板号和探头。** 四种固件都要求 RT1 和 J6/J7 的独立板温探头 RT2。GPIO5 由 RT2 专用，已取消 FSR 选件。旧板未接 RT2 时会保持熄灯、禁音和 USB100，不能用固定电阻代替温度探头。J12 第 5～8 脚与板载功放共用，所有版本都会驱动这些引脚。不要接旧功放板或其他输出源。普通电脑 USB 口冷启动时，设备默认熄灯留在下载待机状态。按住 BOOT 复位可进 ROM 下载模式。
 
 > **尚未上板。** 开发环境为 ESP-IDF v6.1.1。电脑端测试覆盖双探头故障与回差、中档累计与高亮超时、冷却和唤醒、USB 过热会话锁、降档和恢复、逐灯保护、手势、功放禁用、录音取消及音频转换。扬声器负载尚未验证，未使用真实凭据测试云端对话。
 
-构建环境、默认镜像摘要、复跑命令与待测项目见 [v0.6.9 核验记录](VALIDATION-v0.6.9.md)。该记录保存原装配的构建快照。装配 D 只更新了三处固件源码注释，原始文件校验值保留作历史依据。
+构建环境、默认镜像摘要、复跑命令与待测项目见 [v0.6.10 核验记录](VALIDATION-v0.6.10.md)。本版将应用描述符、板号与整机版本统一为 `v0.6.10`。保留装配 D 的电压换算、灯效、温控和保护逻辑。
 
 ## 为什么用 ESP-IDF
 
@@ -27,25 +27,25 @@
 cmake -S test -B build-host && cmake --build build-host && ctest --test-dir build-host --output-on-failure
 
 # 基础版（先 source ESP-IDF v6.1.1 的 export.sh，PORT 换成实际串口）
-idf.py -B build-v069-stock -D SDKCONFIG="$PWD/build-v069-stock/sdkconfig" \
+idf.py -B build-v0.6.10-stock -D SDKCONFIG="$PWD/build-v0.6.10-stock/sdkconfig" \
   -D SDKCONFIG_DEFAULTS=sdkconfig.defaults build
-idf.py -B build-v069-stock -p PORT flash monitor
+idf.py -B build-v0.6.10-stock -p PORT flash monitor
 ```
 
 每个配置使用独立的新构建目录。已有的 `sdkconfig` 优先于默认值，切勿复用开启过音效的配置做首次上电。基础版烧录前检查构建目录下的 `sdkconfig`，确认没有 `CONFIG_LR_SPEAKER=y` 和 `CONFIG_LR_VOICE=y`。
 
-芯片进入深睡后 USB 串口会消失，需要按键唤醒，或按住 BOOT 复位进下载模式。可选器件（触摸、LTR-303、MAX17048、震动马达）在 `idf.py -B build-v069-stock menuconfig` → *Light ring optional parts* 打开，默认全关。目前只有驱动接口，玩法没有用到。
+芯片进入深睡后 USB 串口会消失，需要按键唤醒，或按住 BOOT 复位进下载模式。可选器件（触摸、LTR-303、MAX17048、震动马达）在 `idf.py -B build-v0.6.10-stock menuconfig` → *Light ring optional parts* 打开，默认全关。目前只有驱动接口，玩法没有用到。
 
 本机安装 ESP-IDF 时遇到过：Python 3.14 下依赖解析失败，换 3.13 并使用官方 PyPI 后成功；GitHub 下载中断时可设 `IDF_GITHUB_ASSETS=dl.espressif.com/github_assets`。
 
 ## 首件低亮逐灯检查
 
-仅用于 v0.6.2 R15 直供版台架，默认关闭。按[电源与上电验收](../hardware/lceda/assembly/charge.md)完成断电检查、限流启动和模拟充电验证，暂不接真电芯和扬声器。将 `PORT` 换成实际串口。
+仅用于 v0.6.10 R15 直供版台架，默认关闭。按[电源与上电验收](../hardware/lceda/assembly/charge.md)完成断电检查、限流启动和模拟充电验证，暂不接真电芯和扬声器。将 `PORT` 换成实际串口。
 
 ```sh
-idf.py -B build-v069-led-test -D SDKCONFIG="$PWD/build-v069-led-test/sdkconfig" \
+idf.py -B build-v0.6.10-led-test -D SDKCONFIG="$PWD/build-v0.6.10-led-test/sdkconfig" \
   -D 'SDKCONFIG_DEFAULTS=sdkconfig.defaults;sdkconfig.led-test' build
-idf.py -B build-v069-led-test -p PORT flash monitor
+idf.py -B build-v0.6.10-led-test -p PORT flash monitor
 ```
 
 启动日志应含 `LED TEST D101-D176 RGB`。先确认两处板温读数有效。点灯时拔掉电脑 USB，由可浮地、能吸收充电电流的电池模拟器单独供电（例如 3.9 V，J3 不接系统地），或用已稳定切入 RILIM 的限流 5 V USB-C 电源。USB100 下即使确认过电池也禁灯。
@@ -59,18 +59,18 @@ idf.py -B build-v069-led-test -p PORT flash monitor
 **离线音效**需显式开启 `LR_SPEAKER`。上电不播放提示音。切换玩法、亮度时各有一种提示音，播放期间暂停音乐律动的麦克风采集。以下命令在 `firmware/` 下运行。
 
 ```sh
-idf.py -B build-v069-speaker -D SDKCONFIG="$PWD/build-v069-speaker/sdkconfig" \
+idf.py -B build-v0.6.10-speaker -D SDKCONFIG="$PWD/build-v0.6.10-speaker/sdkconfig" \
   -D 'SDKCONFIG_DEFAULTS=sdkconfig.defaults;sdkconfig.speaker' build
 ```
 
 **AI 对话**还需要装好 2.4 GHz 天线，部署[单设备 HTTPS 网关](../voice-gateway/README.md)。下面的配置同时启用音效、证书有效期检查和较大的应用分区。切换分区方案后要连同分区表一起烧录，避免只刷应用。
 
 ```sh
-idf.py -B build-v069-voice -D SDKCONFIG="$PWD/build-v069-voice/sdkconfig" \
+idf.py -B build-v0.6.10-voice -D SDKCONFIG="$PWD/build-v0.6.10-voice/sdkconfig" \
   -D 'SDKCONFIG_DEFAULTS=sdkconfig.defaults;sdkconfig.voice' menuconfig
-idf.py -B build-v069-voice build
-# 将 PORT 换成实际串口，音效版将 build-v069-voice 换成 build-v069-speaker
-idf.py -B build-v069-voice -p PORT flash monitor
+idf.py -B build-v0.6.10-voice build
+# 将 PORT 换成实际串口，音效版将 build-v0.6.10-voice 换成 build-v0.6.10-speaker
+idf.py -B build-v0.6.10-voice -p PORT flash monitor
 ```
 
 在 *Light Ring speaker and voice* 填入 `LR_WIFI_SSID`、`LR_WIFI_PASSWORD`（WPA2/WPA3）、`LR_VOICE_URL`（如 `https://voice.example.com/v1/talk`）和 `LR_DEVICE_TOKEN`。设备令牌须匹配网关的 `LIGHT_RING_TOKEN`。模型 API 密钥只放在网关。设备令牌和 Wi-Fi 密码会写入本地构建文件和固件，请勿分享。缺少配置时只保留音效。
@@ -149,8 +149,8 @@ idf.py -B build-v069-voice -p PORT flash monitor
 
 **电压和板温。** ADC1 用 6 dB 衰减和出厂校准，按 [乐鑫给出的有效量程](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html#adc) 处理 0–1600 mV。只要电压或温度读数无效，就停灯、停音并回到 USB100。串口每 5 s 分别打印 RT1 和 RT2 读数与有效标志（1 有效、0 无效），同时显示供电上限、当前帧 RGB 估值、档位 0/1/2、高亮与冷却剩余时间、中档剩余额度、已连续低档冷却时间、电池及 CC 状态。供电上限不代表实际电流，降档会额外告警。
 
-- **按装配清单确认 R24 和 R25。** 装配 D 与原装配都使用丝印 v0.6.2 的主板。D 的上臂 R24 为 249 kΩ，下臂 R25 为 100 kΩ。原装配为 2.49 MΩ / 1 MΩ。两颗须成对核对，混装会使 VBAT 读数失真。两版的换算倍率均为 3.49，C19 均为 100 nF，名义时间常数分别为 7.13 ms 和 71.35 ms。
-- 两版冷启动时都先等 600 ms，再间隔 100 ms 复读，首对读数相差超过 100 mV 时保持熄灯并重采。深睡时分压不断电，唤醒直接做双读。3.7 V 时装配 D 的分压支路约 10.60 µA，比原装配增加 9.54 µA。D 对短时压降更敏感，须按[电压验收步骤](../hardware/lceda/assembly/charge.md)复测负载脉冲、关机反灌和低电量切换。
+- **按装配清单确认 R24 和 R25。** 丝印 v0.6.10 的主板采用装配 D，上臂 R24 为 249 kΩ，下臂 R25 为 100 kΩ。早期高阻装配使用 2.49 MΩ / 1 MΩ。两颗须成对核对，混装会使 VBAT 读数失真。两版的换算倍率均为 3.49，C19 均为 100 nF，名义时间常数分别为 7.13 ms 和 71.35 ms。
+- 冷启动时先等 600 ms，再间隔 100 ms 复读，首对读数相差超过 100 mV 时保持熄灯并重采。深睡时分压不断电，唤醒直接做双读。3.7 V 时装配 D 的分压支路约 10.60 µA，比原装配增加 9.54 µA。D 对短时压降更敏感，须按[电压验收步骤](../hardware/lceda/assembly/charge.md)复测负载脉冲、关机反灌和低电量切换。
 - VBAT <3.65 V 限 100 mA，高于 3.75 V 持续 5 s 恢复。低于 3.55 V 或电池读数无效时立即熄灯、静音，读数须恢复至 ≥3.65 V 并保持 500 ms 才能解除锁定。无 USB 且锁定满 2 s 后保存设置并关机。无 USB 时稳定首读已低于 3.55 V，或芯片欠压复位，直接关机。
 - 板上 RT1 [Murata NCU15WF104D60RC](https://www.murata.com/-/media/webrenewal/products/thermistor/ntc/ncu/ncu15.ashx?cvid=20240717023829000000&la=en-us#page=2) 为 100 kΩ ±0.5%，按 B25/50 = 4250 K 估算。R27 上拉 249 kΩ，RT1 与 150 kΩ 并联。3.3 V、25 °C 时约 641 mV、10.7 µA，RT1 开路约 1241 mV。仅接受 80–1050 mV，极冷或极热时保守停用。
 - 外接板温 RT2 为 [SEMITEC 104NT-4-R025H42G](https://www.semitec-global.com/products/thermistor_nt/)，25 °C 时 100 kΩ ±3%，B25/85 为 4267 K ±2%。按 3V3 → R43 18 kΩ → J6 → RT2 → J7（GPIO5）→ R28 10 kΩ → GND 接线。按标称 3.3 V 计算，25 °C 约 258 mV，静态支路约 25.8 µA，随温度升高而增加，深睡仍耗电。开路接近 0 mV，短路约 1179 mV。只接受 60–920 mV。由分压反算阻值后按[厂商阻温参考表](https://www.bondtech.se/downloads/104NT-4-R025H42G_RT_table.pdf)的典型阻值作对数插值。
@@ -197,7 +197,7 @@ idf.py -B build-v069-voice -p PORT flash monitor
 | ≥41 °C | ≤422 mV | ≥430 mV |
 | ≥45 °C | ≤376 mV | ≥478 mV |
 
-39 °C 同时用于高亮准入和常规热熄灯恢复。39～41 °C 每相邻 0.5 °C 仅隔 5～7 mV。探头与电阻公差、ADC 残差和热滞后都会改变真实触发温度，参见[双路探头误差估计](../docs/thermal-assembly-v0.6.9/probe_error.md)。开机日志 `board RT1/RT2 limits C` 给出编译时门限，串口保留两位小数用于比对切换点，显示位数不代表测温精度。
+39 °C 同时用于高亮准入和常规热熄灯恢复。39～41 °C 每相邻 0.5 °C 仅隔 5～7 mV。探头与电阻公差、ADC 残差和热滞后都会改变真实触发温度，参见[双路探头误差估计](../docs/thermal-assembly-v0.6.10/probe_error.md)。开机日志 `board RT1/RT2 limits C` 给出编译时门限，串口保留两位小数用于比对切换点，显示位数不代表测温精度。
 
 **充电保护。** J4/J5 接 103AT-2，J13/J14 接另一个 104NT-4-R025H42G，不得复用 J6/J7 的板温探头。两只独立双线探头都要固定在电芯上。U2 自行监测 TS，U13 和 U14 通过 Q5 控制 CE_N。固件只控制输入限流，不能用降亮、关机或 USB100 代替禁充。接真实电池前，先按[电源与上电验收](../hardware/lceda/assembly/charge.md)用模拟器验证充电窗口。
 

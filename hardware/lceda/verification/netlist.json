@@ -32,7 +32,7 @@
   "assembly": "D",
   "baseline": "KiCad v0.6 bare-board pins, with FSR_BIAS -> RT2_BIAS and FSR_ADC -> RT2_ADC, J6 and J7 now used for assembly.",
   "baseline_commit": "95dd321e9ebe09c1aea18859100b8ad3ade1e78a",
-  "checked_at": "2026-12-29T13:12:19+08:00",
+  "checked_at": "2026-12-29T14:25:07+08:00",
   "drc_state": "passed",
   "drc_total": 0,
   "drc_types": {},
@@ -86,6 +86,7 @@
     "Symbol": 290
   },
   "pcb_bom_positions": 250,
+  "release": "v0.6.10",
   "schematic_bom_groups_including_manual_RT2": 47,
   "schematic_bom_positions": 251,
   "source_format": {

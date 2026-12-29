@@ -1,12 +1,12 @@
-# Light Ring v0.6.2 · 装配 D · 嘉立创 EDA 专业版
+# Light Ring v0.6.10 · 嘉立创 EDA 专业版
 
-[打开工程](LightRing-v0.6.2/LightRing-v0.6.2.eprj3) · [10 页原理图](verification/LightRing-v0.6.2-D-Schematic.pdf) · [系统总览](LightRing-v0.6.2/sch/light-ring/light-ring.esch2) · [主板](LightRing-v0.6.2/pcb/light-ring.epcb2) · [正面](verification/top.png) · [背面](verification/bottom.png) · [固件](../../firmware/README.md) · [整机热模型](../../docs/thermal-assembly-v0.6.9/README.md)
+[打开工程](LightRing-v0.6.10/LightRing-v0.6.10.eprj3) · [10 页原理图](verification/LightRing-v0.6.10-Schematic.pdf) · [系统总览](LightRing-v0.6.10/sch/light-ring/light-ring.esch2) · [主板](LightRing-v0.6.10/pcb/light-ring.epcb2) · [正面](verification/top.png) · [背面](verification/bottom.png) · [固件](../../firmware/README.md) · [整机热模型](../../docs/thermal-assembly-v0.6.10/README.md)
 
 **本地检查通过，下一步是板厂 DFM 和首件台架验证。** 主板 Ø74 mm、四层、1.6 mm，保留 76 颗 LED、原单节 603450 电池方案和无散热片结构。先用浮地双向电池模拟器验证。参考保护板最低过充点与 U2 最高终压重叠 5 mV，还须确认实际电池、保护板及电芯温区。不要把 J3 与 J5 短接。另须确认 U9、USB 叠层、C26/C27 卷标和 RT2 贴合。
 
 ## 本次备料与首件验证
 
-板上丝印仍为 v0.6.2。**D 表示装配选料**，与原版使用相同铜、板框、钻孔、阻焊、丝印和锡膏图形。请独立标记料袋与首件，使用本目录同一提交中的全套文件。[逐项变更](verification/changes-D.csv) · [五套估价](../../docs/industrial-design/electronics/pricing/README.md) · [独立复验](verification/CHECK_D.md)
+主板背面丝印为 **LIGHT RING v0.6.10**，与工程名、原理图总览、生产包和固件一致。沿用降本方案 D 的 46 种机贴物料。与参考板相比，仅底面版本字样发生图形变化，铜层、板框、钻孔、阻焊和锡膏图形保持一致。请独立标记料袋与首件，使用本目录同一提交中的全套文件。[逐项变更](verification/changes-D.csv) · [五套估价](../../docs/industrial-design/electronics/pricing/README.md) · [独立复验](verification/CHECK_D.md)
 
 | 位置 | 实装 | 复核重点 |
 | --- | --- | --- |
@@ -23,26 +23,26 @@
 
 在 U2 顶面居中固定一只 **RT2 · SEMITEC 104NT-4-R025H42G**，100 kΩ ±3%，B25/85 为 4267 K ±2%。用两根独立套管绝缘的原引线接到 J6、J7。贴片、补焊、板测后手装。线路上方要跨过元件，按图做治具并检查盖合与绝缘。板上 RT1 保留。J4/J5 和 J13/J14 继续使用各自独立的电芯探头。三只外接探头禁止共线。
 
-[RT2 定位、引线成形及首件检查](assembly/rt2.md) · [三只外接探头备料表](release/Manual_NTC.csv) · [电芯接线、充电窗口与上电验收](assembly/charge.md) · [原理图局部](verification/rt2.png)
+[RT2 定位、引线成形及首件检查](assembly/rt2.md) · [三只外接探头备料表](release/LightRing-v0.6.10-Manual_NTC.csv) · [电芯接线、充电窗口与上电验收](assembly/charge.md) · [原理图局部](verification/rt2.png)
 
 ![从背面装配 U2 顶面探头和绝缘引线](assembly/rt2.svg)
 
 - 3V3 → R43 18 kΩ → J6 → RT2 → J7 / GPIO5 → R28 10 kΩ → GND。25 °C 下 J7 约 258 mV，温度升高时电压升高。RT2 检测 U2 表面，无法代替电芯探头或给出结温。RT2 缺装时当前固件会停灯、停音并保持 USB100。
 - 高亮只在电池和温度条件满足时手动开启，最长 60 秒，期满回中档或更低，冷却至少 60 秒。中亮累计 15 分钟后降至低亮。外供时 RGB 发光估算上限 100 mA，USB100 模式进一步限至 30 mA 或 0。输入限流、实际充电电流和整机电流分别测量。见[控制策略与故障回差](../../firmware/README.md#限流与保护)。
-- [原理图传感器页](LightRing-v0.6.2/sch/light-ring-sensors/light-ring-sensors.esch2)中的 RT2 计入原理图物料，关闭「转到 PCB」。编辑器可能将其灰显。它的两脚分别接在 J6、J7，板端现有焊盘 Ø1.50 mm，无锡膏、无钻孔。导入变更时不要再生成 RT2 封装，也不要把 J6、J7 当连接器采购或装压力片。R5 保持空贴。
+- [原理图传感器页](LightRing-v0.6.10/sch/light-ring-sensors/light-ring-sensors.esch2)中的 RT2 计入原理图物料，关闭「转到 PCB」。编辑器可能将其灰显。它的两脚分别接在 J6、J7，板端现有焊盘 Ø1.50 mm，无锡膏、无钻孔。导入变更时不要再生成 RT2 封装，也不要把 J6、J7 当连接器采购或装压力片。R5 保持空贴。
 - 原始 v0.6.2 与 `ef03957` 的板端连通关系相同。把 `FSR_BIAS`、`FSR_ADC` 改名为 `RT2_BIAS`、`RT2_ADC`，只涉及 5 个脚。J6 和 J7 取消原有选装标记，背面丝印更新为 RT2 和版本号。无元件、铜层、板框、钻孔或阻焊的几何改动。唯一新增元件是手焊的 RT2。
 
 ## 本版制造文件
 
 | 文件 | 用途与复核 |
 | --- | --- |
-| [Gerber](release/LightRing-v0.6.2-Gerber.zip) | 四层铜、双面阻焊、双面丝印、外形、两份钻孔和双面实装锡膏，共 13 个文件。PTH 已包含全部过孔和四个镀槽 |
-| [实装 BOM](release/Main_BOM.xlsx) | 46 种物料全部有立创编号，覆盖 250 个实装位置。见[型号和库存核对表](verification/sourcing.csv)及[三种 TDK 电容的验料要求](verification/tdk.md) |
-| [贴片坐标](release/Main_CPL.xlsx) | [逐位号复核](verification/placements.csv)与 BOM 一一对应，正面 153、背面 97。原点与本版 Gerber 一致，单位 mm，Y 为负，底面无需自行镜像 |
-| [后焊测温件](release/Manual_NTC.csv) | 另备 RT2 和原来两只电芯探头。五套共 10 只 104NT 和 5 只 103AT，不导入 SMT |
-| [独立钢网](release/LightRing-v0.6.2-Stencil.zip) | 与 Gerber 中的实装锡膏和外形相同，仅供单独制网。顶面 460、底面 362 个开口 |
+| [Gerber](release/LightRing-v0.6.10-Gerber.zip) | 四层铜、双面阻焊、双面丝印、外形、两份钻孔和双面实装锡膏，共 13 个文件。PTH 已包含全部过孔和四个镀槽 |
+| [实装 BOM](release/LightRing-v0.6.10-BOM.xlsx) | 46 种物料全部有立创编号，覆盖 250 个实装位置。见[型号和库存核对表](verification/sourcing.csv)及[三种 TDK 电容的验料要求](verification/tdk.md) |
+| [贴片坐标](release/LightRing-v0.6.10-CPL.xlsx) | [逐位号复核](verification/placements.csv)与 BOM 一一对应，正面 153、背面 97。原点与本版 Gerber 一致，单位 mm，Y 为负，底面无需自行镜像 |
+| [后焊测温件](release/LightRing-v0.6.10-Manual_NTC.csv) | 另备 RT2 和原来两只电芯探头。五套共 10 只 104NT 和 5 只 103AT，不导入 SMT |
+| [独立钢网](release/LightRing-v0.6.10-Stencil.zip) | 与 Gerber 中的实装锡膏和外形相同，仅供单独制网。顶面 460、底面 362 个开口 |
 
-**[制造与贴装工程确认单](release/LightRing-v0.6.2-process.txt) 须单独传递。** Gerber 中的锡膏图形不能指定局部钢网厚度，板厚与免费叠层也需另行确认。使用同一提交内的配套文件。工厂加边、拼板后需同步调整钢网、坐标、Mark 点和工装孔。旧版带框文件、KiCad 坐标及专业版默认全量导出不能与本版混用。
+**[制造与贴装工程确认单](release/LightRing-v0.6.10-process.txt) 须单独传递。** Gerber 中的锡膏图形不能指定局部钢网厚度，板厚与免费叠层也需另行确认。使用同一提交内的配套文件。工厂加边、拼板后需同步调整钢网、坐标、Mark 点和工装孔。旧版带框文件、KiCad 坐标及专业版默认全量导出不能与本版混用。
 
 - 专业版原始坐标含 290 个位置。排除 31 个裸焊盘或孔位，以及 C5、C25、C30、C31、D2、Q4、R5、U10、U11。J6、J7 已包括在前 31 项中。R15 直通，R5 不装。原始锡膏含 855 个开口，本版按位号去掉 33 个不贴装开口。后续重新导出时须重做筛选。
 - J1、U7 在默认坐标里被标为非 SMD。本版用封装参考点校对，J1 为 (100, −134.65) 底面 180°，U7 为 (90.2524, −127.4912) 底面 0°。专业版 Mid 点的 Y 分别偏移 +1.513 和 −0.3268 mm。贴装前在工厂预览中复核机器吸取中心、零度定义、USB 壳脚补焊和麦克风声孔。U6 按 ESP32-S3-MINI-1U-N8 匹配，历史封装名含 S2。
@@ -60,15 +60,15 @@
 
 **C26、C27 须按批次验料。** 商城附件指向普通系列。到料须核对完整卷标 `C1005X7R1H102KT000S` 和软端头规格 `C1005X7R1H102K050BE`。无法追溯时暂停贴装，拒收普通 `050BA` 或 `T000F`。[查看原厂编码与交叉证据](verification/tdk.md)。
 
-从专业版导出的默认 BOM 按显示属性拆分，PCB 为 50 行、250 件，原理图为 51 行、251 件，含手装 RT2。按 `Manufacturer Part` 与 `LCSC` 归并后分别为 46 和 47 种，去掉 RT2 后两端 250 机贴位完全一致。D127、D128 的避让封装与其余灯共用一个采购料号，保留实际焊盘与坐标。请使用发布的 `Main_BOM.xlsx` 与 `Main_CPL.xlsx`。[重建生产文件的步骤](process46.md) · [导出记录与钢网核对](verification/audit46.json)
+从专业版导出的默认 BOM 按显示属性拆分，PCB 为 50 行、250 件，原理图为 51 行、251 件，含手装 RT2。按 `Manufacturer Part` 与 `LCSC` 归并后分别为 46 和 47 种，去掉 RT2 后两端 250 机贴位完全一致。D127、D128 的避让封装与其余灯共用一个采购料号，保留实际焊盘与坐标。请使用发布的 `LightRing-v0.6.10-BOM.xlsx` 与 `LightRing-v0.6.10-CPL.xlsx`。[重建生产文件的步骤](process46.md) · [导出记录与钢网核对](verification/audit46.json)
 
 [库存快照](verification/sourcing.csv)来自 2026-12-29 北京时间 13:00–13:02。5 套机贴净用 1,250 件，计划备 1,895 件，含 50 颗 R3。其余 45 种公库数量当时覆盖计划。R3（C543790）公库仅 1 颗，改按原型号连续剪带整段客供估价，投产前核验带长、预入库和交期。U6–U9 和 D101–D176 按标准型 SMT 备料，U6 以完整模组型号及外接天线座核对。未锁料。
 
-## 装配 D 的复核结果
+## v0.6.10 复核结果
 
 在专业版 4.1.140 离线打开并保存 6 张原理图和 PCB 后，保留实测的实例属性变更，剔除编辑器自动写回的无关坐标与显示设置。更新 R24 本地器件的标称值副本。源文件格式校验覆盖 10 页原理图及 1 块板，0 错误、0 警告，11 条指向其他文件的提示均已在工程索引找到。关闭再打开后执行[严格 ERC、DRC 和网表复查](verification/netlist.json)，0 违规、0 检查失败、0 飞线。导出 PDF 的阅读副本仅隐藏符号中叠印的 KiCad 关键字与封装筛选字段，除工程 ID 外，专业版原理图网表完全一致。
 
-对照 `95dd321`，870 个板端逻辑脚网名一致，RT2 两脚另核。IPC-D-356A 电测表核对 883 个编号焊盘及 643 个过孔的分网计数。Gerber 与钻孔独立重建 150 网，未发现开短路。13 个生产图形和钻孔文件有效指令等效，四层铜几何差异面积为 0。独立副本复铺 8 个铜区，再跑详细 DRC，0 违规、0 飞线。仅顶铜有约 0.00000046 mm² 的微小轮廓差，网络与最小铜距不变。[逐层与逐位验证](verification/independent-d/result.json) · [分配规则](verification/rules.json)
+对照 `95dd321`，870 个板端逻辑脚网名一致，RT2 两脚另核。IPC-D-356A 电测表核对 883 个编号焊盘及 643 个过孔的分网计数。Gerber 与钻孔独立重建 150 网，未发现开短路。13 个生产图形及钻孔文件中，12 个有效指令等效，另一个仅更新了底面丝印版本号，四层铜几何差异面积为 0。独立副本复铺 8 个铜区，再跑详细 DRC，0 违规、0 飞线。仅顶铜有约 0.00000046 mm² 的微小轮廓差，网络与最小铜距不变。[逐层与逐位验证](verification/independent-d/result.json) · [分配规则](verification/rules.json)
 
 [全部过孔到阻焊开窗的距离](verification/via-clearance.csv)按成品图形量得。643 孔设计上双面均不开窗，孔边到窗口最近为 0.110 mm。按孔边至开窗小于 0.35 mm 初筛，551 孔至少一面需核对。嘉立创[四层默认塞油说明](https://www.jlc.com/portal/q33i42137.html)与[邻近开窗限制](https://www.jlc.com/portal/1/serviceGuide)须一并看。该数量是复核范围，厂方的实际量距基准、可塞范围与绝缘方案由 CAM 确认。重点核对 J1 壳下，未经确认不得自行开窗。[离线测量脚本](via_audit.py)
 
@@ -78,7 +78,7 @@
 
 ### 原始 v0.6.2 与 ef03957 的核对
 
-原理图含后焊件共 872 个编号脚。专业版用于转板的两端网表均只计板上 870 个编号脚，另从器件属性、引脚坐标、连接线和原理图 BOM 检查 RT2 两脚。仍有 9 个空贴器件，J6、J7 已改成使用中的裸盘。复查原理图层次与板端网络可从仓库根目录执行 `python3 hardware/lceda/check_v062.py`。此脚本限定当前结构，不能代替专业版 DRC 和成品图形检查。
+原理图含后焊件共 872 个编号脚。专业版用于转板的两端网表均只计板上 870 个编号脚，另从器件属性、引脚坐标、连接线和原理图 BOM 检查 RT2 两脚。仍有 9 个空贴器件，J6、J7 已改成使用中的裸盘。复查原理图层次与板端网络可从仓库根目录执行 `python3 hardware/lceda/check_v0610.py`。此脚本限定当前结构，不能代替专业版 DRC 和成品图形检查。
 
 重新导出生产文件后，13 项中仅背面丝印有效绘图变化，贴片 BOM 与 CPL 逐格一致。独立副本重铺 8 个铜区再导出，除两面铜的轮廓指令外其余制造图形一致。比较铜区并集，底面及两内层几何差集为空，顶面相差约 0.00000046 mm² 的一个三角形。两份均从铜层与钻孔独立重建 150 条网络，开路、短路均为 0。[几何复查](verification/fabrication.json)记录坐标与面积。再从实际工作目录重新打开和导出，绘图指令、钻孔、坐标和两份 BOM 与发布副本复核一致。
 
@@ -110,13 +110,13 @@
 
 ![原始与优化后顶层 Gerber 等比例对照](verification/led-d0.png)
 
-v0.6.2 保留四段圆弧。重铺后已在本版顶层 Gerber 中再次验证上述环带连续。
+v0.6.10 保留四段圆弧。重铺后已在本版顶层 Gerber 中再次验证上述环带连续。
 
 ### 工程与制造检查
 
 下列前两项记录从 KiCad 迁入时的处理。本版保留了这些调整。
 
-1. [导入时的 10 项 DRC](verification/drc-before.csv) 中，6 项来自 USB 插座与灯珠，4 项来自禁铺边界。固定 J1，仅将 D127、D128 放在 (98, −133.9411)、(102, −133.9411)，均为正面 180°。调整局部走线及四个过孔。外圈半径 34 mm，USB 附近三个灯距约 6.89、4.00、6.89 mm。使用 v0.6.9 配套结构，首件复核灯罩、亮斑与插拔。
+1. [导入时的 10 项 DRC](verification/drc-before.csv) 中，6 项来自 USB 插座与灯珠，4 项来自禁铺边界。固定 J1，仅将 D127、D128 放在 (98, −133.9411)、(102, −133.9411)，均为正面 180°。调整局部走线及四个过孔。外圈半径 34 mm，USB 附近三个灯距约 6.89、4.00、6.89 mm。使用 v0.6.10 配套结构，首件复核灯罩、亮斑与插拔。
 2. 保留 3 个禁铺区，重建 8 个铺铜区。铺铜对相应铜对象的最小间距由 0.15 提至 0.165 mm，对孔槽由 0.20 提至 0.21 mm。未放宽间距或屏蔽违规。整理双面丝印和方向标记，并同步原理图中的封装副本。
 3. [原生网表与 DRC](verification/netlist.json) 覆盖 10 张原理图和 1 块 PCB。专业版 4.1.140 重新打开及独立重新铺铜后，原理图检查、PCB DRC、失败检查、飞线均为 0。按两条网络的上述更名逐脚对照[引脚基线](baseline/pins.csv)，290 个位号、870 个编号引脚、846 个接入 150 条网络、24 个 NC。两端器件关联、电气与实装差异为 0。[检查记录](verification/rules.json)中的分类数量只统计命名网络。KiCad 基线的 164 条默认网还包括 24 个 NC。格式校验 21 份文件无错误或警告，12 条跨文件引用信息在整工程载入时复核。
 4. [Gerber 与钻孔复核](verification/fabrication.json) 从四层成品图形和钻孔重建连接，883 个实体焊盘无开短路。核对 2,407 段直线、4 段圆弧、643 个过孔、4 个 G85 镀槽及 7 个非镀孔。最小异网铜距约 0.131 mm，非镀孔边到铜 0.207 mm，板边到铜 0.242 mm，过孔钻边到开窗 0.110 mm。按图形计算，未含制造公差。
@@ -145,8 +145,8 @@ v0.6.2 保留四段圆弧。重铺后已在本版顶层 Gerber 中再次验证�
 
 切换版本或从 Git 更新前，先保存工作并关闭工程，更新完成后再打开。4.1.140 在已打开的 PCB 上热更新规则时，可能产生临时重复的大小写分类。批量替换文件后还可能单独保留原理图旧缓存，重新打开工程后应复核两端的物料及网表。
 
-保留整个 [LightRing-v0.6.2](LightRing-v0.6.2/) 目录，使用仓库中的入口。修改原理图后，在 PCB 编辑器选择「设计 → 从原理图导入变更」。先检查增删、网络、封装和规则预览。当前版本原理图接口能读出分类成员和线宽定义，但分类的规则关联字段为空。PCB 上已验证分类和逐网绑定，导入后复查 140/9/1 的数量、线宽、过孔和两对差分线。每次变更后重新铺铜、检查 DRC 和飞线，更新制造资料。在仓库根目录用 `shasum -a 256 -c hardware/lceda/verification/SHA256SUMS` 校验本版文件。
+保留整个 [LightRing-v0.6.10](LightRing-v0.6.10/) 目录，使用仓库中的入口。修改原理图后，在 PCB 编辑器选择「设计 → 从原理图导入变更」。先检查增删、网络、封装和规则预览。当前版本原理图接口能读出分类成员和线宽定义，但分类的规则关联字段为空。PCB 上已验证分类和逐网绑定，导入后复查 140/9/1 的数量、线宽、过孔和两对差分线。每次变更后重新铺铜、检查 DRC 和飞线，更新制造资料。在仓库根目录用 `shasum -a 256 -c hardware/lceda/verification/SHA256SUMS` 校验本版文件。
 
-[原始 KiCad 10 工程](baseline/LightRing-v0.6-KiCad.zip) 含迁入时的 21 份源文件。原始[贴片坐标](baseline/positions.csv)仅用于对照。本批在 `eda/lceda-v0.6.2-d` 分支维护专业版工程，修改不会自动回写 KiCad。仓库其余路径可能对应不同版本。
+[原始 KiCad 10 工程](baseline/LightRing-v0.6-KiCad.zip) 含迁入时的 21 份源文件。原始[贴片坐标](baseline/positions.csv)仅用于对照。本版在 `main` 分支维护专业版工程，修改不会自动回写 KiCad。
 
 本地 LED 和 USB-C 封装分别基于 KiCad 10.0.9 库的 `LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm` 和 `Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12`。v0.6 调整丝印与插座短槽，沿用 [KiCad 库许可](https://www.kicad.org/libraries/license/)（[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 及其例外条款）。U15 的封装和模型来自原工程。

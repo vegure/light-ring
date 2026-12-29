@@ -1,16 +1,16 @@
-# 电路与制造 · 主板 v0.6.2 · 装配 D
+# Light Ring v0.6.10 · 电路与制造
 
 [装配 D 位号、型号与立创编号](bom.md) · [逐位坐标](placements.csv) · [五套计价](pricing/README.md) · [分工序生产文件][release]
 
-[返回首页](../../../README.md) · [采购核对 CSV](bom.csv) · [嘉立创 EDA 工程][project] · [旋转看灯面](https://vegure.github.io/light-ring/v0.6.9/#face) · [查看背面](https://vegure.github.io/light-ring/v0.6.9/#reverse)
+[返回首页](../../../README.md) · [采购核对 CSV](bom.csv) · [嘉立创 EDA 工程][project] · [旋转看灯面](https://vegure.github.io/light-ring/v0.6.10/#face) · [查看背面](https://vegure.github.io/light-ring/v0.6.10/#reverse)
 
-**一块直径 74 mm 的四层板**，正面放 76 颗可寻址 RGB 灯珠、76 颗相邻电容和一颗中心按键。背面集成 ESP32-S3 模组、麦克风、惯性传感器、磁力计、充电保护和扬声器功放。主板 v0.6.2 配合 [固件 v0.6.9][firmware] 和 [封闭机身](../../../enclosure/product/v0.6.9/README.md)。
+**一块直径 74 mm 的四层板**，正面放 76 颗可寻址 RGB 灯珠、76 颗相邻电容和一颗中心按键。背面集成 ESP32-S3 模组、麦克风、惯性传感器、磁力计、充电保护和扬声器功放。主板 v0.6.10 配合 [固件 v0.6.10][firmware] 和 [封闭机身](../../../enclosure/product/v0.6.10/README.md)。
 
 | 灯面 · 153 个贴装位 | 背面 · 97 个贴装位 |
 | :---: | :---: |
 | [![灯面 Gerber，三圈 LED 的 V 标记朝向一脚](../../../hardware/lceda/verification/top.png)][front] | [![背面 Gerber，USB-C 在下，J6 和 J7 改接 RT2](../../../hardware/lceda/verification/bottom.png)][back] |
 
-两图由生产图层生成，均从该面正视，金色表示阻焊开窗。点击可放大。焊盘、轮廓和丝印可用于查位置，元件朝向还要对照坐标表与原厂封装。
+两图由[制板图层绘图程序](board_views.py)生成，均从该面正视，金色表示阻焊开窗，白色圆点同时标示钻孔位置。过孔设计为双面盖油。点击可放大。焊盘、轮廓和丝印可用于查位置，元件朝向还要对照坐标表与原厂封装。
 
 > **首件尚待厂审和台架验证。** 先确认 R3 连续剪带、富捷电阻焊盘与钢网、U9 局部网厚及 C26/C27 批次。首次上电用浮地双向电池模拟器和绝缘样块，真实电芯先断开。**禁止短接 J3 与 J5。**
 
@@ -20,9 +20,9 @@
 
 45 种由 SMT 料库供应，快照库存均覆盖计划。输入限流电阻 R3（C543790）仍指定松下 ERJU2RD1201X。库中仅见 1 颗，预算按[同型号 50 颗剪带](pricing/evidence/R3-CT.png)全额客供，须先确认连续料带和入库条件。价格、库存和工厂接单条件尚未锁定。
 
-## 如何确认装配 D
+## 如何确认主板与用料
 
-主板丝印仍为 v0.6.2。领料时用同一发布清单的 [BOM][bom] 与 [CPL][cpl]，凭 R24、R25 的标值和立创编号区分装配。**R24、R25 必须成对核对。** R24 与 R27 同为松下 ERJ2RKF2493X，R25 与 R6 同为富捷 FRP0402F1003TS。五种富捷 FRP 共 31 个贴装位，另有 R24 改用已有的松下料号。
+本版采用降本方案 D。背面丝印 **LIGHT RING v0.6.10**，原理图、工程和贴片清单采用同一版本。领料时用同一发布清单的 [BOM][bom] 与 [CPL][cpl]，凭 R24、R25 的标值和立创编号区分装配。**R24、R25 必须成对核对。** R24 与 R27 同为松下 ERJ2RKF2493X，R25 与 R6 同为富捷 FRP0402F1003TS。五种富捷 FRP 共 31 个贴装位，另有 R24 改用已有的松下料号。
 
 | 立创编号 | 规格 | 位号 | 上电前与首件检查 |
 | --- | --- | --- | --- |
@@ -132,7 +132,7 @@ L3 的 I²C 时钟线已绕出 U9 本体投影。装机时仍须筛查螺钉、�
 
 ```sh
 H="../../../hardware/lceda"
-python3 -B "$H/check_v062.py"
+python3 -B "$H/check_v0610.py"
 python3 -B build_bom.py "$H" --check
 python3 -B pricing/calculate.py --check
 ```
@@ -140,19 +140,19 @@ python3 -B pricing/calculate.py --check
 [生成脚本](build_bom.py)核对 8 份直接输入与[发布文件摘要][sums]、板端实装属性、BOM、CPL、物料记录、坐标、钻带及钢网。去掉 `--check` 可在本目录重建三份表。库存与单价单独保存在[询价目录](pricing/)。
 
 [tag]: ../../../
-[project]: ../../../hardware/lceda/LightRing-v0.6.2
+[project]: ../../../hardware/lceda/LightRing-v0.6.10
 [release]: ../../../hardware/lceda/release
-[entry]: ../../../hardware/lceda/LightRing-v0.6.2/LightRing-v0.6.2.eprj3
-[pcb]: ../../../hardware/lceda/LightRing-v0.6.2/pcb/light-ring.epcb2
+[entry]: ../../../hardware/lceda/LightRing-v0.6.10/LightRing-v0.6.10.eprj3
+[pcb]: ../../../hardware/lceda/LightRing-v0.6.10/pcb/light-ring.epcb2
 [front]: ../../../hardware/lceda/verification/top.png
 [back]: ../../../hardware/lceda/verification/bottom.png
 [pads]: ../../../hardware/lceda/verification/pads.png
-[gerber]: ../../../hardware/lceda/release/LightRing-v0.6.2-Gerber.zip
-[process]: ../../../hardware/lceda/release/LightRing-v0.6.2-process.txt
-[bom]: ../../../hardware/lceda/release/Main_BOM.xlsx
-[cpl]: ../../../hardware/lceda/release/Main_CPL.xlsx
-[manual]: ../../../hardware/lceda/release/Manual_NTC.csv
-[stencil]: ../../../hardware/lceda/release/LightRing-v0.6.2-Stencil.zip
+[gerber]: ../../../hardware/lceda/release/LightRing-v0.6.10-Gerber.zip
+[process]: ../../../hardware/lceda/release/LightRing-v0.6.10-process.txt
+[bom]: ../../../hardware/lceda/release/LightRing-v0.6.10-BOM.xlsx
+[cpl]: ../../../hardware/lceda/release/LightRing-v0.6.10-CPL.xlsx
+[manual]: ../../../hardware/lceda/release/LightRing-v0.6.10-Manual_NTC.csv
+[stencil]: ../../../hardware/lceda/release/LightRing-v0.6.10-Stencil.zip
 [rt2]: ../../../hardware/lceda/assembly/rt2.md
 [wire]: ../../../hardware/lceda/assembly/rt2.svg
 [charge]: ../../../hardware/lceda/assembly/charge.md
@@ -165,8 +165,8 @@ python3 -B pricing/calculate.py --check
 [usb]: ../../../hardware/lceda/verification/usb.json
 [sums]: ../../../hardware/lceda/verification/SHA256SUMS
 [firmware]: ../../../firmware/README.md
-[heat]: ../../thermal-assembly-v0.6.9/README.md
-[bench]: ../../power-v0.6.2/README.md
+[heat]: ../../thermal-assembly-v0.6.10/README.md
+[bench]: ../../power-v0.6.10/README.md
 [espusb]: https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/pcb-layout-design.html#usb
 [jlcusb]: https://www.jlc.com/portal/server_guide_38565.html
 [memsic]: https://www.memsic.com/Public/Uploads/uploadfile/files/20220119/MMC5603NJDatasheetRev.B.pdf#page=18

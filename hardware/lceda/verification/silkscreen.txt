@@ -1,12 +1,23 @@
-T cap=1.08204, text width=0.1500, min stroke=0.1500, edge=1.4434
-Text segments 26 / all silk segments 341
-mask gap=0.181227, <0.15=0, overlap=0
-other drill gap>=0.400000, <0.15=0, overlap=0
-text-via gap>=0.400000, <0.15=0, overlap=0
-all-via gap=0.160001, <0.15=0, overlap=0
-B cap=1.08204, text width=0.1500, min stroke=0.1200, edge=0.2461
-Text segments 993 / all silk segments 7533
-mask gap=0.165000, <0.15=0, overlap=0
-other drill gap=0.191240, <0.15=0, overlap=0
-text-via gap=0.163111, <0.15=0, overlap=0
-all-via gap=0.157000, <0.15=0, overlap=0
+Light Ring v0.6.10 | distances in mm, nominal CAM polygons
+Drills include tool radius. Text height measured on cap centre lines.
+A distance of zero indicates contact. No printer or drill tolerance applied.
+
+Top
+text segments 26
+text width 0.1500, minimum line 0.1500
+outline gap 1.443355
+solder mask opening gap 0.181235
+NPTH and plated slots gap 0.790000
+text to via gap 2.980927
+all legend to via gap 0.160019
+
+Bottom
+text segments 999
+text width 0.1500, minimum line 0.1200
+outline gap 0.246126
+solder mask opening gap 0.165000
+NPTH and plated slots gap 0.191257
+text to via gap 0.163131
+all legend to via gap 0.157000
+LIGHT RING v0.6.10 | text height 1.08204, ink bounds (91.66432,-91.73812) to (108.33448,-90.50608)
+version to mask 10.106080, version to via 1.126096

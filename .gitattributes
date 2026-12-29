@@ -1,10 +1,10 @@
 # Generated geometry, coordinate data and firmware inputs are verified by byte digest.
 assembly-mesh/** -text
-enclosure/product/v0.6.9/** -text
-docs/thermal-assembly-v0.6.9/** -text
-docs/power-v0.6.2/** -text
+enclosure/product/v0.6.10/** -text
+docs/thermal-assembly-v0.6.10/** -text
+docs/power-v0.6.10/** -text
 firmware/** -text
-video/v0.6.9/** -text
+video/v0.6.10/** -text
 *.csv -text whitespace=cr-at-eol
 *.step -text -diff linguist-generated=true
 *.stl binary linguist-generated=true
@@ -12,10 +12,10 @@ video/v0.6.9/** -text
 *.npy binary linguist-generated=true
 *.dxf -text -diff linguist-generated=true
 *.srt -text
-docs/industrial-design/images/thermal-v0.6.9.svg -text -diff linguist-generated=true
-docs/thermal-assembly-v0.6.9/index.html -diff linguist-generated=true
-enclosure/product/v0.6.9/preview/assembly.html -diff linguist-generated=true
-enclosure/product/v0.6.9/optics/bench.html -diff linguist-generated=true
-enclosure/product/v0.6.9/optics/data/** -diff linguist-generated=true
-enclosure/product/v0.6.9/output/** -diff linguist-generated=true
-enclosure/product/v0.6.9/production/*.csv -text whitespace=cr-at-eol
+docs/industrial-design/images/thermal-v0.6.10.svg -text -diff linguist-generated=true
+docs/thermal-assembly-v0.6.10/index.html -diff linguist-generated=true
+enclosure/product/v0.6.10/preview/assembly.html -diff linguist-generated=true
+enclosure/product/v0.6.10/optics/bench.html -diff linguist-generated=true
+enclosure/product/v0.6.10/optics/data/** -diff linguist-generated=true
+enclosure/product/v0.6.10/output/** -diff linguist-generated=true
+enclosure/product/v0.6.10/production/*.csv -text whitespace=cr-at-eol
