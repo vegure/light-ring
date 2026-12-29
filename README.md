@@ -8,15 +8,19 @@
 
 [横版 1080p](https://vegure.github.io/light-ring/media/promo-v0.6.10-voice.mp4)　·　[轻量横版 720p · 8.73 MB](https://vegure.github.io/light-ring/media/lite-v0.6.10-voice.mp4)　·　[在线切换画幅与字幕](https://vegure.github.io/light-ring/#product)　·　[分镜、字幕与 4K 原图](video/v0.6.10-voice/README.md)　·　[固件与按键操作](firmware/README.md)　·　[原版 48 秒](https://vegure.github.io/light-ring/media/promo-v0.6.10.mp4)　·　[历史演示](video/history/README.md)
 
+**[播放 Agent 状态同步概念片 · 40 秒](https://vegure.github.io/light-ring/#agent)**　·　[1080p](https://vegure.github.io/light-ring/media/agent-v0.6.10.mp4)　·　[灯效说明与双语字幕](video/v0.6.10-agent/README.md)
+
+用英语发起测试，蓝光表示执行，琥珀色表示等你确认重试，紫光表示等待服务响应。查询会员额度时，外圈显示本时段剩余量，中圈显示本周剩余量。电脑端回复为模拟配音，任务和额度使用示例数据。此联动尚未接入固件或真实账号。
+
 **[可选语音问答](https://vegure.github.io/light-ring/#voice)**　轻点一下，再按住说话，松开发送。青色表示录音，琥珀色表示等待，蓝色表示播放。影片使用合成英文对白，等待时间已压缩。实际对话需要另配扬声器、天线，并配置[语音固件](firmware/README.md)和[网关](voice-gateway/README.md)。
 
-> **v0.6.10 · 首件试制前**　主板、结构、固件和生产文件统一使用 [v0.6.10](VERSION)。影片由装配模型、固件灯帧与模拟光场渲染。装配、温升和光效均待实物验证。音乐模式使用麦克风，当前装配不含扬声器。水平提示用于粗略找平，指南针需校准后在电池供电、远离磁扰、静置时观察。
+> **v0.6.10 · 首件试制前**　主板、结构、固件和生产文件统一使用 [v0.6.10](VERSION)。原宣传片由装配模型、固件灯帧与模拟光场渲染。装配、温升和光效均待实物验证。音乐模式使用麦克风，当前装配不含扬声器。水平提示用于粗略找平，指南针需校准后在电池供电、远离磁扰、静置时观察。
 
 [四层主板](#四层主板)　/　[结构与装配](#结构与装配)　/　[嘉立创打样预算](#嘉立创打样预算)　/　[热仿真](#热仿真)　/　[光学仿真](#光学仿真)　/　[算力仿真](#算力仿真)　/　[制造文件](#制造文件)
 
 **[从全新克隆重建 v0.6.10](tools/repro/README.md)**　·　[下载发布包和校验值](https://github.com/vegure/light-ring/releases/tag/v0.6.10)　·　[生产文件复现范围](tools/repro/manufacturing/README.md)
 
-英文语音演示和算力仿真随 `main` 与 [GitHub Pages](https://vegure.github.io/light-ring/) 提供。原 [v0.6.10 标签](https://github.com/vegure/light-ring/tree/v0.6.10)与 Release 仍保留发布时的内容。
+Agent 概念片、英文语音演示和算力仿真随 `main` 与 [GitHub Pages](https://vegure.github.io/light-ring/) 提供。原 [v0.6.10 标签](https://github.com/vegure/light-ring/tree/v0.6.10)与 Release 仍保留发布时的内容。
 
 ## 四层主板
 

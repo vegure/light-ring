@@ -33,6 +33,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 - [主板示意图](../images/pcb.png)由[绘图程序](../electronics/board_views.py)读取本版 Gerber、钻孔与贴片坐标生成。按 `video/v0.6.10/board_maps.py` 安装依赖，运行 `python3 docs/industrial-design/electronics/board_views.py --out "$T/views"`。可用 `--font` 指定本机中文字体。图中的孔位按钻带显示，过孔是否开窗以阻焊层为准。
 - [含英语问答的影片与字幕](../../../video/v0.6.10-voice/)是默认视频。横版和 [720p 轻量横版](https://vegure.github.io/light-ring/media/lite-v0.6.10-voice.mp4) 各 58 秒，竖版 38 秒。横版两种清晰度共用一套时间轴。这三版均配有简中、英文两种 WebVTT，由对应 SRT 转换。沿用原海报与分解图封面。[原版](../../../video/v0.6.10/README.md)的 48 秒与 28 秒影片和字幕仍按原地址发布，可在文件区展开。
 - 带宽有限时，可打开播放器下方的[英语问答短片 · 10 秒](https://vegure.github.io/light-ring/media/voice-v0.6.10.mp4)，无需先加载整部影片。构建脚本原样复制[独立短片](../../../video/v0.6.10-voice/Light-Ring-v0.6.10-voice-excerpt.mp4)，当前为 363,378 字节。发布校验要求小于 800,000 字节。画面自带中英双语文字，无需单独的 WebVTT。
+- [Agent 状态同步](https://vegure.github.io/light-ring/#agent)是独立的 40 秒概念动画。英文回复模拟电脑端播报，未接入实机固件，未读取真实账号。外圈 75% 和中圈 50% 分别举例显示本时段和本周的剩余额度。站点从[影片目录](../../../video/v0.6.10-agent/)复制 540p 轻量片、1080p 原片与封面，把简中和英文 SRT 转成顶部 WebVTT。轻量片使用原生播放控件，默认关闭字幕。打开链接只显示封面，点击播放或选择片段才开始。
 - [物料](../electronics/bom.csv)、[坐标](../electronics/placements.csv)、[逐行用量与价格](../electronics/pricing/five.csv)和[打印件报价记录](../../../enclosure/product/v0.6.10/production/quotes.json)生成检索表与交期选项。更改原件时先核对型号、位号和库存时间。
 - [温度曲线](../../thermal-assembly-v0.6.10/reference/summary.csv)源于 7 个工况的整段逐秒历史，按百分之一摄氏度存入站点。时刻 0 采用均匀环境初始条件。其余工况可在完整热分析页查看。[首页温度图](../images/thermal-v0.6.10.svg)用 `python3 docs/industrial-design/site/figure.py` 从同一归档重建。
 - [光学台](../../../enclosure/product/v0.6.10/optics/README.md)按 31 个可选工况与一次独立复算发布。网页会链接到固定曝光的光场、工程参数和逐项收支。三维预览、光学台与温度页可各自单独打开。
@@ -45,8 +46,9 @@ python3 -m http.server 8000 --bind 127.0.0.1
 1. 在宽屏及手机打开 [影片](https://vegure.github.io/light-ring/#product)，切换横竖版与中英文字幕，确认旧章节仍指向原有内容。检查单独播放、轻量版与文件区的原片。
 2. 打开 [英语示例](https://vegure.github.io/light-ring/#voice)。横版从 44 秒、竖版从 25.4 秒开始演示，时长均为 10 秒。浏览器拦截有声自动播放时，点击“播放英语示例”继续。另点播放器下方的短片链接，确认从头播放，中英文字清晰可见。录音、等待、播放使用真实固件逻辑模拟的灯效，英语对白由语音合成，等待时间已压缩。联网体验需另配天线、扬声器和网关。
 3. 在 [算力概览](https://vegure.github.io/light-ring/#compute) 切换 8 段回放，检查图条和明细链接跟随选择，核对 [高开销录音](https://vegure.github.io/light-ring/compute/v0.6.10/?mode=record&load=stress) 是否打开对应情景。键盘应能操作章节、字幕和模式选择，窄屏不应出现页面横向滚动。
+4. 在手机和桌面点击首屏「Agent 状态同步」，也直接打开 [#agent](https://vegure.github.io/light-ring/#agent)。确认新封面与原生控件可见，单击即可播放。试着直接跳到 11 秒等待回复、24.5 秒查询额度、31 秒显示额度，再反复切换字幕，检查文字位于画面上方。交替播放宣传片与概念片，确认另一部会暂停，字幕选择各自保留。单独打开 1080p 影片，核对内容和片长。
 
-### 复核影片意外暂停
+### 复核宣传片意外暂停
 
 启动影片或跳到章节时，如果首次定位尚未完成，或播放只前进了 0.25 秒以内就意外暂停，播放器会提供「继续播放」并保留原生控件。定位中断时按钮显示原目标，已经开始播放时保留实际暂停点。页面不会自动重试。
 

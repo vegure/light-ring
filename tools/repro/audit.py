@@ -20,6 +20,7 @@ PRICING = "91903d29c935c01b2aaec92f1a8cf1cb72505fe3"
 PCB = "95dd321e9ebe09c1aea18859100b8ad3ade1e78a"
 PUBLISHED = "fd64f76725128acc31b1d1b614aae5ef21d723aa"
 REVIEWED = "693f1dfaf55624f91b5f597e84f1d2cac20a80d5"
+DEMO_BASE = "2b2dbe153e7784ac0c1d26ef58077f93463af6e8"
 RELEASE = "v0.6.10"
 NAME = "LightRing-" + RELEASE
 HW = ROOT / "hardware/lceda"
@@ -45,8 +46,10 @@ EXPECTED = {
     )
 }
 PROOF = NAME + "-rebuild.json"
-PAGES_FILES = 89 + 1 + 4 + 6  # Original payloads, compute, voice cuts (including excerpt), VTT. Excludes checksums.
+# Original payloads, compute, voice cuts, voice captions, Agent cuts/poster/captions.
+PAGES_FILES = 89 + 1 + 4 + 6 + 5  # Excludes the checksum file.
 MANIFEST = "tools/repro/presentation.json"
+AGENT_DIR = "video/v0.6.10-agent"
 # Exact source names. The checksum file may never extend this set.
 PRESENTATION = {
     "README.md",
@@ -65,6 +68,11 @@ PRESENTATION = {
     *("video/v0.6.10-voice/Light-Ring-v0.6.10-voice" + f for f in (
         ".mp4", "-inline.mp4", "-short.mp4", "-excerpt.mp4",
         ".en.srt", ".zh-CN.srt", "-short.en.srt", "-short.zh-CN.srt",
+    )),
+    *(AGENT_DIR + "/" + f for f in (
+        "README.md", "Agent-Sync.mp4", "Agent-Sync-lite.mp4", "Agent-Sync.jpg",
+        "Agent-Sync.en.srt", "Agent-Sync.zh-CN.srt", "score.wav", "events.json",
+        "render.py", "edit.py", "overlay.py", "verify.py", "checks.json",
     )),
     *("tools/repro/compute/" + f for f in (
         "MEMORY.md", "METHOD.md", "memory.py", "memory.json", "model.py", "probes.py",
@@ -167,18 +175,25 @@ def safe_tool_files():
     return selected
 
 
+def presentation_limit(name):
+    if name == AGENT_DIR + "/score.wav":
+        return 8_000_000
+    return 40_000_000 if name.endswith(".mp4") else 2_000_000
+
+
 def presentation():
     """Canonical manifest of the reviewed additions. Never discover names from the worktree."""
     hashes = {}
     for name in sorted(PRESENTATION):
         file = ROOT / name
         require(file.is_file() and file.resolve() == file, f"missing or linked source: {name}")
-        limit = 40_000_000 if file.suffix == ".mp4" else 2_000_000
-        require(0 < file.stat().st_size < limit, f"presentation size: {name}")
+        require(0 < file.stat().st_size < presentation_limit(name), f"presentation size: {name}")
         data = file.read_bytes()
         inspect_data(name, data)
         if file.suffix == ".mp4":
             require(data[4:8] == b"ftyp", name)
+        elif file.suffix == ".jpg":
+            require(data.startswith(b"\xff\xd8\xff") and data.endswith(b"\xff\xd9"), name)
         elif file.suffix == ".wav":
             require(data[:4] == b"RIFF" and data[8:12] == b"WAVE", name)
         else:
@@ -188,7 +203,7 @@ def presentation():
             if file.suffix == ".json":
                 json.loads(data)
         hashes[name] = hashlib.sha256(data).hexdigest()
-    info = {"version": RELEASE, "reference": REVIEWED, "sha256": hashes}
+    info = {"version": RELEASE, "reference": DEMO_BASE, "sha256": hashes}
     return (json.dumps(info, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
 
 
@@ -203,7 +218,7 @@ def check_presentation(changes):
 def baseline():
     require(__debug__ and sys.version_info >= (3, 11), "use Python 3.11+ with assertions")
     require((ROOT / "VERSION").read_text().strip() == RELEASE, "not v0.6.10")
-    for ref in (BASE, PRICING, PCB, PUBLISHED, REVIEWED):
+    for ref in (BASE, PRICING, PCB, PUBLISHED, REVIEWED, DEMO_BASE):
         require(
             subprocess.run(
                 ["git", "-C", ROOT, "merge-base", "--is-ancestor", ref, "HEAD"], check=False
@@ -213,9 +228,9 @@ def baseline():
         )
     paths = git("ls-tree", "-r", "--name-only", "-z", BASE).rstrip("\0").split("\0")
     require(len(paths) == 916, "baseline file count")
-    delta = git("diff", "--name-only", "--no-renames", "-z", REVIEWED, "--")
+    delta = git("diff", "--name-only", "--no-renames", "-z", DEMO_BASE, "--")
     new = git("ls-files", "--others", "--exclude-standard", "-z", "--",
-              "docs/industrial-design", "docs/compute-v0.6.10", "video/v0.6.10-voice", "tools/repro")
+              "docs/industrial-design", "docs/compute-v0.6.10", "video/v0.6.10-voice", AGENT_DIR, "tools/repro")
     check_presentation(filter(None, delta.split("\0") + new.split("\0")))
     changes = git("diff", "--name-only", "--no-renames", "-z", BASE, "--").rstrip("\0").split("\0")
     for file in filter(None, changes):

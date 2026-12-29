@@ -20,6 +20,7 @@ COMPUTE = ROOT / "docs/compute-v0.6.10/index.html"
 MODEL = ROOT / "tools/repro/compute/results/model.json"
 V = ROOT / "video/v0.6.10"
 VOICE = V.with_name("v0.6.10-voice")
+AGENT = V.with_name("v0.6.10-agent")
 GH = "https://github.com/vegure/light-ring/blob/main/"
 film = "Light-Ring-v0.6.10"
 
@@ -149,6 +150,19 @@ def movie_assets(copy, put):
                 put(f"{target}.{lang}.vtt", "WEBVTT\n\n" + cues)
 
 
+def agent_assets(copy, put):
+    """Both resolutions share one timeline. Leave the on-screen labels unobscured."""
+    target = "media/agent-v0.6.10"
+    for suffix in (".mp4", "-lite.mp4", ".jpg"):
+        copy(AGENT / ("Agent-Sync" + suffix), target + suffix)
+    for lang in ("zh-CN", "en"):
+        text = (AGENT / f"Agent-Sync.{lang}.srt").read_text(encoding="utf-8-sig")
+        cues = re.sub(r"(?<=\d\d:\d\d:\d\d),(?=\d\d\d)", ".", text)
+        cues = re.sub(r"^(\d\d:\d\d:\d\d\.\d{3} --> \d\d:\d\d:\d\d\.\d{3})$",
+                      r"\1 line:1%", cues, flags=re.M)
+        put(f"{target}.{lang}.vtt", "WEBVTT\n\n" + cues)
+
+
 def hardware_bundles():
     """Package only files listed in the hardware manifest, excluding editor caches."""
     name = "LightRing-" + (ROOT / "VERSION").read_text().strip()
@@ -216,6 +230,7 @@ def render_pages(out, kits):
     js("ringData610", data)
     js("temperatures610", heat)
     movie_assets(copy, put)
+    agent_assets(copy, put)
     copy(COMPUTE, "compute/v0.6.10/index.html")
     for key in ("cover", "exploded", "short"):
         copy(HERE / f"{key}-v0.6.10.jpg", f"media/{key}-v0.6.10.jpg")

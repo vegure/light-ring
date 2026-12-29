@@ -27,6 +27,8 @@ MOVIE = ROOT / "video" / VERSION
 VOICE = MOVIE.with_name(VERSION + "-voice")
 EXCERPT = VOICE / f"Light-Ring-{VERSION}-voice-excerpt.mp4"
 EXCERPT_LINK = f"media/voice-{VERSION}.mp4"
+AGENT = MOVIE.with_name(VERSION + "-agent")
+AGENT_LINK = f"media/agent-{VERSION}"
 COMPUTE = ROOT / "docs" / ("compute-" + VERSION) / "index.html"
 MODEL = ROOT / "tools/repro/compute/results/model.json"
 
@@ -117,6 +119,46 @@ def check_voice():
             check(len(times) == text.count("-->") and times == sorted(times)
                   and all(0 <= t < u <= seconds for t, u in times)
                   and any(t < intro + 10 and u > intro for t, u in times), srt.name)
+
+
+def check_agent(home):
+    for suffix in (".mp4", "-lite.mp4"):
+        movie = AGENT / ("Agent-Sync" + suffix)
+        check(abs(movie_seconds(movie) - 40) < 0.04, movie.name)
+    image = (AGENT / "Agent-Sync.jpg").read_bytes()
+    check(image.startswith(b"\xff\xd8\xff") and image.endswith(b"\xff\xd9"), "Agent poster")
+    for lang in ("zh-CN", "en"):
+        srt = AGENT / f"Agent-Sync.{lang}.srt"
+        text = srt.read_text(encoding="utf-8-sig")
+        cues = re.findall(r"^00:00:(\d{2}),(\d{3}) --> 00:00:(\d{2}),(\d{3})\n\S", text, re.M)
+        times = [(int(a+b), int(c+d)) for a, b, c, d in cues]
+        check(times and len(times) == text.count("-->") and times == sorted(times)
+              and all(0 <= t < u <= 40000 for t, u in times), srt.name)
+    for token in ('href="#agent"', 'id="agent"', 'id="agent-film"', 'id="agent-play"',
+                  'id="agent-language"', f'poster="{AGENT_LINK}.jpg"', f'href="{AGENT_LINK}.mp4"',
+                  f'<source src="{AGENT_LINK}-lite.mp4"', f'src="{AGENT_LINK}.zh-CN.vtt"',
+                  f'src="{AGENT_LINK}.en.vtt"'):
+        check(token in home, "missing Agent entry " + token)
+    menu = home.partition('id="agent-jump"')[2].partition("</select>")[0]
+    starts = [float(t) for t in re.findall(r'<option value="([^"]+)"', menu)]
+    check(starts == [0, 2.5, 6.5, 11, 15.5, 19, 21.5, 24.5, 29, 31, 38], "Agent chapters")
+
+
+def check_agent_pages(web, current):
+    suffixes = (".mp4", "-lite.mp4", ".jpg", ".zh-CN.vtt", ".en.vtt")
+    check({p for p in current if p.startswith(AGENT_LINK)} ==
+          {AGENT_LINK + suffix for suffix in suffixes}, "Agent media list")
+    for suffix in (".mp4", "-lite.mp4", ".jpg"):
+        link = AGENT_LINK + suffix
+        check(sha(web / link) == sha(AGENT / ("Agent-Sync" + suffix)), link)
+    for lang in ("zh-CN", "en"):
+        link = f"{AGENT_LINK}.{lang}.vtt"
+        original = (AGENT / f"Agent-Sync.{lang}.srt").read_text(encoding="utf-8-sig")
+        expected = "WEBVTT\n\n" + re.sub(r"(\d\d:\d\d:\d\d),(\d{3})", r"\1.\2", original)
+        track = (web / link).read_text()
+        cues = [line for line in track.splitlines() if " --> " in line]
+        check(cues and all(line.endswith(" line:1%") for line in cues), "caption location " + link)
+        check(track.replace(" line:1%\n", "\n") == expected, link)
 
 
 def compute_data():
@@ -283,6 +325,7 @@ def sources():
     check_voice()
     compute_data()
     home = (HERE / "site/index.html").read_text()
+    check_agent(home)
     for token in ('id="voice"', 'id="compute"', 'href="#compute"', 'href="#voice"',
                   'data-time="44"', 'data-vertical="25.4"', f'href="compute/{VERSION}/"',
                   f'href="{EXCERPT_LINK}"', '英语问答短片 · 10 秒',
@@ -356,6 +399,7 @@ def pages(web):
     }.items():
         check(link in current and sha(web / link) == sha(src), link)
     check_excerpt(web / EXCERPT_LINK)
+    check_agent_pages(web, current)
     check("ringData610.js" in current, "homepage data")
     script = (web / "ringData610.js").read_text()
     payload = json.loads(script.removeprefix("window.ringData610=").strip().removesuffix(";"))

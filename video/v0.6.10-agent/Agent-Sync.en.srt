@@ -1,0 +1,71 @@
+1
+00:00:00,000 --> 00:00:02,500
+Concept demo · Agent linked to Light Ring
+
+2
+00:00:02,500 --> 00:00:03,580
+Tap, then hold the button.
+
+3
+00:00:03,580 --> 00:00:05,720
+[You] Run the test, please.
+
+4
+00:00:05,720 --> 00:00:06,500
+Release to send.
+
+5
+00:00:06,500 --> 00:00:11,000
+Blue sweep · Running 12 tests
+
+6
+00:00:11,330 --> 00:00:13,340
+[Agent] One test failed.
+
+7
+00:00:13,340 --> 00:00:15,020
+[Agent] Should I try it again?
+
+8
+00:00:15,500 --> 00:00:16,560
+Tap, then hold to reply.
+
+9
+00:00:16,560 --> 00:00:18,560
+[You] Yes, try it again.
+
+10
+00:00:19,000 --> 00:00:21,500
+Retrying test 12
+
+11
+00:00:21,780 --> 00:00:24,180
+[Agent] All twelve tests passed.
+
+12
+00:00:24,500 --> 00:00:25,640
+Tap, then hold to ask.
+
+13
+00:00:25,640 --> 00:00:28,270
+[You] How much of my plan is left?
+
+14
+00:00:29,000 --> 00:00:31,000
+Violet sweep · Checking plan usage
+
+15
+00:00:31,680 --> 00:00:34,340
+[Agent] Seventy-five percent for this window,
+
+16
+00:00:34,340 --> 00:00:36,690
+[Agent] and half for the week.
+
+17
+00:00:36,690 --> 00:00:38,000
+Example · 75% left now, 50% this week
+
+18
+00:00:38,000 --> 00:00:40,000
+Light Ring · Agent Sync

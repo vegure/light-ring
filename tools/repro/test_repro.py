@@ -64,7 +64,7 @@ def fixtures():
             geometry=dict(arrays_per_grid={"70": 61, "84": 61, "112": 61}),
         ),
         dict(sheets=6, image_rms_8bit=dict.fromkeys(range(5), 0.0), html_sha256="sample"),
-        dict(pages_files=100, files=dict.fromkeys(audit.EXPECTED, "sample")),
+        dict(pages_files=105, files=dict.fromkeys(audit.EXPECTED, "sample")),
     ]
 
 
@@ -83,7 +83,10 @@ class Contracts(unittest.TestCase):
             (7, "pages_files", 89),
             (7, "pages_files", 98),
             (7, "pages_files", 99),
+            (7, "pages_files", 100),
             (7, "pages_files", 101),
+            (7, "pages_files", 104),
+            (7, "pages_files", 106),
         ]
         for stage, key, bad in values:
             reports = fixtures()
@@ -115,12 +118,34 @@ class Contracts(unittest.TestCase):
             build.gate(reports)
 
     def test_exact_presentation_scope(self):
-        self.assertEqual(len(audit.PRESENTATION), 56)
+        self.assertEqual(len(audit.PRESENTATION), 69)
+        self.assertEqual(sum(name.startswith("video/v0.6.10-agent/") for name in audit.PRESENTATION), 13)
         for name in ("hardware/lceda/README.md", "firmware/main/main.c", "video/v0.6.10/edit.py",
                      "docs/industrial-design/site/figure.py", "tools/repro/manufacturing/build.py",
-                     "docs/compute-v0.6.10/extra.html", "video/v0.6.10-voice/extra.mp4"):
+                     "docs/compute-v0.6.10/extra.html", "video/v0.6.10-voice/extra.mp4",
+                     "video/v0.6.10-agent/extra.mp4", "video/v0.6.10-agent/raw/score.wav"):
             with self.subTest(source=name), self.assertRaisesRegex(ValueError, "outside presentation"):
                 audit.check_presentation([name])
+
+    def test_agent_media_constraints(self):
+        for name in audit.PRESENTATION:
+            limit = 40_000_000 if name.endswith(".mp4") else 2_000_000
+            if name == "video/v0.6.10-agent/score.wav":
+                limit = 8_000_000
+            self.assertEqual(audit.presentation_limit(name), limit, name)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            name = "video/v0.6.10-agent/Agent-Sync.jpg"
+            poster = root / name
+            poster.parent.mkdir(parents=True)
+            with patch.object(audit, "ROOT", root), patch.object(audit, "PRESENTATION", {name}):
+                poster.write_bytes(b"not a JPEG")
+                with self.assertRaises(ValueError):
+                    audit.presentation()
+                poster.write_bytes(b"\xff\xd8\xff\xe0test\xff\xd9")
+                info = json.loads(audit.presentation())
+                self.assertEqual(info["sha256"], {name: audit.sha(poster)})
+                self.assertEqual(info["reference"], audit.DEMO_BASE)
 
     def test_presentation_rejects_drift_and_extra_hash(self):
         with tempfile.TemporaryDirectory() as tmp:
