@@ -16,18 +16,38 @@ function startFilm(){
   const language=$("film-language");
   const status=$("film-status");
   let portrait=false, pending=null, fallback=null, request=0;
+  let startup=null;
+  const disarm=()=>{startup=null;};
   const voiceTime=()=>Number(portrait?voice.dataset.vertical:voice.dataset.time);
   const voiceLabel=()=>portrait?"00:25.4":"00:44";
-  function showPlay(at=null){
+  function showPlay(at=null,resume=false){
+    disarm();
     fallback=at;
     trigger.hidden=false;
-    film.controls=false;
+    film.controls=resume;
+    if(resume){
+      const stamp="00:"+(at??film.currentTime).toFixed(1).padStart(4,"0").replace(/\.0$/,"");
+      trigger.querySelector(".play-label").textContent="继续播放";
+      trigger.querySelector("b").textContent=stamp;
+      status.textContent="播放已暂停，点击“继续播放”可从 "+stamp+" 继续。";
+      return;
+    }
     const chapter=at===voiceTime();
     trigger.querySelector(".play-label").textContent=chapter?"播放英语示例":"播放影片";
     trigger.querySelector("b").textContent=chapter?voiceLabel():(portrait?"00:38":"00:58");
   }
+  // A source change can interrupt the first seek or pause immediately after "playing".
+  // Only offer a button. Never call play() again without another gesture.
+  function interrupted(){
+    if(!startup || !film.paused || film.ended || film.error)return;
+    const {at,locating}=startup;
+    disarm();
+    if(locating && (pending!==null || film.seeking))showPlay(at,true);
+    else if(Math.abs(film.currentTime-at)<=.25)showPlay(null,true);
+  }
   function highlight(){
     const now=film.currentTime;
+    if(startup && pending===null && !film.seeking && now>startup.at+.25)disarm();
     chapters.forEach((node,i)=>{
       const start=node===voice?voiceTime():Number(node.dataset.time);
       const end=node===voice?start+10:Number(chapters[i+1].dataset.time);
@@ -45,13 +65,16 @@ function startFilm(){
   }
   function playAt(seconds=null){
     const ticket=++request;
+    startup={at:seconds??(film.ended?0:film.currentTime),locating:seconds!==null};
     status.textContent="";
     pending=seconds;
     if(pending!==null && film.readyState===0) film.preload="metadata";
     seek();
     // Keep play() in the click handler. A pasted #voice link may need a gesture.
     film.play().catch(err=>{
-      if(ticket!==request || err.name==="AbortError")return;
+      if(ticket!==request)return;
+      if(err.name==="AbortError")return interrupted();
+      disarm();
       if(err.name==="NotAllowedError"){
         showPlay(seconds);
         status.textContent=seconds===voiceTime()
@@ -76,8 +99,21 @@ function startFilm(){
   film.textTracks?.addEventListener("change",()=>{
     language.value=tracks.find(t=>t.track.mode==="showing")?.srclang || "";
   });
+  // Capture input before the click handler arms a new launch, including native controls.
+  document.addEventListener("pointerdown",disarm,true);
+  document.addEventListener("keydown",disarm,true);
   trigger.addEventListener("click",()=>playAt(fallback));
-  film.addEventListener("play",()=>{trigger.hidden=true;film.controls=true;});
+  film.addEventListener("play",()=>{
+    if(film.paused)return;
+    trigger.hidden=true;film.controls=true;status.textContent="";
+  });
+  film.addEventListener("pause",interrupted);
+  film.addEventListener("seeked",()=>{
+    if(startup && pending===null && !film.seeking)startup.locating=false;
+    // Once a seek finishes, continue from the frame the user can see, even after scrubbing.
+    if(!trigger.hidden && film.controls && film.paused && !film.ended && pending===null && !film.seeking)
+      showPlay(null,true);
+  });
   film.addEventListener("click",()=>{ if(!film.controls && (film.paused||film.ended)) playAt(fallback); });
   film.addEventListener("loadedmetadata",seek);
   film.addEventListener("ended",()=>showPlay());
@@ -89,6 +125,7 @@ function startFilm(){
   }));
   $("vertical").addEventListener("click",()=>{
     ++request;
+    disarm();
     pending=null;
     film.pause();
     const code=language.value;

@@ -295,5 +295,10 @@ footer .wrap>a{color:white}
 }
 .stage:not(.short) .play{left:max(6.85%,calc(50% - max(438px,100svh - 238px)*.767));top:73.8%;transform:translateY(-50%)}
 @media(max-width:730px){.stage:not(.short) .play{left:6.85%;top:74.5%;min-height:33px;padding:7px 12px;font-size:12px}.stage:not(.short) .play span[aria-hidden]{border-left-width:9px;border-block-width:6px}.stage .play b{display:none}}
+/* Keep the resume action clear of the native controls on small screens. */
+@media(max-width:730px){
+  .stage:not(.short) video[controls]+.play{left:50%;top:45%;transform:translate(-50%,-50%)}
+  .stage video[controls]+.play b{display:inline}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{header,.hero,.tools,.pager,.toggle,.slider,.examples,.plot-top,footer{display:none}.night{--ink:#173140;--body:#25434b;--soft:#355765;--leaf:#17606a;color:var(--ink);background:#fff}.plot{print-color-adjust:exact;-webkit-print-color-adjust:exact;--ink:white;--body:white;--soft:white}.wrap{width:100%}.cols,figure,table,.plot{break-inside:avoid}}
