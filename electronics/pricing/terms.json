@@ -1,0 +1,67 @@
+{
+  "pcb": {
+    "checked_at": "2026-12-29T13:00:12.846+08:00",
+    "url": "https://pcb.jlc.com/newOrder/",
+    "size_cm": [
+      "7.4",
+      "7.4"
+    ],
+    "quantity": 5,
+    "material": "FR-4",
+    "layers": 4,
+    "thickness_mm": "1.6",
+    "copper_oz": [
+      "1",
+      "0.5"
+    ],
+    "stack": "JLC04161H-3313（免费）",
+    "impedance_control": "无要求",
+    "finish": "ENIG 1 µin",
+    "via_form": "过孔塞油",
+    "via_gerber": "双面阻焊不开窗。满足条件处默认塞油，临近开窗无法塞油时回传盖油与绝缘方案。",
+    "lot_CNY": "50.00",
+    "ENIG_CNY": "103.83",
+    "impedance_CNY": "0.00",
+    "total_CNY": "153.83",
+    "evidence": [
+      "evidence/setup.png",
+      "evidence/pcb.png"
+    ]
+  },
+  "smt": {
+    "rate_sheet": "https://www.jlc.com/portal/q7i4025.html",
+    "sides": 2,
+    "engineering_per_side_CNY": "150",
+    "stencil_per_side_CNY": "50",
+    "reel_per_part_CNY": "8",
+    "placement_per_point_CNY": "0.01",
+    "through_hole_setup_CNY": "20",
+    "through_hole_per_point_CNY": "0.10",
+    "xray_designators": [
+      "U2",
+      "U6",
+      "U7",
+      "U8",
+      "U9",
+      "U15"
+    ],
+    "xray_per_chip_CNY": "5",
+    "pack_fixed_CNY": "3",
+    "pack_per_cm2_CNY": "0.0002"
+  },
+  "manual_probes": [
+    {
+      "mpn": "104NT-4-R025H42G",
+      "quantity": 10,
+      "unit_CNY": "6.9269",
+      "source": "https://www.mouser.cn/zh/ProductDetail/Semitec/104NT-4-R025H42G?qs=rGO4O3Mig4iE3j3dGyPxTQ%3D%3D"
+    },
+    {
+      "mpn": "103AT-2",
+      "quantity": 5,
+      "unit_CNY": "5.5031",
+      "source": "https://www.mouser.cn/zh/ProductDetail/Semitec/103AT-2?qs=sGAEpiMZZMv1TUPJeFpwbn2nzGmZq6KjYB6LjKfm5vM%3D"
+    }
+  ],
+  "probe_basis": "2026-12-29 前轮公开零售价，分型号四舍五入到分后相加。另计，不含后焊、线束与运费。"
+}

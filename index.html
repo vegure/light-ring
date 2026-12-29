@@ -4,24 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#081622">
-<title>Light Ring · 三圈光，五种玩法 | v0.6.9</title>
+<title>Light Ring · 三圈光，五种玩法 | v0.6.10</title>
 <meta name="description" content="一枚直径 84 mm 的互动光环。从三圈 LED、四层 PCB 到可拆机身，查看三维装配、热与光仿真，核对嘉立创五套打样预算和制造文件。">
-<meta property="og:title" content="Light Ring · 76 颗灯，一枚掌上光环">
-<meta property="og:image" content="https://vegure.github.io/light-ring/media/cover-v0.6.9.jpg">
+<meta property="og:title" content="Light Ring v0.6.10 · 76 颗灯，一枚掌上光环">
+<meta property="og:image" content="https://vegure.github.io/light-ring/media/cover-v0.6.10.jpg">
 <meta property="og:type" content="website">
-<link rel="icon" href="mark69.svg" type="image/svg+xml">
-<link rel="stylesheet" href="ring69.css">
-<script defer src="ringData69.js"></script>
-<script defer src="temperatures69.js"></script>
-<script defer src="ring69.js"></script>
+<link rel="icon" href="mark610.svg" type="image/svg+xml">
+<link rel="stylesheet" href="ring610.css">
+<script defer src="ringData610.js"></script>
+<script defer src="temperatures610.js"></script>
+<script defer src="ring610.js"></script>
 </head>
 <body>
 <a class="skip" href="#product">跳到影片</a>
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#product" aria-label="Light Ring 首页"><img width="32" height="32" alt="" src="mark69.svg">Light Ring <small>v0.6.9</small></a>
+    <a class="brand" href="#product" aria-label="Light Ring 首页"><img width="32" height="32" alt="" src="mark610.svg">Light Ring <small>v0.6.10</small></a>
     <nav aria-label="章节"><a href="#product">影片</a><a href="#pcb">主板</a><a href="#structure">结构</a><a href="#quote">报价</a><a href="#thermal">温升</a><a href="#optics">光效</a><a href="#downloads">文件</a></nav>
-    <a class="top-cta" href="v0.6.9/">三维装配 <span aria-hidden="true">↗</span></a>
+    <a class="top-cta" href="v0.6.10/">三维装配 <span aria-hidden="true">↗</span></a>
   </div>
 </header>
 <main>
@@ -29,10 +29,10 @@
   <h1 id="film-label" class="sr">Light Ring 掌上互动光环，三圈光，五种玩法</h1>
   <div class="wrap">
     <div class="stage">
-      <video id="film" aria-label="Light Ring v0.6.9 产品宣传片" controls playsinline preload="none" poster="media/cover-v0.6.9.jpg" width="1920" height="1080">
-        <source src="media/promo-v0.6.9.mp4" type="video/mp4">
-        <track kind="subtitles" srclang="zh-CN" label="简体中文" src="media/promo-v0.6.9.zh-CN.vtt">
-        <a href="media/promo-v0.6.9.mp4">播放宣传片</a>
+      <video id="film" aria-label="Light Ring v0.6.10 产品宣传片" controls playsinline preload="none" poster="media/cover-v0.6.10.jpg" width="1920" height="1080">
+        <source src="media/promo-v0.6.10.mp4" type="video/mp4">
+        <track kind="subtitles" srclang="zh-CN" label="简体中文" src="media/promo-v0.6.10.zh-CN.vtt">
+        <a href="media/promo-v0.6.10.mp4">播放宣传片</a>
       </video>
       <button class="play fill" id="play" hidden><span aria-hidden="true"></span>播放影片 <b>00:48</b></button>
     </div>
@@ -41,7 +41,7 @@
     </div>
     <div class="reel">
       <p>三维渲染与灯效模拟 · 使用扩散参考参数 · 配乐来自项目原片</p>
-      <div><button id="vertical">切换竖版 · 28 秒</button><a href="media/promo-v0.6.9.mp4" id="openfilm">单独播放 ↗</a></div>
+      <div><button id="vertical">切换竖版 · 28 秒</button><a href="media/promo-v0.6.10.mp4" id="openfilm">单独播放 ↗</a></div>
     </div>
     <p id="film-status" role="status"></p>
   </div>
@@ -50,15 +50,15 @@
   <div><p class="eyebrow">Light Ring　/　设计样机</p><h2>把声音与姿态，<br>变成三圈流动的光。</h2></div>
   <div><p class="lead">在桌上铺开彩虹，让节拍推着光点绕圈。拿起它，看光环随倾斜移动，或让转盘帮你做个选择。</p>
   <p>一枚中心键切换五种模式。音乐模式用麦克风拾音，装配中未装扬声器。水平模式用于粗略找平。指南针需远离磁扰、校准后用电池供电并静置观察。</p>
-  <div class="links"><a href="https://github.com/vegure/light-ring/tree/main/firmware">固件与操作</a><a href="https://github.com/vegure/light-ring/tree/main/video/v0.6.9">影片与制作说明</a></div></div>
+  <div class="links"><a href="https://github.com/vegure/light-ring/tree/main/firmware">固件与操作</a><a href="https://github.com/vegure/light-ring/tree/main/video/v0.6.10">影片与制作说明</a></div></div>
 </section>
 <section id="pcb" class="band">
   <div class="wrap">
-    <div class="kicker"><span>01</span> PCB v0.6.2</div>
+    <div class="kicker"><span>01</span> PCB v0.6.10</div>
     <div class="split"><h2>76 颗灯的正反面</h2><p>直径 74 mm 的四层板。正面排下 36、24、16 颗灯，每颗旁边各放一颗电容。背面留给运算、拾音、姿态感知和电源管理。</p></div>
     <figure class="wide">
       <a href="media/pcb.png"><img loading="lazy" src="media/pcb.png" alt="主板正面 153 个贴装位和背面 97 个贴装位，两面均将 USB-C 朝下"></a>
-      <figcaption><span>根据贴装坐标绘制。两面都以 USB-C 朝下观察。</span><span class="links"><a href="v0.6.9/#face">转动灯面</a><a href="v0.6.9/#reverse">转动背面</a></span></figcaption>
+      <figcaption><span>根据贴装坐标绘制。两面都以 USB-C 朝下观察。</span><span class="links"><a href="v0.6.10/#face">转动灯面</a><a href="v0.6.10/#reverse">转动背面</a></span></figcaption>
     </figure>
     <div class="cols">
       <article><h3>光与控制</h3><p>ESP32-S3-MINI-1U-N8 驱动 WS2812B-2020-V6 灯链。三圈共用时序，固件按整圈 RGB 电流预算缩放亮度。无线功能需另配天线。</p></article>
@@ -68,56 +68,57 @@
     <details class="notes">
       <summary>制板、钢网和首件确认项</summary>
       <div class="note-body">
-       <p><strong>板材与 USB</strong>　FR-4、1.6 mm、外层 1 oz / 内层 0.5 oz、绿油白字、1 μin 沉金。指定 JLC04161H-3313，要求回传 L4 与 L3 主段的 90 Ω ±10% 计算。过孔按 Gerber 及双面盖油要求确认。</p>
+       <p><strong>板材与 USB</strong>　FR-4、1.6 mm、外层 1 oz / 内层 0.5 oz、绿油白字、1 μin 沉金。指定免费叠层 JLC04161H-3313，保留 90 Ω 差分设计目标，不购买精密阻抗管控。首件测 USB 双向插拔和持续传输，邻近开窗的过孔需确认阻焊覆盖。</p>
+       <p><strong>降本选料</strong>　31 个位置用富捷 FRP。R24 与 R27 同为 249 kΩ，R25 与 R6 同为 100 kΩ。分压系数不变，C19 滤波时间常数约 7.1 ms。请成对验料，复测负载阶跃下的欠压保护。</p>
        <p><strong>背面 U9</strong>　0.40 mm 节距 WLP，四个 Ø0.24 mm 锡膏开口。局部钢网厚 0.08 mm 尚待工厂批准。首件复核 U2、U9、U15 的隐蔽焊点，检查 U7 声孔与 J1 壳脚。</p>
-       <p><strong>批次核对</strong>　C26、C27 的 C49296929 需取得 TDK 软端头卷标对应证据。另查 R3 备料、换层阻抗、贴片方向、拼板工艺边、三只后焊探头和电池保护板。上电前先用电池模拟器。</p>
-       <div class="links"><a href="electronics/release/LightRing-v0.6.2-process.txt">制造确认单</a><a href="https://github.com/vegure/light-ring/tree/main/docs/industrial-design/electronics">主板工程说明</a></div>
+       <p><strong>批次核对</strong>　C26、C27 的 C49296929 需取得 TDK 软端头卷标对应证据。另查 R3 备料、实际叠层、贴片方向、拼板工艺边、三只后焊探头和电池保护板。上电前先用电池模拟器。</p>
+       <div class="links"><a href="electronics/release/LightRing-v0.6.10-process.txt">制造确认单</a><a href="https://github.com/vegure/light-ring/tree/main/docs/industrial-design/electronics">主板工程说明</a></div>
       </div>
     </details>
     <div id="bom" class="subhead">
-      <div><h3>嘉立创物料查询</h3><p>48 种贴片料 · 250 位 · 5 套净用 1,250 件</p></div>
-      <div class="links"><a href="electronics/pricing/five.csv">下载含价表</a><a href="electronics/bom.csv">含手装与选件</a></div>
+      <div><h3>嘉立创物料查询</h3><p>46 种贴片料 · 250 位 · 5 套净用 1,250 件</p></div>
+      <div class="links"><a href="electronics/pricing/LightRing-v0.6.10-cost-5.xlsx">预算 Excel</a><a href="electronics/pricing/LightRing-v0.6.10-cost-5.pdf">预算 PDF</a><a href="electronics/pricing/five.csv">下载含价表</a><a href="electronics/bom.csv">含手装与选件</a></div>
     </div>
     <div class="tools" role="search">
       <label class="sr" for="find">按位号、完整型号、制造商或立创编号查找</label>
       <input type="search" id="find" spellcheck="false" placeholder="输入位号、型号、品牌或立创编号">
       <label class="sr" for="scope">筛选料库</label>
-      <select id="scope"><option value="">全部贴片料</option><option>库存不足</option><option>基础库</option><option>扩展库</option></select>
+      <select id="scope"><option value="">全部贴片料</option><option value="库存不足">SMT 公库不足</option><option>基础库</option><option>扩展库</option></select>
       <button class="quiet" id="clear">重置</button>
     </div>
-    <div class="examples"><span>快速定位</span><button data-part="D127">D127</button><button data-part="U9">U9</button><button data-part="C49296929">C26 / C27</button><button data-part="R3">R3 缺料</button><output id="found" aria-live="polite"></output></div>
+    <div class="examples"><span>快速定位</span><button data-part="D127">D127</button><button data-part="U9">U9</button><button data-part="C49296929">C26 / C27</button><button data-part="R24">R24</button><button data-part="R25">R25</button><button data-part="R3">R3 客供</button><output id="found" aria-live="polite"></output></div>
     <div id="items"></div>
     <div class="pager" id="pager"><button id="back">上一页</button><span id="page"></span><button id="next">下一页</button></div>
-    <noscript><p><a href="electronics/pricing/five.csv">打开全部 48 种物料价格</a></p></noscript>
-    <p class="small">点开物料查看每个焊位的坐标、朝向与锡膏开口数。坐标沿用 EDA 原点。库存取自 2026-12-29 嘉立创 SMT 料库，金额按计划备料档计算。三只后焊 NTC 另列。</p>
+    <noscript><p><a href="electronics/pricing/five.csv">打开全部 46 种物料价格</a></p></noscript>
+    <p class="small">点开物料查看每个焊位的坐标、朝向与锡膏开口数。坐标沿用 EDA 原点。2026-12-29 核价，45 种按 SMT 料库、R3 按客供剪带计费。三只后焊 NTC 另列。</p>
   </div>
 </section>
 <section class="wrap" id="structure">
-  <div class="kicker"><span>02</span> 结构 v0.6.9</div>
+  <div class="kicker"><span>02</span> 结构 v0.6.10</div>
   <div class="split"><h2>拆开这枚光环</h2><p>外径 84 mm，总高 20.84 mm。上盖藏有三处暗扣，四颗螺钉只固定 PCB 和隔光架小耳，给连续的隔光环留出空间。</p></div>
   <figure class="wide">
-    <a href="v0.6.9/#explode" aria-label="打开可旋转的装配爆炸图"><img loading="lazy" width="2208" height="1242" src="media/exploded-v0.6.9.jpg" alt="从透光上盖到封闭底座及脚垫的分解图，演示四段绝缘导热件与电池的位置"></a>
-    <figcaption><span>47 组模型 · 879 个实体 · 点图在线分解</span><a href="media/exploded-v0.6.9.jpg">放大标注图 ↗</a></figcaption>
+    <a href="v0.6.10/#explode" aria-label="打开可旋转的装配爆炸图"><img loading="lazy" width="2208" height="1242" src="media/exploded-v0.6.10.jpg" alt="从透光上盖到封闭底座及脚垫的分解图，演示四段绝缘导热件与电池的位置"></a>
+    <figcaption><span>47 组模型 · 879 个实体 · 点图在线分解</span><a href="media/exploded-v0.6.10.jpg">放大标注图 ↗</a></figcaption>
   </figure>
-  <div class="launch"><a class="fill" href="v0.6.9/#explode">在线转动与分解 ↗</a><div class="links"><a href="v0.6.9/#assembly">逐步装配</a><a href="v0.6.9/#disassembly">拆卸上部</a><a href="v0.6.9/#section">电池剖面</a><a href="v0.6.9/#bridge">侧壁导热件</a></div></div>
+  <div class="launch"><a class="fill" href="v0.6.10/#explode">在线转动与分解 ↗</a><div class="links"><a href="v0.6.10/#assembly">逐步装配</a><a href="v0.6.10/#disassembly">拆卸上部</a><a href="v0.6.10/#section">电池剖面</a><a href="v0.6.10/#bridge">侧壁导热件</a></div></div>
   <div class="cols">
    <article><h3>从底座装起</h3><p>四孔托具定位底装六角螺母。用 M2 × 12 黄铜半圆头螺钉穿过小耳与 PCB。上下隔光件之间软垫名义预压 17.5%，四点都要量。</p></article>
    <article><h3>热从哪里走</h3><p>底面为连续 3.40 mm 树脂底板，无散热孔或铜片。四段可拆的绝缘导热件连接板边与侧壁。低脚垫把底面抬离桌面 0.50 mm。</p></article>
    <article><h3>电池还剩多少空间</h3><p>按含保护板 53 × 34 × 6 mm 的 603450 参考包，减去底胶和绝缘膜后留 0.65 mm。增厚与偏差合计 0.50 mm 时只余 0.15 mm，先用假包试装。粘接后只拆上部，禁止撬包或直接提板。</p></article>
   </div>
-  <aside class="warn"><h3>首件需要实量</h3><p>名义模型核查了 1,007 对装配关系和 1,453 对运动关系。各取 512 组极限公差组合，软垫组有 212 组硬碰，紧固件组有 12 组轴向不合格。这些是极限组合计数，不能用来估算良率。键帽空程只有 0.10 mm，上盖槽底仅 0.80 mm。需逐件核对扣臂回弹、螺母窝止转、软垫压缩、引线和导热贴实隙。</p><div class="links"><a href="v0.6.9/gauges.html">输入实测尺寸</a><a href="v0.6.9/inspection.pdf">六页检查报告</a><a href="v0.6.9/acceptance.csv">验收表</a></div></aside>
+  <aside class="warn"><h3>首件需要实量</h3><p>名义模型核查了 1,007 对装配关系和 1,453 对运动关系。各取 512 组极限公差组合，软垫组有 212 组硬碰，紧固件组有 12 组轴向不合格。这些是极限组合计数，不能用来估算良率。键帽空程只有 0.10 mm，上盖槽底仅 0.80 mm。需逐件核对扣臂回弹、螺母窝止转、软垫压缩、引线和导热贴实隙。</p><div class="links"><a href="v0.6.10/gauges.html">输入实测尺寸</a><a href="v0.6.10/inspection.pdf">六页检查报告</a><a href="v0.6.10/acceptance.csv">验收表</a></div></aside>
 </section>
 <section id="quote" class="band">
  <div class="wrap">
   <div class="kicker"><span>03</span> 嘉立创　/　2026-12-29</div>
-  <div class="split"><h2>打样五套，要花多少？</h2><p>五块 PCBA 约 <strong>¥2,133.43</strong>。加 120 小时档的 25 件正式打印件约 <strong>¥2,322.33</strong>。这是板件与打印件预算，电池、后焊探头、导热件、五金、整机装配及运费另计。</p></div>
+  <div class="split"><h2>打样五套，要花多少？</h2><p>五块 PCBA 约 <strong>¥1,929.03</strong>。加 120 小时档的 25 件正式打印件约 <strong>¥2,117.93</strong>。这是板件与打印件预算，电池、后焊探头、导热件、五金、整机装配及运费另计。</p></div>
   <dl class="money">
-   <div><dt>裸 PCB</dt><dd>¥353.83</dd><dd><a href="electronics/pricing/evidence/setup.png">官网参数试算 ↗</a></dd></div>
-   <div><dt>贴片元件</dt><dd>¥779.89</dd><dd><a href="electronics/pricing/five.csv">1,960 件备料 ↗</a></dd></div>
-   <div><dt>双面 SMT 加工</dt><dd>¥999.70</dd><dd><a href="https://github.com/vegure/light-ring/tree/main/docs/industrial-design/electronics/pricing">公开费率估算 ↗</a></dd></div>
-   <div><dt>SLA 正式件 · 120 小时</dt><dd>¥188.90</dd><dd><a href="v0.6.9/production/evidence/five.png">官网逐件试算 ↗</a></dd></div>
+   <div><dt>裸 PCB</dt><dd>¥153.83</dd><dd><a href="electronics/pricing/evidence/setup.png">官网参数试算 ↗</a></dd></div>
+   <div><dt>贴片元件</dt><dd>¥791.50</dd><dd><a href="electronics/pricing/five.csv">1,895 件备料 ↗</a></dd></div>
+   <div><dt>双面 SMT 加工</dt><dd>¥983.70</dd><dd><a href="https://github.com/vegure/light-ring/tree/main/docs/industrial-design/electronics/pricing">公开费率估算 ↗</a></dd></div>
+   <div><dt>SLA 正式件 · 120 小时</dt><dd>¥188.90</dd><dd><a href="v0.6.10/production/evidence/five.png">官网逐件试算 ↗</a></dd></div>
   </dl>
-  <aside class="warn"><h3>缺 4 颗 R3 才够净用</h3><p>松下 ERJU2RD1201X（C543790）在 SMT 料库仅见 1 颗，计划备料 40 颗。按 ¥0.235/颗暂列 ¥9.40，其余 47 种可见库存覆盖计划。正式 SMT 报价还需审板、确认阶梯钢网与实际收费点数。</p><div class="links"><a href="electronics/pricing/evidence/R3.png">库存截图</a><a href="https://www.jlc-smt.com/lcsc/search?q=C543790">查看实时料页</a><a href="https://github.com/vegure/light-ring/tree/main/docs/industrial-design/electronics/pricing">费用推导与未计项</a></div></aside>
+  <aside class="warn"><h3>R3 计划用同型号剪带客供</h3><p>松下 ERJU2RD1201X（C543790）净需 5 颗，SMT 公库仅见 1 颗。预算已含外购 50 颗 ¥29.45，待确认连续料带和入库条件。其余 45 种库存快照覆盖备料量。5 套另备 15 只手装温度探头约 ¥96.79。特殊钢网、实际点数和厂审结果待确认。</p><div class="links"><a href="electronics/pricing/evidence/R3.png">公库截图</a><a href="electronics/pricing/evidence/R3-CT.png">剪带价格</a><a href="https://www.jlc-smt.com/lcsc/search?q=C543790">查看实时料页</a><a href="https://github.com/vegure/light-ring/tree/main/docs/industrial-design/electronics/pricing">费用推导与未计项</a></div></aside>
   <div class="subhead"><div><h3>打印工艺与交期</h3><p>SLA 树脂 · 原色 · 无附加打磨、喷漆或镶螺母 · 每种 5 件</p></div>
    <div class="toggle" role="group" aria-label="切换正式件交期"><button data-hours="120" aria-pressed="true">120 小时</button><button data-hours="72" aria-pressed="false">72 小时</button><button data-hours="48" aria-pressed="false">48 小时</button></div></div>
   <div class="two print-price">
@@ -130,19 +131,19 @@
    </div>
    <div class="receipt" aria-live="polite"><p id="eta">5 套正式件 · 120 小时</p><strong id="print-sum">¥188.90</strong><span id="per-print">每套 ¥37.78</span>
     <dl><div><dt>含一组共用工装</dt><dd id="with-tools">¥197.75</dd></div><div><dt>再含三种基础试片</dt><dd id="with-tests">¥208.52</dd></div></dl>
-    <a href="v0.6.9/production/evidence/five.png" id="receipt">查看所选交期截图 ↗</a>
+    <a href="v0.6.10/production/evidence/five.png" id="receipt">查看所选交期截图 ↗</a>
    </div>
   </div>
   <div class="two cautions">
     <div><h3>尺寸公差</h3><p>按<a href="https://www.jlc-3dp.cn/processParam">嘉立创树脂工艺参数</a>，100 mm 以内无变形且未喷涂件参考 ±0.20 mm，孔径另按 ±0.30 mm。1.50 mm 扣臂、0.60 mm 根缝和 1.00 mm 隔光壁须做首件。</p></div>
     <div><h3>底座材料需确认</h3><p><a href="https://www.jlc-3dp.cn/technicalColumnsDetails/47786.html">JLC Black 物性表</a>脚注要求使用及保存温度在 25 °C 以下、相对湿度在 38% 以下。热变形温度 54–65 °C 是受载测试值。须先向厂方核实适用条件。</p></div>
   </div>
-  <div class="links"><a href="v0.6.9/print.txt">首件工艺卡</a><a href="v0.6.9/production/quote.csv">正式件、工装和试片</a><a href="https://github.com/vegure/light-ring/tree/main/enclosure/product/v0.6.9/production">报价截图与材料参数</a></div>
+  <div class="links"><a href="v0.6.10/print.txt">首件工艺卡</a><a href="v0.6.10/production/quote.csv">正式件、工装和试片</a><a href="https://github.com/vegure/light-ring/tree/main/enclosure/product/v0.6.10/production">报价截图与材料参数</a></div>
  </div>
 </section>
 <section id="thermal" class="night">
  <div class="wrap">
-  <div class="kicker"><span>04</span> v0.6.9　/　闭环热仿真</div>
+  <div class="kicker"><span>04</span> v0.6.10　/　闭环热仿真</div>
   <div class="split"><h2>热量怎样到达电芯？</h2><p>25 °C、满电、普通木桌上活动一小时，电芯热点的模型峰值为 <strong>33.62 °C</strong>。前 15 分钟中亮，随后低亮。40 °C 是这个室温工况的电芯设计目标。</p></div>
   <div class="cols steps">
     <article><h3>几何与网格</h3><p>装配场景投影到 84 × 84 个 1 mm 网格，每格用 36 条射线求厚度。四层 Gerber 以 0.025 mm 栅格积分，保留过孔、板边接触和电池分层。</p></article>
@@ -152,22 +153,22 @@
   <div class="plot" id="heat-panel" hidden>
    <div class="plot-top"><label for="scenario">模拟工况</label><select id="scenario">
     <option value="desk">25 °C · 满电普通木桌</option><option value="under">25 °C · 厚电池包与板温低读</option><option value="occluded">25 °C · 不利装配再叠加遮挡</option><option value="t30">30 °C · 中亮启动</option><option value="t35">35 °C · 高温退档</option><option value="t40">40 °C · 保护观察</option><option value="usb">25 °C · USB-C 冷启动（25% 电量）</option>
-   </select><a id="deep" href="thermal/v0.6.9/#desk">查看该工况的完整数据 ↗</a></div>
+   </select><a id="deep" href="thermal/v0.6.10/#desk">查看该工况的完整数据 ↗</a></div>
    <div id="metrics" class="peak-row"></div>
    <canvas id="chart" aria-label="一小时电芯、主板及外壳瞬态温度曲线。可用下方滑块读取数据。" role="img"></canvas>
    <div class="slider"><label for="cursor">读取时刻</label><input id="cursor" type="range" min="0" max="3600" step="1" value="900"><output id="clock" for="cursor"></output></div>
    <div class="reading" id="reading"></div>
    <p id="event" aria-live="polite"></p>
   </div>
-  <figure id="plot-still"><img loading="lazy" src="media/thermal-v0.6.9.svg" alt="满电普通木桌温度曲线，电芯热点 33.62、外壳 32.35、PCB 40.92 摄氏度"></figure>
+  <figure id="plot-still"><img loading="lazy" src="media/thermal-v0.6.10.svg" alt="满电普通木桌温度曲线，电芯热点 33.62、外壳 32.35、PCB 40.92 摄氏度"></figure>
   <p class="small">60 个主工况，30 组网格和时间步复核。电芯峰值最大差 0.038 °C，只说明数值离散的一致性。参考电池内阻、接触热阻与探头偏差仍需台架校准。35 °C 时主要靠提前熄灯控制发热，40 °C 时电芯已越过目标。高温模拟不能证明壳材适用或电池安全。</p>
-  <div class="launch"><a class="fill" href="thermal/v0.6.9/#desk">打开 60 个工况与热点截面 ↗</a><div class="links"><a href="https://github.com/vegure/light-ring/tree/main/docs/thermal-assembly-v0.6.9">方法与结果</a><a href="thermal/v0.6.9/reference/summary.csv">汇总 CSV</a><a href="media/thermal-v0.6.9.svg">普通工况截面图</a></div></div>
+  <div class="launch"><a class="fill" href="thermal/v0.6.10/#desk">打开 60 个工况与热点截面 ↗</a><div class="links"><a href="https://github.com/vegure/light-ring/tree/main/docs/thermal-assembly-v0.6.10">方法与结果</a><a href="thermal/v0.6.10/reference/summary.csv">汇总 CSV</a><a href="media/thermal-v0.6.10.svg">普通工况截面图</a></div></div>
  </div>
 </section>
 <section class="wrap" id="optics">
-  <div class="kicker"><span>05</span> v0.6.9　/　光学仿真</div>
+  <div class="kicker"><span>05</span> v0.6.10　/　光学仿真</div>
   <div class="split"><h2>同一张灯面，三种光场</h2><p>单独点亮中圈时，有多少正面出光落到相邻两圈？答案取决于半透明上盖的散射，也取决于白色隔光壁的遮光能力。</p></div>
-  <figure class="wide opt"><a href="v0.6.9/optics/images/materials.png"><img loading="lazy" src="v0.6.9/optics/images/materials.png" alt="三种 8001 光学假设在同一曝光下的出光与串光模拟，点图放大"></a><figcaption>三组均使用 v0.6.9 的灯位、盖板与隔光件。宣传片采用扩散参考。</figcaption></figure>
+  <figure class="wide opt"><a href="v0.6.10/optics/images/materials.png"><img loading="lazy" src="v0.6.10/optics/images/materials.png" alt="三种 8001 光学假设在同一曝光下的出光与串光模拟，点图放大"></a><figcaption>三组均使用 v0.6.10 的灯位、盖板与隔光件。宣传片采用扩散参考。</figcaption></figure>
   <div class="two">
     <div>
      <h3>用真实零件约束模型</h3>
@@ -187,19 +188,19 @@
    <div class="note-body">
     <p>把上盖名义 1.50 mm 做 ±0.20 mm 厚度扫描。在高透 B 参数下，中圈串光从 1.30 mm 时的 2.74% 变到 1.70 mm 时的 4.32%。薄端若连带槽底减至 0.60 mm，已低于工艺建议，只用于风险分析。</p>
     <p>若 9600 哑光白隔光件另有 5% 透射通道，高透 B 名义厚度的中圈串光升到 4.86%。建议同批打印上盖阶梯片与 1 mm 白色壁片，测厚度、总透射、直透和角分布，再用单圈、单灯照片校准。光学校准片不在三种基础装配试片的报价内。</p>
-    <a href="v0.6.9/optics/images/tolerance.png"><img loading="lazy" src="v0.6.9/optics/images/tolerance.png" alt="上盖厚度、装配间隙与隔光壁参数敏感性"></a>
+    <a href="v0.6.10/optics/images/tolerance.png"><img loading="lazy" src="v0.6.10/optics/images/tolerance.png" alt="上盖厚度、装配间隙与隔光壁参数敏感性"></a>
    </div>
   </details>
-  <div class="launch"><a class="fill" href="v0.6.9/optics/bench.html">逐灯查看 31 个工况 ↗</a><div class="links"><a href="https://github.com/vegure/light-ring/tree/main/enclosure/product/v0.6.9/optics">建模与复算</a><a href="v0.6.9/optics/data/summary.csv">工况表</a><a href="v0.6.9/optics/images/effects.png">同曝光灯效图</a></div></div>
+  <div class="launch"><a class="fill" href="v0.6.10/optics/bench.html">逐灯查看 31 个工况 ↗</a><div class="links"><a href="https://github.com/vegure/light-ring/tree/main/enclosure/product/v0.6.10/optics">建模与复算</a><a href="v0.6.10/optics/data/summary.csv">工况表</a><a href="v0.6.10/optics/images/effects.png">同曝光灯效图</a></div></div>
 </section>
 <section class="band" id="downloads">
  <div class="wrap">
   <div class="kicker"><span>06</span> 交付文件</div>
-  <div class="split"><h2>从源文件到首件</h2><p>结构与固件为 v0.6.9，主板为 v0.6.2。打样前应先核实材料、缺料与特殊工艺，再用无电假包试装。</p></div>
+  <div class="split"><h2>从源文件到首件</h2><p>主板、结构、固件与制造资料统一为 v0.6.10。核对背面丝印、BOM 与贴片坐标后成套使用。打样前应先核实材料、缺料与特殊工艺，再用无电假包试装。</p></div>
   <div class="downloads">
-   <div><h3>主板及贴片</h3><a href="electronics/release/LightRing-v0.6.2-Gerber.zip">Gerber 与钻孔</a><a href="electronics/release/LightRing-v0.6.2-Stencil.zip">钢网</a><a href="electronics/release/Main_BOM.xlsx">嘉立创 BOM</a><a href="electronics/release/Main_CPL.xlsx">贴片坐标</a><a href="electronics/release/Manual_NTC.csv">后焊 NTC</a><a href="electronics/release/LightRing-v0.6.2-process.txt">工程确认单</a><a href="https://github.com/vegure/light-ring/tree/main/hardware/lceda/LightRing-v0.6.2">EDA 工程 ↗</a></div>
-   <div><h3>结构与打印</h3><a href="files/LightRing-v0.6.9-STEP.zip">总装、主板与零件 STEP</a><a href="files/LightRing-v0.6.9-SLA.zip">五种正式件 STL 与工艺卡</a><a href="files/LightRing-v0.6.9-Fitting.zip">工装、试片与选配件</a><a href="v0.6.9/BOM.csv">五金、绝缘及辅料 BOM</a><a href="v0.6.9/production/five.csv">5 套打印件含价清单</a><a href="v0.6.9/output/edge-layout.svg">四段侧壁导热件定位</a><a href="https://github.com/vegure/light-ring/tree/main/enclosure/product/v0.6.9">结构工程 ↗</a></div>
-   <div><h3>数据与媒体</h3><a href="thermal/v0.6.9/reference/histories.zip">温度曲线及截面场 · 75 MiB</a><a href="files/LightRing-v0.6.9-Optics.zip">光学模型、数据及试验台</a><a href="media/promo-v0.6.9.mp4">横版宣传片 · 48 秒</a><a href="media/short-v0.6.9.mp4">竖版宣传片 · 28 秒</a><a href="https://github.com/vegure/light-ring/tree/main/video/v0.6.9">4K 分解图及影片源码 ↗</a><a href="https://github.com/vegure/light-ring/tree/main/firmware">固件与测试 ↗</a><a href="checksums-v0.6.9.txt">在线文件 SHA-256</a></div>
+   <div><h3>主板及贴片</h3><a href="files/LightRing-v0.6.10-EDA.zip">嘉立创 EDA 完整工程</a><a href="files/LightRing-v0.6.10-production.zip">全套主板生产文件</a><a href="electronics/LightRing-v0.6.10-Schematic.pdf">10 页原理图</a><a href="electronics/changes-D.csv">32 个变更位号</a><a href="electronics/release/LightRing-v0.6.10-Gerber.zip">Gerber 与钻孔</a><a href="electronics/release/LightRing-v0.6.10-Stencil.zip">钢网</a><a href="electronics/release/LightRing-v0.6.10-BOM.xlsx">嘉立创 BOM</a><a href="electronics/release/LightRing-v0.6.10-CPL.xlsx">贴片坐标</a><a href="electronics/release/LightRing-v0.6.10-Manual_NTC.csv">后焊 NTC</a><a href="electronics/release/LightRing-v0.6.10-process.txt">工程确认单</a><a href="https://github.com/vegure/light-ring/tree/main/hardware/lceda/LightRing-v0.6.10">EDA 工程 ↗</a></div>
+   <div><h3>结构与打印</h3><a href="files/LightRing-v0.6.10-STEP.zip">总装、主板与零件 STEP</a><a href="files/LightRing-v0.6.10-SLA.zip">五种正式件 STL 与工艺卡</a><a href="files/LightRing-v0.6.10-Fitting.zip">工装、试片与选配件</a><a href="v0.6.10/BOM.csv">五金、绝缘及辅料 BOM</a><a href="v0.6.10/production/five.csv">5 套打印件含价清单</a><a href="v0.6.10/output/edge-layout.svg">四段侧壁导热件定位</a><a href="https://github.com/vegure/light-ring/tree/main/enclosure/product/v0.6.10">结构工程 ↗</a></div>
+   <div><h3>数据与媒体</h3><a href="https://github.com/vegure/light-ring/blob/main/docs/industrial-design/release.md">版本与核验说明</a><a href="thermal/v0.6.10/reference/histories.zip">温度曲线及截面场 · 75 MiB</a><a href="files/LightRing-v0.6.10-Optics.zip">光学模型、数据及试验台</a><a href="media/promo-v0.6.10.mp4">横版宣传片 · 48 秒</a><a href="media/short-v0.6.10.mp4">竖版宣传片 · 28 秒</a><a href="https://github.com/vegure/light-ring/tree/main/video/v0.6.10">4K 分解图及影片源码 ↗</a><a href="https://github.com/vegure/light-ring/tree/main/firmware">固件与测试 ↗</a><a href="checksums-v0.6.10.txt">在线文件 SHA-256</a></div>
   </div>
  </div>
 </section>

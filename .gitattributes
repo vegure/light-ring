@@ -11,3 +11,10 @@ temperatures69.js -text -diff linguist-generated=true
 *.js -text
 *.svg -text
 checksums-v0.6.9.txt -text
+
+v0.6.10/** -text -diff linguist-generated=true
+thermal/v0.6.10/** -text -diff linguist-generated=true
+media/*v0.6.10* -text
+ringData610.js -text -diff linguist-generated=true
+temperatures610.js -text -diff linguist-generated=true
+checksums-v0.6.10.txt -text

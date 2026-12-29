@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="615" viewBox="0 0 1260 615" role="img">
+<title>Light Ring v0.6.10 封闭版四段侧桥</title>
+<desc>从灯面看，USB 向下。橙色表示板后搭接和侧边填充的总包络。单位毫米。</desc>
+<style>
+text{fill:#163749;font:19px "PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;text-anchor:middle}
+.title{text-anchor:start;font-size:24px;font-weight:600}
+.id{font-size:22px;fill:#b43b18;font-weight:700}
+.small{font-size:17px;fill:#426170}
+.dim{stroke:#476372;stroke-width:1.4;fill:none}
+</style>
+<rect width="1260" height="615" rx="10" fill="#faf9f4"/>
+<path d="M629 30V584" stroke="#cfdad9"/>
+<text x="36" y="49" class="title">四段位置 · 灯面朝上</text>
+<text x="666" y="49" class="title">径向剖面 · 名义装入尺寸</text>
+<text x="1172" y="49" class="small">单位 mm</text>
+<circle cx="315" cy="320" r="210" fill="#8fa3ac"/>
+<circle cx="315" cy="320" r="190" fill="#faf9f4"/>
+<circle cx="315" cy="320" r="185" fill="#e1ece7"/>
+<circle cx="484.35" cy="305.18" r="3.2" fill="#9cbdb6"/><circle cx="479.21" cy="276.00" r="3.2" fill="#9cbdb6"/><circle cx="469.07" cy="248.16" r="3.2" fill="#9cbdb6"/><circle cx="454.26" cy="222.49" r="3.2" fill="#9cbdb6"/><circle cx="435.21" cy="199.79" r="3.2" fill="#9cbdb6"/><circle cx="412.51" cy="180.74" r="3.2" fill="#9cbdb6"/><circle cx="386.85" cy="165.93" r="3.2" fill="#9cbdb6"/><circle cx="359.00" cy="155.79" r="3.2" fill="#9cbdb6"/><circle cx="329.82" cy="150.65" r="3.2" fill="#9cbdb6"/><circle cx="300.18" cy="150.65" r="3.2" fill="#9cbdb6"/><circle cx="271.00" cy="155.79" r="3.2" fill="#9cbdb6"/><circle cx="243.16" cy="165.93" r="3.2" fill="#9cbdb6"/><circle cx="217.49" cy="180.74" r="3.2" fill="#9cbdb6"/><circle cx="194.79" cy="199.79" r="3.2" fill="#9cbdb6"/><circle cx="175.74" cy="222.49" r="3.2" fill="#9cbdb6"/><circle cx="160.93" cy="248.16" r="3.2" fill="#9cbdb6"/><circle cx="150.79" cy="276.00" r="3.2" fill="#9cbdb6"/><circle cx="145.65" cy="305.18" r="3.2" fill="#9cbdb6"/><circle cx="145.65" cy="334.82" r="3.2" fill="#9cbdb6"/><circle cx="150.79" cy="364.00" r="3.2" fill="#9cbdb6"/><circle cx="160.93" cy="391.85" r="3.2" fill="#9cbdb6"/><circle cx="175.74" cy="417.51" r="3.2" fill="#9cbdb6"/><circle cx="194.79" cy="440.21" r="3.2" fill="#9cbdb6"/><circle cx="217.49" cy="459.26" r="3.2" fill="#9cbdb6"/><circle cx="243.16" cy="474.07" r="3.2" fill="#9cbdb6"/><circle cx="271.00" cy="484.21" r="3.2" fill="#9cbdb6"/><circle cx="305.00" cy="489.71" r="3.2" fill="#9cbdb6"/><circle cx="325.00" cy="489.71" r="3.2" fill="#9cbdb6"/><circle cx="359.00" cy="484.21" r="3.2" fill="#9cbdb6"/><circle cx="386.85" cy="474.07" r="3.2" fill="#9cbdb6"/><circle cx="412.51" cy="459.26" r="3.2" fill="#9cbdb6"/><circle cx="435.21" cy="440.21" r="3.2" fill="#9cbdb6"/><circle cx="454.26" cy="417.51" r="3.2" fill="#9cbdb6"/><circle cx="469.07" cy="391.85" r="3.2" fill="#9cbdb6"/><circle cx="479.21" cy="364.00" r="3.2" fill="#9cbdb6"/><circle cx="484.35" cy="334.82" r="3.2" fill="#9cbdb6"/><circle cx="435.00" cy="320.00" r="3.2" fill="#9cbdb6"/><circle cx="430.91" cy="288.94" r="3.2" fill="#9cbdb6"/><circle cx="418.92" cy="260.00" r="3.2" fill="#9cbdb6"/><circle cx="399.85" cy="235.15" r="3.2" fill="#9cbdb6"/><circle cx="375.00" cy="216.08" r="3.2" fill="#9cbdb6"/><circle cx="346.06" cy="204.09" r="3.2" fill="#9cbdb6"/><circle cx="315.00" cy="200.00" r="3.2" fill="#9cbdb6"/><circle cx="283.94" cy="204.09" r="3.2" fill="#9cbdb6"/><circle cx="255.00" cy="216.08" r="3.2" fill="#9cbdb6"/><circle cx="230.15" cy="235.15" r="3.2" fill="#9cbdb6"/><circle cx="211.08" cy="260.00" r="3.2" fill="#9cbdb6"/><circle cx="199.09" cy="288.94" r="3.2" fill="#9cbdb6"/><circle cx="195.00" cy="320.00" r="3.2" fill="#9cbdb6"/><circle cx="199.09" cy="351.06" r="3.2" fill="#9cbdb6"/><circle cx="211.08" cy="380.00" r="3.2" fill="#9cbdb6"/><circle cx="230.15" cy="404.85" r="3.2" fill="#9cbdb6"/><circle cx="255.00" cy="423.92" r="3.2" fill="#9cbdb6"/><circle cx="283.94" cy="435.91" r="3.2" fill="#9cbdb6"/><circle cx="315.00" cy="440.00" r="3.2" fill="#9cbdb6"/><circle cx="346.06" cy="435.91" r="3.2" fill="#9cbdb6"/><circle cx="375.00" cy="423.92" r="3.2" fill="#9cbdb6"/><circle cx="399.85" cy="404.85" r="3.2" fill="#9cbdb6"/><circle cx="418.92" cy="380.00" r="3.2" fill="#9cbdb6"/><circle cx="430.91" cy="351.06" r="3.2" fill="#9cbdb6"/><circle cx="390.00" cy="320.00" r="3.2" fill="#9cbdb6"/><circle cx="384.29" cy="291.30" r="3.2" fill="#9cbdb6"/><circle cx="368.03" cy="266.97" r="3.2" fill="#9cbdb6"/><circle cx="343.70" cy="250.71" r="3.2" fill="#9cbdb6"/><circle cx="315.00" cy="245.00" r="3.2" fill="#9cbdb6"/><circle cx="286.30" cy="250.71" r="3.2" fill="#9cbdb6"/><circle cx="261.97" cy="266.97" r="3.2" fill="#9cbdb6"/><circle cx="245.71" cy="291.30" r="3.2" fill="#9cbdb6"/><circle cx="240.00" cy="320.00" r="3.2" fill="#9cbdb6"/><circle cx="245.71" cy="348.70" r="3.2" fill="#9cbdb6"/><circle cx="261.97" cy="373.03" r="3.2" fill="#9cbdb6"/><circle cx="286.30" cy="389.29" r="3.2" fill="#9cbdb6"/><circle cx="315.00" cy="395.00" r="3.2" fill="#9cbdb6"/><circle cx="343.70" cy="389.29" r="3.2" fill="#9cbdb6"/><circle cx="368.03" cy="373.03" r="3.2" fill="#9cbdb6"/><circle cx="384.29" cy="348.70" r="3.2" fill="#9cbdb6"/><circle cx="406.60" cy="210.84" r="6" fill="#fff" stroke="#456773" stroke-width="2"/><circle cx="223.40" cy="210.84" r="6" fill="#fff" stroke="#456773" stroke-width="2"/><circle cx="223.40" cy="429.16" r="6" fill="#fff" stroke="#456773" stroke-width="2"/><circle cx="406.60" cy="429.16" r="6" fill="#fff" stroke="#456773" stroke-width="2"/><path d="M486.99,250.51 A185.5,185.5 0 0 0 478.79,232.91" fill="none" stroke="#d65324" stroke-width="9"/><path d="M487.20,239.70 L518.01,225.33" stroke="#d65324" stroke-width="2"/><text x="562.42" y="202.63" class="id">01</text><text x="562.42" y="227.63">22–28°</text><path d="M434.24,177.90 A185.5,185.5 0 0 0 375.39,144.61" fill="none" stroke="#d65324" stroke-width="9"/><path d="M408.56,154.63 L425.30,125.04" stroke="#d65324" stroke-width="2"/><text x="440.57" y="96.06" class="id">02</text><text x="440.57" y="121.06">50–71°</text><path d="M140.69,383.44 A185.5,185.5 0 0 0 149.72,404.22" fill="none" stroke="#d65324" stroke-width="9"/><path d="M140.76,395.76 L109.58,409.32" stroke="#d65324" stroke-width="2"/><text x="81.15" y="419.68" class="id">03</text><text x="81.15" y="444.68">200–207°</text><path d="M472.31,418.30 A185.5,185.5 0 0 0 484.46,395.45" fill="none" stroke="#d65324" stroke-width="9"/><path d="M482.76,409.20 L512.78,425.16" stroke="#d65324" stroke-width="2"/><text x="540.15" y="437.72" class="id">04</text><text x="540.15" y="462.72">328–336°</text>
+<path d="M286 320H509 M315 307V337" stroke="#66858c" stroke-dasharray="6 5"/>
+<text x="536" y="326">0°</text>
+<path d="M360 311A46 46 0 0 0 326 275" fill="none" stroke="#0c6c63" stroke-width="2"/>
+<path d="M320 274L334 271L332 281Z" fill="#0c6c63"/>
+<text x="295" y="303" class="small">逆时针计角</text>
+<text x="315" y="364">PCB  Ø74</text>
+<rect x="293" y="489" width="44" height="42" fill="#243e51" rx="4"/>
+<text x="315" y="557">USB-C</text>
+<rect x="703" y="190" width="191" height="176" fill="#cbdfd6" stroke="#426b60" stroke-width="1.3"/>
+<text x="798" y="270">PCB</text><text x="798" y="298" class="small">厚 1.60</text>
+<rect x="1004" y="190" width="79" height="314" fill="#8fa3ac"/>
+<text x="1044" y="297">侧</text><text x="1044" y="324">壁</text>
+<polygon points="806.00,454.00 1004.00,454.00 1004.00,223.00 894.00,223.00 894.00,366.00 806.00,366.00" fill="#d65324"/>
+<path class="dim" d="M894 185V122 M1004 185V122 M894 145H1004 M888 151l12 -12 M998 151l12 -12
+ M806 460V515 M894 459V515 M806 495H894 M800 501l12 -12 M888 501l12 -12
+ M1087 190H1110 M1087 223H1110 M1087 366H1110 M1087 454H1110"/>
+<path d="M894 185V157 M1004 185V157 M894 366V465 M1004 223H1083 M1004 366H1083 M1004 454H1083" stroke="#faf9f4" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="949" y="111">侧缝 1.00</text>
+<text x="850" y="540">搭接 0.80</text>
+<text x="1162" y="196">Z 0.00</text>
+<text x="1162" y="229">−0.30</text>
+<text x="1162" y="372">−1.60</text>
+<text x="1162" y="460">−2.40</text>
+<text x="743" y="405" class="small">背条厚</text><text x="743" y="429">0.80</text>
+<text x="315" y="591" class="small">角度以 PCB 板心为准，禁止对着背面照抄</text>
+<text x="939" y="591" class="small">橙色为可移除绝缘导热料，按干装实测配量，不打印</text>
+</svg>
