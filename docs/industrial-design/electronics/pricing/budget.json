@@ -1,0 +1,41 @@
+{
+  "date_CN": "2026-12-29",
+  "currency": "CNY",
+  "boards": 5,
+  "pcb_items": {
+    "lot": "50",
+    "ENIG": "103.83",
+    "impedance": "200"
+  },
+  "pcb": "353.83",
+  "smt_items": {
+    "engineering_and_standard_stencil": "400",
+    "reels": "384",
+    "placement": "40.65",
+    "J1_solder_allowance": "22.00",
+    "X_ray_allowance": "150",
+    "pack": "3.054760"
+  },
+  "smt": "999.70",
+  "missing": [
+    "C543790"
+  ],
+  "net": {
+    "with_placeholder": "710.0035",
+    "stocked": "708.8285",
+    "parts_CNY": "710.00",
+    "PCBA_CNY": "2063.54"
+  },
+  "plan": {
+    "with_placeholder": "779.8905",
+    "stocked": "770.4905",
+    "parts_CNY": "779.89",
+    "PCBA_CNY": "2133.43"
+  },
+  "plan_at_net_tiers": {
+    "with_placeholder": "780.1625",
+    "stocked": "770.7625",
+    "parts_CNY": "780.16",
+    "PCBA_CNY": "2133.70"
+  }
+}

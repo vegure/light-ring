@@ -25,12 +25,17 @@ import parts
 HERE = Path(__file__).resolve().parent
 PRINT = ("front", "rear", "button", "baffle")
 TRAVEL = 0.25
+# Sensitivity checks in mm, not vendor tolerances or measured printing errors.
+USB_X, USB_Z = 0.30, 0.10
+BOARD_XY, CELL_Z = 0.20, 0.10
+BUTTON_XY, MIC_XY = 0.15, 0.20
 COLORS = {
     "front": "E5EEF4", "rear": "28384C", "button": "D3DEE8", "baffle": "FAFAF9",
     "battery": "B9BEC7", "screws": "C7A25B", "nuts": "C7A25B", "tube": "9CABB0",
+    "ntc_10k": "187D73", "ntc_100k": "B33548", "cell_terminations": "B4BEC7",
     "pcb": "116158", "leds": "F5F4E9", "lenses": "FBE4A4", "capacitors": "B6A07C",
     "switch": "5B6165", "usb": "B6BCC1", "usb_tongue": "202B35", "module": "A1ABB0",
-    "electronics": "363D44", "pads": "DEB15A",
+    "electronics": "363D44", "pads": "DEB15A", "power_amp": "1F757E",
 }
 
 
@@ -81,6 +86,18 @@ def boxes_overlap(a, b):
             and min(a.zmax, b.zmax) - max(a.zmin, b.zmin) > 1e-6)
 
 
+def post_land_gap(b):
+    """Distance to the PCB support after independent ±X, ±Y registration errors."""
+    gaps = []
+    for centre in b.holes:
+        sweep = bounds_of(parts._box(2 * BOARD_XY, 2 * BOARD_XY, -1, 0, centre).val())
+        gap, pin = min(b.rear_land_gaps(sweep))
+        gaps.append((gap - parts.POST_RADIUS, pin))
+    gap, pin = min(gaps)
+    require(gap > 0, f"背面焊盘 {pin} 进入后盖螺柱偏位包络，余量 {gap:.3f} mm")
+    return round(gap, 4), pin
+
+
 def check_fit(items, mechanical, p, b):
     """逐对检查结构件及其与板上器件包络的交集。PCB 内部件间的间距由 KiCad 检查。"""
     bounds = {name: bounds_of(obj) for name, obj in items.items()}
@@ -113,34 +130,110 @@ def check_fit(items, mechanical, p, b):
             clear("button_pressed", pressed, name)
     require(sum(s.Volume() for s in pressed.intersect(down).Solids()) < 1e-5,
             "按到底时压杆与开关本体干涉")
+    # The guide, flange and plunger are concentric and round. One radial
+    # offset represents any direction of lateral play in this interface.
+    for button, switch in ((items["button"], items["switch"]), (pressed, down)):
+        shifted = button.translate((BUTTON_XY, 0, 0))
+        clear("button_offset", shifted, "front")
+        require(shifted.intersect(switch).Volume() < 1e-5, "偏心按键与开关干涉")
 
-    # 检验外部插头到插座端面之间的通道，金属段不伸入简化插座内部。
+    # 用方角外包络扫过允许的横向和高度偏差。金属段只到简化插座端面。
     usb = bounds["usb"]
     x, z = usb.center.x, usb.center.z
-    # 插板时，插座从上方垂直落入后盖。插座最宽处在高度中心，
-    # 从该截面向上扫到后盖外；下方的圆角已由插座就位检查覆盖。
-    entry = (cq.Workplane("XY").box(usb.xlen, usb.ylen, 1 - z)
-             .translate((x, usb.center.y, (1 + z) / 2)).val())
+    width = usb.xlen + 2 * USB_X
+    base = usb.zmin - USB_Z
+    shell = parts._box(width, usb.ylen, base, usb.zmax + USB_Z, (x, usb.center.y)).val()
+    entry = parts._box(width, usb.ylen, base, 1, (x, usb.center.y)).val()
     clear("usb_vertical_entry", entry, "rear")
 
     def plug(w, h, r, y):
         d = p.radius + 5 + y
-        return (cq.Workplane("XY").box(w, d, h).edges("|Y").fillet(r)
+        return (cq.Workplane("XY").box(w + 2 * USB_X, d, h + 2 * USB_Z).edges("|Y").fillet(r)
                 .translate((x, y - d / 2, z)).val())
 
     for name in ("front", "rear"):
+        clear("usb_offset", shell, name)
         clear("plug_grip", plug(12.6, 6.6, 1.6, -38.8), name)
         clear("plug_tip", plug(8.4, 2.6, 1.2, usb.ymin), name)
+    clear("usb_offset", shell, "power_amp")
+    if "speaker" in items:
+        for wire in ("spk_positive", "spk_negative"):
+            clear("usb_offset", shell, wire)
     # 声孔需贯穿前盖、硅胶管及 PCB，对准麦克风声口。
     bore = cq.Solid.makeCylinder(0.225, p.front_h + b.thickness,
                                  (*b.mic, -b.thickness))
     for name in ("front", "tube", "pcb", "baffle"):
         clear("mic_path", bore, name)
-    return dict(pairs_checked=checked, exact_intersections=exact, collisions=0,
+    shifted_bore = cq.Solid.makeCylinder(0.225 + MIC_XY, p.front_h, (*b.mic, 0))
+    for name in ("front", "tube", "baffle"):
+        clear("mic_offset", shifted_bore, name)
+
+    # Include all four square corners even for a rounded pouch. Travel to the
+    # stops is relative to the case. PCB registration adds to it for board parts.
+    cell = shape(parts.battery_envelope(p, b, p.battery_gap, CELL_Z))
+    relative = shape(parts.battery_envelope(p, b, p.battery_gap + BOARD_XY, CELL_Z))
+    probes = parts.cell_probes(p, p.battery_gap, CELL_Z)
+    relative_probes = parts.cell_probes(p, p.battery_gap + BOARD_XY, CELL_Z)
+    wiring = {name: shape(vol) for name, vol in parts.cable_space().items()}
+    fanout = bounds_of(wiring["fanout"])
+    for ref, cx, cy, _, _ in b.cell_lands():
+        require(fanout.xmin + BOARD_XY <= cx <= fanout.xmax - BOARD_XY
+                and fanout.ymin + BOARD_XY <= cy <= fanout.ymax - BOARD_XY,
+                f"{ref} 超出电池和温度探头接线区")
+    for label, space in wiring.items():
+        require(space.intersect(cell).Volume() < 1e-5, f"电池包络侵入线束位置 {label}")
+    for name in items:
+        if name == "battery" or name in probes:
+            continue
+        on_board = name not in mechanical or name in ("spk_joints", "spk_positive", "spk_negative")
+        clear("cell_sweep", relative if on_board else cell, name)
+        for label, probe in (relative_probes if on_board else probes).items():
+            clear(label + "_sweep", shape(probe), name)
+        for label, space in wiring.items():
+            clear("cable_" + label, space, name)
+    lands = list(b.rear_land_gaps(bounds_of(relative)))
+    gap, nearest = min(lands)
+    require(gap > 1e-6, f"背面焊盘 {nearest} 进入电池偏位包络，请复核焊锡和引线")
+    # The power amplifier is fitted to the common PCB in both configurations.
+    amp = items["power_amp"]
+    amp_gap = min(amp.distance(items["rear"]), *(amp.distance(v) for v in wiring.values()))
+    require(amp_gap > math.hypot(BOARD_XY, BOARD_XY), "U15 与后盖或电池引线位置冲突")
+    post_gap, post_pin = post_land_gap(b)
+    margins = {
+        "usb_x_mm": USB_X, "usb_z_mm": USB_Z,
+        "usb_shell_to_case_mm": round(min(shell.distance(items[n]) for n in ("front", "rear")), 4),
+        "button_radial_mm": BUTTON_XY, "mic_radial_mm": MIC_XY,
+        "cell_size_mm": size(items["battery"]), "cell_centre_xy_mm": p.battery_xy,
+        "cell_probes_mm": {n: size(items[n]) for n in probes},
+        "cell_termination_height_mm": board.TERMINATION_HEIGHT,
+        "probe_to_termination_mm": round(min(shape(probe).distance(items["cell_terminations"])
+                                            for probe in relative_probes.values()), 4),
+        "lead_fanout_mm": size(wiring["fanout"]),
+        "cell_to_stop_xy_mm": p.battery_gap, "cell_z_mm": CELL_Z, "pcb_xy_mm": BOARD_XY,
+        "cell_sweep_to_electronics_mm": round(min(relative.distance(items["electronics"]),
+                                                    relative.distance(amp)), 4),
+        "amp_to_rear_or_wiring_mm": round(amp_gap, 4),
+        "amp_to_cell_sweep_mm": round(relative.distance(amp), 4),
+        "post_sweep_to_land_xy_mm": post_gap, "nearest_post_land": post_pin,
+        "nearest_rear_land": nearest, "min_rear_land_xy_mm": round(gap, 4),
+        "expansion_land_xy_mm": {ref: round(d, 4) for d, ref in sorted(lands)
+                                 if ref.split(".")[0] in ("R31", "R32", "R33", "R34", "R35")},
+    }
+    if "speaker" in items:
+        gaps = {name: round(relative.distance(items[name]), 4)
+                for name in ("spk_positive", "spk_negative", "spk_joints")}
+        require(min(gaps.values()) >= .4, "扬声器线或焊点靠近电芯偏位包络")
+        margins["cell_sweep_to_speaker_mm"] = round(cell.distance(items["speaker"]), 4)
+        margins["cell_sweep_to_cables_mm"] = min(gaps.values())
+        margins["cell_sweep_to_audio_mm"] = gaps
+    u15 = b.footprints["U15"]
+    return dict(board_sha256=b.sha256, amp_xy_mm=[round(u15.x, 4), round(u15.y, 4)],
+                speaker_land_xy_mm={r: [round(x, 4), round(y, 4)] for r, x, y, _, _ in b.speaker_lands()},
+                pairs_checked=checked, exact_intersections=exact, collisions=0,
                 overlap_limit_mm3=1e-5, switch_travel_mm=TRAVEL,
                 button_travel_mm=round(travel, 4), mic_path_diameter_mm=0.45,
                 plug_grip_mm=[12.6, 6.6], plug_tip_mm=[8.4, 2.6],
-                usb_vertical_entry_width_mm=round(usb.xlen, 4))
+                usb_vertical_entry_width_mm=round(width, 4), tolerance_checks=margins)
 
 
 def print_mesh(name, obj, path, angular_tolerance=0.08):

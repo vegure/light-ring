@@ -1,5 +1,7 @@
 # light-ring 整机方案设计（v0.4）
 
+> 本文为原型记录。当前设计请查 [Light Ring v0.6.9 工程索引](industrial-design/README.md)。
+
 手掌大的圆盘形 EDC 灯效玩具：磨砂透光外壳 + 同心 RGB 灯环 + 声音、按压与运动输入，ESP32 主控，内置电池。
 本文记录 v0.4 主板和整机方案。新增的[单扬声器选件](../hardware/speaker/README.md)复用主板 J12，配套[后盖](../enclosure/product/speaker.md)、[固件](../firmware/README.md#扬声器与按键对话)和[语音网关](../voice-gateway/README.md)独立于基础配置。
 

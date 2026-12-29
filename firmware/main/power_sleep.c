@@ -43,9 +43,14 @@ static _Noreturn void enter(lr_sleep kind)
 
 _Noreturn void power_sleep(lr_sleep kind)
 {
+    /* Also runs before speaker_init() after a brownout. R53 takes over when
+     * GPIO47 floats in deep sleep. Avoid holding unrelated digital outputs. */
 #ifdef CONFIG_LR_SPEAKER
     speaker_sleep();
+#else
+    gpio_set_level(PIN_SPK_SD, 0);
 #endif
+    board_charger_set((lr_charger_pins){0}); /* USB100, also while waiting for key release */
     leds_off();
     mic_stop();
     if (kind == LR_SLEEP_STANDBY) {

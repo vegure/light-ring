@@ -1,8 +1,14 @@
 # Light Ring · 历史版本
 
-[返回首页](../../README.md) · [v0.6.7 宣传片](../v0.6.7/README.md) · [v0.6.7 热仿真](https://vegure.github.io/light-ring/thermal/v0.6.7/#film) · [早期演示的工程快照](https://github.com/vegure/light-ring/tree/82f872d8900ae4c368bfb4142969a8f87195b494)
+[返回当前首页](../../README.md) · [v0.6.9 影片与分镜](../v0.6.9/README.md) · [早期演示的工程快照](https://github.com/vegure/light-ring/tree/82f872d8900ae4c368bfb4142969a8f87195b494)
 
-当前版本使用 [Ø84 mm 结构](../../enclosure/product/v0.6.7/README.md)和 [v0.6.2 主板](https://github.com/vegure/light-ring/tree/v0.6.6/hardware/lceda)。早期影片采用不同的外壳或独立功放，不可据此制作现版。
+以下各片对应各自的几何和功能配置，语音与播放演示可能包含选配件。当前制造资料见[工程索引](../../docs/industrial-design/README.md)。
+
+## v0.6.7 · 通风底座
+
+https://github.com/user-attachments/assets/5058c70e-ccfa-478f-9f6d-0b7baf6f38e0
+
+[84 秒横版](https://vegure.github.io/light-ring/media/promo-v0.6.7.mp4) · [30 秒竖版](https://vegure.github.io/light-ring/media/short-v0.6.7.mp4) · [制作资料](../v0.6.7/README.md) · [在线装配](https://vegure.github.io/light-ring/v0.6.7/#explode) · [热分析影像](https://vegure.github.io/light-ring/thermal/v0.6.7/#film)
 
 ## v0.6.6 · Ø80 mm 结构
 

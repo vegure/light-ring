@@ -1,0 +1,11 @@
+PASS description, default sdkconfig and 20 project TUs: components/core/src/app.c components/core/src/audio.c components/core/src/button.c components/core/src/effects.c components/core/src/magcal.c components/core/src/motion.c components/core/src/power.c components/core/src/ring.c components/core/src/sense.c main/adc.c main/board.c main/i2c_bus.c main/imu.c main/leds.c main/mag.c main/main.c main/mic.c main/optional.c main/power_sleep.c main/storage.c
+PASS ASan, UBSan, -Werror on 10 host TUs, core 1/1
+PASS light_ring.bin 327296 bytes, chip 9, 7 segments, XOR check 0xce, validation SHA-256 e46768d52ccc02bc7f4a0ecce9aa459bc66d78437d92f4431795cd3e09c4201b
+PASS binary app descriptor light_ring v0.6.9 v6.1.1 Dec 29 2026 01:43:27 ELF 2ff6340a95e8968507195328a88914876e0c7ab9d52e5bc6aae2db5e8b90af08
+PASS bootloader.bin 21168 bytes, chip 9, 3 segments, XOR check 0x24, validation SHA-256 3e9a91d4e319924b53662ff48b610f969359ebef5f9f24a6b2402544e04bd30e
+PASS app partitions [(65536, 1048576, 'factory')] available after image 721280
+PASS stock/light_ring.bin 327296 464aba79e25313ea23028b25a3303f455c3d49ca671850cc5e2c66eb269599d7
+PASS stock/light_ring.elf 5657784 2ff6340a95e8968507195328a88914876e0c7ab9d52e5bc6aae2db5e8b90af08
+PASS stock/sdkconfig 81361 90c8030a567a2df6c2a149a17c473c5ea203086c748a372bc8b2c005404fc08a
+PASS stock/bootloader/bootloader.bin 21168 537e890adaad8766e68d7c009d90b90590727a4b537a1ee685e2eafcaf8ae5bc
+PASS stock/partition_table/partition-table.bin 3072 7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820

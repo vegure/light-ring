@@ -1,6 +1,6 @@
 # 主板物料总表 · v0.6.2
 
-[返回电路与制造](README.md) · [总表 CSV](bom.csv) · [逐位号 CSV](placements.csv) · [生产 BOM](https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/release/Main_BOM.xlsx) · [贴片坐标](https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/release/Main_CPL.xlsx)
+[返回电路与制造](README.md) · [总表 CSV](bom.csv) · [逐位号 CSV](placements.csv) · [生产 BOM](https://github.com/vegure/light-ring/blob/main/hardware/lceda/release/Main_BOM.xlsx) · [贴片坐标](https://github.com/vegure/light-ring/blob/main/hardware/lceda/release/Main_CPL.xlsx)
 
 每套用 **1 块裸板、250 件贴片和 3 只后焊探头**。五套净用 5 块板、1,250 件贴片和 15 只探头。另备线束、绝缘材料等。数量未加损耗、料带和起订量，价格及可用库存需重新确认。
 
@@ -10,14 +10,14 @@
 
 | 类别 | 部位 | 物料与资料 | 一套 | 五套 | 说明 |
 | --- | --- | --- | ---: | ---: | --- |
-| 裸板 | PCB | [Light Ring v0.6.2](https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/release/LightRing-v0.6.2-Gerber.zip) | 1 片 | 5 片 | Ø74 mm 四层 1.6 mm，另传工艺确认单 |
+| 裸板 | PCB | [Light Ring v0.6.2](https://github.com/vegure/light-ring/blob/main/hardware/lceda/release/LightRing-v0.6.2-Gerber.zip) | 1 片 | 5 片 | Ø74 mm 四层 1.6 mm，另传工艺确认单 |
 | 手装 | RT2 U2 顶面 · J6/J7 | [SEMITEC 104NT-4-R025H42G](https://www.semitec-global.com/uploads/2022/01/P18-NT-Thermistor.pdf) | 1 只 | 5 只 | 100 kΩ ±3% · B25/85 4267 K ±2% |
 | 手装 | 电芯 TS · J4/J5 | [SEMITEC 103AT-2](https://www.semitec-global.com/uploads/2022/01/P12-13-AT-Thermistor.pdf) | 1 只 | 5 只 | 10 kΩ ±1% · B25/85 3435 K ±1% |
 | 手装 | 电芯窗口 · J13/J14 | [SEMITEC 104NT-4-R025H42G](https://www.semitec-global.com/uploads/2022/01/P18-NT-Thermistor.pdf) | 1 只 | 5 只 | 100 kΩ ±3% · B25/85 4267 K ±2% |
-| 自备 | RT2 | [绝缘套管](https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/assembly/rt2.md) | 2 段 | 10 段 | 两线分套，成形后单线外径 ≤0.35 mm |
-| 自备 | RT2 | [柔性绝缘支点](https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/assembly/rt2.md) | 4 个 | 20 个 | 另备电子级绝缘导热胶和绝缘固定胶，按工艺用量 |
-| 自备 | J2/J3 · J4/J5 · J13/J14 | [电池侧线束](https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/assembly/charge.md) | 1 组 | 5 组 | 电源两线加两对独立探头线，计入随件引线 |
-| 待定 | J2/J3 | [单节带保护板电池](https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/assembly/charge.md) | 1 只 | 5 只 | 603450 仅为参考。先用模拟器，电气配合未放行 |
+| 自备 | RT2 | [绝缘套管](https://github.com/vegure/light-ring/blob/main/hardware/lceda/assembly/rt2.md) | 2 段 | 10 段 | 两线分套，成形后单线外径 ≤0.35 mm |
+| 自备 | RT2 | [柔性绝缘支点](https://github.com/vegure/light-ring/blob/main/hardware/lceda/assembly/rt2.md) | 4 个 | 20 个 | 另备电子级绝缘导热胶和绝缘固定胶，按工艺用量 |
+| 自备 | J2/J3 · J4/J5 · J13/J14 | [电池侧线束](https://github.com/vegure/light-ring/blob/main/hardware/lceda/assembly/charge.md) | 1 组 | 5 组 | 电源两线加两对独立探头线，计入随件引线 |
+| 待定 | J2/J3 | [单节带保护板电池](https://github.com/vegure/light-ring/blob/main/hardware/lceda/assembly/charge.md) | 1 只 | 5 只 | 603450 仅为参考。先用模拟器，电气配合未放行 |
 | 无线功能 | U6 天线座 | [外接天线及馈线](https://www.espressif.com/sites/default/files/documentation/esp32-s3-mini-1_mini-1u_datasheet_en.pdf) | 1 套 | 5 套 | 启用射频时需要，核对接口和净空 |
 | 扬声器选配 | J15/J16 | [Same Sky CMS-160903-18SP-X8](https://www.sameskydevices.com/product/resource/cms-160903-18sp-x8.pdf#page=2) | 1 只 | 5 只 | 外形参考，未确认电感，普通版不装 |
 | 扬声器选配 | J15/J16 | [双线与绝缘固定材料](https://www.analog.com/media/en/technical-documentation/data-sheets/max98357a-max98357b.pdf#page=33) | 1 组 | 5 组 | 另验密封与声路，两输出均不得接地 |
@@ -28,7 +28,7 @@
 
 按制造商、完整型号和立创编号合并，合计 **48 种，正面 153 位，背面 97 位**。正 / 背为每板件数。位号的连续段包含两端，逐位号 CSV 保留各自的数值、板面、坐标、角度和膏窗数。
 
-**C26、C27 先核批次。** [TDK 验料说明](https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/verification/tdk.md)列出的商城附件是普通系列。须同时核对软端头目录号和实际卷标，缺一暂停贴装。
+**C26、C27 先核批次。** [TDK 验料说明](https://github.com/vegure/light-ring/blob/main/hardware/lceda/verification/tdk.md)列出的商城附件是普通系列。须同时核对软端头目录号和实际卷标，缺一暂停贴装。
 
 | 立创编号 | 制造商与订货型号 | 封装 | 位号 | 正 / 背 | 一套 | 五套 | 规格或用途 |
 | --- | --- | --- | --- | ---: | ---: | ---: | --- |
@@ -85,4 +85,4 @@
 
 - 空贴 9 位为 C5、C25、C30、C31、D2、Q4、R5、U10、U11。保留 R15 直供，R5 不装。
 - 31 处焊盘和孔位为 J2–J16、TP1–TP12 和 H1–H4。J6、J7 已分配给 RT2。J12 第 5–8 脚与板载功放共用，不接旧功放板。
-- [复算脚本](build_bom.py)只读 v0.6.6 标签下的主板工程和发布文件。[复核方法](README.md#复核物料表)列出了输入与适用范围。
+- [复算脚本](build_bom.py)只读 v0.6.2 主板工程和发布文件。[复核方法](README.md#复核物料表)列出了输入与适用范围。

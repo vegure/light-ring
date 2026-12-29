@@ -1,4 +1,4 @@
-"""Light Ring v0.4 assembly, mm. PCB front is z=0 and USB points along -Y.
+"""Light Ring v0.6 assembly, mm. PCB front is z=0 and USB points along -Y.
 
 Printed parts are generated in assembly space. The cell, tube and hardware
 represent purchased parts and clearance envelopes, not manufacturing models.
@@ -8,6 +8,8 @@ from math import atan2, degrees, isfinite, sqrt
 
 import cadquery as cq
 
+POST_RADIUS = 2.5  # PCB seat, with 1.3 mm of wall around the 2.4 mm screw bore
+
 
 @dataclass(frozen=True)
 class Params:
@@ -15,7 +17,7 @@ class Params:
     skin: float = 1.5
     clearance: float = 0.30  # single-sided sliding fit
     cap_delta: float = 0.0  # positive extends the stem and preloads the switch
-    battery_l: float = 52.0  # includes protection circuit at +X
+    battery_l: float = 53.0  # maximum envelope including the protection circuit at +X
     battery_w: float = 34.0
     battery_h: float = 6.0
     battery_gap: float = 0.5
@@ -26,10 +28,10 @@ class Params:
     nut_af: float = 4.0
     nut_h: float = 1.6
     nut_clearance: float = 0.15
-    usb_w: float = 9.4
-    usb_h: float = 3.8
-    plug_w: float = 13.0
-    plug_h: float = 7.0
+    usb_w: float = 10.0
+    usb_h: float = 4.1
+    plug_w: float = 14.0
+    plug_h: float = 7.6
     plug_seat: float = 38.7
     tube_d: float = 3.0
     vent_d: float = 1.5
@@ -42,6 +44,8 @@ class Params:
     floor = 2.0
     rear_h = 10.6
     nut_floor = 0.85
+    # Bias the pouch away from the inner lands of R31–35 and the J2–5 leads.
+    battery_xy = (-1.25, 0.4)
 
     @property
     def chamber(self):
@@ -74,7 +78,7 @@ class Params:
         # The closest exposed outer-ring capacitor land is 4.74 mm from H1–H4.
         if self.post_radius + self.clearance + self.rib > 4.6 + 1e-8:
             raise ValueError("Reduce rib or clearance to keep the baffle clear of outer capacitor lands")
-        if not (46 <= self.battery_l <= 52 and 30 <= self.battery_w <= 34
+        if not (46 <= self.battery_l <= 53 and 30 <= self.battery_w <= 34
                 and 4 <= self.battery_h <= 6 and 0.2 <= self.battery_gap <= 0.8):
             raise ValueError("Cell must fit the PCB keep-out and leave 1 mm axial reserve")
         if not (3.5 <= self.head_d <= 4.5 and 0.8 <= self.head_h <= self.head_recess <= 1.4):
@@ -165,8 +169,7 @@ def _front(p, b, plug):
 
 
 def _cell_stops(p, floor_z, speaker):
-    # Low rails clear the rear components. Leave the lower right corner open
-    # for the leads from the protected end of the pouch to J2–J5.
+    # Keep the south edge open for two independent temperature probes.
     rails = []
 
     def rail(w, d, x, y):
@@ -176,15 +179,15 @@ def _cell_stops(p, floor_z, speaker):
     x = p.battery_l / 2 + p.battery_gap + 0.8
     y = p.battery_w / 2 + p.battery_gap + 0.8
     rail(1.6, 20, -x, 0)
-    # Preserve the cell-facing datum. The thinner wall separates the speaker
-    # from the pouch while leaving the south-east lead exit unobstructed.
+    # The short eastern wall leaves the south-east lead exit unobstructed.
     if speaker:
         rail(0.8, 14, x - 0.4, 4)
     else:
         rail(1.6, 14, x, 4)
     rail(20, 1.6, 0, y)
-    rail(12, 1.6, -6, -y)
-    return _group(rails)
+    rail(3.5, 1.6, -13.5, -y)
+    rail(3.5, 1.6, 13.5, -y)
+    return _group(rails).translate((*p.battery_xy, 0))
 
 
 def _rear(p, b, port, plug, speaker):
@@ -203,7 +206,11 @@ def _rear(p, b, port, plug, speaker):
     # Leave the upper corner of the speaker pocket clear of the PCB step.
     tray = tray.union(_group(_turn(seat, angle) for angle in (22 if speaker else 15, 78, 174, 215, 317)))
 
-    boss = _round(3.5, floor_z, floor_z + 2).union(_round(2.8, floor_z, -b.thickness))
+    # Relieve only the upper 1.6 mm, where the nearby R51 lands face the seat.
+    shoulder = -b.thickness - 1.6
+    boss = (_round(3.5, floor_z, floor_z + 2)
+            .union(_round(2.8, floor_z, shoulder))
+            .union(_round(POST_RADIUS, shoulder, -b.thickness)))
     tray = tray.union(_group(boss.translate((*xy, 0)) for xy in b.holes))
     bore = (_round(1.2, bot - 1, 1)
             .union(_round(p.head_d / 2 + 0.3, bot - 1, bot + p.head_recess)))
@@ -254,13 +261,45 @@ def _hardware(p, b):
             "nuts": _group(_locate(nut, xy) for xy in b.holes)}
 
 
+def battery_envelope(p, b, xy_play=0, z_play=0):
+    """Rectangular maximum envelope swept over independent X, Y and Z offsets."""
+    mid = (-p.rear_h + p.floor - b.thickness) / 2
+    half = p.battery_h / 2 + z_play
+    return _box(p.battery_l + 2 * xy_play, p.battery_w + 2 * xy_play,
+                mid - half, mid + half, p.battery_xy)
+
+
+def cell_probes(p, xy_play=0, z_play=0):
+    """SEMITEC heads with insulation on the southern edge, leads pointing west."""
+    edge = p.battery_xy[1] - p.battery_w / 2
+
+    def sensor(x, w, depth, h):
+        return _box(w + 2 * xy_play, depth + 2 * xy_play,
+                    -5.5 - h / 2 - z_play, -5.5 + h / 2 + z_play, (x, edge - depth / 2))
+    return {"ntc_10k": sensor(1.5, 4.2, 2.6, 4.0),
+            "ntc_100k": sensor(-6.9, 3.4, 1.9, 1.9)}
+
+
+def cable_space():
+    """Free space for fanout and the battery pair, excluding final solder joints.
+
+    The pair passes above the short stop, then turns down inside the speaker pair.
+    These volumes can overlap at bends and are not part of the STEP assembly.
+    """
+    return {
+        "fanout": _box(19.3, 2.75, -7.4, -3.45, (-3.15, -18.825)),
+        "pair": _box(17, 1.20, -6.1, -3.9, (15, -18.05)),
+        "bend": _box(2, 1.20, -7.8, -3.9, (22.5, -18.05)),
+        "exit": _box(3.5, 1.20, -7.8, -5.8, (25.25, -18.05)),
+        "leads": _box(1.1, 5, -7.8, -5.8, (26.45, -14.95)),
+    }
+
+
 def make_parts(p, b, *, speaker=False):
     """Return one Workplane per assembly item. Board datums come from board.py."""
     port, plug = _usb_cutouts(p, b)
-    mid = (-p.rear_h + p.floor - b.thickness) / 2
-    cell = (_box(p.battery_l, p.battery_w, mid - p.battery_h / 2, mid + p.battery_h / 2)
-            .edges("|Z").fillet(2).edges("#Z").fillet(0.8))
+    cell = battery_envelope(p, b)
     tube = _round(p.tube_d / 2, 0, p.chamber, b.mic).cut(_round(p.vent_d / 2, -1, p.chamber + 1, b.mic))
     return {"front": _front(p, b, plug), "rear": _rear(p, b, port, plug, speaker),
             "button": _button(p), "baffle": _baffle(p, b),
-            "battery": cell, "tube": tube, **_hardware(p, b)}
+            "battery": cell, **cell_probes(p), "tube": tube, **_hardware(p, b)}

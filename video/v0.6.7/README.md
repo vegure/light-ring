@@ -1,10 +1,10 @@
 # Light Ring · v0.6.7 宣传片
 
-**[在线播放 84 秒宣传片](https://vegure.github.io/light-ring/#product)** · [竖版 30 秒](https://vegure.github.io/light-ring/media/short-v0.6.7.mp4) · [热模型影片](https://vegure.github.io/light-ring/thermal/v0.6.7/#film) · [历史演示](../history/README.md)
+**[在线播放 84 秒宣传片](https://vegure.github.io/light-ring/media/promo-v0.6.7.mp4)** · [竖版 30 秒](https://vegure.github.io/light-ring/media/short-v0.6.7.mp4) · [热模型影片](https://vegure.github.io/light-ring/thermal/v0.6.7/#film) · [历史演示](../history/README.md)
 
 [84 秒横版](Light-Ring-v0.6.7.mp4) · [84 秒轻量版](Light-Ring-v0.6.7-inline.mp4) · [30 秒竖版](Light-Ring-v0.6.7-short.mp4) · [中文字幕](Light-Ring-v0.6.7.zh-CN.srt) · [4K 封面](Light-Ring-v0.6.7-cover-4K.png) · [4K 分解图](Light-Ring-v0.6.7-exploded-4K.png)
 
-[![三圈光，五种玩法。Light Ring v0.6.7，外径 84 mm，结构渲染与灯效仿真](Light-Ring-v0.6.7-cover-4K.png)](https://vegure.github.io/light-ring/#product)
+[![三圈光，五种玩法。Light Ring v0.6.7，外径 84 mm，结构渲染与灯效仿真](Light-Ring-v0.6.7-cover-4K.png)](https://vegure.github.io/light-ring/media/promo-v0.6.7.mp4)
 
 **本片根据装配模型、固件和逐灯光场制作。** 画面展示通风版与选装扬声器版的设计。树脂外观、实际亮度、扬声器表现和按键手感都还需首件验证。三个对话场景使用预设音轨。
 

@@ -1,0 +1,111 @@
+{
+  "mechanical": "0.6.9",
+  "firmware": "0.6.9",
+  "board": "0.6.2",
+  "variant": "closed",
+  "assembly_groups": 47,
+  "scene_sha256": "32dbcec88b11aa7ecf7752de4ce7e63e257efc2bc9fe385f4a7551773cf27218",
+  "scope": "Simulated relative light field with an assumed scattering model, no measured resin constants. Image checks only.",
+  "optics_sha256": "d98df9646de01cd4e766554fbabf1397c2f85d02458a63ef5fb840006d7c3eef",
+  "aac_source_sha256": "cbb9268e720478fe6b0e3360d379c2ae19acfca54dc9bcf2880b8df5023223e5",
+  "media": {
+    "Light-Ring-v0.6.9-short.mp4": {
+      "size": [
+        1080,
+        1920
+      ],
+      "frames": 1400,
+      "fps": 50,
+      "video_bps": 4002628,
+      "audio_bps": 236527,
+      "duration": 28,
+      "chapters": 9,
+      "faststart": true,
+      "aac_middle_correlation": 0.99968,
+      "sha256": "707d4698f1765ee8f1dc62379777c35595b4792f70c2018b7509e317d06bd918",
+      "bytes": 14874798,
+      "unintended_dark_frames": 0,
+      "longest_static_run": 1,
+      "decoded_frames": 1400,
+      "sampled_frames": 28,
+      "sampled_positions": 2128,
+      "min_cosine": 0.94671,
+      "median_cosine": 0.98845,
+      "compass_error_deg_max": 0.055
+    },
+    "Light-Ring-v0.6.9.mp4": {
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 2400,
+      "fps": 50,
+      "video_bps": 4438475,
+      "audio_bps": 269489,
+      "duration": 48,
+      "chapters": 12,
+      "faststart": true,
+      "aac_packet_digest": "SHA256=0549396ea91471367e68f8f7d0d1bb5b7feba0a3aea71031974ace20d03dbaad",
+      "sha256": "2c1910e16907f697aa094002b1c7803050a663bb0a36eb922725449c68864c99",
+      "bytes": 28310261,
+      "unintended_dark_frames": 0,
+      "longest_static_run": 0,
+      "decoded_frames": 2400,
+      "sampled_frames": 45,
+      "sampled_positions": 3420,
+      "min_cosine": 0.9495,
+      "median_cosine": 0.98935,
+      "compass_error_deg_max": 0.55
+    },
+    "Light-Ring-v0.6.9-inline.mp4": {
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1200,
+      "fps": 25,
+      "video_bps": 1380251,
+      "audio_bps": 131090,
+      "duration": 48,
+      "chapters": 12,
+      "faststart": true,
+      "aac_middle_correlation": 0.99858,
+      "sha256": "30f146865ece1c23de92fcc7ccd6ed622e06257aaa8d7d28ca65cc6287d6e9e7",
+      "bytes": 9107472,
+      "unintended_dark_frames": 0,
+      "longest_static_run": 0,
+      "decoded_frames": 1200,
+      "sampled_frames": 45,
+      "sampled_positions": 3420,
+      "min_cosine": 0.949,
+      "median_cosine": 0.98932,
+      "compass_error_deg_max": 0.549
+    },
+    "Light-Ring-v0.6.9-cover-4K.png": {
+      "size": [
+        3840,
+        2160
+      ],
+      "sha256": "656dff668801cc7c8d49e7908c14f6d55b3be289fdd2bffc1945b85048c651f7",
+      "bytes": 4227831
+    },
+    "Light-Ring-v0.6.9-exploded-4K.png": {
+      "size": [
+        3840,
+        2160
+      ],
+      "sha256": "d86fe3c05d63a7fd54d0bf0a5aec2d264622a0c32bb1bc359daa9fbc50f10732",
+      "bytes": 4455234
+    },
+    "Light-Ring-v0.6.9.zh-CN.srt": {
+      "cues": 15,
+      "sha256": "5513db525c0c5834e76fce788ad4a30c3d2f878a9cdedb3a1bd6f4cc1287bd4a",
+      "bytes": 1380
+    },
+    "Light-Ring-v0.6.9-short.zh-CN.srt": {
+      "cues": 9,
+      "sha256": "f8bb9581d75f83f43ed512f092fe575bdad029262e77534c730a29f09371029b",
+      "bytes": 825
+    }
+  }
+}

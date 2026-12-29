@@ -1,0 +1,550 @@
+{
+  "input_sha256": "90cf9fbcf522c715ccf3e514f39c92ea306aad6eee95e17f7c56bcf7b275e2b6",
+  "geometry_sha256": {
+    "GTL": "9f3685914b9230f4fa0c8a51a6e8471f3e0ecac59dda1d088aa7b7bf7b366c6b",
+    "G1": "c800528a7c5277442a0fc44dbbbc87029d8fa395ddbcd921dfc5462c1281dae8",
+    "G2": "12871e5e9cd9bcf7b8a05e241cc5e12df53f53b7051f266e80ec6a2fbe642689",
+    "GBL": "d9c9786731f730911e6d4398bd3a300c6827446b57141300ae2e7bdec4797aec",
+    "GTS": "20bd8f8915f8796d1c7c7c565cbbc3a1c0f81bc54e0870131114f621bec3a0f4",
+    "GBS": "7c54dcbd15aad3412550084e199d22a51f018433c7b29596f7a2ff89e1bab60d",
+    "GTO": "267a51ae38599c65b95fb39a741ad2c99dc22beb41ef6c250b70b3505345677c",
+    "GBO": "6eecc2a69b7ad646969c987104d87b38dd7b51219ae028e064662c31e432fd05",
+    "PTH": "264247de4e87bd4276bcdbaefeba5c35fc74d15ab538245d9cdd9b1a8ac070a7",
+    "NPTH": "24dbb238c560e4c93a4897ed676ff1e08b186e2cd20de481ba491425a7aa096f"
+  },
+  "units": "mm",
+  "coordinate_system": "EDA X right, Y up (board center 100,-100)",
+  "scope": "Gerber centerline geometry including connector branches. Channel totals exclude shared resistor bodies, pad spreading, via barrels and electrical delay.",
+  "signal_paths": {
+    "USB_DP": {
+      "gerber_line_count": 19,
+      "layer_widths": {
+        "L4": 0.16,
+        "L3": 0.14
+      },
+      "signal_vias": [
+        [
+          100.3,
+          -81.7
+        ],
+        [
+          102.69,
+          -64.24
+        ]
+      ],
+      "terminal_centers": {
+        "J1.A6": [
+          100.25,
+          -130.605
+        ],
+        "J1.B6": [
+          99.25,
+          -130.605
+        ],
+        "U1.6": [
+          99.05,
+          -128.2575
+        ],
+        "U1.1": [
+          99.05,
+          -125.9825
+        ],
+        "R36.1": [
+          102.09,
+          -64.25
+        ]
+      },
+      "module_terminals": {
+        "R36.2": [
+          101.07,
+          -64.25
+        ],
+        "U6.24": [
+          100.85,
+          -66.0
+        ],
+        "C30.1": [
+          103.51,
+          -64.31
+        ]
+      },
+      "module_width": 0.18,
+      "optional_cap_stub_width": 0.15,
+      "gerber_line_sum": 71.1781976,
+      "resistor_to_module": 1.841127,
+      "optional_cap_stub": 2.9293786,
+      "mcu_net_line_sum": 4.7705056,
+      "main_route": {
+        "A": {
+          "j1_pin": "A6",
+          "resistor": "R36",
+          "to_resistor": 71.1781976,
+          "with_module_section": 73.0193246
+        },
+        "B": {
+          "j1_pin": "B6",
+          "resistor": "R36",
+          "to_resistor": 68.5010908,
+          "with_module_section": 70.3422178
+        }
+      }
+    },
+    "USB_DM": {
+      "gerber_line_count": 21,
+      "layer_widths": {
+        "L4": 0.16,
+        "L3": 0.14
+      },
+      "signal_vias": [
+        [
+          98.0,
+          -64.31
+        ],
+        [
+          100.31,
+          -82.74
+        ]
+      ],
+      "terminal_centers": {
+        "J1.A7": [
+          99.75,
+          -130.605
+        ],
+        "J1.B7": [
+          100.75,
+          -130.605
+        ],
+        "U1.4": [
+          100.95,
+          -128.2575
+        ],
+        "U1.3": [
+          100.95,
+          -125.9825
+        ],
+        "R37.1": [
+          98.75,
+          -64.25
+        ]
+      },
+      "module_terminals": {
+        "R37.2": [
+          99.77,
+          -64.25
+        ],
+        "U6.23": [
+          100.0,
+          -66.0
+        ],
+        "C31.1": [
+          97.28,
+          -64.31
+        ]
+      },
+      "module_width": 0.18,
+      "optional_cap_stub_width": 0.15,
+      "gerber_line_sum": 71.1399649,
+      "resistor_to_module": 1.8452691,
+      "optional_cap_stub": 2.9918786,
+      "mcu_net_line_sum": 4.8371477,
+      "main_route": {
+        "A": {
+          "j1_pin": "A7",
+          "resistor": "R37",
+          "to_resistor": 71.1399649,
+          "with_module_section": 72.9852341
+        },
+        "B": {
+          "j1_pin": "B7",
+          "resistor": "R37",
+          "to_resistor": 68.4888947,
+          "with_module_section": 70.3341639
+        }
+      }
+    }
+  },
+  "unsigned_length_deltas": {
+    "A": 0.0340905,
+    "B": 0.0080539,
+    "gerber_line_sum": 0.0382327,
+    "resistor_to_module": 0.0041421,
+    "mcu_net_line_sum": 0.0666421
+  },
+  "minimum_DP_DM_trace_gap": {
+    "B.Cu": 0.24,
+    "In2.Cu": 0.26
+  },
+  "B7_fork": {
+    "center": [
+      100.75,
+      -130.605
+    ],
+    "endpoints": [
+      [
+        100.903,
+        -129.845
+      ],
+      [
+        100.597,
+        -129.845
+      ]
+    ],
+    "width": 0.16,
+    "mask_bounds": [
+      100.6,
+      -131.33,
+      100.9,
+      -129.88
+    ],
+    "pad_gap": 0.1286979,
+    "mask_gap": 0.1286979,
+    "extra_exposed_area_mm2": 0.0,
+    "closest_other_mask": 0.1333596,
+    "shared_area_outside_pad_mm2": 0.0
+  },
+  "production_vias": {
+    "count": 643,
+    "verified_drill_diameter": 0.3,
+    "verified_land_diameter": 0.5,
+    "checked_layers": 4,
+    "check_points": [
+      {
+        "net": "USB_DP",
+        "center": [
+          102.69,
+          -64.24
+        ],
+        "drill_edge_to_artwork": {
+          "GTS": 0.8169134,
+          "GBS": 0.18,
+          "GTO": 0.2915319,
+          "GBO": 0.735
+        },
+        "via_land_edge_to_board": 0.8889668,
+        "nearest_other_drill_edge": 0.340947,
+        "nearest_ground_vias": [
+          {
+            "center": [
+              102.967,
+              -64.818
+            ],
+            "distance": 0.640947
+          },
+          {
+            "center": [
+              105.0625,
+              -64.3125
+            ],
+            "distance": 2.3736075
+          }
+        ]
+      },
+      {
+        "net": "USB_DP",
+        "center": [
+          100.3,
+          -81.7
+        ],
+        "drill_edge_to_artwork": {
+          "GTS": 2.2645859,
+          "GBS": 1.1538405,
+          "GTO": 1.9105729,
+          "GBO": 0.675
+        },
+        "via_land_edge_to_board": 18.4475411,
+        "nearest_other_drill_edge": 0.3372849,
+        "nearest_ground_vias": [
+          {
+            "center": [
+              100.674,
+              -82.216
+            ],
+            "distance": 0.6372849
+          },
+          {
+            "center": [
+              99.3125,
+              -82.1875
+            ],
+            "distance": 1.1012777
+          }
+        ]
+      },
+      {
+        "net": "USB_DM",
+        "center": [
+          100.31,
+          -82.74
+        ],
+        "drill_edge_to_artwork": {
+          "GTS": 1.2336998,
+          "GBS": 2.192584,
+          "GTO": 1.0826165,
+          "GBO": 1.715
+        },
+        "via_land_edge_to_board": 19.4872163,
+        "nearest_other_drill_edge": 0.3380219,
+        "nearest_ground_vias": [
+          {
+            "center": [
+              100.674,
+              -82.216
+            ],
+            "distance": 0.6380219
+          },
+          {
+            "center": [
+              100.8125,
+              -83.4375
+            ],
+            "distance": 0.8596584
+          }
+        ]
+      },
+      {
+        "net": "USB_DM",
+        "center": [
+          98.0,
+          -64.31
+        ],
+        "drill_edge_to_artwork": {
+          "GTS": 0.6785239,
+          "GBS": 0.29,
+          "GTO": 1.5980601,
+          "GBO": 0.665
+        },
+        "via_land_edge_to_board": 1.0040058,
+        "nearest_other_drill_edge": 0.6561511,
+        "nearest_ground_vias": [
+          {
+            "center": [
+              97.292,
+              -63.606
+            ],
+            "distance": 0.9984388
+          },
+          {
+            "center": [
+              99.125,
+              -64.9375
+            ],
+            "distance": 1.2881697
+          }
+        ]
+      },
+      {
+        "net": "GND",
+        "center": [
+          102.967,
+          -64.818
+        ],
+        "drill_edge_to_artwork": {
+          "GTS": 0.4598378,
+          "GBS": 0.235989,
+          "GTO": 0.3470522,
+          "GBO": 0.157
+        },
+        "via_land_edge_to_board": 1.4431138,
+        "nearest_other_drill_edge": 0.340947,
+        "other_ground_vias_in_same_copper_island": {
+          "G1": 286,
+          "G2": 0,
+          "GBL": 25,
+          "GTL": 0
+        }
+      },
+      {
+        "net": "GND",
+        "center": [
+          100.674,
+          -82.216
+        ],
+        "drill_edge_to_artwork": {
+          "GTS": 1.734,
+          "GBS": 1.666,
+          "GTO": 1.7076877,
+          "GBO": 1.191
+        },
+        "via_land_edge_to_board": 18.9532325,
+        "nearest_other_drill_edge": 0.3372849,
+        "other_ground_vias_in_same_copper_island": {
+          "G1": 286,
+          "G2": 18,
+          "GBL": 109,
+          "GTL": 0
+        }
+      },
+      {
+        "net": "GND",
+        "center": [
+          97.292,
+          -63.606
+        ],
+        "drill_edge_to_artwork": {
+          "GTS": 1.4441358,
+          "GBS": 0.244,
+          "GTO": 1.3600369,
+          "GBO": 0.2624738
+        },
+        "via_land_edge_to_board": 0.2553908,
+        "nearest_other_drill_edge": 0.6984388,
+        "other_ground_vias_in_same_copper_island": {
+          "G1": 286,
+          "G2": 0,
+          "GBL": 109,
+          "GTL": 0
+        }
+      },
+      {
+        "net": "CC1",
+        "center": [
+          101.37,
+          -129.45
+        ],
+        "drill_edge_to_artwork": {
+          "GTS": 2.5367159,
+          "GBS": 0.2820048,
+          "GTO": 3.8307034,
+          "GBO": 0.4398529
+        },
+        "via_land_edge_to_board": 7.2681513,
+        "nearest_other_drill_edge": 0.6425829
+      }
+    ],
+    "new_ground_vias": [
+      [
+        102.967,
+        -64.818
+      ],
+      [
+        100.674,
+        -82.216
+      ],
+      [
+        97.292,
+        -63.606
+      ]
+    ],
+    "plated_drill_sizes": {
+      "0.3": 643,
+      "0.6": 4
+    }
+  },
+  "reference_planes": [
+    {
+      "signal_layer": "G2",
+      "reference": "G1",
+      "dp_x": 100.2,
+      "dm_x": 99.8,
+      "width": 0.14,
+      "gap": 0.26,
+      "pitch": 0.4,
+      "controlled_run": {
+        "y_interval": [
+          -67.57,
+          -80.8
+        ],
+        "length": 13.23,
+        "area_mm2": 7.1442,
+        "missing_mm2": 0.0,
+        "coverage_fraction": 1.0,
+        "min_border_distance": 0.12668,
+        "missing_bounds": null
+      },
+      "including_transition": {
+        "y_interval": [
+          -67.57,
+          -81.6
+        ],
+        "length": 14.03,
+        "area_mm2": 7.5762,
+        "missing_mm2": 0.0846393,
+        "coverage_fraction": 0.9888283,
+        "min_border_distance": 0.0,
+        "missing_bounds": [
+          99.8968356,
+          -81.6,
+          100.27,
+          -81.28671
+        ]
+      }
+    },
+    {
+      "signal_layer": "GBL",
+      "reference": "G2",
+      "dp_x": 99.8,
+      "dm_x": 100.2,
+      "width": 0.16,
+      "gap": 0.24,
+      "pitch": 0.4,
+      "controlled_run": {
+        "y_interval": [
+          -83.2,
+          -124.45
+        ],
+        "length": 41.25,
+        "area_mm2": 23.1,
+        "missing_mm2": 0.0,
+        "coverage_fraction": 1.0,
+        "min_border_distance": 0.04514,
+        "missing_bounds": null
+      },
+      "including_transition": {
+        "y_interval": [
+          -82.85,
+          -124.45
+        ],
+        "length": 41.6,
+        "area_mm2": 23.296,
+        "missing_mm2": 0.0805864,
+        "coverage_fraction": 0.9965408,
+        "min_border_distance": 0.0,
+        "missing_bounds": [
+          99.9103582,
+          -83.15486,
+          100.28,
+          -82.85
+        ]
+      }
+    },
+    {
+      "signal_layer": "G2",
+      "reference": "GBL",
+      "dp_x": 100.2,
+      "dm_x": 99.8,
+      "width": 0.14,
+      "gap": 0.26,
+      "pitch": 0.4,
+      "controlled_run": {
+        "y_interval": [
+          -67.57,
+          -80.8
+        ],
+        "length": 13.23,
+        "area_mm2": 7.1442,
+        "missing_mm2": 0.0,
+        "coverage_fraction": 1.0,
+        "min_border_distance": 0.12497,
+        "missing_bounds": null
+      },
+      "including_transition": {
+        "y_interval": [
+          -67.57,
+          -81.6
+        ],
+        "length": 14.03,
+        "area_mm2": 7.5762,
+        "missing_mm2": 0.0846846,
+        "coverage_fraction": 0.9888223,
+        "min_border_distance": 0.0,
+        "missing_bounds": [
+          99.8957998,
+          -81.6,
+          100.27,
+          -81.2875168
+        ]
+      }
+    }
+  ],
+  "reference_scope": "Plane coverage includes the inter-trace strip and excludes drill voids. Extended straight runs enter via antipads. No impedance measurement is implied."
+}

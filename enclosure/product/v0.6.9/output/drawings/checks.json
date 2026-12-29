@@ -1,0 +1,24 @@
+{
+  "adhesive_area_mm2": 870.265482,
+  "units": "mm",
+  "files": {
+    "cell-bond": {
+      "layer": "DIE_CUT",
+      "contours": 1,
+      "notes": "绝缘导热双面胶，34 × 26，圆角 R4，装后总厚 0.25。",
+      "sha256": "8613becb73c1833764d438fdd807881c107eec3a70cb7c8a2242bbaccd638be2"
+    },
+    "top-insulator": {
+      "layer": "DIE_CUT",
+      "contours": 1,
+      "notes": "包顶保护膜，52.6 × 33.6，R1.5，含胶 0.10。图心在电池中心。",
+      "sha256": "abe9b1a8a7052af91975871332fc8545d3ea9f79fdac79d6830ad4f0bd0b5aeb"
+    },
+    "low-foot": {
+      "layer": "DIE_CUT",
+      "contours": 1,
+      "notes": "脚垫平面外形，Ø8，含胶厚 1.00，底缘以参考 STEP 为准。每套 4 片。",
+      "sha256": "ee1cb3bfccb5f4a01ca135e794b657c60868a402d6e2f29cc9f4eabc29b98207"
+    }
+  }
+}

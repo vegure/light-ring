@@ -73,15 +73,6 @@ void optional_init(void)
 #endif
 }
 
-int fsr_read_mv(void)
-{
-#if CONFIG_LR_HAS_FSR
-    return adc_read_mv(ADC_CH_FSR);
-#else
-    return -1;
-#endif
-}
-
 bool touch_read(int pad, uint32_t *raw)
 {
 #if CONFIG_LR_HAS_TOUCH
@@ -143,9 +134,6 @@ void optional_log(void)
     uint16_t visible = 0, ir = 0;
     int mv = 0;
     float soc = 0;
-    if (fsr_read_mv() >= 0) {
-        ESP_LOGD(TAG, "fsr %d mV", fsr_read_mv());
-    }
     if (touch_read(0, &touch)) {
         ESP_LOGD(TAG, "touch1 %u", (unsigned)touch);
     }

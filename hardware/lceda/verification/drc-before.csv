@@ -1,0 +1,11 @@
+Index,Check,Objects,Layers,X_mm,Y_mm_KiCad,Gap_mm,Limit_mm,EDA_object_1,EDA_object_2
+err0,Safe Spacing,Copper / Keepout,1,74.984822,100.347626,0.0,0.0,copper550,ie5478
+err1,Safe Spacing,Copper / Keepout,2,71.07,100.0,0.0,0.0,copper42,ie5479
+err2,Safe Spacing,Copper / Keepout,16,66.669777,103.213938,0.0,0.0,copper192,ie5480
+err3,Safe Spacing,Copper / Keepout,16,75.5,100.0,0.0,0.0,copper4,ie5480
+err4,Other Spacing,D127 / J1,1,95.600148,132.563582,0.0,0.254,ie593,ie1523ie36
+err5,Other Spacing,D127 / J1,1,96.099872,135.068508,0.0,0.254,ie593,ie1523ie35
+err6,Other Spacing,D127 / J1,1,97.072085,132.483375,0.22006,0.254,ie593,ie1523ie16
+err7,Other Spacing,D128 / J1,1,102.927915,132.483375,0.22006,0.254,ie781,ie1523ie15
+err8,Other Spacing,D128 / J1,1,103.82,130.97,0.0,0.254,ie781,ie1523ie34
+err9,Other Spacing,D128 / J1,1,104.606933,134.930525,0.0,0.254,ie781,ie1523ie33

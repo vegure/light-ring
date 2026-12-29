@@ -1,153 +1,125 @@
-# Light Ring
+# Light Ring · 掌上互动光环
 
-**三圈光，五种玩法。** ESP32-S3 驱动 76 颗 RGB 灯珠，掌中的灯盘可以随音乐律动，也可以用来找水平、指方向或玩转盘。这里记录它怎样从灯效、四层电路板和可拆外壳，走到打样前的最后几项验证。
+一枚直径 84 mm 的桌面光环。按中心键切换氛围、音乐律动、水平提示、转盘和指南针。三圈共 76 颗 RGB 灯，声音和倾斜都能改变灯效。
 
-**[打开工业设计主页](https://vegure.github.io/light-ring/)**　·　[在线拆解 v0.6.7](https://vegure.github.io/light-ring/v0.6.7/#explode)　·　[看两款底座的温差](https://vegure.github.io/light-ring/thermal/v0.6.7/#lab)　·　[按位号查物料](https://vegure.github.io/light-ring/#bom)　·　[下载生产文件](#生产文件)　·　[首件验证](#首件验证)
+**[播放 48 秒宣传片](https://vegure.github.io/light-ring/#product)**　·　[28 秒竖版](https://vegure.github.io/light-ring/media/short-v0.6.9.mp4)　·　[在线分解整机](https://vegure.github.io/light-ring/v0.6.9/#explode)　·　[查物料与五套预算](https://vegure.github.io/light-ring/#bom)
 
-## 宣传片 · 84 秒
+https://github.com/user-attachments/assets/0e024a7f-6521-4288-a5b4-ce4f2d986c9a
 
-https://github.com/user-attachments/assets/5058c70e-ccfa-478f-9f6d-0b7baf6f38e0
+[横版高清与中文字幕](https://vegure.github.io/light-ring/#product)　·　[分镜与 4K 原图](video/v0.6.9/README.md)　·　[固件与按键操作](firmware/README.md)　·　[历史演示](video/history/README.md)
 
-**[播放 v0.6.7 宣传片](https://vegure.github.io/light-ring/#product)**　·　[竖屏 30 秒](https://vegure.github.io/light-ring/media/short-v0.6.7.mp4)　·　[下载横版 1080p](https://vegure.github.io/light-ring/media/promo-v0.6.7.mp4)　·　[中文字幕](video/v0.6.7/Light-Ring-v0.6.7.zh-CN.srt)　·　[看热仿真影片 · 09:25](https://vegure.github.io/light-ring/thermal/v0.6.7/#film)
+> **v0.6.9 · 首件试制前**　结构和固件为 v0.6.9，主板为 v0.6.2。影片由装配模型、固件灯帧与模拟光场渲染。装配、温升和光效均待实物验证。音乐模式使用麦克风，当前装配不含扬声器。水平提示用于粗略找平，指南针需校准后在电池供电、远离磁扰、静置时观察。
 
-**00:09** 整机分解　·　**00:16** 主板正反面　·　**00:28** 氛围灯、音乐律动、水平仪、转盘和指南针　·　**00:52** 选装语音
-
-影片按 Ø84 mm 结构、固件输出和逐灯光场渲染。[分镜与 4K 图](video/v0.6.7/README.md)列出了每一段的依据。语音对话使用预设音轨，实机另需扬声器、语音固件、Wi-Fi 和[自建网关](https://github.com/vegure/light-ring/tree/v0.6.6/voice-gateway)。
-
-> **首件试制前。** 宣传片、三维装配、光学、整机热仿真和打印清单均已更新到 **v0.6.7**。主板和固件沿用 **v0.6.2**。热仿真对比通风和封闭底座，未计选装扬声器负载。树脂热物性、光场、装配和电池保护仍需实测。
-
-[结构设计](#结构设计)　/　[光学仿真](#光学仿真)　/　[热仿真](#热仿真)　/　[四层主板](#四层主板)　/　[树脂打印](#树脂打印)　/　[物料与费用](#物料与费用)
-
-## 结构设计
-
-**拆掉上盖，主板仍锁在底座上。** 四颗黄铜螺钉固定 PCB 和隔光下架的小耳。上环从螺钉上方连续跨过，主亮带不必给贯穿灯面的螺柱让位。上盖靠三处暗扣独立固定。点击爆炸图可以旋转、合拢和逐步拆装。
-
-[![v0.6.7 通风版爆炸图，标注上盖、键帽、导音管、上下隔光件、四层主板、电池参考包络、底座和紧固件。](https://vegure.github.io/light-ring/media/exploded.png)](https://vegure.github.io/light-ring/v0.6.7/#explode)
-
-[看整机](https://vegure.github.io/light-ring/v0.6.7/#shell) · [16 步装拆](https://vegure.github.io/light-ring/v0.6.7/#assembly) · [三楔拆盖](https://vegure.github.io/light-ring/v0.6.7/#disassembly) · [弹臂根部](https://vegure.github.io/light-ring/v0.6.7/#root) · [螺钉剖面](https://vegure.github.io/light-ring/v0.6.7/#screw) · [软垫剖面](https://vegure.github.io/light-ring/v0.6.7/#pad) · [键帽行程](https://vegure.github.io/light-ring/v0.6.7/#button)
-
-1. **用托具装螺母。** 四颗 M2 六角螺母从背面放入，用四孔托具托住后翻正。从灯面装 M2×12 全牙黄铜半圆头内六角螺钉，穿过下架小耳、绝缘硬垫和主板。对角分次锁紧，撤托具后再贴防掉膜。
-2. **用软垫托上环。** 四片 Ø3 mm 软垫含胶厚 2.00 mm，合盖后名义厚 1.65 mm，压缩 17.5%。四处都要实测。导音管朝向灯面左下 250°，对准背面麦克风的声孔。
-3. **单独拆上盖。** 三片塑料楔从 91°、233°、334° 的开口轮流推进，均匀抬升后沿轴向提盖。保留底座和主板的夹紧力。
-
-[三种底座的数字检查](enclosure/product/v0.6.7/fit.md)覆盖 2,527 对静态组合，其中 453 对精确求交。1,734 对指定装拆路径未见阻挡。柔性引线、焊点和弹性接触有简化，首件要复查线束、暗扣寿命及松动异响。[装配说明与尺寸](enclosure/product/v0.6.7/README.md)
-
-## 光学仿真
-
-**中圈串光减少，外圈内缘仍有暗区。** 逐颗 LED 追踪折射、散射、反射与吸收，再用固件输出的 RGB 码值合成同曝光图。两版都放在 84 mm 画幅内，保证新版边缘也计入统计。
-
-[![同一曝光下两代面盖的出光对比。上排 v0.6.6，下排 v0.6.7。按列分别为彩虹、三色分圈、中圈白光和单灯绿光。](https://vegure.github.io/light-ring/media/compare.png)](https://vegure.github.io/light-ring/v0.6.7/optics/bench.html)
-
-| 同一材料假设下的模拟量 | v0.6.6 | v0.6.7 |
-| --- | ---: | ---: |
-| 76 颗灯等量发光，正面出光占发射量 | 35.45% | 35.19% |
-| 单独亮中圈，正面出光进入相邻两圈的份额 | 8.12% | 7.76% |
-| 外圈主亮带沿圆周的变异系数，越小越均匀 | 2.94% | 2.90% |
-
-导音管所在的 250° 区域，外圈主带亮度约为该带平均的 **96.5%**，内缘只有 **72.7%**。如果白色隔光件有 5% 透射概率，新版中圈串光会升到 **9.47%**。首件优先验证白料透光和声管偏位。模拟未标定材料和实际配光，不能换算绝对照度。
-
-[逐灯试验台](https://vegure.github.io/light-ring/v0.6.7/optics/bench.html) · [32 秒双版本对照](https://vegure.github.io/light-ring/v0.6.7/optics/light.mp4) · [导音管附近的亮度图](enclosure/product/v0.6.7/optics/images/outer.png) · [35 组模拟与复算方法](enclosure/product/v0.6.7/optics/README.md) · [光场复核包](https://vegure.github.io/light-ring/files/LightRing-ME-v0.6.7-optics.zip) · [原始光场](enclosure/product/v0.6.7/optics/data/)
-
-## 热仿真
-
-**两道侧槽在静止空气里能降多少温？** 在 25 °C 环境中平放架空，持续中亮半小时，通风版比封闭版的主板峰值低约 **0.045 °C**，电芯低约 **0.026 °C**。这点差异远小于树脂热物性和电池装配间隙带来的不确定性。两版都要保留限流、定时降亮和温度保护。
-
-[![封闭和通风底座在相同时刻的四层主板热图。左为中亮半小时，中为接 USB 第 600 秒，右为高温且后盖受阻。](https://vegure.github.io/light-ring/media/sla-map.png)](https://vegure.github.io/light-ring/thermal/v0.6.7/#lab)
-
-**[播放 25 章热仿真影片](https://vegure.github.io/light-ring/thermal/v0.6.7/#film)**　·　[01:05 网格剖分](https://vegure.github.io/light-ring/thermal/v0.6.7/?chapter=4#film)　·　[03:37 灯珠与热源](https://vegure.github.io/light-ring/thermal/v0.6.7/?chapter=11#film)　·　[05:03 瞬态求解](https://vegure.github.io/light-ring/thermal/v0.6.7/?chapter=15#film)　·　[05:53 固定热源对照](https://vegure.github.io/light-ring/thermal/v0.6.7/?chapter=17#film)　·　[08:13 高温与遮挡](https://vegure.github.io/light-ring/thermal/v0.6.7/?chapter=23#film)
-
-上图取**同一时刻**，下表取两款底座**各自全程的峰值**。平放时灯面向上，背面架空。主板取四层铜的最高温，电芯取两侧表层和中心层的局部最高温，单独统计保护板和器件封装。表内数字按 **封闭 / 通风** 排列，单位 °C。
-
-| 环境与操作 | 主板 | 电芯 | 可触面 |
-| --- | ---: | ---: | ---: |
-| [25 °C · 低亮 30 分钟](https://vegure.github.io/light-ring/thermal/v0.6.7/?case=low&t=1800#lab) | 36.94 / 36.91 | 32.47 / 32.45 | 30.40 / 30.39 |
-| [25 °C · 中亮后静置 30 分钟](https://vegure.github.io/light-ring/thermal/v0.6.7/?case=idle&t=300#lab) | 35.64 / 35.62 | 29.29 / 29.28 | 28.48 / 28.48 |
-| [25 °C · 中亮 30 分钟](https://vegure.github.io/light-ring/thermal/v0.6.7/?case=medium&t=1800#lab) | 44.23 / 44.19 | 38.54 / 38.52 | 34.52 / 34.51 |
-| [25 °C · 高亮转中亮 30 分钟](https://vegure.github.io/light-ring/thermal/v0.6.7/?case=boost&t=1800#lab) | 44.34 / 44.29 | 38.66 / 38.64 | 34.62 / 34.60 |
-| [25 °C · 中亮 60 分钟](https://vegure.github.io/light-ring/thermal/v0.6.7/?case=long&t=3600#lab) | 45.88 / 45.83 | 40.47 / 40.44 | 36.12 / 36.10 |
-| [25 °C · 边充边亮 30 分钟](https://vegure.github.io/light-ring/thermal/v0.6.7/?case=usb&t=600#lab) | 45.99 / 45.99 | 30.93 / 30.92 | 29.51 / 29.50 |
-| [35 °C · 高亮转中亮 30 分钟](https://vegure.github.io/light-ring/thermal/v0.6.7/?case=warm&t=1800#lab) | 47.27 / 47.24 | 42.85 / 42.84 | 40.66 / 40.65 |
-| [35 °C · 同上且背面散热受阻，堵住侧槽](https://vegure.github.io/light-ring/thermal/v0.6.7/?case=blocked&t=1800#lab) | 48.47 / 48.44 | 44.38 / 44.36 | 43.10 / 43.09 |
-
-- **先固定热源。** 两款底座还相差两处挡片与局部气隙。让 162 路热源按秒完全相同，在同一个通风底座上仅开关换气。中亮半小时，气流带走约 0.047 J（平放）或 0.687 J（竖放），整机产热约 2,027 J。换气单独带来的 PCB 降幅约 0.0004 / 0.006 °C。[对照计算](https://vegure.github.io/light-ring/thermal/v0.6.7/#air)
-- **再看温控。** 边充边亮时，两版各降额 20 次，恢复时间错开。[第 600 秒](https://vegure.github.io/light-ring/thermal/v0.6.7/?case=usb&pose=flat&t=600&plot=pcb_C&curve=delta#lab)的板温相差 3.79 °C，但各自峰值相差不到 0.01 °C。低电量、5.25 V 和 RT2 贴合偏差叠加时，通风版 [U2 封装节点](https://vegure.github.io/light-ring/thermal/v0.6.7/?case=corner&pose=flat&layer=L4&t=1736&plot=U2_C#lab)达 55.2 °C，结温还需另测。
-- **首轮台架到线即停。** 等效电芯或可触面达到 **40 °C** 即停止试验。25 °C 持续中亮，封闭、通风版的电芯约在 45 分 32 秒和 46 分 07 秒到线。35 °C 高亮转中亮约在 6 分 07 秒到线。此后的温度仅用于风险推演。
-- **复算与误差。** 5 个打印件按嘉立创 8001、9600 和 JLC Black 建模，1 mm 网格、47,422 个热节点，固件每 10 ms 更新，热网每秒求解。比热、导热率及部分密度取同类树脂的代理值。只将电芯中心向主板或底座各偏 0.25 mm，两种假设下的电芯峰值就相差约 1.93 °C。优先实测电池位置、接触和背面遮挡。[物性依据](docs/industrial-design/thermal-v0.6.7/method.md#sla-热物性)
-
-[25 章文字与数据索引](docs/industrial-design/thermal-v0.6.7/film.md) · [16 种工况与 64 组结果](https://vegure.github.io/light-ring/thermal/v0.6.7/#pairs) · [交互热场](https://vegure.github.io/light-ring/thermal/v0.6.7/#lab) · [复算说明](docs/industrial-design/thermal-v0.6.7/README.md) · [模型与脚本](https://vegure.github.io/light-ring/thermal/v0.6.7/LightRing-v0.6.7-solver.zip) · [逐秒 CSV](https://vegure.github.io/light-ring/thermal/v0.6.7/LightRing-v0.6.7-timeseries.zip) · [下载热仿真 MP4](https://vegure.github.io/light-ring/thermal/v0.6.7/LightRing-v0.6.7-thermal.mp4) · [中文字幕](https://vegure.github.io/light-ring/thermal/v0.6.7/LightRing-v0.6.7-thermal.zh-CN.srt)
+[四层主板](#四层主板)　/　[结构与装配](#结构与装配)　/　[嘉立创打样预算](#嘉立创打样预算)　/　[热仿真](#热仿真)　/　[光学仿真](#光学仿真)　/　[制造文件](#制造文件)
 
 ## 四层主板
 
-**Ø74 × 1.6 mm，FR-4 四层，外铜 1 oz、内铜 0.5 oz，绿油白字、沉金、过孔双面盖油。** 外、中、内圈分别布置 36、24、16 颗灯。主板正面有 153 个贴装位，背面有 97 个。
+[![正面 36、24、16 颗灯与中心键。背面布置主控、传感器、功放与电源。](docs/industrial-design/images/pcb.png)](https://vegure.github.io/light-ring/v0.6.9/#reverse)
 
-[![PCB v0.6.2 双面装配示意。正面为灯环和按键，背面为 ESP32-S3、惯性传感器、磁力计、功放和底进音麦克风。](https://vegure.github.io/light-ring/media/pcb.png)](docs/industrial-design/electronics/README.md)
+**[交互查 250 个贴装位置](https://vegure.github.io/light-ring/#bom)** · [嘉立创 EDA 工程](hardware/lceda/LightRing-v0.6.2/) · [电路与投产确认项](docs/industrial-design/electronics/README.md) · [按料号查看 BOM](docs/industrial-design/electronics/bom.md)
 
-| 嘉立创工序 | 设计数据 | 投产前要确认 |
+| 功能 | 器件与设计 | 首件要点 |
 | --- | --- | --- |
-| 四层板与 USB 差分 | JLC04161H-3313，目标 90 Ω ±10%。线宽 / 铜边间距在 L4 为 0.16 / 0.24 mm，L3 为 0.14 / 0.26 mm | 索取两种截面的实做叠层和阻抗计算，首板双向插拔、枚举和传输 |
-| U9 四球 WLP | 球距 0.40 mm，阻焊桥名义宽 0.09 mm，4 个 Ø0.24 mm 锡膏开口 | 局部钢网建议 0.08 mm，确认减薄边界、脱模与 X 光检测 |
-| C26、C27 软端头 | [C49296929](https://item.szlcsc.com/51750887.html)，TDK 0402、1 nF、50 V、X7R。锡膏窗已缩至 0.42 × 0.52 mm | 卷盘与软端头目录号须能追溯，制网避免二次缩孔 |
-| 双面 SMT | 290 个板上位置扣除 31 个裸盘或孔位及 9 个空贴位，实装 250 件 | 工艺边、Mark 点、坐标和钢网同版。复核 J1、U7 吸取点及 LED 极性，保持 Ø0.50 mm 声孔畅通 |
+| 主控与发光 | U6 ESP32-S3-MINI-1U-N8，D101–D176 为 WS2812B-2020-V6。正面 153 位，背面 97 位 | 逐灯核对方向、颜色、位序和实际电流。无线功能另需天线 |
+| 拾音与姿态 | U7 ICS-43434，U8 LSM6DS3TR-C，U9 MMC5603NJ，U15 MAX98357A | 保护 U7 的 Ø0.50 mm 声孔，复核 U9 方向及磁扰。功放默认关断 |
+| 电源与温控 | U2 BQ24074，603450 / 1,000 mAh 参考包。两路板温取高值，另有独立的电池温度保护 | 3 只后焊 NTC 单独备料。参考包与充电器仍有 [5 mV 容差重叠](docs/industrial-design/electronics/README.md#接真电芯前)，先用电池模拟器核验 |
+| 制板与 USB | Ø74 mm、四层 FR-4、1.6 mm、外铜 1 oz / 内铜 0.5 oz、绿油白字、沉金 | 指定 JLC04161H-3313，L4 与 L3 均须按工厂实做叠层复算 90 Ω ±10% 差分阻抗 |
+| 印刷与贴装 | U9 为 0.40 mm 节距 WLP，4 个 Ø0.24 mm 锡膏开口。C26、C27 为软端头电容 | 局部 0.08 mm 钢网待厂方批准。核对 C49296929 批次卷标，查 U2、U9、U15 隐蔽焊点 |
 
-[嘉立创 EDA 工程](https://github.com/vegure/light-ring/tree/v0.6.6/hardware/lceda) · [灯面](https://vegure.github.io/light-ring/v0.6.7/#face) · [背面](https://vegure.github.io/light-ring/v0.6.7/#reverse) · [Gerber 图、料号和工艺依据](docs/industrial-design/electronics/README.md) · [固件与测试](https://github.com/vegure/light-ring/tree/v0.6.6/firmware)
+原生工程检查覆盖 10 页原理图，PCB 有 290 个位置，含不贴装和机械位。48 种贴片料逐位匹配 BOM 与 CPL。工程接线、位号和层数检查不能替代工厂 DFM、实测阻抗或首件焊接检查。[制造与贴装工程确认单](hardware/lceda/release/LightRing-v0.6.2-process.txt)需随生产资料单独核对。
 
-## 树脂打印
+## 结构与装配
 
-**通风版首件按嘉立创 SLA 评估。** [JLC Black 的材料说明](https://www.jlc-3dp.cn/technicalColumnsDetails/47786.html)列出低于 25 °C 和相对湿度低于 38% 的条件，需向厂商核实对后固化件的适用范围。热变形温度不能代替长期使用温限。 [官方工艺参数](https://www.jlc-3dp.cn/processParam)给出的百毫米内树脂件一般尺寸精度参考 ±0.20 mm，孔径参考 ±0.30 mm。局部间隙和四处预压还受收缩、翘曲和支撑残留影响，需要用同一批次材料试配。
+[![v0.6.9 分解图。暗扣上盖、透光按键、连续隔光环、四耳下架、主板、侧壁导热件、电池与封闭底座。](docs/industrial-design/site/exploded-v0.6.9.jpg)](https://vegure.github.io/light-ring/v0.6.9/#explode)
 
-[![上盖卡扣、根部有限元应变、底装螺母和隔光架压垫的尺寸剖面。](https://vegure.github.io/light-ring/media/sections.png)](enclosure/product/v0.6.7/fit.md)
+**[旋转与分解](https://vegure.github.io/light-ring/v0.6.9/#explode)**　·　[装配步骤](https://vegure.github.io/light-ring/v0.6.9/#assembly)　·　[拆卸上部](https://vegure.github.io/light-ring/v0.6.9/#disassembly)　·　[电池剖面](https://vegure.github.io/light-ring/v0.6.9/#section)　·　[侧壁导热](https://vegure.github.io/light-ring/v0.6.9/#bridge)　·　[输入实测尺寸](https://vegure.github.io/light-ring/v0.6.9/gauges.html)
 
-| 打印件 | 嘉立创树脂 | 关键验收点 | 五套件数 | 120 小时试算 |
-| --- | --- | --- | ---: | ---: |
-| 上盖 | [8001 半透明][8001] | 弹臂厚 1.50 mm，根缝 0.60 mm，R0.70。清除支撑，检查槽底 0.80 mm 薄壁 | 5 | ¥58.75 |
-| 键帽 | [8001 半透明][8001] | 确认无预压、能回弹 | 5 | ¥8.85 |
-| 四耳隔光下架 | [9600 哑光白][9600] | 壁厚 1.00 mm，查四耳共面和导音管方向 | 5 | ¥8.85 |
-| 连续隔光上环 | [9600 哑光白][9600] | 四点压缩 10%–25%，每点反力大于零且不超过 14.1 mN | 5 | ¥8.85 |
-| 通风底座 | [JLC Black][black] | 4.40 mm 六角窝配 4.00 mm 螺母，查止转、清缝及 USB-C 入口 | 5 | ¥104.00 |
-| **正式件合计** | **5 款** | **每套 ¥37.86** | **25** | **¥189.30** |
+含键帽与低脚垫总高 20.84 mm。三处暗扣固定上盖。四孔托具从底面定位六角螺母，M2 × 12 黄铜半圆头螺钉从正面共锁 PCB 与下架小耳。隔光上环保持连续。**底面为 3.40 mm 连续树脂板**，无铜片、无散热口。四段可拆的绝缘导热件连接板边和侧壁，低脚垫使底面离桌 0.50 mm。
 
-[8001]: https://www.jlc-3dp.cn/materialDetail/834f581a7e074c66a07fce174e1f9503.html
-[9600]: https://www.jlc-3dp.cn/materialDetail/042b67386b1645a58c241d01a729d450.html
-[black]: https://www.jlc-3dp.cn/materialDetail/282e5458e1724a469e7c802bb7fab2c8.html
-
-四孔托具 1 件、拆盖楔 3 件共用一组，选 [9000HE 白色](https://www.jlc-3dp.cn/materialDetail/eb15acd2d5ff494dbdb993433a215d7e.html)。四处软垫需匹配同一个下架高度。单臂压入时根部峰值应变估算为 0.802%，尚无疲劳寿命数据。[打印要求](enclosure/product/v0.6.7/print.txt) · [试片与装配顺序](enclosure/product/v0.6.7/README.md) · [填写首件记录并导出 CSV](https://vegure.github.io/light-ring/v0.6.7/measure.html)
-
-## 物料与费用
-
-**[查整机物料、立创编号与贴装位置](https://vegure.github.io/light-ring/#bom)**　输入 U9、D127 或 C49296929，查看对应型号、封装、立创商城与嘉立创 SMT 链接。可在一套和五套之间切换。
-
-| 分项 | 单套净量 | 五套净量 | 清单与计价范围 |
-| --- | --- | --- | --- |
-| 裸 PCB | 1 块 | 5 块 | [板厂工艺单](https://vegure.github.io/light-ring/electronics/release/LightRing-v0.6.2-process.txt)，按叠层、表面处理与拼板要求核价 |
-| 元器件 | 48 种贴片共 250 件 | 1,250 件 | [立创料号全表](docs/industrial-design/electronics/bom.md) · [电子备料 CSV](docs/industrial-design/electronics/bom.csv)，另核库存、起订量及损耗 |
-| SMT | 双面，153 正 + 97 背 | 765 正 + 485 背 | [逐位号与坐标](docs/industrial-design/electronics/placements.csv)，按钢网、工艺边、双面贴装与检测单独核价 |
-| 后焊探头 | 104NT 两只、103AT 一只 | 10 + 5 只 | [探头清单](https://vegure.github.io/light-ring/electronics/release/Manual_NTC.csv)，不计入贴片 |
-| 五金与软料 | 螺钉、螺母、硬垫、软垫、防掉贴和脚垫各 4，导音管 1 | 各 20，导音管 5 | [规格与到料验收](enclosure/product/v0.6.7/production/nonprinted.csv)，电池和线材另计 |
-| SLA 打印 | 5 款各 1 件 | 25 件 | [官方试算截图](enclosure/product/v0.6.7/production/evidence/five.png) · [逐件明细](enclosure/product/v0.6.7/production/quote.csv) |
-
-**打印报价仅覆盖树脂件。** 2026 年 12 月 28 日嘉立创国内站未税试算，不含运费。120 小时档首件含工装和三种试片为 **¥55.71**，五套正式件含一组工装为 **¥196.38**。裸板、电子料、SMT 及另购件尚需按当日条件核价。[切换 7 种组合和 3 档交期](https://vegure.github.io/light-ring/#quote) · [全部截图与材料依据](enclosure/product/v0.6.7/production/README.md)
-
-## 生产文件
-
-| 工序 | 可直接取用的文件 |
+| 数字装配已核查 | 仍需试装和测量 |
 | --- | --- |
-| 首件试配 | [10 款 12 件 STL 包](https://vegure.github.io/light-ring/files/LightRing-ME-v0.6.7-trial.zip) · [数量和材料 CSV](enclosure/product/v0.6.7/production/trial.csv) |
-| 五套通风版 | [5 款 25 件 STL 包](https://vegure.github.io/light-ring/files/LightRing-ME-v0.6.7-five.zip) · [五套用量 CSV](enclosure/product/v0.6.7/production/five.csv) |
-| CAD 与备选件 | [总装和单件 STEP](https://vegure.github.io/light-ring/files/LightRing-ME-v0.6.7-step.zip) · [全部 24 个打印选项](https://vegure.github.io/light-ring/files/LightRing-ME-v0.6.7-print.zip) · [逐件查看](enclosure/product/v0.6.7/output/) |
-| 制板与制网 | [Gerber](https://vegure.github.io/light-ring/electronics/release/LightRing-v0.6.2-Gerber.zip) · [钢网](https://vegure.github.io/light-ring/electronics/release/LightRing-v0.6.2-Stencil.zip) · [工艺单](https://vegure.github.io/light-ring/electronics/release/LightRing-v0.6.2-process.txt) |
-| 双面 SMT | [实装 BOM](https://vegure.github.io/light-ring/electronics/release/Main_BOM.xlsx) · [贴片坐标 CPL](https://vegure.github.io/light-ring/electronics/release/Main_CPL.xlsx) · [原始生产目录](https://github.com/vegure/light-ring/tree/v0.6.6/hardware/lceda/release) |
-| 版本与校验 | [工程资料索引](docs/industrial-design/README.md) · [在线文件 SHA-256](https://vegure.github.io/light-ring/files/SHA256SUMS.txt) · [结构目录 SHA-256](enclosure/product/v0.6.7/manifest.sha256) |
+| 47 组模型、879 个实体，核查 1,007 对静态关系、185 次布尔求交、1,453 对运动关系和 32 个卡扣姿态。名义尺寸下未发现超阈值干涉 | 软垫预压目标 10–25%，名义 17.5%。分别取 512 组极端公差组合，软垫组 212 组硬碰，紧固件组 12 组轴向不合格。计数不代表良率 |
+| 含保护板参考包 53 × 34 × 6 mm。计入底胶与绝缘膜后，名义上方间隙 0.65 mm，增厚与不利偏差合计 0.50 mm 时只余 0.15 mm | 用无电假包分开验证引线避让、干装提板和粘接流程，核实膨胀、压力、贴合与拆装寿命。最终粘接后只拆上部，禁止强提主板或撬电池 |
 
-打印时只取单件 STL，按毫米 1∶1。**装配 STEP 中卡扣和软垫已变形，不能直接拆出来打印。** 备选底座、调高件与试片按需选用。贴片请使用上表专用 BOM 和 CPL，整机采购总表包含后装和选装件。
+[结构设计](enclosure/product/v0.6.9/README.md) · [接触与绝缘](enclosure/product/v0.6.9/edge-fit.md) · [六页检查报告](enclosure/product/v0.6.9/inspection.pdf) · [首件验收表](enclosure/product/v0.6.9/acceptance.csv)
 
-## 首件验证
+## 嘉立创打样预算
 
-- [ ] **断电干装。** 先用绝缘样块量净空。查四孔、三扣、软垫反力、按键、声路、USB 插拔和电池余隙。室温拆装至少 20 次，24 / 72 小时复查异响、白化与变形。
-- [ ] **核对电池保护。** 603450、1 Ah 为参考款，整包暂按 53 × 34 × 6 mm 预留。充电上限 4.230 V 与参考保护板过充下限 4.225 V 重叠 5 mV。先按[接线与台架验收](https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/assembly/charge.md)使用浮地双向电池模拟器，**禁止短接 J3 和 J5**。保护参数、温度窗口和膨胀空间核准前不接真电芯。
-- [ ] **限流验证整机。** 检查 U2 顶面的 [RT2 探头](https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/assembly/rt2.md)和两只独立电芯探头。验证高亮最多 60 秒、外供 RGB 预算最多 100 mA。用等效热试件对比通风与封闭底座，等效电芯或可触面达到项目 40 °C 停止线即停。固定曝光测串光，再测拾音、磁干扰和选装扬声器。
+按 **5 套**，2026 年 12 月 29 日北京时间，单位为人民币。下表区分官网参数试算、料库价格和加工预算。未下单。
 
----
+| 项目 | 5 套 | 依据及边界 |
+| --- | ---: | --- |
+| 裸 PCB | ¥353.83 | [官网参数](docs/industrial-design/electronics/pricing/evidence/setup.png) · 板费 50、沉金 103.83、阻抗管控 200。过孔处理按 Gerber 与工艺单确认 |
+| SMT 元器件 | ¥779.89 | [逐料库存与价格](docs/industrial-design/electronics/pricing/five.csv) · 净用 1,250 件，含预留共 1,960 件。已含缺料占位 |
+| 双面 SMT 加工 | ¥999.70 | [费率推导](docs/industrial-design/electronics/pricing/README.md) · 按 813 个贴片铜盘/板预估，含 J1 和 X 光预留，特殊钢网另核 |
+| **PCBA 小计** | **¥2,133.43** | 约 ¥426.69/块。正式 SMT 报价仍需审核及核料 |
+| SLA 正式件 | ¥188.90 | [官网试算截图](enclosure/product/v0.6.9/production/evidence/five.png) · 120 小时档，25 件，未税未含运费 |
+| **PCBA 加正式打印件** | **¥2,322.33** | 约 ¥464.47/套。不同税费口径的预算合计，未计电池、手装探头、导热件、五金、工装、整机装配和运费等 |
 
-**版本索引**　[当前结构 v0.6.7](enclosure/product/v0.6.7/README.md) · [配套主板与固件快照](https://github.com/vegure/light-ring/tree/v0.6.6) · [后续电子开发分支](https://github.com/vegure/light-ring/tree/eda/lceda-v0.6) · [旧版 v0.6.6 装配影片](enclosure/product/v0.6.6/film/README.md) · [旧版三维](https://vegure.github.io/light-ring/v0.6.6/) · [v0.6.6 发布页](https://github.com/vegure/light-ring/releases/tag/v0.6.6) · [旧版 PETG 热模型](docs/industrial-design/thermal/README.md) · [历史演示](video/history/README.md)
+**R3 尚未齐料。** [松下 ERJU2RD1201X / C543790](https://www.jlc-smt.com/lcsc/search?q=C543790) 当时仅见 1 颗，净用 5 颗还差 4 颗，计划备 40 颗还差 39 颗。以 ¥0.235/颗暂列 ¥9.40。其余 47 种库存当时覆盖计划，共 ¥770.49，未锁料。原始板件归档中的旧库存只供追溯。[查询同型号采购线索与计价方法](docs/industrial-design/electronics/pricing/README.md)
 
-本仓库主分支的早期 KiCad 和固件目录保留作历史参考。复现当前电路请取上方配套快照中的嘉立创 EDA 工程。旧版 Ø80 mm 壳体、工装和 1 mm 软垫不可与 v0.6.7 混用。
+### SLA 打印参数
+
+| 打印件 | 嘉立创材料与工艺 | 120 小时档 5 套 | 工艺要点 |
+| --- | --- | ---: | --- |
+| 封闭底座 | JLC Black 黑色，原面 | ¥103.60 | 底板平度、内底贴胶面无蜡、螺母窝和支承高度 |
+| 暗扣上盖、键帽 | 8001 半透明，不细磨、不喷油 | ¥58.75 + ¥8.85 | 1.50 mm 扣臂、0.60 mm 根缝、0.80 mm 槽底、0.10 mm 键帽空程 |
+| 下隔光架、连续上环 | 9600 哑光白，原面 | ¥8.85 + ¥8.85 | 1.00 mm 薄壁、环件翘曲、串光与四点实测压缩量 |
+
+正式件选 72 / 48 小时档分别为 ¥202.90 / ¥385.80。按 120 小时档，5 套另加一组 9000HE 共用工装合计 ¥197.75，再含三种基础试片为 ¥208.52。先做一套、工装和基础试片共 ¥57.40。[切换交期](https://vegure.github.io/light-ring/#quote) · [逐件报价、截图与材料参数](enclosure/product/v0.6.9/production/README.md)
+
+[树脂工艺参数](https://www.jlc-3dp.cn/processParam)中，100 mm 以内未喷涂且无变形的零件一般尺寸参考 ±0.20 mm，孔径另按 ±0.30 mm。[JLC Black 物性表](https://www.jlc-3dp.cn/technicalColumnsDetails/47786.html)脚注列出使用及保存条件为 25 °C 以下、相对湿度 38% 以下。应先核实真实工作环境与材料批次的适用性。受载热变形温度不能当作长期工作温限。
+
+## 热仿真
+
+**[交互读取温度曲线](https://vegure.github.io/light-ring/#thermal)** · [全部 60 个主工况和 16 组截面](https://vegure.github.io/light-ring/thermal/v0.6.9/#desk) · [建模参数](docs/thermal-assembly-v0.6.9/method.md) · [结果与验证](docs/thermal-assembly-v0.6.9/README.md)
+
+在 25 °C、满电、普通木桌上活动一小时，**电芯热点最高 33.62 °C**。前 15 分钟中亮，随后自动降到低亮。静置 5 分钟可能更早待机。下面只展示 v0.6.9 封闭整机和当前固件。
+
+[![满电普通木桌一小时温升曲线及第 3600 秒的灯面、电芯与封闭底座截面](docs/industrial-design/images/thermal-v0.6.9.svg)](https://vegure.github.io/light-ring/thermal/v0.6.9/#desk)
+
+1. **从几何到网格**　以装配坐标为准，84 × 84 个 1 mm 单元每格投射 36 条射线，求壳体、胶层与电池厚度。四层 Gerber 先按 0.025 mm 栅格积分，保留铜覆盖、跨格接触和孔壁通道。
+2. **从电流到热源**　逐帧统计 76 颗 LED 负载，加入主控、稳压、USB 充电与电池内阻损耗。三种 SLA 树脂分设密度和比热，名义导热率均假设为 0.28 W/(m·K)。四段侧壁导热件、气隙、壳体辐射、对流、低脚垫与桌面参与传热。
+3. **计算与反馈**　瞬态有限体积模型每秒求解温度，板温反馈给 10 ms 节拍的固件控制代码。高亮单次最多 60 秒，中高亮共享 900 秒。过热会更早限流或熄灯。电芯热点取上下表层和芯部所有单元中的最大值。
+
+| 工况 | 电芯峰值 | 外壳峰值 | 关键行为 |
+| --- | ---: | ---: | --- |
+| [25 °C 普通木桌](https://vegure.github.io/light-ring/thermal/v0.6.9/#desk) | 33.62 °C | 32.35 °C | 第 900 秒降档，PCB 峰值 40.92 °C |
+| [25 °C 不利装配与低读](https://vegure.github.io/light-ring/thermal/v0.6.9/#under) | 36.82 °C | 34.22 °C | 厚包、接触降效、板温低读 0.5 °C，约第 880 秒退档 |
+| [25 °C 不利装配、桌面隔热和上盖遮挡](https://vegure.github.io/light-ring/thermal/v0.6.9/#occluded) | 38.82 °C | 37.58 °C | 距电芯设计目标仅约 1.18 °C |
+| [30 °C 普通木桌](https://vegure.github.io/light-ring/thermal/v0.6.9/#t30) | 36.72 °C | 35.55 °C | 发生三次保护性熄灯，累计亮约 50.91 分钟 |
+| [35 °C 普通木桌](https://vegure.github.io/light-ring/thermal/v0.6.9/#t35) | 37.17 °C | 37.25 °C | 第 302.1 秒熄灯，约第 602 秒关机，第 610 秒电芯才到峰值 |
+| [40 °C 保护观察](https://vegure.github.io/light-ring/thermal/v0.6.9/#t40) | 40.82 °C | 41.21 °C | 开机即达保护门限，电芯超过目标 |
+| [25 °C USB-C 冷启动](https://vegure.github.io/light-ring/thermal/v0.6.9/#usb) | 26.77 °C | 26.77 °C | 初始电量 25%，第 21.1 秒进入输入限流热锁，未确认电池可带载，保持熄灯 |
+
+30 组网格和时间步复核中，电芯峰值最大差约 0.038 °C。这反映数值离散误差，实物误差仍取决于树脂、胶接、探头和电池。**40 °C 是 25 °C 环境下的电芯设计目标**，不能用作材料耐久或电池安全证明。[固件验证边界](firmware/VALIDATION-v0.6.9.md) · [探头误差分析](docs/thermal-assembly-v0.6.9/probe_error.md)
+
+## 光学仿真
+
+**[在线切换 31 个工况与 76 个灯位](https://vegure.github.io/light-ring/v0.6.9/optics/bench.html)** · [建模方法与校准计划](enclosure/product/v0.6.9/optics/README.md) · [同曝光灯效](enclosure/product/v0.6.9/optics/images/effects.png)
+
+用 47 组装配三角网格和 76 个真实灯位做蒙特卡洛光线追踪，计算界面反射、折射、树脂内散射和吸收。32 组整机仿真含一组独立复算，共 131,328,000 条光路。另算 6 组平片，隔离材料透射和散射角的影响。
+
+[![同曝光下三组上盖材料假设。中圈入相邻圈的比例分别为 7.76%、2.77% 和 3.46%。](enclosure/product/v0.6.9/optics/images/materials.png)](https://vegure.github.io/light-ring/v0.6.9/optics/bench.html)
+
+[嘉立创 8001 原生半透明材料说明](https://www.jlc-3dp.cn/technicalColumnsDetails/60021.html)给出超过 85% 的透光率，未给对应厚度与接收角。这里以 1.50 mm 平片设定两组高透假设，并保留宣传片采用的扩散参考。整机正面出光率按 76 灯等量发射计算。中圈串光指单独点亮中圈时，落在内外圈的光占本次正面出光的比例。
+
+| 假设 | 1.50 mm 平片总透射 | 整机正面出光 | 中圈串光 | 中圈灯位 / 灯间亮度比 |
+| --- | ---: | ---: | ---: | ---: |
+| 高透 A | 85.67% | 62.55% | 2.77% | 1.13 |
+| 高透 B | 86.22% | 61.51% | 3.46% | 1.26 |
+| 扩散参考 | 45.23% | 35.19% | 7.76% | 1.10 |
+
+**上盖和白色隔光壁要一起试。** 按一般尺寸公差 ±0.20 mm 扫描，高透 B 的上盖由 1.30 增至 1.70 mm 时，中圈串光由 2.74% 增至 4.32%。薄端对应的 0.60 mm 槽底低于制造建议，只作风险试算。名义厚度下给 9600 白件增加 5% 透射通道，串光升至 4.86%。首件应测同批试片的总透射、直透和角分布，再以固定曝光校准单灯与单圈效果。[公差敏感性图](enclosure/product/v0.6.9/optics/images/tolerance.png) · [逐灯收支](enclosure/product/v0.6.9/optics/data/ledger.csv)
+
+## 制造文件
+
+| 用途 | 下载与复核 |
+| --- | --- |
+| 制板 | [Gerber 与钻孔](https://vegure.github.io/light-ring/electronics/release/LightRing-v0.6.2-Gerber.zip) · [钢网](https://vegure.github.io/light-ring/electronics/release/LightRing-v0.6.2-Stencil.zip) · [工程确认单](hardware/lceda/release/LightRing-v0.6.2-process.txt) |
+| 贴片 | [嘉立创 BOM](https://vegure.github.io/light-ring/electronics/release/Main_BOM.xlsx) · [CPL 坐标](https://vegure.github.io/light-ring/electronics/release/Main_CPL.xlsx) · [后焊 NTC](hardware/lceda/release/Manual_NTC.csv) · [备料与报价](docs/industrial-design/electronics/pricing/five.csv) |
+| 结构打样 | [总装与零件 STEP](https://vegure.github.io/light-ring/files/LightRing-v0.6.9-STEP.zip) · [正式件 STL](https://vegure.github.io/light-ring/files/LightRing-v0.6.9-SLA.zip) · [工装、试片与选配件](https://vegure.github.io/light-ring/files/LightRing-v0.6.9-Fitting.zip) · [打印工艺卡](enclosure/product/v0.6.9/print.txt) |
+| 整机装配 | [结构与外购件 BOM](enclosure/product/v0.6.9/BOM.csv) · [打印件报价](enclosure/product/v0.6.9/production/quote.csv) · [侧壁实测表](enclosure/product/v0.6.9/output/edge-measure.csv) · [裁片图](enclosure/product/v0.6.9/output/drawings/) |
+| 仿真与复核 | [热仿真原始曲线与热点场](https://vegure.github.io/light-ring/thermal/v0.6.9/reference/histories.zip) · [光学试验台与数据](https://vegure.github.io/light-ring/files/LightRing-v0.6.9-Optics.zip) · [文件 SHA-256](https://vegure.github.io/light-ring/checksums-v0.6.9.txt) · [工程索引](docs/industrial-design/README.md) |
+
+[返回在线工业设计首页](https://vegure.github.io/light-ring/) · [查看历史演示](video/history/README.md)

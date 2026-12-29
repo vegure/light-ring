@@ -1,18 +1,22 @@
 # 电路与制造 · 主板 v0.6.2
 
-[按位号、型号和立创编号检索](https://vegure.github.io/light-ring/#bom) · [旋转看灯面](https://vegure.github.io/light-ring/v0.6.7/#face) · [查看背面](https://vegure.github.io/light-ring/v0.6.7/#reverse) · [下载分工序生产文件](https://vegure.github.io/light-ring/#downloads)
+[按位号、型号和立创编号检索](https://vegure.github.io/light-ring/#bom) · [旋转看灯面](https://vegure.github.io/light-ring/v0.6.9/#face) · [查看背面](https://vegure.github.io/light-ring/v0.6.9/#reverse) · [下载分工序生产文件](https://vegure.github.io/light-ring/#downloads)
 
 [返回首页](../../../README.md) · [物料总表](bom.md) · [采购核对 CSV](bom.csv) · [250 个贴装位明细](placements.csv) · [嘉立创 EDA 工程][project] · [生产文件][release]
 
-**一块直径 74 mm 的四层板**，正面放 76 颗可寻址 RGB 灯珠、76 颗相邻电容和一颗中心按键。背面集成 ESP32-S3 模组、麦克风、惯性传感器、磁力计、充电保护和扬声器功放。PCB 与固件使用 v0.6.2，复现时取 [v0.6.6 标签][tag] 中配套的电子工程。外壳版本单独编号。
+**一块直径 74 mm 的四层板**，正面放 76 颗可寻址 RGB 灯珠、76 颗相邻电容和一颗中心按键。背面集成 ESP32-S3 模组、麦克风、惯性传感器、磁力计、充电保护和扬声器功放。主板 v0.6.2 配合 [固件 v0.6.9][firmware] 和 [封闭机身](../../../enclosure/product/v0.6.9/README.md)。
 
 | 灯面 · 153 个贴装位 | 背面 · 97 个贴装位 |
 | :---: | :---: |
-| [![灯面 Gerber，三圈 LED 的 V 标记朝向一脚](https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/verification/top.png?raw=true)][front] | [![背面 Gerber，USB-C 在下，J6 和 J7 改接 RT2](https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/verification/bottom.png?raw=true)][back] |
+| [![灯面 Gerber，三圈 LED 的 V 标记朝向一脚](https://github.com/vegure/light-ring/blob/main/hardware/lceda/verification/top.png?raw=true)][front] | [![背面 Gerber，USB-C 在下，J6 和 J7 改接 RT2](https://github.com/vegure/light-ring/blob/main/hardware/lceda/verification/bottom.png?raw=true)][back] |
 
 两图由生产图层生成，均从该面正视，金色表示阻焊开窗。点击可放大。焊盘、轮廓和丝印可用于查位置，元件朝向还要对照坐标表与原厂封装。
 
 > **首件尚待厂审和台架验证。** U9 钢网、USB 阻抗和 C26/C27 批次是贴装前的关键确认项。首次上电用浮地双向电池模拟器和绝缘样块，真实电芯先断开。**禁止短接 J3 与 J5。**
+
+## 五块主板的采购预算
+
+2026 年 12 月 29 日，裸板参数试算 ¥353.83、SMT 备料估算 ¥779.89、加工预算 ¥999.70，共约 ¥2,133.43。SMT 料库中 C543790（R3）仅余 1 颗，按 40 颗备料还差 39 颗。其余 47 种的当时库存覆盖计划。请以[价格快照与计算说明](pricing/README.md)和[逐料金额](pricing/five.csv)代替电路归档中的旧库存。台架与探头资料参照[当前固件验证](../../../firmware/VALIDATION-v0.6.9.md)和[整机热模型][heat]。
 
 ## 拿齐同版文件
 
@@ -56,7 +60,7 @@ L3 的 I²C 时钟线已绕出 U9 本体投影。装机时仍须筛查螺钉、�
 
 圆角铜盘 0.45 × 0.55 mm，中心距 0.85 mm，内间距 0.40 mm。锡膏窗已收至 0.42 × 0.52 mm。下图右侧几何沿用至本版。图中的 0.08 mm 是 U9 的工艺建议。
 
-[![U9 和 C26、C27 的铜盘、阻焊与锡膏开口改版对比](https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/verification/pads.png?raw=true)][pads]
+[![U9 和 C26、C27 的铜盘、阻焊与锡膏开口改版对比](https://github.com/vegure/light-ring/blob/main/hardware/lceda/verification/pads.png?raw=true)][pads]
 
 ## 贴装与后焊
 
@@ -93,44 +97,45 @@ L3 的 I²C 时钟线已绕出 U9 本体投影。装机时仍须筛查螺钉、�
 
 ## 复核物料表
 
-将 [v0.6.6 源码包][tag] 解压。以下命令在本页同目录运行，把变量换成解压后的目录。只用 Python 标准库，无需联网。首条检查发布源工程与接线，第二条逐项复核本页三份派生表。两项均不能替代专业版 DRC 和板厂 DFM。
+在[完整仓库][tag]的本页目录下执行。只用 Python 标准库，无需联网。依次复查发布工程与接线、三份派生表和报价数据。两项均不能替代专业版 DRC 和板厂 DFM。
 
 ```sh
-H="/path/to/light-ring-0.6.6/hardware/lceda"
+H="../../../hardware/lceda"
 python3 -B "$H/check_v062.py"
 python3 -B build_bom.py "$H" --check
+python3 -B pricing/calculate.py --check
 ```
 
-[生成脚本](build_bom.py)核对[发布文件摘要][sums]、板端实装属性、BOM、CPL、物料记录、坐标、钻带及钢网。去掉 `--check` 可在本目录重建三份表。库存与单价未纳入汇总。
+[生成脚本](build_bom.py)核对[发布文件摘要][sums]、板端实装属性、BOM、CPL、物料记录、坐标、钻带及钢网。去掉 `--check` 可在本目录重建三份表。库存与单价单独保存在[询价目录](pricing/)。
 
-[tag]: https://github.com/vegure/light-ring/tree/v0.6.6
-[project]: https://github.com/vegure/light-ring/tree/v0.6.6/hardware/lceda/LightRing-v0.6.2
-[release]: https://github.com/vegure/light-ring/tree/v0.6.6/hardware/lceda/release
-[entry]: https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/LightRing-v0.6.2/LightRing-v0.6.2.eprj3
-[pcb]: https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/LightRing-v0.6.2/pcb/light-ring.epcb2
-[front]: https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/verification/top.png
-[back]: https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/verification/bottom.png
-[pads]: https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/verification/pads.png
-[gerber]: https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/release/LightRing-v0.6.2-Gerber.zip
-[process]: https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/release/LightRing-v0.6.2-process.txt
-[bom]: https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/release/Main_BOM.xlsx
-[cpl]: https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/release/Main_CPL.xlsx
-[manual]: https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/release/Manual_NTC.csv
-[stencil]: https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/release/LightRing-v0.6.2-Stencil.zip
-[rt2]: https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/assembly/rt2.md
-[wire]: https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/assembly/rt2.svg
-[charge]: https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/assembly/charge.md
-[tdk]: https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/verification/tdk.md
-[sites]: https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/verification/placements.csv
-[details]: https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/README.md
-[net]: https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/verification/netlist.json
-[rules]: https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/verification/rules.json
-[fab]: https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/verification/fabrication.json
-[usb]: https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/verification/usb.json
-[sums]: https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/verification/SHA256SUMS
-[firmware]: https://github.com/vegure/light-ring/blob/v0.6.6/firmware/README.md
-[heat]: https://github.com/vegure/light-ring/blob/v0.6.6/docs/power-v0.6.2/README.md
-[bench]: https://github.com/vegure/light-ring/blob/v0.6.6/docs/power-v0.6.2/bench.html
+[tag]: https://github.com/vegure/light-ring/tree/main
+[project]: https://github.com/vegure/light-ring/tree/main/hardware/lceda/LightRing-v0.6.2
+[release]: https://github.com/vegure/light-ring/tree/main/hardware/lceda/release
+[entry]: https://github.com/vegure/light-ring/blob/main/hardware/lceda/LightRing-v0.6.2/LightRing-v0.6.2.eprj3
+[pcb]: https://github.com/vegure/light-ring/blob/main/hardware/lceda/LightRing-v0.6.2/pcb/light-ring.epcb2
+[front]: https://github.com/vegure/light-ring/blob/main/hardware/lceda/verification/top.png
+[back]: https://github.com/vegure/light-ring/blob/main/hardware/lceda/verification/bottom.png
+[pads]: https://github.com/vegure/light-ring/blob/main/hardware/lceda/verification/pads.png
+[gerber]: https://github.com/vegure/light-ring/blob/main/hardware/lceda/release/LightRing-v0.6.2-Gerber.zip
+[process]: https://github.com/vegure/light-ring/blob/main/hardware/lceda/release/LightRing-v0.6.2-process.txt
+[bom]: https://github.com/vegure/light-ring/blob/main/hardware/lceda/release/Main_BOM.xlsx
+[cpl]: https://github.com/vegure/light-ring/blob/main/hardware/lceda/release/Main_CPL.xlsx
+[manual]: https://github.com/vegure/light-ring/blob/main/hardware/lceda/release/Manual_NTC.csv
+[stencil]: https://github.com/vegure/light-ring/blob/main/hardware/lceda/release/LightRing-v0.6.2-Stencil.zip
+[rt2]: https://github.com/vegure/light-ring/blob/main/hardware/lceda/assembly/rt2.md
+[wire]: https://github.com/vegure/light-ring/blob/main/hardware/lceda/assembly/rt2.svg
+[charge]: https://github.com/vegure/light-ring/blob/main/hardware/lceda/assembly/charge.md
+[tdk]: https://github.com/vegure/light-ring/blob/main/hardware/lceda/verification/tdk.md
+[sites]: https://github.com/vegure/light-ring/blob/main/hardware/lceda/verification/placements.csv
+[details]: https://github.com/vegure/light-ring/blob/main/hardware/lceda/README.md
+[net]: https://github.com/vegure/light-ring/blob/main/hardware/lceda/verification/netlist.json
+[rules]: https://github.com/vegure/light-ring/blob/main/hardware/lceda/verification/rules.json
+[fab]: https://github.com/vegure/light-ring/blob/main/hardware/lceda/verification/fabrication.json
+[usb]: https://github.com/vegure/light-ring/blob/main/hardware/lceda/verification/usb.json
+[sums]: https://github.com/vegure/light-ring/blob/main/hardware/lceda/verification/SHA256SUMS
+[firmware]: ../../../firmware/README.md
+[heat]: ../../thermal-assembly-v0.6.9/README.md
+[bench]: ../../power-v0.6.2/README.md
 [espusb]: https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/pcb-layout-design.html#usb
 [jlcusb]: https://www.jlc.com/portal/server_guide_38565.html
 [memsic]: https://www.memsic.com/Public/Uploads/uploadfile/files/20220119/MMC5603NJDatasheetRev.B.pdf#page=18

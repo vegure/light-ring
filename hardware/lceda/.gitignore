@@ -1,0 +1,8 @@
+.DS_Store
+*.lck
+*.lock
+*.tmp
+*~
+/LightRing-v0.6.2/eprj3-intro.md
+# Keep the previous editor session local after the tracked project moves.
+/LightRing-v0.6.1/

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""从 v0.6.6 标签内的 hardware/lceda 复现 v0.6.2 主板物料表。仅使用 Python 3 标准库。"""
+"""从 仓库内的 hardware/lceda 复现 v0.6.2 主板物料表。仅使用 Python 3 标准库。"""
 import argparse
 import csv
 import hashlib
@@ -11,7 +11,7 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 
-BASE = "https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/"
+BASE = "https://github.com/vegure/light-ring/blob/main/hardware/lceda/"
 MANIFEST = "2d24d9855560fa116918c1a4367a19014de3e7b0612e467f4b3872162ccdc053"
 DNP = "C5 C25 C30 C31 D2 Q4 R5 U10 U11".split()
 ESP = "https://www.espressif.com/sites/default/files/documentation/esp32-s3-mini-1_mini-1u_datasheet_en.pdf"
@@ -45,7 +45,7 @@ def require(test, note):
 def files(base):
     """锁定发布输入，不读取查价工作簿或原始 EDA 全量 BOM。"""
     manifest = (base / "verification/SHA256SUMS").read_text(encoding="utf-8")
-    require(hashlib.sha256(manifest.encode()).hexdigest() == MANIFEST, "请使用 v0.6.6 标签的发布清单")
+    require(hashlib.sha256(manifest.encode()).hexdigest() == MANIFEST, "请使用 v0.6.2 主板的发布清单")
     sums = {path: digest for digest, path in (row.split(None, 1) for row in manifest.splitlines())}
 
     def read(name):
@@ -237,7 +237,7 @@ def markdown(parts):
               "- 空贴 9 位为 "+"、".join(DNP)+"。保留 R15 直供，R5 不装。",
               "- 31 处焊盘和孔位为 J2–J16、TP1–TP12 和 H1–H4。J6、J7 已分配给 RT2。"
               "J12 第 5–8 脚与板载功放共用，不接旧功放板。",
-              "- [复算脚本](build_bom.py)只读 v0.6.6 标签下的主板工程和发布文件。"
+              "- [复算脚本](build_bom.py)只读 v0.6.2 主板工程和发布文件。"
               "[复核方法](README.md#复核物料表)列出了输入与适用范围。", ""]
     return "\n".join(lines).encode()
 
@@ -252,7 +252,7 @@ def as_csv(header, rows):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("source", type=Path, help="v0.6.6 标签的 hardware/lceda 路径")
+    parser.add_argument("source", type=Path, help="本仓库的 hardware/lceda 路径")
     parser.add_argument("--out", type=Path, default=Path(__file__).resolve().parent)
     parser.add_argument("--check", action="store_true", help="只核对已生成的三个表，不写文件")
     args = parser.parse_args()

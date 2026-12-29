@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Light Ring | v0.6.9 首件公差核对</title>
+<style>
+:root {
+  --ink:#132f3a; --muted:#4a656b; --teal:#006c66; --line:#d6e1df;
+  --paper:#f4f5f2; --mint:#e4f5ee; --rust:#a23816; --blush:#fff0e8;
+  --mono:"SFMono-Regular",Menlo,Consolas,monospace;
+}
+* {box-sizing:border-box}
+html {scroll-padding-top:12px}
+body {margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header,main,footer {width:min(1140px,94vw);margin:auto}
+header,nav,.line,.modes,footer,.choice {display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap}
+header,footer,.modes,.line {justify-content:space-between}
+header,footer {padding:18px 0;font-size:14px}
+header {border-bottom:1px solid var(--line)}
+header b {display:flex;align-items:center;letter-spacing:.12em;font:600 15px var(--mono)}
+header b::before {content:"";margin-right:10px;border:2px solid var(--teal);width:18px;height:18px;border-radius:50%;background:radial-gradient(circle,transparent 16%,var(--teal) 17% 26%,transparent 27% 42%,var(--teal) 43% 52%,transparent 53%)}
+header span {font:13px var(--mono);margin-left:12px;color:var(--muted)}
+a {color:var(--teal);text-underline-offset:4px}
+nav a {text-decoration:none}
+nav a:hover {text-decoration:underline}
+:focus-visible {outline:3px solid #c57831;outline-offset:2px}
+h1,h2,h3,figure,p {margin:0}
+h1 {font-size:clamp(28px,3vw,38px);letter-spacing:-.04em;line-height:1.3}
+h2 {font-size:21px;line-height:1.4}
+h3 {font-size:16px}
+p,figcaption,footer,details {color:var(--muted);font-size:14px}
+p {margin-top:5px}
+.intro {margin:25px 0 16px}
+.intro p {font-size:15px}
+.modes {padding:13px 18px;background:#12393e;color:white;border-radius:12px;gap:10px}
+.choice {gap:4px;background:#0b2e33;border-radius:9px;padding:4px}
+button {appearance:none;color:#daf1ed;font:inherit;font-size:14px;background:transparent;border:none;cursor:pointer;padding:7px 15px;border-radius:6px}
+button[aria-pressed=true] {background:white;color:var(--ink);font-weight:600}
+button:hover {text-decoration:underline;text-underline-offset:3px}
+#context {max-width:65ch;font-size:14px}
+body.example #context {color:#ffdbad}
+.panel {margin-top:16px;background:white;border:1px solid var(--line);border-radius:14px;padding:22px}
+.pads,.bolts {display:grid;gap:24px}
+.pads {grid-template-columns:minmax(245px,1fr) minmax(0,2.65fr)}
+.bolts {grid-template-columns:1.1fr 1fr;margin-top:12px}
+.pads>*,.bolts>* {min-width:0}
+figure {text-align:center;margin:14px auto}
+svg {display:block;width:min(100%,250px);margin:auto}
+svg text {font-size:12px;font-weight:600;fill:var(--ink);text-anchor:middle}
+svg .mark {fill:white;stroke:var(--teal);stroke-width:1.7}
+svg .hole .mark {stroke:#405f7c}
+svg .active .mark {fill:#ffd7a2;stroke:#9a4b09;stroke-width:2.6}
+figcaption {font-size:13px}
+.note {padding-left:12px;border-left:3px solid #b87237;margin-top:15px;color:#704322}
+.pad-grid {display:grid;grid-template-columns:64px repeat(6,minmax(0,1fr));align-items:center;gap:7px;padding:4px 0}
+.pad-grid>strong {font-size:14px}
+.pad-grid label {min-width:0}
+.pad-grid label span {display:none}
+.head {color:var(--muted);font-size:13px;text-align:center}
+.head span:first-child {text-align:left}
+input {font:16px/1.4 var(--mono);width:100%;min-width:0;background:#fbfdfc;color:var(--ink);border:1px solid #b8ceca;border-radius:6px;text-align:center;padding:6px 2px}
+input:focus {background:#fff9ed}
+input[aria-invalid=true] {border-color:var(--rust);background:var(--blush)}
+.pad-grid:focus-within,#measure tr:focus-within {background:#eff7f4}
+.error {color:var(--rust);font-size:13px}
+.error:empty {margin:0}
+.line {gap:5px 12px}
+.pad-results {margin-top:17px;border-top:1px solid var(--line);padding-top:14px}
+output {display:block;color:var(--muted);font-weight:600;font-size:14px;overflow-wrap:anywhere}
+[data-state=ok] {color:var(--teal)}
+[data-state=bad] {color:var(--rust)}
+table {table-layout:fixed;width:100%;border-spacing:0;margin-top:9px;font-size:14px;line-height:1.45}
+th,td {border-bottom:1px solid var(--line);text-align:center;padding:8px 3px;overflow-wrap:anywhere}
+th {font-weight:500}
+thead th {font-size:13px;background:#edf3f1;color:#39575e}
+thead th:first-child {border-radius:7px 0 0}
+thead th:last-child {border-radius:0 7px 0 0}
+tbody td {font-family:var(--mono)}
+td[data-state=bad] {background:var(--blush);font-weight:600}
+tr[data-state=ok] {background:var(--mint)}
+tr[data-state=ok] td {color:var(--teal)}
+#grades th:first-child,#grades th:last-child {width:12%}
+#grades a {display:block;font:600 14px/1.8 var(--mono)}
+#grades td:last-child {font-family:inherit;font-weight:600;font-size:13px}
+.tip {font-size:13px}
+.hole-grid th:first-child {width:35%;text-align:left}
+#measure td {border:0;padding:3px}
+#measure tbody th {padding:3px 2px;border:0}
+#measure tbody tr.divide>* {border-top:1px solid var(--line);padding-top:8px}
+#measure input {padding:5px 1px}
+#measure thead th {padding-bottom:6px}
+#limits tbody th span {display:block;color:var(--muted);font-size:13px}
+#limits tfoot td {font-size:13px;font-weight:600}
+.math {margin-top:14px;line-height:1.95}
+details {margin-top:12px}
+summary {cursor:pointer;color:var(--teal)}
+summary:hover {text-decoration:underline}
+.key {color:var(--ink);font-weight:600}
+footer a {white-space:nowrap}
+@media(max-width:910px) {
+  .pads,.bolts {grid-template-columns:minmax(0,1fr);gap:14px}
+  .orient {display:grid;grid-template-columns:minmax(0,1fr) 185px;gap:8px 14px;align-items:center}
+  .orient figure {grid-column:2;grid-row:1/3;margin:0}
+  .orient .note {margin-top:0}
+  .hole-grid th:first-child {width:30%}
+  #grades th:first-child,#grades th:last-child {width:13%}
+}
+@media(max-width:620px) {
+  body {font-size:14px}
+  header,main,footer {width:calc(100% - 20px)}
+  header,footer {padding:13px 0;font-size:13px}
+  header b {font-size:13px}
+  header span {font-size:11px}
+  .intro {margin:17px 0 12px}
+  .intro p {font-size:14px}
+  nav {gap:12px}
+  h2 {font-size:19px}
+  .panel,.modes {padding:12px;margin-top:12px}
+  .choice {width:100%;flex-wrap:nowrap}
+  button {flex:1;font-size:13px;padding:9px 2px}
+  .orient {grid-template-columns:minmax(0,1fr) 135px;gap:9px 4px}
+  .orient figure {grid-row:1}
+  .orient .note {grid-column:1/-1}
+  .orient p,figcaption {font-size:13px}
+  .pad-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 8px;border-top:1px solid var(--line);padding:8px 0}
+  .pad-grid strong {grid-column:1/-1}
+  .pad-grid label span {display:block;color:var(--muted);font-size:13px;text-align:center;margin-bottom:2px}
+  .head {display:none}
+  table {font-size:13px}
+  th,td {padding:7px 1px}
+  #grades th:first-child,#grades th:last-child {width:16%}
+  #grades a {font-size:13px}
+  #grades tbody td,#limits tbody td {font-size:12px}
+  .hole-grid th:first-child {width:31%}
+  #measure td {padding:3px 1px}
+  #measure input {font:16px/1.5 Arial,sans-serif;padding:6px 0}
+  #measure tbody th {font-size:12px;line-height:1.35}
+  .pad-results {margin-top:8px}
+  .note {padding-left:9px}
+}
+@media(max-width:390px) {
+  .orient {grid-template-columns:1fr 135px}
+  .panel {padding:10px 8px}
+  #measure input {letter-spacing:-.8px}
+  #measure th:first-child {width:29%}
+  #grades tbody td,#limits tbody td {font-size:11.5px}
+  #grades td:last-child {font-size:12px}
+}
+@media print {
+  .choice,nav {display:none}
+  .modes,.panel {background:white;border:1px solid var(--line);color:var(--ink)}
+  body.example #context {color:var(--rust)}
+  .panel {break-inside:avoid}
+  table {break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header id="top">
+  <b>LIGHT RING<span>v0.6.9</span></b>
+  <nav><a href="index.html">本版首页</a><a href="#pads">软垫选档</a><a href="#bolts">四孔配合</a><a href="mechanical.md">机械说明</a></nav>
+</header>
+<main>
+  <div class="intro">
+    <h1>首件公差核对</h1>
+    <p>逐点核对上环软垫和四孔紧固件。尺寸均以 mm 计，缺测待验，任一点超限都不能用均值代替。</p>
+  </div>
+  <div class="modes">
+    <div class="choice" role="group" aria-label="切换数据">
+      <button type="button" data-mode="actual" aria-pressed="true">实测录入</button>
+      <button type="button" data-mode="nominal" aria-pressed="false">名义示例</button>
+      <button type="button" data-mode="negative" aria-pressed="false">超差反例</button>
+    </div>
+    <div id="context" role="status">实测表为空。数据仅在本页内存中，刷新即清空。</div>
+  </div>
+  <noscript>请启用本地 JavaScript 以输入尺寸并计算公差。</noscript>
+  <section class="panel pads" id="pads">
+    <div class="orient">
+      <div>
+        <h2>软垫统一选档</h2>
+        <p>用零档下架量无垫干隙 g，再量含胶自由厚 t。下偏、上偏填各自的非负误差量，确认为零时填 0。</p>
+      </div>
+      <figure>
+        <svg id="plan" viewBox="-57 -54 114 114" role="img" aria-label="灯面俯视，圆点为软垫，六角符号为螺孔。各从右上起逆时针编号，USB-C 朝下">
+          <circle r="42" fill="#eef6f3" stroke="#7c9f98" stroke-width=".75"/>
+          <circle r="37.5" fill="none" stroke="#b2cac4" stroke-width=".5"/>
+          <circle r="28.5" fill="none" stroke="#c2dbd4" stroke-width="4"/>
+          <circle r="19.5" fill="white" stroke="#b2cac4" stroke-width=".65"/>
+          <path d="M0 -47V47M-47 0H47" stroke="#a5bfb8" stroke-width=".5" stroke-dasharray="2 2"/>
+          <rect x="-6" y="37.5" width="12" height="6" rx="1.5" fill="#405f7c"/>
+          <text y="55" style="font-size:6px">USB-C ↓</text>
+        </svg>
+        <figcaption>灯面俯视，圆点为垫，六角为孔</figcaption>
+      </figure>
+      <p class="note">换件后逐点复测压缩率 10–25%，每枚反力须大于 0 且不超过 14.1 mN。另查螺头碰檐、环顶硬碰和光缝。</p>
+    </div>
+    <div>
+      <div id="padInputs"></div>
+      <p id="padError" class="error" role="alert"></p>
+      <div class="pad-results">
+        <div class="line"><h3>五档压缩率范围（%）</h3><output id="padStatus"></output></div>
+        <table id="grades" aria-label="各档位四枚软垫压缩率范围">
+          <thead><tr><th>Δ / STL</th><th>垫 1</th><th>垫 2</th><th>垫 3</th><th>垫 4</th><th>整档</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="tip">点档位打开下架 STL。正档抬高座面，负档降低座面。四处必须共用同一档，超限格标 ×。</p>
+        <details><summary>压缩率怎么算</summary>
+          <p>压缩率 = 100 × [1 − (g − Δ) / t]%。干隙和厚度各取实测值减下偏、加上偏，检查四个组合。全范围落在 10–25% 内才列为候选。负值表示未压到，显示区间向外取整到 0.01 个百分点。</p>
+          <p>分档预测按名义 Δ 计算，实际换件后的座高偏差须随实物复测。不能用垫高螺头补偿。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+  <section class="panel" id="bolts">
+    <div class="line"><h2>螺钉与螺母四孔配合</h2><output id="boltStatus"></output></div>
+    <p>每孔填计入测量不确定度后的尺寸边界。↓ 取下限，↑ 取上限。用同一外底基准，向壳内为正。</p>
+    <div class="bolts">
+      <div>
+        <table id="measure" class="hole-grid" aria-label="各孔实测极限尺寸">
+          <thead><tr><th>实测边界</th><th>孔 1</th><th>孔 2</th><th>孔 3</th><th>孔 4</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p id="boltError" class="error" role="alert"></p>
+      </div>
+      <div>
+        <h3>逐孔保守下限（mm）</h3>
+        <table id="limits" class="hole-grid" aria-label="六项配合下限与门槛">
+          <thead><tr><th>项目与门槛</th><th>孔 1</th><th>孔 2</th><th>孔 3</th><th>孔 4</th></tr></thead>
+          <tbody></tbody>
+          <tfoot><tr><th>本孔</th><td></td><td></td><td></td><td></td></tr></tfoot>
+        </table>
+        <p class="tip">× 表示未达门槛，横线表示待验。起牙为轴向搭接，不能据此推算有效承力牙数。</p>
+        <p class="math"><span class="key">总高 S</span> 从外底到锁紧后螺头下压面。可将板托高度、板厚、硬垫厚、下架耳厚的下限分别相加取 S↓，上限同理。螺长 L 从头下量到末端。</p>
+        <p><span class="key">膜面内移 h</span> 从外底到未弯曲的内侧膜面，外凸填负数。<span class="key">内弯 b</span> 为额外向内最大挠度，已包含在 h 内时填 0，避免重复扣减。</p>
+        <details><summary>核对六项公式</summary>
+          <p>窝对边差 = 窝对边↓ − 螺母对边↑<br>入口让托 = 入口深↓ − 托高 C↑<br>到位托隙 = 窝深 P↓ − 螺母厚 N↑ − C↑<br>带托起牙 = 螺长 L↓ + N↓ + C↓ − 总高 S↑<br>锁定穿出 = L↓ − S↑ + P↓ − N↑<br>至膜净距 = S↓ − h↑ − L↑ − b↑</p>
+        </details>
+        <p class="note">还须试验止转、根肩退让、压面贴合、四台与光杆自由入孔、底板贴平，以及夹紧强度、扭矩和防松。计算结果不能代替首件放行。</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <span>离线计算，无上传、无保存。离开前请另行记录实测结果。</span>
+  <nav><a href="acceptance.csv">首件记录表</a><a href="output/fit.json">几何校验</a><a href="mechanical.md">机械说明</a><a href="#top">回到顶部 ↑</a></nav>
+</footer>
+<script>
+'use strict'
+const $ = id => document.getElementById(id)
+const sites = [1,2,3,4]
+const padFields = [
+  ['g','干隙 g',1.65], ['gm','g 下偏',0], ['gp','g 上偏',0],
+  ['t','自由厚 t',2], ['tm','t 下偏',0], ['tp','t 上偏',0]
+]
+const boltFields = [
+  ['af','窝对边 ↓',4.40], ['nut','螺母对边 ↑',4.00],
+  ['d','入口深 ↓',2.20], ['p','窝深 P ↓',4.30],
+  ['cl','托高 C ↓',2], ['ch','托高 C ↑',2],
+  ['nl','螺母厚 N ↓',1.60], ['nh','螺母厚 N ↑',1.60],
+  ['sl','总高 S ↓',13.50], ['sh','总高 S ↑',13.50],
+  ['ll','螺长 L ↓',12], ['lh','螺长 L ↑',12],
+  ['h','膜面内移 h ↑',0], ['b','内弯 b ↑',0]
+]
+// Store dimensions in millionths of a millimetre to compare strict and inclusive limits exactly.
+const unit = 1e6
+const trims = [
+  [-200000,'adjust/baffle-down20'], [-100000,'adjust/baffle-down10'],
+  [0,'stl/baffle'], [100000,'adjust/baffle-up10'], [200000,'adjust/baffle-up20']
+]
+// Minimum clearances from mechanical.md and verify_fit.py → tolerances.bolts.
+const checks = [
+  ['窝对边差',0,             v => v.af - v.nut],
+  ['入口让托',0,             v => v.d - v.ch],
+  ['到位托隙',0,             v => v.p - v.nh - v.ch],
+  ['带托起牙',800000,        v => v.ll + v.nl + v.cl - v.sh],
+  ['锁定穿出',200000,        v => v.ll - v.sh + v.p - v.nh],
+  ['至膜净距',250000,        v => v.sl - v.h - v.lh - v.b]
+]
+const labels = Object.fromEntries([...padFields,...boltFields])
+function input(site, key, isPad) {
+  const name = (isPad ? '垫 ' : '孔 ') + site + ' ' + labels[key]
+  return `<input id="${key}${site}" aria-label="${name}" aria-describedby="${isPad ? 'padError' : 'boltError'}"
+    type="text" inputmode="${key==='h' ? 'text' : 'decimal'}" autocomplete="off" spellcheck="false">`
+}
+$('padInputs').innerHTML = '<div class="pad-grid head"><span>位置</span>' +
+  padFields.map(([,name]) => `<span>${name}</span>`).join('') + '</div>' +
+  sites.map(i => `<div class="pad-grid"><strong>垫 ${i}</strong>` +
+    padFields.map(([k,name]) => `<label><span>${name}</span>${input(i,k,true)}</label>`).join('') + '</div>').join('')
+$('measure').tBodies[0].innerHTML = boltFields.map(([k,name]) =>
+  `<tr class="${['cl','nl','sl','ll','h'].includes(k) ? 'divide' : ''}"><th scope="row">${name}</th>` +
+    sites.map(i => `<td>${input(i,k,false)}</td>`).join('') + '</tr>').join('')
+const signed = d => (d>0 ? '+' : '') + (d/unit).toFixed(2)
+$('grades').tBodies[0].innerHTML = trims.map(([d,path]) =>
+  `<tr><th scope="row"><a href="output/${path}.stl" title="${path}.stl" aria-label="下架 ${signed(d)} mm STL" download>${signed(d)}</a></th>` +
+  '<td></td>'.repeat(5) + '</tr>').join('')
+$('limits').tBodies[0].innerHTML = checks.map(([name,limit]) =>
+  `<tr><th scope="row">${name}<span>${limit ? '≥ '+(limit/unit).toFixed(2) : '> 0'}</span></th>` +
+    '<td></td>'.repeat(4) + '</tr>').join('')
+
+// Light-side XY from the assembly scene. The holes and pads are not coaxial.
+const xy = {
+  pad:[[26.793,9.715],[-9.715,26.793],[-26.793,-9.715],[9.715,-26.793]],
+  hole:[[18.3194,21.8323],[-18.3194,21.8323],[-18.3194,-21.8323],[18.3194,-21.8323]]
+}
+for (const kind of ['pad','hole']) {
+  const pad = kind === 'pad'
+  xy[kind].forEach(([x,y],i) => {
+    const mark = pad ? '<circle class="mark" r="3"/>' : '<path class="mark" d="M-3.7 0 -1.85 -3.2H1.85L3.7 0 1.85 3.2H-1.85Z"/>'
+    $('plan').insertAdjacentHTML('beforeend', `<g class="${kind}" id="${kind}${i+1}">
+      <g transform="translate(${x} ${-y})">${mark}</g>
+      <text x="${x*1.67}" y="${-y*1.67+2.4}" style="font-size:7px">${pad ? '垫' : '孔'}${i+1}</text></g>`)
+  })
+}
+document.addEventListener('focusin', e => {
+  document.querySelector('#plan .active')?.classList.remove('active')
+  if (e.target.tagName === 'INPUT') {
+    const kind = e.target.closest('#pads') ? 'pad' : 'hole'
+    $(kind+e.target.id.slice(-1)).classList.add('active')
+  }
+})
+
+let mode = 'actual', edited = false
+const fields = [...document.querySelectorAll('input')]
+const actual = new Map()
+function setMode(next) {
+  if (mode === 'actual') for (const field of fields) actual.set(field.id,field.value)
+  mode = next
+  edited = false
+  document.body.classList.toggle('example',mode !== 'actual')
+  for (const button of document.querySelectorAll('[data-mode]')) {
+    button.setAttribute('aria-pressed', String(button.dataset.mode === mode))
+  }
+  for (const i of sites) {
+    for (const [k,,nominal] of [...padFields,...boltFields]) {
+      const field = $(k+i)
+      let v = nominal
+      if (mode === 'negative' && k === 'g') v = [1.41,1.92,1.65,1.65][i-1]
+      // One short screw in the fourth hole, all other dimensions nominal.
+      if (mode === 'negative' && i === 4 && ['ll','lh'].includes(k)) v = 10.90
+      field.value = mode === 'actual' ? actual.get(field.id) : v.toFixed(2)
+    }
+  }
+  update()
+}
+for (const button of document.querySelectorAll('[data-mode]')) {
+  button.addEventListener('click', () => setMode(button.dataset.mode))
+}
+
+function readSite(i, specs, errors) {
+  const v = {}
+  function reject(k,reason) {
+    const field = $(k+i)
+    errors.push(field.getAttribute('aria-label')+' '+reason)
+    field.setAttribute('aria-invalid','true')
+    v[k] = NaN
+  }
+  for (const [k] of specs) {
+    const field = $(k+i)
+    field.removeAttribute('aria-invalid')
+    const raw = field.value.trim()
+    if (raw === '') continue
+    if (!/^[+-]?(?:\d{1,5}(?:\.\d{0,6})?|\.\d{1,6})$/.test(raw)) {
+      reject(k,'请填十进制数，整数最多 5 位，小数最多 6 位')
+      continue
+    }
+    const n = Math.round(Number(raw)*unit)
+    const nonnegative = ['gm','gp','tm','tp','b'].includes(k)
+    if (nonnegative && n < 0) reject(k,'不能为负数')
+    else if (!nonnegative && k !== 'h' && n <= 0) reject(k,'须大于零')
+    else v[k] = n
+  }
+  if (v.gm > v.g) reject('gm','不能大于干隙')
+  if (v.tm >= v.t) reject('tm','须小于自由厚')
+  for (const k of ['c','n','s','l']) {
+    if (v[k+'l'] > v[k+'h']) {
+      reject(k+'h','上限不能小于下限')
+      $(k+'l'+i).setAttribute('aria-invalid','true')
+      v[k+'l'] = NaN
+    }
+  }
+  return v
+}
+function show(el,state,text) {
+  el.dataset.state = state
+  el.textContent = text
+}
+function showErrors(id,errors) {
+  $(id).textContent = errors.length ? errors[0]+(errors.length>1 ? '，共 '+errors.length+' 项需修正。' : '。') : ''
+}
+function padRange(v,d) {
+  if (!padFields.every(([k]) => Number.isFinite(v[k]))) return null
+  let min = Infinity, max = -Infinity
+  for (const g of [v.g-v.gm,v.g+v.gp]) {
+    for (const t of [v.t-v.tm,v.t+v.tp]) {
+      const scaled = (t-g+d)*10000
+      min = Math.min(min,Math.floor(scaled/t))
+      max = Math.max(max,Math.ceil(scaled/t))
+    }
+  }
+  const fmt = n => (n/100).toFixed(2)
+  return {ok:min>=1000 && max<=2500, text:min===max ? fmt(min) : fmt(min)+'至'+fmt(max)}
+}
+function updatePads() {
+  const errors = []
+  const data = sites.map(i => readSite(i,padFields,errors))
+  showErrors('padError',errors)
+  const candidates = []
+  let incomplete = false
+  trims.forEach(([d],index) => {
+    const row = $('grades').tBodies[0].rows[index]
+    let failed = false, missing = false
+    data.forEach((v,j) => {
+      const r = padRange(v,d)
+      const cell = row.cells[j+1]
+      if (!r) {
+        missing = true
+        show(cell,'wait','—')
+      } else {
+        if (!r.ok) failed = true
+        show(cell,r.ok ? 'ok' : 'bad',(r.ok ? '' : '× ')+r.text)
+      }
+    })
+    incomplete ||= missing
+    row.dataset.state = failed ? 'bad' : missing ? 'wait' : 'ok'
+    show(row.cells[5],row.dataset.state,failed ? '排除' : missing ? '待验' : '候选')
+    if (!failed && !missing) candidates.push(signed(d))
+  })
+  const label = mode==='actual' ? '' : '示例 · '
+  if (errors.length) show($('padStatus'),'bad',label+'请修正软垫输入')
+  else if (incomplete) show($('padStatus'),'wait',label+'待验，补齐四点读数和偏差')
+  else if (!candidates.length) show($('padStatus'),'bad',label+'无统一档，换组复测')
+  else show($('padStatus'),'ok',label+'候选 Δ '+candidates.join(' / ')+' mm')
+}
+function updateBolts() {
+  const errors = [], failed = [], missing = []
+  for (const i of sites) {
+    const v = readSite(i,boltFields,errors)
+    let bad = false, wait = false
+    checks.forEach(([,limit,minimum],j) => {
+      const cell = $('limits').tBodies[0].rows[j].cells[i]
+      const n = minimum(v)
+      if (!Number.isFinite(n)) {
+        wait = true
+        show(cell,'wait','—')
+        return
+      }
+      const ok = limit===0 ? n>0 : n>=limit
+      if (!ok) bad = true
+      const mm = (n/unit).toFixed(6).replace(/(\.\d\d)0{4}$/, '$1').replace(/(\.\d{2,}?[1-9])0+$/, '$1')
+      show(cell,ok ? 'ok' : 'bad',(ok ? '' : '× ')+mm)
+    })
+    if (bad) failed.push(i)
+    if (wait) missing.push(i)
+    show($('limits').tFoot.rows[0].cells[i],bad ? 'bad' : wait ? 'wait' : 'ok',
+      bad ? '未达' : wait ? '待验' : '满足')
+  }
+  showErrors('boltError',errors)
+  const label = mode==='actual' ? '' : '示例 · '
+  const report = []
+  if (errors.length) report.push('请修正输入')
+  if (failed.length) report.push('孔 '+failed.join('、')+' 未达')
+  if (missing.length) report.push('孔 '+missing.join('、')+' 待验')
+  show($('boltStatus'),failed.length || errors.length ? 'bad' : missing.length ? 'wait' : 'ok',
+    label+(report.join('，') || '四孔均满足六项尺寸门槛'))
+}
+function update() {
+  $('context').textContent = mode==='actual'
+    ? '实测录入，已填 '+fields.filter(f=>f.value.trim()).length+' / '+fields.length+' 项。切换示例保留实测，刷新即清空。'
+    : (edited ? '已修改示例，重新选取可复原。' : mode==='nominal' ? '名义示例，全部偏差取零。' : '超差反例，四垫无共用档，孔 4 短螺钉穿出不足。')+'示例可改，不作放行。'
+  updatePads()
+  updateBolts()
+}
+document.addEventListener('input',()=>{ edited = true; update() })
+setMode('actual')
+</script>
+</body>
+</html>

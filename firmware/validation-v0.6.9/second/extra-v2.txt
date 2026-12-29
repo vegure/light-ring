@@ -1,0 +1,1 @@
+PASS: 36 exact and adjacent float temperature cases, 2 dim timeout/recovery sequences, 8 USB lock/wake/replug sequences (10,000 samples each)

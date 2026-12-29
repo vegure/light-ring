@@ -1,8 +1,14 @@
 # Light Ring 整机结构
 
-**[v0.6.7 通风版 · SLA 首件](v0.6.7/README.md)** · [旋转与拆装](https://vegure.github.io/light-ring/v0.6.7/#explode) · [公差与干涉](v0.6.7/fit.md) · [光学仿真](v0.6.7/optics/README.md) · [嘉立创打印清单](v0.6.7/production/README.md) · [下载生产文件](https://vegure.github.io/light-ring/#downloads)
+**[v0.6.9 全封闭机身](v0.6.9/README.md)** · [三维装配](https://vegure.github.io/light-ring/v0.6.9/#explode) · [机械与公差](v0.6.9/mechanical.md) · [打印材料与五套报价](v0.6.9/production/README.md) · [光学仿真](v0.6.9/optics/README.md)
 
-当前外径 84 mm，壳身高 19.34 mm，配 v0.6.2 主板。树脂上盖用三处独立暗扣，四点软垫含胶自由厚 2 mm。先试一套，核实上盖与下架配合，再确定其余用量。请勿混装旧壳、旧隔光件或旧工装。
+当前外径 84 mm，含键帽与脚垫总高 20.84 mm。三点暗扣固定透光上盖，M2 × 12 螺钉把四耳下架与主板固定在底座上。底面为无通风孔的塑料整板，四段绝缘导热件从主板边缘接到侧壁。先以无电假包验证。粘接后只拆上部。
+
+[STEP](https://vegure.github.io/light-ring/files/LightRing-v0.6.9-STEP.zip) · [正式打印件](https://vegure.github.io/light-ring/files/LightRing-v0.6.9-SLA.zip) · [工装与选配件](https://vegure.github.io/light-ring/files/LightRing-v0.6.9-Fitting.zip) · [装配验收](v0.6.9/acceptance.csv)
+
+## 历史结构 · v0.6.7
+
+[通风版](v0.6.7/README.md)与[在线装配](https://vegure.github.io/light-ring/v0.6.7/#explode)仅供查阅。不同版本不能按文件名混用零件。
 
 ## 历史结构 · v0.6.6
 

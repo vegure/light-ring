@@ -1,0 +1,125 @@
+"""Check that the thermal mesh is the released sealed assembly and four-layer PCB."""
+
+import csv
+from zipfile import ZipFile
+from hashlib import sha256
+import json
+from math import isclose
+import numpy as np
+from config import HERE, MODEL
+from prepare import check_inputs
+
+
+def check():
+    root = HERE.parents[1]
+    out = root / "enclosure/product/v0.6.9/output"
+    cad = json.loads((out / "checks.json").read_text())
+    geo = json.loads((HERE / "inputs/geometry.json").read_text())
+    assert cad["variant"] == MODEL["case"]["variant"] == "closed" and geo["vents"] == []
+    assert (
+        cad["mechanical_version"] == geo["version"] == "0.6.9"
+        and cad["pcb_version"] == "0.6.2"
+    )
+    names = cad["scene_sha256"]
+    assert not any(
+        x + ".stl" in names
+        for x in ("copper", "rim_seat", "rim_bond", "cu_finish", "cu_barrier")
+    )
+    for k, v in geo["assembly_sha256"].items():
+        assert names[("rear" if k == "rear-closed" else k) + ".stl"] == v, k
+    for key in (
+        "stl/rear-closed.stl",
+        "step/rear-closed.step",
+        "step/light-ring-closed.step",
+        "step/pcb-v0.6.2.step",
+    ):
+        assert (
+            sha256((out / key).read_bytes()).hexdigest() == cad["files_sha256"][key]
+        ), key
+    for k, tag in cad["locked_sources"].items():
+        # The public repository retains the early KiCad prototype at the root.
+        # Verify the exact CAD datum inside the frozen pre-migration archive.
+        archive = root / "hardware/lceda/baseline/LightRing-v0.6-KiCad.zip"
+        if k == "hardware/light-ring.kicad_pcb" and archive.is_file():
+            with ZipFile(archive) as z:
+                assert sha256(z.read("light-ring.kicad_pcb")).hexdigest() == tag, k
+        elif (root / k).is_file():
+            assert sha256((root / k).read_bytes()).hexdigest() == tag, k
+        elif (root / "hardware/lceda").exists():
+            raise FileNotFoundError(k)
+    assert cad["printed"]["rear-closed"]["stl"]["watertight"]
+    assert cad["assemblies"]["light-ring-closed"]["valid"]
+    assert geo["floor_mm"] == 3.4 and MODEL["mount"]["floor_z_mm"] == -8.6
+    assert geo["geometry"]["edge_angles_deg"] == MODEL["mount"]["arcs"]
+    assert MODEL["desk"]["gap"] == 0.5 and MODEL["desk"]["foot_mm"] == 1.0
+    assert geo["geometry"]["table_z_mm"] == -12.5
+    assert (
+        sorted([abs(x), abs(y)] for x, y in geo["geometry"]["feet"])
+        == [[28.0, 16.0]] * 4
+    )
+    for k in range(1, 5):
+        a, b = geo["bounds_mm"][f"foot_{k}"]
+        assert np.allclose(np.subtract(b, a), [8, 8, 1], atol=0.015) and a[-1] == -12.5
+    b = MODEL["pack"]
+    lo, hi = np.array(geo["bounds_mm"]["battery"])
+    assert np.allclose(hi - lo, [b["length_mm"], b["width_mm"], b["thickness_mm"]])
+    assert np.allclose((lo + hi) / 2, geo["geometry"]["cell_center_xyz_mm"])
+    assert isclose(hi[-1] + b["film_mm"] + 0.65, -1.6, abs_tol=1e-6)
+    assert isclose(lo[-1] - MODEL["mount"]["base"], -8.6)
+    assert all(
+        name in geo["assembly_sha256"]
+        for name in (
+            "cell_bond",
+            "insulator",
+            "ntc_10k",
+            "ntc_100k",
+            "edge_1",
+            "edge_2",
+            "edge_3",
+            "edge_4",
+        )
+    )
+    assert MODEL["pcb"]["copper_um"] == [35, 17.5, 17.5, 35]
+    with (HERE / "reference/edge.csv").open() as f:
+        links = list(csv.DictReader(f))
+    ref = next(r for r in links if r["id"].endswith("-ref") and r["lap"] == "True")
+    assert isclose(
+        float(ref["extra_mW_K"]) / 1000, MODEL["mount"]["extra_edge"], abs_tol=1e-9
+    )
+    for n in (70, 84, 112):
+        with np.load(HERE / f"inputs/thermal-{n}.npz") as q:
+            assert q["frac"].shape == (5, n, n) and int(q["sub"]) == 6
+            assert not any(
+                k.startswith(("cu_", "rim_bond", "rim_seat", "copper_"))
+                for k in q.files
+            )
+            a = (84 / n) ** 2
+            rear = q["rear-closed_mm"]
+            assert isclose(
+                rear.sum() * a, geo["volume_mm3"]["rear-closed"], rel_tol=1e-8
+            )
+            assert isclose(
+                q["cell_bond_mm"].sum() * a,
+                geo["volume_mm3"]["cell_bond"],
+                rel_tol=1e-8,
+            )
+            assert np.min(q["closed_face"][q["bond"] > 0]) == 1
+            assert isclose(q["frac"][0].sum() * a, 4237.15375, rel_tol=1e-6)
+            print(
+                n,
+                "grid • rear mm³",
+                round(rear.sum() * a, 2),
+                "• tape mm²",
+                round(q["bond"].sum() * a, 2),
+            )
+    print(
+        len(geo["assembly_sha256"]),
+        "registered meshes. Closed resin floor, four edge links, low feet and PCB consistent.",
+    )
+
+
+if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("Enable assertions")
+    check_inputs()
+    check()

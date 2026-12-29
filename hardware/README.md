@@ -1,4 +1,14 @@
-# Light Ring 硬件
+# Light Ring 硬件 · v0.6.2 主板
+
+**[嘉立创 EDA 专业版工程](lceda/LightRing-v0.6.2/) · [Gerber、钢网、BOM、坐标与工艺单](lceda/release/) · [电路设计和首件试验](../docs/industrial-design/electronics/README.md)**
+
+与 [v0.6.9 结构](../enclosure/product/v0.6.9/README.md)和 [v0.6.9 固件](../firmware/README.md)配套。原生主板工程和验证资料保持原始文件摘要。复核可运行 `python3 -B hardware/lceda/check_v062.py`。投产前还需重跑专业版 ERC 和 DRC，核对真实工艺和电池。
+
+> **库存按 [2026-12-29 价格快照](../docs/industrial-design/electronics/pricing/README.md)核对。** R3 的 SMT 料库只见 1 颗。[原始主板记录](lceda/README.md)中的库存、软件功耗与温度阈值保留归档时状态。当前温控请查[整机仿真](../docs/thermal-assembly-v0.6.9/README.md)，不应按早期记录备料。
+
+## 历史资料 · KiCad 原型
+
+本级 KiCad 文件仅供追溯。当前加工文件来自上面的嘉立创工程。
 
 用 KiCad 10 打开 [light-ring.kicad_pro](light-ring.kicad_pro)。[原理图](light-ring.kicad_sch)、[四层 PCB](light-ring.kicad_pcb)、项目库表和 [本地符号与封装](lib/) 已随工程保存，无需先运行生成脚本。
 

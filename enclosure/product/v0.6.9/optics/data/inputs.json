@@ -1,0 +1,328 @@
+{
+  "mechanical_version": "0.6.9",
+  "pcb_version": "0.6.2",
+  "variant": "closed",
+  "cpl_sha256": "64f6ef88dbd7ba76fc0df1167cdb71b36684f0d2d31fef0d646b72a31e586671",
+  "scene_sha256": {
+    "baffle.stl": "7a976e6dbc37f49d218c4a150ef794c7a42d99fc3b003f6dbe136f7d239d9e09",
+    "battery.stl": "52abb7b55caf00cbdf29ea53ca5633ead9cc6a54eac6e5c8b803743ac768215e",
+    "button.stl": "29fc8f4122a06f20fc0d98b4ee0237661e081df4702624f566ad6b908500470e",
+    "capacitors.stl": "0595920eaed4ab1de9c74d2197306029476282db6cfb47b2dc3e3886e03e64b6",
+    "cell_bond.stl": "c165297a7e233f2c0ed30b87435f6aab49056d40c714e3cefab6590fecc85bf0",
+    "cell_terminations.stl": "a5551bdbebfbd4f0ff935886eaa486e98aaf535553cca879fb3577af289c3c18",
+    "cushions.stl": "3d7614ca67155c002d91caacc56bfb618d6a6bc6947c1eb7627d3c5bdd457e0c",
+    "edge_1.stl": "46a57a28204bfdb1c8abcfedf5a82219ffc6ef7756499ace9b7245080c3b3346",
+    "edge_2.stl": "3a37b3037f96afd0b3b9c3527e3270f1d7785b00c8991feb6397c809a16dbbe8",
+    "edge_3.stl": "223210efee6a3dd37abeb1725d92e30c01f5df28de1e490774971d4529e61780",
+    "edge_4.stl": "710ff44f5f4e6ad2acdc90e57117494cbec7d407bec6892d8656bc45e9c621c7",
+    "electronics.stl": "21b172fec21e760fc33baf37febe8f29b50542627024656642b0c18906ee67ab",
+    "foot_1.stl": "d18a78539123843e5dcf8fddcc949cd2114da8957d5608affe58d627d51b3990",
+    "foot_2.stl": "cd508324bea92ba66300a6083411fbf553ad1602ac3bc7dc6a91ef8836e13b75",
+    "foot_3.stl": "957551e9cebc9e060980bd15166e56564b4ab69487d2b5bfcb2ae4525a855404",
+    "foot_4.stl": "328b2d727f13dfe777e6868ec53e6aad9045506722e6e2aa3e39850c8bd8e2b8",
+    "front.stl": "e01cafa3ff802fe4a65e789dc38cada6d63cda0872f873d642b4609803719b8a",
+    "insulator.stl": "8a6242b6ef2e9ece6989d13bca2903a74e7324ffe9a54e491dbc89d87805fdf3",
+    "lead_j13.stl": "ddf3271a52342494c9a8cf7813e3f60ced4242bc5c701165f5c3c892a80d9523",
+    "lead_j14.stl": "efcda1970e3b6254836f0033553457905566b96a59c7c310e9c8b13d2e0b741a",
+    "lead_j2.stl": "a683869ab6de92996ea5c351d973f68528d7069181079733ecce465d0d2d6522",
+    "lead_j3.stl": "0f743ef3b06bf0f95c1014dfd963f52124047e2c6500e78cefc07447d3bbee9d",
+    "lead_j4.stl": "76aa0cb6dd1105573b24d54bc4fd794dabb4e921a3950b253825e517f3a23646",
+    "lead_j5.stl": "817625a3474e626bbd2f4d629a7358e2b9a51114ce11b5107a9d029fe7f51c4a",
+    "leds.stl": "fc0043a6417ce7dcc4d08d942042230ba4fb2a0a2c21739754d32fde73b0257e",
+    "lenses.stl": "047d5731dd98a1fd632db6c3ad53cfb26c0ddb9412f555e455e273c3d50f5728",
+    "module.stl": "7f487999af0f5062059087f55193c800131fbc4e62747a684ed5bd0e60047526",
+    "ntc_100k.stl": "4df3fb283754b7d153716920d70900aaf1ccc5512c87b9663c4f6928c9cae6a1",
+    "ntc_10k.stl": "2fa4544134d86efeb84cffbc9bfa1afb1893a1eafb7684ca3b5b7f4b52c9394b",
+    "nuts.stl": "44cf58e9e785b9eb6cfd32c44680d6d63db9cced1ae52309b605bfc57505657e",
+    "pads.stl": "9bf9e3e088ab168ca025e881b00c054d0f8aa77fbe7cd32b5d085d45bf6f050a",
+    "pcb.stl": "7e414073d9d65dd9a27bb8da3c4b6a8313ca412e0540eb7b33f6f84c631106e5",
+    "power_amp.stl": "3d6524ea1062740dd683d7023efef3ee0d054694acd587e202a0905d973ba4e2",
+    "rear.stl": "3b007e68054ab457eba17f8a6e93fac766aa46356a5ad10f3021b8b0b9d0fba3",
+    "retainers.stl": "6576b7702f800f18e4ced6e72f88bc338dfae160e8de0ebf03bb7dd8cbd29981",
+    "rt2.stl": "4a7f87dc731b184964ddd63b0fed09a8fb53707ff4ad4672b72d9e6629d24a99",
+    "rt2_bond.stl": "2b26dba3d8d4a28b61562d2106e1e627c3bea9bfa7a65b5a0f9c6c8418194fe6",
+    "rt2_j6.stl": "9a52fa075e479c376b81cb1ff02bc96e0b764b6b98185ae3d6ee9f868c746e48",
+    "rt2_j7.stl": "3fbccd237a3d6e0235bb8a1ee5058470b62ae63b9006525c43b0e7af1ed58934",
+    "rt2_supports.stl": "72a900922600f0f6bc0822ae972182cc95883f8ef178abbb952cdeecb2636bbd",
+    "scene.json": "32dbcec88b11aa7ecf7752de4ce7e63e257efc2bc9fe385f4a7551773cf27218",
+    "screws.stl": "8d6d297d57000c7958c15f13727406021eb324c982cd6adf7d852fb7c4ec057f",
+    "spacers.stl": "630f493dc208f30764bb7e1c6c10be372c3c03a0a090f1a78b353a11c9ac9f3e",
+    "switch.stl": "e01a26137fd44085f91792ff18a284d7b4d88479a0ffb32f784b191b807b5867",
+    "tube.stl": "8f87fe8b8b839accd3218fab2ebd3333b6a5c3fc0a313c2f5fd438001007b9ca",
+    "upper.stl": "1c3fd8a8d77370a424a642a808c7b306aa86f283bcfee647041a62a047ef3474",
+    "usb.stl": "501980438be425ad35b2c485d2e88c4d2e408129bd07fff04a37e4af3374ffb6",
+    "usb_tongue.stl": "b379dde5a99ac981a84cece106e3b24f7a2406963b50775eb5ebb790125edf67"
+  },
+  "checks_sha256": "7a8b140a767576220e58565c2553fbb644d3299fb6188f772986befd17424533",
+  "core_sha256": {
+    "src/app.c": "5f403524f01e440d5775702d1b5cebb323eb1b2e9f39b58225902e56b34c8621",
+    "src/audio.c": "50a8b1e8d2dcd0b3a322ba6d8bd0683d3a2ebb8697f6eed89c1c58adf6c70943",
+    "src/button.c": "9b885c345fc2f886029855a38fdd061069e86123e3bf0306ce86f37ed52d72cc",
+    "src/effects.c": "dbf9fda45b36a48cb5ab8a83c11dd511222993a19c6ff4e80b5b73f9e811cdeb",
+    "src/magcal.c": "c452f078661cfbc2f4ad3d268917e6261ed39ab5224da10c018f46f6262bed07",
+    "src/motion.c": "531e75fcc4b370e9dc1903b4f8fd7c3117a3d0656a9d095cc14545eda4b78276",
+    "src/power.c": "a39f6d1577fe6421dffbf3244d28b75af27e08610af3cf8405704639a6aa7201",
+    "src/ring.c": "20db02b3e63765cff549938e13558cd6ea711b10d3b88c7f8366adcd0fa58926",
+    "src/sense.c": "9db0298bf67aabe1ee6cd82e9b6b238704a8cc43d702e4a4bf6ed415f67a03e3",
+    "include/lr/app.h": "be0cfb254694b225d93494500a5c661a727c86b0bcfaec9a0c816f42ced78cfc",
+    "include/lr/audio.h": "4eb2662d694ffbf174a0178e6ee87d5c3d0f0dc32c722948ef6db044cc05a13f",
+    "include/lr/button.h": "cadfc2ee18092ec6a5533779f4b3239674d2cd811bd4243e83bbd1094f34b4d0",
+    "include/lr/effects.h": "8a54a158ad5ef29fd3ae6fcb5b3f7650c73b1bbb720b2bb6f16963b6fb25c13c",
+    "include/lr/magcal.h": "148e0d754822b522ca29fe615a920e599735db7d4c55f531fbd3800c617bdb41",
+    "include/lr/motion.h": "eac766fd33c509eb422fa787af604f41f8cdf2d26038ce747e3bfc4056021618",
+    "include/lr/power.h": "711a7a86779b6fd2403a0c78e1c2a43cced824ae60fe8915089b9234b653f610",
+    "include/lr/ring.h": "d661f0f3f7debf1a7b3de9ead297a924de1be15e939b6d9a4427446ed0533741",
+    "include/lr/sense.h": "185671f495c446e5679e8236a679f9e47e06da8f44b45c52c1d59e2629ca497f",
+    "include/lr/types.h": "54d9199924596343fbcf2366d594c00304f4d61b7af8214428ffd9cc14408980"
+  },
+  "script_sha256": {
+    "simulate.py": "f58adf669c46ea55b032c62bc426182b77ad18a8ec7b24dcb0d20bc3e371221f",
+    "transport.py": "edcabf141b30e0f8761884856d507fe1cc2d55538502f816e35034f272652176",
+    "trace.cpp": "2c762e4cbd0ec57fd99eb97e4bf8cf552679d4c5f6b7df3e3283fff233352d5f",
+    "frames.c": "45f2d01e9b4af82ecc6fa73aea2786cc9146055c9b13a48fc839df20447d0c53",
+    "slab.py": "5121691dae8d4d77ac527b72a6298f0c351f5d7249ca2947e0217f96d7dc2920"
+  },
+  "pixel_mm": 0.25,
+  "side_px": 336,
+  "inputs": {
+    "index": 1.55,
+    "mus": 1.8,
+    "mua": 0.045,
+    "g": 0.58,
+    "beam": 1.0,
+    "rho": 0.83,
+    "sound_bypass_mm": 2.35,
+    "wall_pass": 0.0,
+    "rear": 0.15
+  },
+  "reflectance": {
+    "front": 0.0,
+    "button": 0.0,
+    "baffle": 0.83,
+    "upper": 0.83,
+    "pcb": 0.18,
+    "leds": 0.65,
+    "lenses": 0.2,
+    "pads": 0.45,
+    "capacitors": 0.35,
+    "switch": 0.15,
+    "screws": 0.45,
+    "tube": 0.35,
+    "spacers": 0.45,
+    "cushions": 0.15,
+    "rear": 0.15,
+    "battery": 0.2,
+    "cell_bond": 0.2,
+    "cell_terminations": 0.2,
+    "edge_1": 0.2,
+    "edge_2": 0.2,
+    "edge_3": 0.2,
+    "edge_4": 0.2,
+    "electronics": 0.2,
+    "foot_1": 0.2,
+    "foot_2": 0.2,
+    "foot_3": 0.2,
+    "foot_4": 0.2,
+    "insulator": 0.2,
+    "lead_j13": 0.2,
+    "lead_j14": 0.2,
+    "lead_j2": 0.2,
+    "lead_j3": 0.2,
+    "lead_j4": 0.2,
+    "lead_j5": 0.2,
+    "module": 0.2,
+    "ntc_100k": 0.2,
+    "ntc_10k": 0.2,
+    "nuts": 0.2,
+    "power_amp": 0.2,
+    "retainers": 0.2,
+    "rt2": 0.2,
+    "rt2_bond": 0.2,
+    "rt2_j6": 0.2,
+    "rt2_j7": 0.2,
+    "rt2_supports": 0.2,
+    "usb": 0.2,
+    "usb_tongue": 0.2
+  },
+  "contact_dz_mm": {
+    "button": -5e-05,
+    "upper": -5e-05,
+    "baffle": -5e-05
+  },
+  "counts": [
+    "outer",
+    "middle",
+    "inner",
+    "centre",
+    "stray",
+    "polymer",
+    "baffle",
+    "other",
+    "limit",
+    "lost",
+    "cone",
+    "reflected",
+    "contour_outer"
+  ],
+  "block_size": 3000,
+  "full_seed_and_samples": {
+    "nominal": [
+      691227,
+      192000
+    ],
+    "repeat": [
+      691228,
+      96000
+    ]
+  },
+  "scan_seed": 691227,
+  "scan_samples": 48000,
+  "dimensions_mm": {
+    "cover_thin": [
+      "cover",
+      -0.2
+    ],
+    "cover_thick": [
+      "cover",
+      0.2
+    ],
+    "groove_shallow": [
+      "groove",
+      -0.2
+    ],
+    "groove_deep": [
+      "groove",
+      0.2
+    ],
+    "wall_low": [
+      "height",
+      -0.2
+    ],
+    "wall_high": [
+      "height",
+      0.2
+    ],
+    "wall_thin": [
+      "width",
+      -0.2
+    ],
+    "wall_thick": [
+      "width",
+      0.2
+    ]
+  },
+  "modified_stl_sha256": {
+    "cover_thin": {
+      "front": "5b366aa17d313f2bc9cec9a0e5e8e0e696647b6c3a80ee3ab5eeccd33d8353c0"
+    },
+    "cover_thick": {
+      "front": "8d14670d8fbbd31271332f6793b23cb09db4b3331d9573c1770dac012c8ef72a"
+    },
+    "groove_shallow": {
+      "front": "2c6fa5ef60add517dd7ad2e145a6d132ac7a4934e0a491701141c2cb17e7fe45"
+    },
+    "groove_deep": {
+      "front": "3993ab912f14ab4be9d2694132a209874f4980b49fb49e8b55a0c04cd58af31b"
+    },
+    "wall_low": {
+      "baffle": "9fd7d4879519d576e62c26bc85045485d1ee78b67418015d96129bb019ac54d3"
+    },
+    "wall_high": {
+      "baffle": "332d3e30b089aaa0f3d205aa084654aa6ef10f8b0a68a5fdd3b613278344c3a4"
+    },
+    "wall_thin": {
+      "baffle": "6f566647747290f7957e84a09f086568dfee9503c6d7275015a9935cbb944359"
+    },
+    "wall_thick": {
+      "baffle": "7380a114d3b34e5ba103fd211e35be452ca74f9cdd0d3a2dbf2c9dbe5cda7891"
+    },
+    "pass_b_cover_thin": {
+      "front": "5b366aa17d313f2bc9cec9a0e5e8e0e696647b6c3a80ee3ab5eeccd33d8353c0"
+    },
+    "pass_b_cover_thick": {
+      "front": "8d14670d8fbbd31271332f6793b23cb09db4b3331d9573c1770dac012c8ef72a"
+    },
+    "pass_b_groove_shallow": {
+      "front": "2c6fa5ef60add517dd7ad2e145a6d132ac7a4934e0a491701141c2cb17e7fe45"
+    },
+    "pass_b_groove_deep": {
+      "front": "3993ab912f14ab4be9d2694132a209874f4980b49fb49e8b55a0c04cd58af31b"
+    },
+    "pass_b_wall_low": {
+      "baffle": "9fd7d4879519d576e62c26bc85045485d1ee78b67418015d96129bb019ac54d3"
+    },
+    "pass_b_wall_high": {
+      "baffle": "332d3e30b089aaa0f3d205aa084654aa6ef10f8b0a68a5fdd3b613278344c3a4"
+    },
+    "pass_b_wall_thin": {
+      "baffle": "6f566647747290f7957e84a09f086568dfee9503c6d7275015a9935cbb944359"
+    },
+    "pass_b_wall_thick": {
+      "baffle": "7380a114d3b34e5ba103fd211e35be452ca74f9cdd0d3a2dbf2c9dbe5cda7891"
+    }
+  },
+  "optical": {
+    "scatter_low": {
+      "mus": 0.9
+    },
+    "scatter_high": {
+      "mus": 3.6
+    },
+    "forward": {
+      "g": 0.85
+    },
+    "absorb_low": {
+      "mua": 0.015
+    },
+    "absorb_high": {
+      "mua": 0.09
+    },
+    "white_dim": {
+      "rho": 0.55
+    },
+    "wall_pass": {
+      "wall_pass": 0.05
+    },
+    "black_dim": {
+      "rear": 0.03
+    },
+    "index_low": {
+      "index": 1.45
+    },
+    "beam_narrow": {
+      "beam": 2.0
+    },
+    "near_clear": {
+      "mus": 0.02
+    }
+  },
+  "high_transmission": {
+    "pass_a": {
+      "mus": 0.1,
+      "mua": 0.008
+    },
+    "pass_b": {
+      "mus": 0.85,
+      "mua": 0.008,
+      "g": 0.95
+    }
+  },
+  "high_b_variants": {
+    "pass_b_cover_thin": "cover_thin",
+    "pass_b_cover_thick": "cover_thick",
+    "pass_b_groove_shallow": "groove_shallow",
+    "pass_b_groove_deep": "groove_deep",
+    "pass_b_wall_low": "wall_low",
+    "pass_b_wall_high": "wall_high",
+    "pass_b_wall_thin": "wall_thin",
+    "pass_b_wall_thick": "wall_thick",
+    "pass_b_wall_pass": "wall_pass"
+  },
+  "results_sha256": {
+    "frames.csv": "2d597efb7b115c49f39ed29415ef5e15c9f795247e86079c9eedf1667250ab6b",
+    "leds.csv": "602ba928bd0034e37764d137fa3d8a877dc27481594348482835398044a45539",
+    "nominal.npz": "d98df9646de01cd4e766554fbabf1397c2f85d02458a63ef5fb840006d7c3eef",
+    "repeat.npz": "223c523feb840868efd18199018d07214af1237872869c30b4814776d737aa10",
+    "scans.npz": "0ae95082e17edc687dfae8c304913ad4650f1412db393ef73b23dc448995eef5"
+  }
+}
