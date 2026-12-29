@@ -30,7 +30,8 @@ CORE = (
 )
 
 
-def fingerprint():
+def fingerprint(*, archived=False):
+    """New runs always use the live tag. Only archived reports use the old tag."""
     h = hashlib.sha256()
     for p in [
         *(HERE / i for i in CORE),
@@ -39,6 +40,8 @@ def fingerprint():
         HERE / "inputs/geometry.json",
     ]:
         h.update(p.name.encode())
+        if archived and p.name == "tag.json":
+            p = p.with_name("tag-archive.json")
         h.update(p.read_bytes())
     return h.hexdigest()
 

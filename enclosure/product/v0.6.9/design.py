@@ -81,10 +81,26 @@ def foot(xy):
     )
 
 
+def locked(meta):
+    """D changes BOM fields only. Keep the same datum and approved corrections."""
+    assembly = json.loads((HERE / "assembly-D.json").read_text())
+    expected = assembly["locked_sources"]
+    reference = legacy.PUBLISHED["locked_sources"]
+    pcb = "hardware/light-ring.kicad_pcb"
+    require(expected.keys() == reference.keys() and expected[pcb] == reference[pcb],
+            "PCB datum or production file list changed")
+    cpl = expected["hardware/lceda/verification/placements.csv"]
+    require(meta == dict(legacy.PUBLISHED["source"], placements_sha256=cpl),
+            "Assembly metadata differs from the qualified D variant")
+    require({k: legacy.source_sha256(k) for k in expected} == expected,
+            "D variant source mismatch")
+    return expected
+
+
 def make():
     p = m.params()
     b, source = base.load_board()
-    hashes = legacy.locked(source)
+    hashes = locked(source)
     refs = base.board_items(b)
     package, skin = m.cover_set(p, b)
     items, stock = m.assembly(p, b, refs, "closed", package)
@@ -363,7 +379,7 @@ def main():
             cell_leads=a["route"],
             **exports,
         )
-        require(legacy.locked(a["source"]) == a["hashes"], "board changed")
+        require(locked(a["source"]) == a["hashes"], "board changed")
         report["files_sha256"] = {
             str(p.relative_to(stage)): legacy.sha(p)
             for p in sorted(stage.rglob("*"))

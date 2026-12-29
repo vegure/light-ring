@@ -1,0 +1,448 @@
+{
+  "artwork": {
+    "Bottom": {
+      "max_center_error_mm": 2e-06,
+      "removed": 25,
+      "retained": 362,
+      "source": 387
+    },
+    "J1_plated_slots": 4,
+    "Top": {
+      "max_center_error_mm": 5.29e-06,
+      "removed": 8,
+      "retained": 460,
+      "source": 468
+    },
+    "duplicate_vias_removed": 643,
+    "extra_reports_omitted": [
+      "Drill_PTH_Through_Via.DRL",
+      "FlyingProbeTesting.json",
+      "Gerber_BottomAssemblyLayer.GBA",
+      "Gerber_CustomLayer2.GCL",
+      "Gerber_CustomLayer5.GCL",
+      "Gerber_CustomLayer6.GCL",
+      "Gerber_DrillDrawingLayer.GDD",
+      "Gerber_TopAssemblyLayer.GTA",
+      "PCB下单必读.txt"
+    ],
+    "filtered_refs": {
+      "C25": 2,
+      "C30": 2,
+      "C31": 2,
+      "C5": 2,
+      "D2": 2,
+      "Q4": 3,
+      "R5": 2,
+      "U10": 6,
+      "U11": 12
+    },
+    "native_time": "2026-12-29T13:11:07",
+    "other_drawings_different": [],
+    "paste_pair_verified": true,
+    "preserved_nonpaste": 11,
+    "released_sha256": {
+      "Drill_NPTH_Through.DRL": "af767d6103da0342203eff83baa50cc80fddedf08965d91697d5525c3bd36358",
+      "Drill_PTH_Through.DRL": "a3c570193bfd14ac09209e0ab49652850749fe16f88d450acb31dcb0a63f2308",
+      "Gerber_BoardOutlineLayer.GKO": "d0ba53a02c2e18accaaa39af978193829b3187d97acff4dea79d57bface39b18",
+      "Gerber_BottomLayer.GBL": "d27adef8d7f16f300142f0bd0199095d623ceaf99fd64e31e00e233d579bbc20",
+      "Gerber_BottomPasteMaskLayer.GBP": "ef985a88d584c0b9153f2298c6ca81fdcad180178640fe9ae5c44a839d5dde75",
+      "Gerber_BottomSilkscreenLayer.GBO": "c078758830d9e5002ad4a6492fb4c0f1fbe3950071be5d4b892188a38d60836b",
+      "Gerber_BottomSolderMaskLayer.GBS": "d235e48b483adcf7f1b5a513dc33f9d26907a2ba1bf071b1bd3ed25bfe1c22e0",
+      "Gerber_InnerLayer1.G1": "105b7dd335a809068bd8dbe31a2673b8fda0d1423fdb02a294e60d8701933e2d",
+      "Gerber_InnerLayer2.G2": "0f8bf61af89ac346ccba9ee30b4a79fb02da60ae58de76f5f68fb0b302b704d4",
+      "Gerber_TopLayer.GTL": "b1865cb50398cd83dea75ed1d64f3dcd74e707a02a2c8e1ec2769a3d41246e65",
+      "Gerber_TopPasteMaskLayer.GTP": "3150ffd3d2d47eab4066f5642985c31b56dcab8accae16fa45461edd9550669f",
+      "Gerber_TopSilkscreenLayer.GTO": "9f7ac3ee9c91a47dbf43691f8f25d0f7f21506f7a831f93b3d9a7942251dce23",
+      "Gerber_TopSolderMaskLayer.GTS": "816e974d66f06f9dc4de3005b0bb945757ee60361c1d0f93088b79fcc39de2fc"
+    },
+    "unused_apertures": {
+      "Gerber_BoardOutlineLayer.GKO": {
+        "current": [
+          11
+        ],
+        "reference": [
+          11
+        ]
+      },
+      "Gerber_BottomLayer.GBL": {
+        "current": [
+          17
+        ],
+        "reference": [
+          19
+        ]
+      },
+      "Gerber_BottomSilkscreenLayer.GBO": {
+        "current": [
+          12
+        ],
+        "reference": [
+          12
+        ]
+      },
+      "Gerber_BottomSolderMaskLayer.GBS": {
+        "current": [
+          18
+        ],
+        "reference": [
+          19
+        ]
+      },
+      "Gerber_InnerLayer1.G1": {
+        "current": [
+          15
+        ],
+        "reference": [
+          15
+        ]
+      },
+      "Gerber_InnerLayer2.G2": {
+        "current": [
+          18
+        ],
+        "reference": [
+          19
+        ]
+      },
+      "Gerber_TopLayer.GTL": {
+        "current": [
+          15
+        ],
+        "reference": [
+          16
+        ]
+      },
+      "Gerber_TopSilkscreenLayer.GTO": {
+        "current": [
+          11
+        ],
+        "reference": [
+          11
+        ]
+      },
+      "Gerber_TopSolderMaskLayer.GTS": {
+        "current": [
+          17
+        ],
+        "reference": [
+          16
+        ]
+      }
+    }
+  },
+  "baseline_parts": 48,
+  "changed_LCSC": [
+    "R6",
+    "R7",
+    "R8",
+    "R9",
+    "R10",
+    "R11",
+    "R12",
+    "R13",
+    "R14",
+    "R19",
+    "R20",
+    "R21",
+    "R24",
+    "R25",
+    "R26",
+    "R28",
+    "R29",
+    "R30",
+    "R31",
+    "R32",
+    "R33",
+    "R34",
+    "R35",
+    "R38",
+    "R39",
+    "R40",
+    "R41",
+    "R42",
+    "R44",
+    "R47",
+    "R51",
+    "R53"
+  ],
+  "cpl": {
+    "max_ref_mm": 0.000583,
+    "raw_rows": 290,
+    "released_rows": 250,
+    "special": {
+      "J1": {
+        "delta_mm": 1.513,
+        "exact_mm": [
+          100.0,
+          -134.65
+        ],
+        "mid_mm": [
+          100.0,
+          -133.137
+        ],
+        "ref_mm": [
+          100.0,
+          -134.65
+        ],
+        "smd": "No"
+      },
+      "U7": {
+        "delta_mm": 0.3268,
+        "exact_mm": [
+          90.2524,
+          -127.49119999999999
+        ],
+        "mid_mm": [
+          90.252,
+          -127.818
+        ],
+        "ref_mm": [
+          90.252,
+          -127.491
+        ],
+        "smd": "No"
+      }
+    }
+  },
+  "headers": {
+    "cpl": [
+      "Designator",
+      "Device",
+      "Footprint",
+      "Mid X",
+      "Mid Y",
+      "Ref X",
+      "Ref Y",
+      "Pad X",
+      "Pad Y",
+      "Pins",
+      "Layer",
+      "Rotation",
+      "SMD",
+      "Comment",
+      "Value",
+      "Type",
+      "Supplier",
+      "Datasheet"
+    ],
+    "pcb_bom": [
+      "No.",
+      "Quantity",
+      "Designator",
+      "Name",
+      "Value",
+      "Footprint",
+      "Manufacturer",
+      "Manufacturer Part",
+      "LCSC",
+      "Add into BOM",
+      "Convert to PCB"
+    ],
+    "sch_bom": [
+      "No.",
+      "Quantity",
+      "Designator",
+      "Name",
+      "Value",
+      "Footprint",
+      "Manufacturer",
+      "Manufacturer Part",
+      "LCSC",
+      "Add into BOM",
+      "Convert to PCB"
+    ]
+  },
+  "native_labels_verified": {
+    "cpl": 290,
+    "pcb": 250,
+    "sch": 251
+  },
+  "omitted": {
+    "DNP": [
+      "C5",
+      "C25",
+      "C30",
+      "C31",
+      "D2",
+      "Q4",
+      "R5",
+      "U10",
+      "U11"
+    ],
+    "bare": [
+      "H1",
+      "H2",
+      "H3",
+      "H4",
+      "J2",
+      "J3",
+      "J4",
+      "J5",
+      "J6",
+      "J7",
+      "J8",
+      "J9",
+      "J10",
+      "J11",
+      "J12",
+      "J13",
+      "J14",
+      "J15",
+      "J16",
+      "TP1",
+      "TP2",
+      "TP3",
+      "TP4",
+      "TP5",
+      "TP6",
+      "TP7",
+      "TP8",
+      "TP9",
+      "TP10",
+      "TP11",
+      "TP12"
+    ]
+  },
+  "output_sha256": {
+    "quote46.csv": "4bff9dc851bf45412b8547c643a12fd7c3fbee02a2613ce4145bbf814dac5bee",
+    "release/LightRing-v0.6.2-Gerber.zip": "696edcb69794461ab68515b202322eca959a07cdd886eda4b4a671ac0fb16000",
+    "release/LightRing-v0.6.2-Stencil.zip": "cee12e45eecb617e385a719975ec15aee6829bfff252c71fe74d3f139cc965c2",
+    "release/Main_BOM.xlsx": "7b7b7c075a9ebc5a1ea960e0420ef85f6238dfbab7dd510656ba21fa1ed6606f",
+    "release/Main_CPL.xlsx": "c65ee516b1985d2f6eab71c8713f004dda074386437805c8086a90aa4dbb4369",
+    "verification/placements.csv": "b98cf56e65bdee15753403714c112cfbb0ba65b0180a8ded4847c18af467941e",
+    "verification/sourcing.csv": "ed80cfe7899e31ee4e9f15ec4d12cd0fa03ec1da21f9a1d2c0697e804fbc0bc1"
+  },
+  "pcb_bom": {
+    "designators": 250,
+    "native_groups": 250,
+    "nonblank_checks": {
+      "mfr": 250,
+      "mpn": 250,
+      "part": 250,
+      "value": 250
+    }
+  },
+  "procurement": {
+    "R3_tape_count": 50,
+    "R3_unit": "0.589054",
+    "amount_5": "791.496750",
+    "catalog_mode": "supplied",
+    "hashes": {
+      "C15127": "718515462e33ece7617229bd36ecd2b88f5b08c4b512517c7e07e44d6f585d40",
+      "C1525": "795e19ea99556a774514c93fd7d3befd15d5498580519624828b6c201739360a",
+      "C15850": "5ac3468d70743ca5e158361515282f9d9b16070eb326d3be6196d2495313ab79",
+      "C165948": "48cdf8cce426501a016ad27f97ab50df9561b53f28fdee43020c72378679f148",
+      "C190124": "eac4624ba8d647eb226eacb739d211acabd4c8b57def8a2934bd684e61d5a5d3",
+      "C19077497": "4941573769bed9db1455c1a55cf582476b420eff637fbfc4d00c14cae4b8b0e2",
+      "C19702": "a998c8df1d06fc6314859ae28f42e9cbb6204b3e449e1f7460b04784a4023cdc",
+      "C2076822": "efa64965c7e2a8aecc6af2f730be8f5ec59e29c9ef4ffc246646f17746bb9d5f",
+      "C2167521": "946e6c53ff7d59a88d7bdaa621cee83f663959369b258361725c2c18cb56b2ee",
+      "C22975": "be0e6fafc98f40c4464dc82c23991b424ca5099f74ea74140f1e965c664c4f63",
+      "C278598": "f9551f2dd00fc8b22f3d64fb272f8113cd95221dd60142a505c7af20dc05bd69",
+      "C2827654": "824f0fad07bffcb64b5eccca7c9abdc9fc874a13f599eafdc9376eb404cda850",
+      "C2830320": "3af272b30dbf9c30ca097bcad20c4e16749731e8e7e8a33ed1e6f03a63b98df4",
+      "C2868382": "e443764ec121333321e8e980b0cb341d3f73b60f45a66a41e54264d27aaae1b4",
+      "C2980299": "5cfa3d7984041f9d68bc51fca56937daf6d0681c5850b6c8b9e2c4b9d81c771a",
+      "C307320": "fbbc9f4e5f4a2842e6b115cfef0d3369ebb80dcfb266a70d32ea07c1ed3bf198",
+      "C318884": "d713fc6a0d72c22a17fd6576958c71bca3311fb1736194341da369818a133359",
+      "C351410": "3f41cf82e14966fee6da3f33dc146d0119907f685e1d617984a5705171d8dece",
+      "C404328": "241f784990d11ef6c94a95abd818b3f5229b5d2b14b82c67805055da9e031b3a",
+      "C409882": "21340dfa8447cb7e2a91cf302d6e8fb4624bccb743dba72ed471f0eae7cdbe19",
+      "C413049": "2e9b4803d5cdf6446716d7b71c06483549e4988510d8ac01a695a8566b7476fd",
+      "C413089": "d1d0a58159c66d1daf8eda0af583433b9ceb3f2f172998045792954fa55479cf",
+      "C413097": "914bf190989b4a0d9430d9d56d67ada50f969aabd7194786f6ec563a5b0786fc",
+      "C413098": "c01a548d764e99ba00e024d20a8cd24d9e7e60f98f7688b5920a033b9c9af11d",
+      "C413103": "1d2a6c5fd2d679c363fa2498e8f792c4b82079ff99a563d29641646fdca44681",
+      "C426654": "3a49f57fee3766ad15583d812ac3c62bd9cbf371896b9cb50bb08f3ab6addae2",
+      "C485517": "255e4ed848fae6a0384c6241627d3f32e8e524246d69a19340e5295cc8e94f78",
+      "C49296929": "d24e38afb886b3bd2ca889055f32cda04de9eff34073178e173d4ce7beaa18f2",
+      "C5218924": "1adfc59e2fcdfe115aeb6b8a1c50bfb4b8c5ffef6da2818faa33eb7d1ae22328",
+      "C52917434": "6976caadb7e4025d2614ddeb13aaf6d3dd135d17d226bd9630b63697612ad3b8",
+      "C54313": "69118b4e7065284652c9b40d236aa1b837debfcde23a637837684e705f86749d",
+      "C543790": "d1ceb284e56034c16cdb5cbf4958e552c40fa1f040a2a8cd2733b80cd86d1dda",
+      "C56267418": "468dbfad7f06d24c84fc0684bdf77ee9e03f47c2b6eda507e82896f235d6630e",
+      "C5656610": "5ceca2dd7e61cf6247bfe1c9764bf8c4067480fc9330608cabde88034da4acbc",
+      "C694272": "b7e7f311e3b884f8ed368cc59fe03db5ca8c654eda21bc9c12e8c918d41d94fe",
+      "C7468283": "d46d5068e0cc3b25122fcef2c971beb0a0b22f9f0a640e21709d6029695284f9",
+      "C7468291": "685e1f4f9c219a544e0bbb9ea64a3f59c090b1d2d18caeaef322cda18e8fcd1c",
+      "C7468294": "a6a32f10dbb7a0daaf4e7ac73838172a07811a3bffcd0db79c2dbbfd0a6da3c2",
+      "C7468310": "7dceded32e11f6ac78ea85bd7600ff72b6200cd9b13fcb020e2343721d65fb18",
+      "C76615": "55d5d05dd57a273965ba9523f8b3fefbf61dad3e04057c5befb014e5a0ec24c1",
+      "C77607": "569cd1d5ec758c6992d9e126884f51342d5069d7f97b87f178ff226a19f29508",
+      "C78541": "7fb0ecaf2c6f9fc4215b76e2b8b8c0fe4e4f88887e19932d06cad5470d35a591",
+      "C84374": "1b230229ecf9e5a35bc752b0b6e591ee197ccab76fe0fe6833292c00cf9a9458",
+      "C8545": "955ca2ac11c437c2b3f1c698d7ab8d976efcd254190ee89dac5cd18a3e598752",
+      "C910544": "a22bffff15779840e00ce505a826b7db8945af2d8bbeadd1b33207eeac0f469d",
+      "C967633": "6642646e1ad6cfd55d844582fb4c6bb0200018553600c95084f4664f807bae5c"
+    },
+    "net_5": 1250,
+    "other_shortages": [],
+    "quantity_5": 1895,
+    "short_smt": [
+      "C543790"
+    ]
+  },
+  "sch_bom": {
+    "designators": 251,
+    "native_groups": 251,
+    "nonblank_checks": {
+      "mfr": 251,
+      "mpn": 251,
+      "part": 250,
+      "value": 251
+    }
+  },
+  "script_sha256": "fc3cb7043aaf924fdd5dc5aff36c11714144d3994c0bc62cbb0f62eb37ebf294",
+  "self_test": false,
+  "sha256_inputs": {
+    "cpl": "943b6bcf398183d544317184c90d075c8616f12c7fbcd43e0c09205546f8a357",
+    "pcb_bom": "ed652307c71eed2b68a0d521d81ff8479a5218412b363d715626d7926cee012a",
+    "raw_gerber": "4ef23df907b8acbfb1bfe3e7748743e202ebb7811d5dccc72f48b4a8060fc66e",
+    "retail": "603a589cae5bc390b24eb8253665f3b2997478afbca90e0652232d6a6c8b34eb",
+    "sch_bom": "dff3ecfafbee6f9cdd5866c012817da395edd3a06bc65194560ae425485c3734"
+  },
+  "source": {
+    "nc": 24,
+    "numbered_pads": 883,
+    "pcb_pins": 870,
+    "pcb_positions": 290,
+    "schematic_pins": 872,
+    "source_components": 291
+  },
+  "source_files": {
+    "pcb/light-ring.epcb2": "e3fea03517a355a7eff532ed564a403edbc1fab73627367b9dbe5e55417ddde5",
+    "sch/light-ring-audio/light-ring-audio.esch2": "55d2a30e45e198ef82e00819e6406efc9f302088d5548e8fd3dcfaf1233d5d3b",
+    "sch/light-ring-inner/light-ring-inner.esch2": "d91767b62d27e49790b16e2989d975c7efe7356f6c8cc5f66b0fdbce1a0c65e7",
+    "sch/light-ring-led-drive/light-ring-led-drive.esch2": "e15ad402a207ecf71e2515fc62c3068100d8963108518e7132d4de901be453c2",
+    "sch/light-ring-mcu/light-ring-mcu.esch2": "31cea4ad0167c9726775c7fcb8a81c3c90b7821aea0647bef4712f9e75b963b4",
+    "sch/light-ring-middle/light-ring-middle.esch2": "2ef087721b3f185ce6c3ae1ae0d457277438df16982e22e8338f2194a2af6abc",
+    "sch/light-ring-outer/light-ring-outer.esch2": "10518c13db238552acbd56074099282dff4a399427c5b3e09eb69c519fae3f70",
+    "sch/light-ring-power/light-ring-power.esch2": "1f30b0d5767bf5ff31c85364376d2b002e561f39fe8c89bce46d17bb5dfece4e",
+    "sch/light-ring-sensors/light-ring-sensors.esch2": "1add3e5ff39141a8e6164a2458661bd55ada254710cd08703208fe0f3472e179",
+    "sch/light-ring-usb/light-ring-usb.esch2": "4656f75d6430f2960a84bbba84030a55c446e914f2b76f33f86fb4b08564978d",
+    "sch/light-ring/light-ring.esch2": "d0614ea7e99e013569e1af840a8be182b40a62ec7b2061c1ace4749841f7dcb8"
+  },
+  "source_paste": {
+    "by_side": {
+      "active": {
+        "Bottom": 362,
+        "Top": 460
+      },
+      "excluded": {
+        "Bottom": 25,
+        "Top": 8
+      }
+    },
+    "omitted": {
+      "C25": 2,
+      "C30": 2,
+      "C31": 2,
+      "C5": 2,
+      "D2": 2,
+      "Q4": 3,
+      "R5": 2,
+      "U10": 6,
+      "U11": 12
+    }
+  }
+}

@@ -47,7 +47,10 @@ def sources(folder):
     hashes = info["scene_sha256"]
     if len(hashes) != 48 or any(sha(folder / f) != h for f, h in hashes.items()):
         raise ValueError("Expected the 47 assembled STL groups and scene.json in output/checks.json")
-    if sha(CPL) != info["source"]["placements_sha256"]:
+    assembly = json.loads((HERE.parent / "assembly-D.json").read_text())
+    if sha(CHECKS) != assembly["cad_checks_sha256"]:
+        raise ValueError("Assembly geometry changed")
+    if sha(CPL) != assembly["locked_sources"][CPL.relative_to(ROOT).as_posix()]:
         raise ValueError("Placements changed")
     with CPL.open(encoding="utf-8-sig") as f:
         rows = {r["Reference"]: r for r in csv.DictReader(f)}

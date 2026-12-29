@@ -43,8 +43,8 @@
         "name": "light-ring-audio",
         "board": "",
         "source": "",
-        "version": "1798246108505",
-        "updateTime": 1798246108505
+        "version": "1798520715677",
+        "updateTime": 1798520715677
       },
       "a27357ea1b21e67b": {
         "uuid": "a27357ea1b21e67b",
@@ -59,16 +59,16 @@
         "name": "light-ring-led-drive",
         "board": "",
         "source": "",
-        "version": "1798246108505",
-        "updateTime": 1798246108505
+        "version": "1798520711558",
+        "updateTime": 1798520711558
       },
       "3c810a1544706db5": {
         "uuid": "3c810a1544706db5",
         "name": "light-ring-mcu",
         "board": "",
         "source": "",
-        "version": "1798246108505",
-        "updateTime": 1798246108505
+        "version": "1798520716660",
+        "updateTime": 1798520716660
       },
       "8c564cbaeefecb7a": {
         "uuid": "8c564cbaeefecb7a",
@@ -91,24 +91,24 @@
         "name": "light-ring-power",
         "board": "",
         "source": "",
-        "version": "1798246108505",
-        "updateTime": 1798246108505
+        "version": "1798520710079",
+        "updateTime": 1798520710079
       },
       "be9c99ebf69a3a82": {
         "uuid": "be9c99ebf69a3a82",
         "name": "light-ring-sensors",
         "board": "",
         "source": "",
-        "version": "1798246108505",
-        "updateTime": 1798246108505
+        "version": "1798520713009",
+        "updateTime": 1798520713009
       },
       "240b9c508235f5e1": {
         "uuid": "240b9c508235f5e1",
         "name": "light-ring-usb",
         "board": "",
         "source": "",
-        "version": "1798246108505",
-        "updateTime": 1798246108505
+        "version": "1798520714408",
+        "updateTime": 1798520714408
       }
     },
     "sheets": {
@@ -127,8 +127,8 @@
         "schematic_uuid": "960958cbc05028ba",
         "zIndex": 1,
         "source": "",
-        "version": "1798246108505",
-        "updateTime": 1798246108505
+        "version": "1798520715677",
+        "updateTime": 1798520715677
       },
       "8fa31840ba825b92": {
         "uuid": "8fa31840ba825b92",
@@ -145,8 +145,8 @@
         "schematic_uuid": "781b0c39fb23a086",
         "zIndex": 3,
         "source": "",
-        "version": "1798246108505",
-        "updateTime": 1798246108505
+        "version": "1798520711558",
+        "updateTime": 1798520711558
       },
       "9e364700c984f124": {
         "uuid": "9e364700c984f124",
@@ -154,8 +154,8 @@
         "schematic_uuid": "3c810a1544706db5",
         "zIndex": 4,
         "source": "",
-        "version": "1798246108505",
-        "updateTime": 1798246108505
+        "version": "1798520716660",
+        "updateTime": 1798520716660
       },
       "07dc7dde94c1bf76": {
         "uuid": "07dc7dde94c1bf76",
@@ -181,8 +181,8 @@
         "schematic_uuid": "b2a9af641cf2bf63",
         "zIndex": 7,
         "source": "",
-        "version": "1798246108505",
-        "updateTime": 1798246108505
+        "version": "1798520710079",
+        "updateTime": 1798520710079
       },
       "3fdc6001a068d82e": {
         "uuid": "3fdc6001a068d82e",
@@ -190,8 +190,8 @@
         "schematic_uuid": "be9c99ebf69a3a82",
         "zIndex": 8,
         "source": "",
-        "version": "1798246108505",
-        "updateTime": 1798246108505
+        "version": "1798520713009",
+        "updateTime": 1798520713009
       },
       "e99e682aca69cae1": {
         "uuid": "e99e682aca69cae1",
@@ -199,8 +199,8 @@
         "schematic_uuid": "240b9c508235f5e1",
         "zIndex": 9,
         "source": "",
-        "version": "1798246108505",
-        "updateTime": 1798246108505
+        "version": "1798520714408",
+        "updateTime": 1798520714408
       }
     },
     "pcbs": {
@@ -210,8 +210,8 @@
         "board": "3e4e5d87c113e90e",
         "parent_uuid": "",
         "source": "",
-        "version": "1798246108505",
-        "updateTime": 1798246108505
+        "version": "1798520719840",
+        "updateTime": 1798520719840
       }
     },
     "panels": {},

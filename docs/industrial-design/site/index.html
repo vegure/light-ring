@@ -50,11 +50,11 @@
   <div><p class="eyebrow">Light Ring　/　设计样机</p><h2>把声音与姿态，<br>变成三圈流动的光。</h2></div>
   <div><p class="lead">在桌上铺开彩虹，让节拍推着光点绕圈。拿起它，看光环随倾斜移动，或让转盘帮你做个选择。</p>
   <p>一枚中心键切换五种模式。音乐模式用麦克风拾音，装配中未装扬声器。水平模式用于粗略找平。指南针需远离磁扰、校准后用电池供电并静置观察。</p>
-  <div class="links"><a href="https://github.com/vegure/light-ring/tree/main/firmware">固件与操作</a><a href="https://github.com/vegure/light-ring/tree/main/video/v0.6.9">影片与制作说明</a></div></div>
+  <div class="links"><a href="https://github.com/vegure/light-ring/tree/eda/lceda-v0.6.2-d/firmware">固件与操作</a><a href="https://github.com/vegure/light-ring/tree/main/video/v0.6.9">影片与制作说明</a></div></div>
 </section>
 <section id="pcb" class="band">
   <div class="wrap">
-    <div class="kicker"><span>01</span> PCB v0.6.2</div>
+    <div class="kicker"><span>01</span> PCB v0.6.2 · 装配 D</div>
     <div class="split"><h2>76 颗灯的正反面</h2><p>直径 74 mm 的四层板。正面排下 36、24、16 颗灯，每颗旁边各放一颗电容。背面留给运算、拾音、姿态感知和电源管理。</p></div>
     <figure class="wide">
       <a href="media/pcb.png"><img loading="lazy" src="media/pcb.png" alt="主板正面 153 个贴装位和背面 97 个贴装位，两面均将 USB-C 朝下"></a>
@@ -68,28 +68,29 @@
     <details class="notes">
       <summary>制板、钢网和首件确认项</summary>
       <div class="note-body">
-       <p><strong>板材与 USB</strong>　FR-4、1.6 mm、外层 1 oz / 内层 0.5 oz、绿油白字、1 μin 沉金。指定 JLC04161H-3313，要求回传 L4 与 L3 主段的 90 Ω ±10% 计算。过孔按 Gerber 及双面盖油要求确认。</p>
+       <p><strong>板材与 USB</strong>　FR-4、1.6 mm、外层 1 oz / 内层 0.5 oz、绿油白字、1 μin 沉金。指定免费叠层 JLC04161H-3313，保留 90 Ω 差分设计目标，不购买精密阻抗管控。首件测 USB 双向插拔和持续传输，邻近开窗的过孔需确认阻焊覆盖。</p>
+       <p><strong>装配 D</strong>　31 个位置用富捷 FRP。R24 与 R27 同为 249 kΩ，R25 与 R6 同为 100 kΩ。分压系数不变，C19 滤波时间常数约 7.1 ms。请成对验料，复测负载阶跃下的欠压保护。</p>
        <p><strong>背面 U9</strong>　0.40 mm 节距 WLP，四个 Ø0.24 mm 锡膏开口。局部钢网厚 0.08 mm 尚待工厂批准。首件复核 U2、U9、U15 的隐蔽焊点，检查 U7 声孔与 J1 壳脚。</p>
-       <p><strong>批次核对</strong>　C26、C27 的 C49296929 需取得 TDK 软端头卷标对应证据。另查 R3 备料、换层阻抗、贴片方向、拼板工艺边、三只后焊探头和电池保护板。上电前先用电池模拟器。</p>
-       <div class="links"><a href="electronics/release/LightRing-v0.6.2-process.txt">制造确认单</a><a href="https://github.com/vegure/light-ring/tree/main/docs/industrial-design/electronics">主板工程说明</a></div>
+       <p><strong>批次核对</strong>　C26、C27 的 C49296929 需取得 TDK 软端头卷标对应证据。另查 R3 备料、实际叠层、贴片方向、拼板工艺边、三只后焊探头和电池保护板。上电前先用电池模拟器。</p>
+       <div class="links"><a href="electronics/release/LightRing-v0.6.2-process.txt">制造确认单</a><a href="https://github.com/vegure/light-ring/tree/eda/lceda-v0.6.2-d/docs/industrial-design/electronics">主板工程说明</a></div>
       </div>
     </details>
     <div id="bom" class="subhead">
-      <div><h3>嘉立创物料查询</h3><p>48 种贴片料 · 250 位 · 5 套净用 1,250 件</p></div>
-      <div class="links"><a href="electronics/pricing/five.csv">下载含价表</a><a href="electronics/bom.csv">含手装与选件</a></div>
+      <div><h3>嘉立创物料查询</h3><p>46 种贴片料 · 250 位 · 5 套净用 1,250 件</p></div>
+      <div class="links"><a href="electronics/pricing/LightRing-v0.6.2-D-cost-5.xlsx">预算 Excel</a><a href="electronics/pricing/LightRing-v0.6.2-D-cost-5.pdf">预算 PDF</a><a href="electronics/pricing/five.csv">下载含价表</a><a href="electronics/bom.csv">含手装与选件</a></div>
     </div>
     <div class="tools" role="search">
       <label class="sr" for="find">按位号、完整型号、制造商或立创编号查找</label>
       <input type="search" id="find" spellcheck="false" placeholder="输入位号、型号、品牌或立创编号">
       <label class="sr" for="scope">筛选料库</label>
-      <select id="scope"><option value="">全部贴片料</option><option>库存不足</option><option>基础库</option><option>扩展库</option></select>
+      <select id="scope"><option value="">全部贴片料</option><option value="库存不足">SMT 公库不足</option><option>基础库</option><option>扩展库</option></select>
       <button class="quiet" id="clear">重置</button>
     </div>
-    <div class="examples"><span>快速定位</span><button data-part="D127">D127</button><button data-part="U9">U9</button><button data-part="C49296929">C26 / C27</button><button data-part="R3">R3 缺料</button><output id="found" aria-live="polite"></output></div>
+    <div class="examples"><span>快速定位</span><button data-part="D127">D127</button><button data-part="U9">U9</button><button data-part="C49296929">C26 / C27</button><button data-part="R24">R24</button><button data-part="R25">R25</button><button data-part="R3">R3 客供</button><output id="found" aria-live="polite"></output></div>
     <div id="items"></div>
     <div class="pager" id="pager"><button id="back">上一页</button><span id="page"></span><button id="next">下一页</button></div>
-    <noscript><p><a href="electronics/pricing/five.csv">打开全部 48 种物料价格</a></p></noscript>
-    <p class="small">点开物料查看每个焊位的坐标、朝向与锡膏开口数。坐标沿用 EDA 原点。库存取自 2026-12-29 嘉立创 SMT 料库，金额按计划备料档计算。三只后焊 NTC 另列。</p>
+    <noscript><p><a href="electronics/pricing/five.csv">打开全部 46 种物料价格</a></p></noscript>
+    <p class="small">点开物料查看每个焊位的坐标、朝向与锡膏开口数。坐标沿用 EDA 原点。2026-12-29 核价，45 种按 SMT 料库、R3 按客供剪带计费。三只后焊 NTC 另列。</p>
   </div>
 </section>
 <section class="wrap" id="structure">
@@ -110,14 +111,14 @@
 <section id="quote" class="band">
  <div class="wrap">
   <div class="kicker"><span>03</span> 嘉立创　/　2026-12-29</div>
-  <div class="split"><h2>打样五套，要花多少？</h2><p>五块 PCBA 约 <strong>¥2,133.43</strong>。加 120 小时档的 25 件正式打印件约 <strong>¥2,322.33</strong>。这是板件与打印件预算，电池、后焊探头、导热件、五金、整机装配及运费另计。</p></div>
+  <div class="split"><h2>打样五套，要花多少？</h2><p>五块 PCBA 约 <strong>¥1,929.03</strong>。加 120 小时档的 25 件正式打印件约 <strong>¥2,117.93</strong>。这是板件与打印件预算，电池、后焊探头、导热件、五金、整机装配及运费另计。</p></div>
   <dl class="money">
-   <div><dt>裸 PCB</dt><dd>¥353.83</dd><dd><a href="electronics/pricing/evidence/setup.png">官网参数试算 ↗</a></dd></div>
-   <div><dt>贴片元件</dt><dd>¥779.89</dd><dd><a href="electronics/pricing/five.csv">1,960 件备料 ↗</a></dd></div>
-   <div><dt>双面 SMT 加工</dt><dd>¥999.70</dd><dd><a href="https://github.com/vegure/light-ring/tree/main/docs/industrial-design/electronics/pricing">公开费率估算 ↗</a></dd></div>
+   <div><dt>裸 PCB</dt><dd>¥153.83</dd><dd><a href="electronics/pricing/evidence/setup.png">官网参数试算 ↗</a></dd></div>
+   <div><dt>贴片元件</dt><dd>¥791.50</dd><dd><a href="electronics/pricing/five.csv">1,895 件备料 ↗</a></dd></div>
+   <div><dt>双面 SMT 加工</dt><dd>¥983.70</dd><dd><a href="https://github.com/vegure/light-ring/tree/eda/lceda-v0.6.2-d/docs/industrial-design/electronics/pricing">公开费率估算 ↗</a></dd></div>
    <div><dt>SLA 正式件 · 120 小时</dt><dd>¥188.90</dd><dd><a href="v0.6.9/production/evidence/five.png">官网逐件试算 ↗</a></dd></div>
   </dl>
-  <aside class="warn"><h3>缺 4 颗 R3 才够净用</h3><p>松下 ERJU2RD1201X（C543790）在 SMT 料库仅见 1 颗，计划备料 40 颗。按 ¥0.235/颗暂列 ¥9.40，其余 47 种可见库存覆盖计划。正式 SMT 报价还需审板、确认阶梯钢网与实际收费点数。</p><div class="links"><a href="electronics/pricing/evidence/R3.png">库存截图</a><a href="https://www.jlc-smt.com/lcsc/search?q=C543790">查看实时料页</a><a href="https://github.com/vegure/light-ring/tree/main/docs/industrial-design/electronics/pricing">费用推导与未计项</a></div></aside>
+  <aside class="warn"><h3>R3 计划用同型号剪带客供</h3><p>松下 ERJU2RD1201X（C543790）净需 5 颗，SMT 公库仅见 1 颗。预算已含外购 50 颗 ¥29.45，待确认连续料带和入库条件。其余 45 种库存快照覆盖备料量。5 套另备 15 只手装温度探头约 ¥96.79。特殊钢网、实际点数和厂审结果待确认。</p><div class="links"><a href="electronics/pricing/evidence/R3.png">公库截图</a><a href="electronics/pricing/evidence/R3-CT.png">剪带价格</a><a href="https://www.jlc-smt.com/lcsc/search?q=C543790">查看实时料页</a><a href="https://github.com/vegure/light-ring/tree/eda/lceda-v0.6.2-d/docs/industrial-design/electronics/pricing">费用推导与未计项</a></div></aside>
   <div class="subhead"><div><h3>打印工艺与交期</h3><p>SLA 树脂 · 原色 · 无附加打磨、喷漆或镶螺母 · 每种 5 件</p></div>
    <div class="toggle" role="group" aria-label="切换正式件交期"><button data-hours="120" aria-pressed="true">120 小时</button><button data-hours="72" aria-pressed="false">72 小时</button><button data-hours="48" aria-pressed="false">48 小时</button></div></div>
   <div class="two print-price">
@@ -197,9 +198,9 @@
   <div class="kicker"><span>06</span> 交付文件</div>
   <div class="split"><h2>从源文件到首件</h2><p>结构与固件为 v0.6.9，主板为 v0.6.2。打样前应先核实材料、缺料与特殊工艺，再用无电假包试装。</p></div>
   <div class="downloads">
-   <div><h3>主板及贴片</h3><a href="electronics/release/LightRing-v0.6.2-Gerber.zip">Gerber 与钻孔</a><a href="electronics/release/LightRing-v0.6.2-Stencil.zip">钢网</a><a href="electronics/release/Main_BOM.xlsx">嘉立创 BOM</a><a href="electronics/release/Main_CPL.xlsx">贴片坐标</a><a href="electronics/release/Manual_NTC.csv">后焊 NTC</a><a href="electronics/release/LightRing-v0.6.2-process.txt">工程确认单</a><a href="https://github.com/vegure/light-ring/tree/main/hardware/lceda/LightRing-v0.6.2">EDA 工程 ↗</a></div>
+   <div><h3>主板及贴片 · D</h3><a href="electronics/LightRing-v0.6.2-D-Schematic.pdf">10 页原理图</a><a href="electronics/changes-D.csv">32 个变更位号</a><a href="electronics/release/LightRing-v0.6.2-Gerber.zip">Gerber 与钻孔</a><a href="electronics/release/LightRing-v0.6.2-Stencil.zip">钢网</a><a href="electronics/release/Main_BOM.xlsx">嘉立创 BOM</a><a href="electronics/release/Main_CPL.xlsx">贴片坐标</a><a href="electronics/release/Manual_NTC.csv">后焊 NTC</a><a href="electronics/release/LightRing-v0.6.2-process.txt">工程确认单</a><a href="https://github.com/vegure/light-ring/tree/eda/lceda-v0.6.2-d/hardware/lceda/LightRing-v0.6.2">EDA 工程 ↗</a></div>
    <div><h3>结构与打印</h3><a href="files/LightRing-v0.6.9-STEP.zip">总装、主板与零件 STEP</a><a href="files/LightRing-v0.6.9-SLA.zip">五种正式件 STL 与工艺卡</a><a href="files/LightRing-v0.6.9-Fitting.zip">工装、试片与选配件</a><a href="v0.6.9/BOM.csv">五金、绝缘及辅料 BOM</a><a href="v0.6.9/production/five.csv">5 套打印件含价清单</a><a href="v0.6.9/output/edge-layout.svg">四段侧壁导热件定位</a><a href="https://github.com/vegure/light-ring/tree/main/enclosure/product/v0.6.9">结构工程 ↗</a></div>
-   <div><h3>数据与媒体</h3><a href="thermal/v0.6.9/reference/histories.zip">温度曲线及截面场 · 75 MiB</a><a href="files/LightRing-v0.6.9-Optics.zip">光学模型、数据及试验台</a><a href="media/promo-v0.6.9.mp4">横版宣传片 · 48 秒</a><a href="media/short-v0.6.9.mp4">竖版宣传片 · 28 秒</a><a href="https://github.com/vegure/light-ring/tree/main/video/v0.6.9">4K 分解图及影片源码 ↗</a><a href="https://github.com/vegure/light-ring/tree/main/firmware">固件与测试 ↗</a><a href="checksums-v0.6.9.txt">在线文件 SHA-256</a></div>
+   <div><h3>数据与媒体</h3><a href="thermal/v0.6.9/reference/histories.zip">温度曲线及截面场 · 75 MiB</a><a href="files/LightRing-v0.6.9-Optics.zip">光学模型、数据及试验台</a><a href="media/promo-v0.6.9.mp4">横版宣传片 · 48 秒</a><a href="media/short-v0.6.9.mp4">竖版宣传片 · 28 秒</a><a href="https://github.com/vegure/light-ring/tree/main/video/v0.6.9">4K 分解图及影片源码 ↗</a><a href="https://github.com/vegure/light-ring/tree/eda/lceda-v0.6.2-d/firmware">固件与测试 ↗</a><a href="checksums-v0.6.9.txt">在线文件 SHA-256</a></div>
   </div>
  </div>
 </section>

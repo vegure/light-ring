@@ -295,7 +295,7 @@ def main():
     require(actual == checks["scene_sha256"], "stale scene")
     p = m.params()
     b, source = base.load_board()
-    d.legacy.locked(source)
+    d.locked(source)
     skin = m.front_blank(p, b)
     with TemporaryDirectory() as dr:
         tmp = Path(dr)

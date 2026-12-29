@@ -1,8 +1,10 @@
-# 主板物料总表 · v0.6.2
+# 主板物料总表 · v0.6.2 · 装配 D
 
-[返回电路与制造](README.md) · [总表 CSV](bom.csv) · [逐位号 CSV](placements.csv) · [生产 BOM](https://github.com/vegure/light-ring/blob/main/hardware/lceda/release/Main_BOM.xlsx) · [贴片坐标](https://github.com/vegure/light-ring/blob/main/hardware/lceda/release/Main_CPL.xlsx)
+[返回电路与制造](README.md) · [总表 CSV](bom.csv) · [逐位号 CSV](placements.csv) · [生产 BOM](../../../hardware/lceda/release/Main_BOM.xlsx) · [贴片坐标](../../../hardware/lceda/release/Main_CPL.xlsx)
 
-每套用 **1 块裸板、250 件贴片和 3 只后焊探头**。五套净用 5 块板、1,250 件贴片和 15 只探头。另备线束、绝缘材料等。数量未加损耗、料带和起订量，价格及可用库存需重新确认。
+每套用 **1 块裸板、250 件贴片和 3 只后焊探头**。五套净用 5 块板、1,250 件贴片和 15 只探头。另备线束、绝缘材料等。数量未加损耗、料带和起订量。见[五套用量与价格](pricing/README.md)。
+
+**按装配 D 配料。** 丝印仍为 v0.6.2。R24 用 249 kΩ（C2076822），R25 用 100 kΩ（C7468291），两颗一起核对。R3 仍为松下原型号，五套按 [50 颗连续剪带客供](pricing/evidence/R3-CT.png)估价，入库后再上机。
 
 **工厂贴片请使用原始两张 XLSX。** 本页和两个 CSV 供核料。C 号链接到 LCSC，旁边的「贴片」进入嘉立创 SMT 查料。后焊探头按原厂完整型号采购，发布表未指定立创编号。
 
@@ -10,14 +12,14 @@
 
 | 类别 | 部位 | 物料与资料 | 一套 | 五套 | 说明 |
 | --- | --- | --- | ---: | ---: | --- |
-| 裸板 | PCB | [Light Ring v0.6.2](https://github.com/vegure/light-ring/blob/main/hardware/lceda/release/LightRing-v0.6.2-Gerber.zip) | 1 片 | 5 片 | Ø74 mm 四层 1.6 mm，另传工艺确认单 |
+| 裸板 | PCB | [Light Ring v0.6.2 · 装配 D](../../../hardware/lceda/release/LightRing-v0.6.2-Gerber.zip) | 1 片 | 5 片 | Ø74 mm 四层 1.6 mm，3313 叠层、沉金 1 µin，阻抗管控选「无要求」 |
 | 手装 | RT2 U2 顶面 · J6/J7 | [SEMITEC 104NT-4-R025H42G](https://www.semitec-global.com/uploads/2022/01/P18-NT-Thermistor.pdf) | 1 只 | 5 只 | 100 kΩ ±3% · B25/85 4267 K ±2% |
 | 手装 | 电芯 TS · J4/J5 | [SEMITEC 103AT-2](https://www.semitec-global.com/uploads/2022/01/P12-13-AT-Thermistor.pdf) | 1 只 | 5 只 | 10 kΩ ±1% · B25/85 3435 K ±1% |
 | 手装 | 电芯窗口 · J13/J14 | [SEMITEC 104NT-4-R025H42G](https://www.semitec-global.com/uploads/2022/01/P18-NT-Thermistor.pdf) | 1 只 | 5 只 | 100 kΩ ±3% · B25/85 4267 K ±2% |
-| 自备 | RT2 | [绝缘套管](https://github.com/vegure/light-ring/blob/main/hardware/lceda/assembly/rt2.md) | 2 段 | 10 段 | 两线分套，成形后单线外径 ≤0.35 mm |
-| 自备 | RT2 | [柔性绝缘支点](https://github.com/vegure/light-ring/blob/main/hardware/lceda/assembly/rt2.md) | 4 个 | 20 个 | 另备电子级绝缘导热胶和绝缘固定胶，按工艺用量 |
-| 自备 | J2/J3 · J4/J5 · J13/J14 | [电池侧线束](https://github.com/vegure/light-ring/blob/main/hardware/lceda/assembly/charge.md) | 1 组 | 5 组 | 电源两线加两对独立探头线，计入随件引线 |
-| 待定 | J2/J3 | [单节带保护板电池](https://github.com/vegure/light-ring/blob/main/hardware/lceda/assembly/charge.md) | 1 只 | 5 只 | 603450 仅为参考。先用模拟器，电气配合未放行 |
+| 自备 | RT2 | [绝缘套管](../../../hardware/lceda/assembly/rt2.md) | 2 段 | 10 段 | 两线分套，成形后单线外径 ≤0.35 mm |
+| 自备 | RT2 | [柔性绝缘支点](../../../hardware/lceda/assembly/rt2.md) | 4 个 | 20 个 | 另备电子级绝缘导热胶和绝缘固定胶，按工艺用量 |
+| 自备 | J2/J3 · J4/J5 · J13/J14 | [电池侧线束](../../../hardware/lceda/assembly/charge.md) | 1 组 | 5 组 | 电源两线加两对独立探头线，计入随件引线 |
+| 待定 | J2/J3 | [单节带保护板电池](../../../hardware/lceda/assembly/charge.md) | 1 只 | 5 只 | 603450 仅为参考。先用模拟器，电气配合未放行 |
 | 无线功能 | U6 天线座 | [外接天线及馈线](https://www.espressif.com/sites/default/files/documentation/esp32-s3-mini-1_mini-1u_datasheet_en.pdf) | 1 套 | 5 套 | 启用射频时需要，核对接口和净空 |
 | 扬声器选配 | J15/J16 | [Same Sky CMS-160903-18SP-X8](https://www.sameskydevices.com/product/resource/cms-160903-18sp-x8.pdf#page=2) | 1 只 | 5 只 | 外形参考，未确认电感，普通版不装 |
 | 扬声器选配 | J15/J16 | [双线与绝缘固定材料](https://www.analog.com/media/en/technical-documentation/data-sheets/max98357a-max98357b.pdf#page=33) | 1 组 | 5 组 | 另验密封与声路，两输出均不得接地 |
@@ -26,9 +28,9 @@
 
 ## 双面贴片
 
-按制造商、完整型号和立创编号合并，合计 **48 种，正面 153 位，背面 97 位**。正 / 背为每板件数。位号的连续段包含两端，逐位号 CSV 保留各自的数值、板面、坐标、角度和膏窗数。
+按制造商、完整型号和立创编号合并，合计 **46 种，正面 153 位，背面 97 位**。正 / 背为每板件数。位号的连续段包含两端，逐位号 CSV 保留各自的数值、板面、坐标、角度和膏窗数。
 
-**C26、C27 先核批次。** [TDK 验料说明](https://github.com/vegure/light-ring/blob/main/hardware/lceda/verification/tdk.md)列出的商城附件是普通系列。须同时核对软端头目录号和实际卷标，缺一暂停贴装。
+**C26、C27 先核批次。** [TDK 验料说明](../../../hardware/lceda/verification/tdk.md)列出的商城附件是普通系列。须同时核对软端头目录号和实际卷标，缺一暂停贴装。
 
 | 立创编号 | 制造商与订货型号 | 封装 | 位号 | 正 / 背 | 一套 | 五套 | 规格或用途 |
 | --- | --- | --- | --- | ---: | ---: | ---: | --- |
@@ -47,19 +49,17 @@
 | [C15127](https://www.lcsc.com/product-detail/C15127.html)<br>[贴片](https://www.jlc-smt.com/lcsc/search?q=C15127) | AOS<br>AO3401A | SOT-23 | Q2 | 0 / 1 | 1 | 5 | 灯环高边开关 |
 | [C8545](https://www.lcsc.com/product-detail/C8545.html)<br>[贴片](https://www.jlc-smt.com/lcsc/search?q=C8545) | JSCJ<br>2N7002 | SOT-23 | Q3、Q5 | 0 / 2 | 2 | 10 | 开关和充电许可 |
 | [C278598](https://www.lcsc.com/product-detail/C278598.html)<br>[贴片](https://www.jlc-smt.com/lcsc/search?q=C278598) | Panasonic<br>ERJ2RKF5101X | 0402 | R1–R2 | 0 / 2 | 2 | 10 | 5.1 kΩ |
-| [C543790](https://www.lcsc.com/product-detail/C543790.html)<br>[贴片](https://www.jlc-smt.com/lcsc/search?q=C543790) | Panasonic<br>ERJU2RD1201X | 0402 | R3 | 0 / 1 | 1 | 5 | 1.2 kΩ 0.5% · 输入限流设定 |
+| [C543790](https://www.lcsc.com/product-detail/C543790.html)<br>[贴片](https://www.jlc-smt.com/lcsc/search?q=C543790) | Panasonic<br>ERJU2RD1201X | 0402 | R3 | 0 / 1 | 1 | 5 | 1.2 kΩ 0.5% · 输入限流，客供松下原型号连续剪带 |
 | [C307320](https://www.lcsc.com/product-detail/C307320.html)<br>[贴片](https://www.jlc-smt.com/lcsc/search?q=C307320) | KOA<br>RK73H1ETTP4421F | 0402 | R4 | 0 / 1 | 1 | 5 | 4.42 kΩ 1% · 充电电流设定 |
-| [C192169](https://www.lcsc.com/product-detail/C192169.html)<br>[贴片](https://www.jlc-smt.com/lcsc/search?q=C192169) | Panasonic<br>ERJ2RKF1003X | 0402 | R6–R9、R12、R14、R19、R26、R29–R30、R38–R41、R47、R51 | 0 / 16 | 16 | 80 | 100 kΩ 1% |
-| [C413063](https://www.lcsc.com/product-detail/C413063.html)<br>[贴片](https://www.jlc-smt.com/lcsc/search?q=C413063) | Panasonic<br>ERJ2RKF1000X | 0402 | R10、R20、R31–R35 | 0 / 7 | 7 | 35 | 100 Ω |
-| [C242161](https://www.lcsc.com/product-detail/C242161.html)<br>[贴片](https://www.jlc-smt.com/lcsc/search?q=C242161) | Panasonic<br>ERJ2RKF1001X | 0402 | R11 | 0 / 1 | 1 | 5 | 1 kΩ |
-| [C191123](https://www.lcsc.com/product-detail/C191123.html)<br>[贴片](https://www.jlc-smt.com/lcsc/search?q=C191123) | Panasonic<br>ERJ2RKF1002X | 0402 | R13、R21、R28、R44、R53 | 0 / 5 | 5 | 25 | 10 kΩ 1% |
+| [C7468291](https://www.lcsc.com/product-detail/C7468291.html)<br>[贴片](https://www.jlc-smt.com/lcsc/search?q=C7468291) | FOJAN<br>FRP0402F1003TS | 0402 | R6–R9、R12、R14、R19、R25–R26、R29–R30、R38–R41、R47、R51 | 0 / 17 | 17 | 85 | 100 kΩ ±1% · 含 R25 电池分压下臂、CC 采样与充电使能 |
+| [C7468283](https://www.lcsc.com/product-detail/C7468283.html)<br>[贴片](https://www.jlc-smt.com/lcsc/search?q=C7468283) | FOJAN<br>FRP0402F1000TS | 0402 | R10、R20、R31–R35 | 0 / 7 | 7 | 35 | 100 Ω ±1% · 含保护电源滤波与 LED 数据串阻 |
+| [C7468310](https://www.lcsc.com/product-detail/C7468310.html)<br>[贴片](https://www.jlc-smt.com/lcsc/search?q=C7468310) | FOJAN<br>FRP0402F1001TS | 0402 | R11 | 0 / 1 | 1 | 5 | 1 kΩ ±1% · U3 保护检测 |
+| [C7468294](https://www.lcsc.com/product-detail/C7468294.html)<br>[贴片](https://www.jlc-smt.com/lcsc/search?q=C7468294) | FOJAN<br>FRP0402F1002TS | 0402 | R13、R21、R28、R44、R53 | 0 / 5 | 5 | 25 | 10 kΩ ±1% · 含 RT2 采样与电芯温窗 |
 | [C190124](https://www.lcsc.com/product-detail/C190124.html)<br>[贴片](https://www.jlc-smt.com/lcsc/search?q=C190124) | Vishay<br>CRCW12060000Z0EA | 1206 | R15 | 0 / 1 | 1 | 5 | 0 Ω · 灯环直供，必须装 |
 | [C413089](https://www.lcsc.com/product-detail/C413089.html)<br>[贴片](https://www.jlc-smt.com/lcsc/search?q=C413089) | Panasonic<br>ERJ2RKF2701X | 0402 | R22–R23 | 0 / 2 | 2 | 10 | 2.7 kΩ |
-| [C3009317](https://www.lcsc.com/product-detail/C3009317.html)<br>[贴片](https://www.jlc-smt.com/lcsc/search?q=C3009317) | Vishay<br>CRCW04022M49FKED | 0402 | R24 | 0 / 1 | 1 | 5 | 2.49 MΩ 1% |
-| [C413126](https://www.lcsc.com/product-detail/C413126.html)<br>[贴片](https://www.jlc-smt.com/lcsc/search?q=C413126) | Panasonic<br>ERJ2RKF1004X | 0402 | R25 | 0 / 1 | 1 | 5 | 1 MΩ 1% |
-| [C2076822](https://www.lcsc.com/product-detail/C2076822.html)<br>[贴片](https://www.jlc-smt.com/lcsc/search?q=C2076822) | Panasonic<br>ERJ2RKF2493X | 0402 | R27 | 0 / 1 | 1 | 5 | 249 kΩ 1% |
+| [C2076822](https://www.lcsc.com/product-detail/C2076822.html)<br>[贴片](https://www.jlc-smt.com/lcsc/search?q=C2076822) | Panasonic<br>ERJ2RKF2493X | 0402 | R24、R27 | 0 / 2 | 2 | 10 | 249 kΩ ±1% · R24 电池分压上臂，R27 板温上拉 |
 | [C413049](https://www.lcsc.com/product-detail/C413049.html)<br>[贴片](https://www.jlc-smt.com/lcsc/search?q=C413049) | Panasonic<br>ERJ2RKF22R0X | 0402 | R36–R37 | 0 / 2 | 2 | 10 | 22 Ω · USB 数据串阻 |
-| [C413108](https://www.lcsc.com/product-detail/C413108.html)<br>[贴片](https://www.jlc-smt.com/lcsc/search?q=C413108) | Panasonic<br>ERJ2RKF1503X | 0402 | R42 | 0 / 1 | 1 | 5 | 150 kΩ 1% |
+| [C56267418](https://www.lcsc.com/product-detail/C56267418.html)<br>[贴片](https://www.jlc-smt.com/lcsc/search?q=C56267418) | FOJAN<br>FRP0402F1503TS | 0402 | R42 | 0 / 1 | 1 | 5 | 150 kΩ ±1% · 与 RT1 并联 |
 | [C413098](https://www.lcsc.com/product-detail/C413098.html)<br>[贴片](https://www.jlc-smt.com/lcsc/search?q=C413098) | Panasonic<br>ERJ2RKF1802X | 0402 | R43 | 0 / 1 | 1 | 5 | 18 kΩ 1% |
 | [C413097](https://www.lcsc.com/product-detail/C413097.html)<br>[贴片](https://www.jlc-smt.com/lcsc/search?q=C413097) | Panasonic<br>ERJ2RKF1502X | 0402 | R45、R50 | 0 / 2 | 2 | 10 | 15 kΩ 1% |
 | [C409882](https://www.lcsc.com/product-detail/C409882.html)<br>[贴片](https://www.jlc-smt.com/lcsc/search?q=C409882) | Panasonic<br>ERJ2RKF1152X | 0402 | R46 | 0 / 1 | 1 | 5 | 11.5 kΩ 1% |

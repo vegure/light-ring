@@ -1,9 +1,45 @@
 {
   "airwires": 0,
+  "assembly": "D",
+  "checked_at": "2026-12-29T13:12:19+08:00",
   "device_records_matching_approved_per_side": 290,
   "drc": 0,
   "erc": 0,
   "failed_checks": 0,
+  "group_counts": [
+    {
+      "count": 0,
+      "name": "Clearance Error"
+    },
+    {
+      "count": 0,
+      "name": "Clearance Error in the same footprint"
+    },
+    {
+      "count": 0,
+      "name": "Physical Error"
+    },
+    {
+      "count": 0,
+      "name": "Differential Pair Error"
+    },
+    {
+      "count": 0,
+      "name": "Connection Error"
+    },
+    {
+      "count": 0,
+      "name": "Netlist Error"
+    },
+    {
+      "count": 0,
+      "name": "Panel Interference"
+    },
+    {
+      "count": 0,
+      "name": "Creepage Error"
+    }
+  ],
   "hole_to_hole_mm": 0.25,
   "native_net_length_delta_mm": {
     "MCU": 0.066642,
@@ -51,14 +87,22 @@
     ]
   },
   "reduced": 0,
+  "repour": {
+    "airwires": 0,
+    "checked_at": "2026-12-29T13:18:58+08:00",
+    "count": 8,
+    "drc": 0,
+    "failed_items": 0
+  },
   "safe_spacing_cells": 89,
-  "scope": "EDA 4.1.140. PCB assignments read from getNetRules. Schematic class selectors export empty. getNetLength includes branches. No impedance measurement.",
+  "scope": "LCEDA Pro 4.1.140, strict DRC and checkDetailed, getNetRules and getCurrentRuleConfiguration on reopened source. Historical changes in tightened_mm. Length includes branches. USB 90 ohm design intent, standard free stack, no paid impedance test or guarantee.",
   "status": "PASS",
   "th_to_smd_mm": 0.254,
   "tightened_mm": {
     "0.150 -> 0.165": 10,
     "0.200 -> 0.210": 2
   },
+  "track_to_smd_rule_mm": 0.127,
   "usb_skew_limit_mm": 0.254,
   "usb_width_gap_by_layer_mm": {
     "1": [

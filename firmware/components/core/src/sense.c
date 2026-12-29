@@ -11,7 +11,7 @@
 
 int lr_vbat_from_adc_mv(int adc_mv)
 {
-    /* R24 = 2.49 M, R25 = 1 M. Round to the nearest mV. */
+    /* R24/R25 = 249k/100k on assembly D. Both assemblies use 3.49. Round to the nearest mV. */
     return adc_mv < 0 || adc_mv > ADC_MAX_MV ? -1 : (adc_mv * 349 + 50) / 100;
 }
 

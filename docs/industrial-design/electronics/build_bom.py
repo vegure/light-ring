@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""从 仓库内的 hardware/lceda 复现 v0.6.2 主板物料表。仅使用 Python 3 标准库。"""
+"""用仓库内的 hardware/lceda 复现 v0.6.2 主板装配 D 的物料表。只用标准库。"""
 import argparse
 import csv
 import hashlib
@@ -11,9 +11,28 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 
-BASE = "https://github.com/vegure/light-ring/blob/main/hardware/lceda/"
-MANIFEST = "2d24d9855560fa116918c1a4367a19014de3e7b0612e467f4b3872162ccdc053"
+BASE = "../../../hardware/lceda/"
+# Pin the actual production inputs, independent of changes to explanatory notes.
+RELEASE_INPUTS = {
+    "LightRing-v0.6.2/pcb/light-ring.epcb2": "e3fea03517a355a7eff532ed564a403edbc1fab73627367b9dbe5e55417ddde5",
+    "release/LightRing-v0.6.2-Gerber.zip": "696edcb69794461ab68515b202322eca959a07cdd886eda4b4a671ac0fb16000",
+    "release/LightRing-v0.6.2-Stencil.zip": "cee12e45eecb617e385a719975ec15aee6829bfff252c71fe74d3f139cc965c2",
+    "release/Main_BOM.xlsx": "7b7b7c075a9ebc5a1ea960e0420ef85f6238dfbab7dd510656ba21fa1ed6606f",
+    "release/Main_CPL.xlsx": "c65ee516b1985d2f6eab71c8713f004dda074386437805c8086a90aa4dbb4369",
+    "release/Manual_NTC.csv": "6366d18f8ec9c3a4a178759f2b6087ce9d1f53b8623685b59ba83fe49782490d",
+    "verification/placements.csv": "b98cf56e65bdee15753403714c112cfbb0ba65b0180a8ded4847c18af467941e",
+    "verification/sourcing.csv": "ed80cfe7899e31ee4e9f15ec4d12cd0fa03ec1da21f9a1d2c0697e804fbc0bc1",
+}
 DNP = "C5 C25 C30 C31 D2 Q4 R5 U10 U11".split()
+# Pin the affected groups separately. In particular, R24 and R25 must change together.
+ASSEMBLY_D = {
+    "C7468291": ("FRP0402F1003TS", "100k", "R6 R7 R8 R9 R12 R14 R19 R25 R26 R29 R30 R38 R39 R40 R41 R47 R51"),
+    "C7468283": ("FRP0402F1000TS", "100", "R10 R20 R31 R32 R33 R34 R35"),
+    "C7468310": ("FRP0402F1001TS", "1k", "R11"),
+    "C7468294": ("FRP0402F1002TS", "10k", "R13 R21 R28 R44 R53"),
+    "C56267418": ("FRP0402F1503TS", "150k", "R42"),
+    "C2076822": ("ERJ2RKF2493X", "249k", "R24 R27"),
+}
 ESP = "https://www.espressif.com/sites/default/files/documentation/esp32-s3-mini-1_mini-1u_datasheet_en.pdf"
 ADI = "https://www.analog.com/media/en/technical-documentation/data-sheets/max98357a-max98357b.pdf#page=33"
 SPEAKER = "https://www.sameskydevices.com/product/resource/cms-160903-18sp-x8.pdf#page=2"
@@ -26,7 +45,10 @@ NOTES = {
     "D1": "VBUS 瞬态抑制", "D3": "CC 防静电", "D101": "RGB 灯珠，V 标记指一脚",
     "J1": "USB-C，按 Ref 复核，四个壳脚另查补焊",
     "Q1": "电池低端保护双管", "Q2": "灯环高边开关", "Q3": "开关和充电许可",
-    "R3": "输入限流设定", "R4": "充电电流设定", "R15": "灯环直供，必须装",
+    "R3": "输入限流，客供松下原型号连续剪带", "R4": "充电电流设定", "R15": "灯环直供，必须装",
+    "R6": "含 R25 电池分压下臂、CC 采样与充电使能", "R10": "含保护电源滤波与 LED 数据串阻",
+    "R11": "U3 保护检测", "R13": "含 RT2 采样与电芯温窗",
+    "R24": "R24 电池分压上臂，R27 板温上拉", "R42": "与 RT1 并联",
     "R36": "USB 数据串阻", "RT1": "板温 NTC，100 kΩ", "SW1": "中心按键",
     "U1": "USB 数据保护", "U2": "线性充电与电源路径，顶部贴 RT2",
     "U3": "单节锂电保护", "U4": "3.3 V 稳压", "U5": "灯带数据电平转换",
@@ -45,12 +67,14 @@ def require(test, note):
 def files(base):
     """锁定发布输入，不读取查价工作簿或原始 EDA 全量 BOM。"""
     manifest = (base / "verification/SHA256SUMS").read_text(encoding="utf-8")
-    require(hashlib.sha256(manifest.encode()).hexdigest() == MANIFEST, "请使用 v0.6.2 主板的发布清单")
     sums = {path: digest for digest, path in (row.split(None, 1) for row in manifest.splitlines())}
+    require(len(sums) == len(manifest.splitlines()), "发布清单路径重复")
 
     def read(name):
         data = (base / name).read_bytes()
-        require(hashlib.sha256(data).hexdigest() == sums["hardware/lceda/" + name], "发布文件有变动 " + name)
+        digest = hashlib.sha256(data).hexdigest()
+        require(digest == RELEASE_INPUTS[name], "装配 D 生产输入有变动 " + name)
+        require(digest == sums["hardware/lceda/" + name], "发布清单与生产文件不符 " + name)
         return data
 
     return read
@@ -126,7 +150,17 @@ def build(base):
     positions = table(read("verification/placements.csv"))
     mpns = {r["LCSC"]: r for r in source}
     sites = {r["Reference"]: r for r in positions}
-    require(len(bom) == len(source) == len(mpns) == len(set(r[0] for r in bom)) == 48, "物料归并异常")
+    require(len(bom) == len(source) == len(mpns) == len(set(r[0] for r in bom)) == 46, "物料归并异常")
+    require({r[3] for r in bom} == set(mpns), "工程与供料表的立创编号不符")
+    for code, (model, value, refs) in ASSEMBLY_D.items():
+        m = mpns[code]
+        require(m["MPN"] == model and m["Package"] == "0402" and
+                set(m["Designator"].split(",")) == set(refs.split()), "装配 D 料组不符 " + code)
+        for ref in refs.split():
+            a = fitted[ref][0]
+            require(a["Value"] in (value, value + " 1%") and a["LCSC"] == code, "装配 D 标值不符 " + ref)
+    require(mpns["C543790"]["MPN"] == "ERJU2RD1201X" and
+            mpns["C543790"]["Designator"] == "R3", "R3 必须是指定的输入限流电阻")
     require(len(cpl) == len(positions) == len(sites) == len(fitted) == 250, "实装数量不符")
     require(set(fitted) == set(sites) == {r[0] for r in cpl}, "实装位号不符")
     parts, details = [], []
@@ -167,6 +201,9 @@ def build(base):
         value = max(values, key=len) if refs[0][0] in "RC" and refs[0] != "RT1" else ""
         if value:
             require(all(value.startswith(x) for x in values), "同料出现不同标值 " + code)
+        if code in ASSEMBLY_D:
+            # Expanded tolerance for procurement only. placements.csv keeps the literal EDA label.
+            value = ASSEMBLY_D[code][1] + " ±1%"
         note = NOTES.get(refs[0], "")
         if value:
             value = value.replace("uF", " µF").replace("nF", " nF").replace("/25V", " · 25 V")
@@ -182,7 +219,7 @@ def build(base):
     def extra(category, ref, brand, item, n, unit, desc, link):
         parts.append([category, ref, brand, item, "", "", link, "", n, n*5, unit, "", "", "", desc])
 
-    extra("裸板", "PCB", "", "Light Ring v0.6.2", 1, "片", "Ø74 mm 四层 1.6 mm，另传工艺确认单",
+    extra("裸板", "PCB", "", "Light Ring v0.6.2 · 装配 D", 1, "片", "Ø74 mm 四层 1.6 mm，3313 叠层、沉金 1 µin，阻抗管控选「无要求」",
           BASE+"release/LightRing-v0.6.2-Gerber.zip")
     manual = table(read("release/Manual_NTC.csv"))
     for r in manual:
@@ -203,11 +240,13 @@ def build(base):
 def markdown(parts):
     smt = [r for r in parts if r[0] == "SMT"]
     lines = [
-        "# 主板物料总表 · v0.6.2", "",
+        "# 主板物料总表 · v0.6.2 · 装配 D", "",
         "[返回电路与制造](README.md) · [总表 CSV](bom.csv) · [逐位号 CSV](placements.csv) · "
         "[生产 BOM]("+BASE+"release/Main_BOM.xlsx) · [贴片坐标]("+BASE+"release/Main_CPL.xlsx)", "",
         "每套用 **1 块裸板、250 件贴片和 3 只后焊探头**。五套净用 5 块板、1,250 件贴片和 15 只探头。"
-        "另备线束、绝缘材料等。数量未加损耗、料带和起订量，价格及可用库存需重新确认。", "",
+        "另备线束、绝缘材料等。数量未加损耗、料带和起订量。见[五套用量与价格](pricing/README.md)。", "",
+        "**按装配 D 配料。** 丝印仍为 v0.6.2。R24 用 249 kΩ（C2076822），R25 用 100 kΩ（C7468291），"
+        "两颗一起核对。R3 仍为松下原型号，五套按 [50 颗连续剪带客供](pricing/evidence/R3-CT.png)估价，入库后再上机。", "",
         "**工厂贴片请使用原始两张 XLSX。** 本页和两个 CSV 供核料。C 号链接到 LCSC，旁边的「贴片」进入嘉立创 SMT 查料。"
         "后焊探头按原厂完整型号采购，发布表未指定立创编号。", "",
         "## 裸板、手装与另备", "",
@@ -222,7 +261,7 @@ def markdown(parts):
         "", "两只 104NT 用在不同位置，电芯温度窗口和 RT2 各一只。另有一只 103AT 给 U2 的 TS。"
         "三只探头各用两根独立绝缘线。RT1 已贴在板上。电池、天线、扬声器的数字按配置需要列出，不能作为具体电芯或负载已获批准的依据。", "",
         "## 双面贴片", "",
-        "按制造商、完整型号和立创编号合并，合计 **48 种，正面 153 位，背面 97 位**。正 / 背为每板件数。"
+        "按制造商、完整型号和立创编号合并，合计 **46 种，正面 153 位，背面 97 位**。正 / 背为每板件数。"
         "位号的连续段包含两端，逐位号 CSV 保留各自的数值、板面、坐标、角度和膏窗数。", "",
         "**C26、C27 先核批次。** [TDK 验料说明]("+BASE+"verification/tdk.md)列出的商城附件是普通系列。"
         "须同时核对软端头目录号和实际卷标，缺一暂停贴装。", "",
@@ -269,7 +308,7 @@ def main():
         else:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(data)
-    print("核对完成。48 种贴片共 250 位，正 153 背 97，独立后焊探头 3 只。")
+    print("装配 D 核对完成。46 种贴片共 250 位，正 153 背 97，独立后焊探头 3 只。")
 
 
 if __name__ == "__main__":

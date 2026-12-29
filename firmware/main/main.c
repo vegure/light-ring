@@ -20,7 +20,7 @@
 #define SLOW_PERIOD_MS 100 /* battery and temperature */
 #define LOG_PERIOD_MS 5000
 #define MAX_DT_MS 100
-#define VBAT_SETTLE_MS 600 /* (2.49M || 1M) x 100 nF = 71 ms nominal */
+#define VBAT_SETTLE_MS 600 /* C19 nominal RC is 7.13 ms on assembly D and 71.35 ms on original boards */
 
 static const char *TAG = "main";
 

@@ -22,7 +22,11 @@ def replay(scene, data, jobs):
     xy, hashes = sources(scene)
     require(meta["scene_sha256"] == hashes and sha(CHECKS) == meta["checks_sha256"], "CAD manifest")
     require(meta["reflectance"] == surfaces(hashes), "Assembly materials")
-    for name, expected in meta["core_sha256"].items():
+    expected_core = dict(meta["core_sha256"])
+    assembly = json.loads((HERE.parent/"assembly-D.json").read_text())
+    if sha(data/"inputs.json") == assembly["optics_archive_sha256"]:
+        expected_core.update(assembly["core_sha256"])
+    for name, expected in expected_core.items():
         require(sha(CORE/name) == expected, name)
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp)

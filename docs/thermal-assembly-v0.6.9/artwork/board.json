@@ -1,7 +1,7 @@
 {
  "sources": {
-  "hardware/lceda/release/LightRing-v0.6.2-Gerber.zip": "f7bc6214f90a723deedd23142a946c0454ce76aefaf213a09c77886809269d5c",
-  "hardware/lceda/verification/placements.csv": "64f6ef88dbd7ba76fc0df1167cdb71b36684f0d2d31fef0d646b72a31e586671"
+  "hardware/lceda/release/LightRing-v0.6.2-Gerber.zip": "696edcb69794461ab68515b202322eca959a07cdd886eda4b4a671ac0fb16000",
+  "hardware/lceda/verification/placements.csv": "b98cf56e65bdee15753403714c112cfbb0ba65b0180a8ded4847c18af467941e"
  },
  "grid_mm": 0.025,
  "area": {

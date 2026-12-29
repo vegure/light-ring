@@ -1,5 +1,5 @@
 {
-  "hardware/lceda/verification/placements.csv": "64f6ef88dbd7ba76fc0df1167cdb71b36684f0d2d31fef0d646b72a31e586671",
+  "hardware/lceda/verification/placements.csv": "b98cf56e65bdee15753403714c112cfbb0ba65b0180a8ded4847c18af467941e",
   "docs/power-v0.6.2/spots.json": "c85e7f507344e17528ac00d15c5f6d595168642c971eece1cce1d0e4a764885e",
   "firmware/components/core/include/lr/app.h": "be0cfb254694b225d93494500a5c661a727c86b0bcfaec9a0c816f42ced78cfc",
   "firmware/components/core/include/lr/audio.h": "4eb2662d694ffbf174a0178e6ee87d5c3d0f0dc32c722948ef6db044cc05a13f",
@@ -17,7 +17,7 @@
   "firmware/components/core/src/effects.c": "dbf9fda45b36a48cb5ab8a83c11dd511222993a19c6ff4e80b5b73f9e811cdeb",
   "firmware/components/core/src/magcal.c": "c452f078661cfbc2f4ad3d268917e6261ed39ab5224da10c018f46f6262bed07",
   "firmware/components/core/src/motion.c": "531e75fcc4b370e9dc1903b4f8fd7c3117a3d0656a9d095cc14545eda4b78276",
-  "firmware/components/core/src/power.c": "a39f6d1577fe6421dffbf3244d28b75af27e08610af3cf8405704639a6aa7201",
+  "firmware/components/core/src/power.c": "0458bb2cba8a80a029657b033784455ebd38e1be0d5bedaa69e710c9fa5c92d1",
   "firmware/components/core/src/ring.c": "20db02b3e63765cff549938e13558cd6ea711b10d3b88c7f8366adcd0fa58926",
-  "firmware/components/core/src/sense.c": "9db0298bf67aabe1ee6cd82e9b6b238704a8cc43d702e4a4bf6ed415f67a03e3"
+  "firmware/components/core/src/sense.c": "50821d207ace00ce0ab2c10763eb5cc262a6d07c2dbfc29ca54801b5c5f183db"
 }

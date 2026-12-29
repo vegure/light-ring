@@ -12,7 +12,7 @@ import zipfile
 import numpy as np
 
 from catalogue import CASES, DETAIL
-from verify import REF, HERE, checks, read_series, fingerprint, frames, norm
+from verify import REF, HERE, checks, read_series, fingerprint, frames, norm, reference_signature
 
 
 def arr(values):
@@ -28,7 +28,7 @@ def rounded(v):
 
 
 def data(folder):
-    sig = fingerprint()
+    sig = fingerprint() if folder is not None else reference_signature()
     bundle = None
     stats = {}
     if folder is None:

@@ -1,22 +1,51 @@
-# 电路与制造 · 主板 v0.6.2
+# 电路与制造 · 主板 v0.6.2 · 装配 D
 
-[按位号、型号和立创编号检索](https://vegure.github.io/light-ring/#bom) · [旋转看灯面](https://vegure.github.io/light-ring/v0.6.9/#face) · [查看背面](https://vegure.github.io/light-ring/v0.6.9/#reverse) · [下载分工序生产文件](https://vegure.github.io/light-ring/#downloads)
+[装配 D 位号、型号与立创编号](bom.md) · [逐位坐标](placements.csv) · [五套计价](pricing/README.md) · [分工序生产文件][release]
 
-[返回首页](../../../README.md) · [物料总表](bom.md) · [采购核对 CSV](bom.csv) · [250 个贴装位明细](placements.csv) · [嘉立创 EDA 工程][project] · [生产文件][release]
+[返回首页](../../../README.md) · [采购核对 CSV](bom.csv) · [嘉立创 EDA 工程][project] · [旋转看灯面](https://vegure.github.io/light-ring/v0.6.9/#face) · [查看背面](https://vegure.github.io/light-ring/v0.6.9/#reverse)
 
 **一块直径 74 mm 的四层板**，正面放 76 颗可寻址 RGB 灯珠、76 颗相邻电容和一颗中心按键。背面集成 ESP32-S3 模组、麦克风、惯性传感器、磁力计、充电保护和扬声器功放。主板 v0.6.2 配合 [固件 v0.6.9][firmware] 和 [封闭机身](../../../enclosure/product/v0.6.9/README.md)。
 
 | 灯面 · 153 个贴装位 | 背面 · 97 个贴装位 |
 | :---: | :---: |
-| [![灯面 Gerber，三圈 LED 的 V 标记朝向一脚](https://github.com/vegure/light-ring/blob/main/hardware/lceda/verification/top.png?raw=true)][front] | [![背面 Gerber，USB-C 在下，J6 和 J7 改接 RT2](https://github.com/vegure/light-ring/blob/main/hardware/lceda/verification/bottom.png?raw=true)][back] |
+| [![灯面 Gerber，三圈 LED 的 V 标记朝向一脚](../../../hardware/lceda/verification/top.png)][front] | [![背面 Gerber，USB-C 在下，J6 和 J7 改接 RT2](../../../hardware/lceda/verification/bottom.png)][back] |
 
 两图由生产图层生成，均从该面正视，金色表示阻焊开窗。点击可放大。焊盘、轮廓和丝印可用于查位置，元件朝向还要对照坐标表与原厂封装。
 
-> **首件尚待厂审和台架验证。** U9 钢网、USB 阻抗和 C26/C27 批次是贴装前的关键确认项。首次上电用浮地双向电池模拟器和绝缘样块，真实电芯先断开。**禁止短接 J3 与 J5。**
+> **首件尚待厂审和台架验证。** 先确认 R3 连续剪带、富捷电阻焊盘与钢网、U9 局部网厚及 C26/C27 批次。首次上电用浮地双向电池模拟器和绝缘样块，真实电芯先断开。**禁止短接 J3 与 J5。**
 
 ## 五块主板的采购预算
 
-2026 年 12 月 29 日，裸板参数试算 ¥353.83、SMT 备料估算 ¥779.89、加工预算 ¥999.70，共约 ¥2,133.43。SMT 料库中 C543790（R3）仅余 1 颗，按 40 颗备料还差 39 颗。其余 47 种的当时库存覆盖计划。请以[价格快照与计算说明](pricing/README.md)和[逐料金额](pricing/five.csv)代替电路归档中的旧库存。台架与探头资料参照[当前固件验证](../../../firmware/VALIDATION-v0.6.9.md)和[整机热模型][heat]。
+2026 年 12 月 29 日，按境内嘉立创的四层沉金板与双面标准型 SMT 估算，**5 块 PCBA 约 ¥1,929.03，均摊 ¥385.81/块**。包含裸板参数试算 ¥153.83、元件备料 ¥791.50、贴装加工 ¥983.70。后焊用 15 只探头另约 ¥96.79。查看[计算依据与费用范围](pricing/README.md)、[逐料金额](pricing/five.csv)和[官网参数快照](pricing/evidence/setup.png)。
+
+45 种由 SMT 料库供应，快照库存均覆盖计划。输入限流电阻 R3（C543790）仍指定松下 ERJU2RD1201X。库中仅见 1 颗，预算按[同型号 50 颗剪带](pricing/evidence/R3-CT.png)全额客供，须先确认连续料带和入库条件。价格、库存和工厂接单条件尚未锁定。
+
+## 如何确认装配 D
+
+主板丝印仍为 v0.6.2。领料时用同一发布清单的 [BOM][bom] 与 [CPL][cpl]，凭 R24、R25 的标值和立创编号区分装配。**R24、R25 必须成对核对。** R24 与 R27 同为松下 ERJ2RKF2493X，R25 与 R6 同为富捷 FRP0402F1003TS。五种富捷 FRP 共 31 个贴装位，另有 R24 改用已有的松下料号。
+
+| 立创编号 | 规格 | 位号 | 上电前与首件检查 |
+| --- | --- | --- | --- |
+| [C2076822](https://www.lcsc.com/product-detail/C2076822.html) | 249 kΩ | R24、R27 | R24 为电池分压上臂，R27 为 RT1 上拉 |
+| [C7468291](https://www.lcsc.com/product-detail/C7468291.html) | 100 kΩ | R6–R9、R12、R14、R19、R25、R26、R29、R30、R38–R41、R47、R51 | R25 为分压下臂。检查 CC 双向识别、充电默认状态和 TEMP_OK |
+| [C7468283](https://www.lcsc.com/product-detail/C7468283.html) | 100 Ω | R10、R20、R31–R35 | 检查 U3 供电滤波、LED 首灯和扩展口限流 |
+| [C7468310](https://www.lcsc.com/product-detail/C7468310.html) | 1 kΩ | R11 | 复核 U3 检测支路和保护动作 |
+| [C7468294](https://www.lcsc.com/product-detail/C7468294.html) | 10 kΩ | R13、R21、R28、R44、R53 | 核对复位、RT2 曲线、电芯温窗和功放静音 |
+| [C56267418](https://www.lcsc.com/product-detail/C56267418.html) | 150 kΩ | R42 | 复测 RT1 读数、开短路和温控门限 |
+
+这六种均为 0402、±1%。按[富捷 FRP V3.0 规格书](https://datasheet.lcsc.com/datasheet/pdf/784909bedfcbd279e96fc2cb082bf2da.pdf?productCode=C56267418#page=5)，五种富捷电阻在 70 °C 的额定功率均为 100 mW，温度系数为 ±100 ppm/K。核对来料系列、批次和额定条件。现有焊盘内间距 0.48 mm、外跨度 1.56 mm、横向宽 0.64 mm。[原厂建议](https://datasheet.lcsc.com/datasheet/pdf/784909bedfcbd279e96fc2cb082bf2da.pdf?productCode=C56267418#page=12)依次为 0.50–0.60、1.30–1.60、0.40–0.60 mm。内间距小 0.02 mm、横向宽多 0.04 mm，须由贴片厂确认锡量及贴装窗口，并在首件抽查偏移、立碑和焊点。
+
+电池分压倍率仍为 3.49。C19 保持 100 nF，名义时间常数约 7.13 ms。3.7 V 下分压约 10.60 µA，比原装配多 9.54 µA。固件保留冷启动和恢复计时。负载突变时采样更容易看到短时压降，须检查低电量降档、关机反灌和深睡电流。见[新版验收步骤][charge]、[固件假设][firmware]及[整机热模型][heat]。
+
+<details>
+<summary>首件验证建议 · 两个瞬态算例</summary>
+
+以下为一阶 RC 估算，尚未得到实板波形。先用浮地电池模拟器验证。
+
+- **负载压降。** 假设 VBAT 从 3.70 V 降到 3.45 V，持续 10 ms。用 `3.45 + 0.25 × exp(−10 ms / τ)` 估算脉冲末端折回电池端的读数，原装配约 3.667 V，装配 D 约 3.512 V。D 若在此时采样，可能触发 3.55 V 的临界保护。100 ms 的采样周期也可能错过脉冲。需同步记录电源、GPIO1 和固件动作，并改变脉冲相对采样时刻的偏移。
+- **保护芯片上电。** R10 串在 VBAT 与 U3 供电端之间，C4 接到 BATN。忽略芯片耗流和电源内阻，按 4.23 V 理想阶跃、R10 下偏至 99 Ω、C4 为 100 nF 且初始无电荷计算。瞬时峰值 `V²/R` 约 181 mW，时间常数 9.9 µs，电阻吸收能量 `CV²/2` 约 0.895 µJ。峰值仅在上电瞬间出现。[富捷短时过负荷试验](https://datasheet.lcsc.com/datasheet/pdf/784909bedfcbd279e96fc2cb082bf2da.pdf?productCode=C56267418#page=6)按额定功率五倍加载 5 秒，实际接触抖动和重复冲击仍需另查。复测 U3 的供电、过流检测和保护恢复。
+
+</details>
 
 ## 拿齐同版文件
 
@@ -29,7 +58,7 @@
 | 补焊及后装 | [三只探头][manual] · [RT2 定位图][rt2] · [电芯接线][charge] | 先核对 J1 壳脚、测板，再装 RT2。两只电芯探头保持独立 |
 | 首板检验 | [台架记录表][bench] · [固件与验证][firmware] | 先用可吸收充电电流的模拟器，实测停充、回差、终压、热响应与负载电流 |
 
-单套 **48 种贴片共 250 件，另加 3 只手装探头**。五套净用 1,250 件贴片、10 只 SEMITEC 104NT 和 5 只 103AT。含这两种外接探头共 50 个型号。裸板、线束、绝缘支点、天线和可选扬声器另列在[物料总表](bom.md)。这里不计料带余量、损耗或最低起订量。
+单套 **46 种贴片共 250 件，另加 3 只手装探头**。五套净用 1,250 件贴片、10 只 SEMITEC 104NT 和 5 只 103AT。含这两种外接探头共 48 个型号。裸板、线束、绝缘支点、天线和可选扬声器另列在[物料总表](bom.md)。这里不计料带余量、损耗或最低起订量。
 
 **不要把默认导出的整张 BOM 或坐标表直接用于贴装。** PCB 共 290 个位置，去掉 31 个裸盘或孔位和 9 个空贴位才是这 250 件。原理图 BOM 还多一只不上机的 RT2。核料要选实例属性 `LCSC`，按制造商、完整型号和立创编号合并。R15 装 0 Ω 直供，R5 空贴。J6/J7 留作探头焊盘，不装连接器或压力片。
 
@@ -37,7 +66,9 @@
 
 ### 1　叠层与 USB 差分
 
-设计按 **FR-4、四层、1.6 mm、外铜 1 oz、内铜 0.5 oz、绿油白字、沉金、过孔双面盖油**。要求厂方按 JLC04161H-3313 回传实做铜厚、介质、阻焊和以下两种截面的计算结果。目标为 **90 Ω ±10%**。若换叠层或要求改线，先复核再生产。
+设计按 **FR-4、四层、1.6 mm、外铜 1 oz、内铜 0.5 oz、绿油白字、沉金 1 µin、过孔双面阻焊不开窗**。选 JLC04161H-3313 免费叠层，阻抗管控选「无要求」，不购买阻抗测试条或报告。USB 差分保留 **90 Ω 设计目标**，成品阻抗公差未承诺。若换叠层或要求改线，先复核再生产。
+
+全板 643 个导通过孔，孔径 0.30 mm、焊盘外径 0.50 mm。满足条件的过孔采用四层板默认塞油。邻近开窗无法塞油时，须先回传盖油与绝缘方案。确认 J1 壳下无裸铜，保持 LED、U7、U9 和 J1 原有开窗。
 
 | USB 主干 | 走线宽 / 铜边间距 | 等宽直段 | 参考地 |
 | --- | --- | ---: | --- |
@@ -60,12 +91,12 @@ L3 的 I²C 时钟线已绕出 U9 本体投影。装机时仍须筛查螺钉、�
 
 圆角铜盘 0.45 × 0.55 mm，中心距 0.85 mm，内间距 0.40 mm。锡膏窗已收至 0.42 × 0.52 mm。下图右侧几何沿用至本版。图中的 0.08 mm 是 U9 的工艺建议。
 
-[![U9 和 C26、C27 的铜盘、阻焊与锡膏开口改版对比](https://github.com/vegure/light-ring/blob/main/hardware/lceda/verification/pads.png?raw=true)][pads]
+[![U9 和 C26、C27 的铜盘、阻焊与锡膏开口改版对比](../../../hardware/lceda/verification/pads.png)][pads]
 
 ## 贴装与后焊
 
 - 坐标以 mm 计，板心为 (100, −100)，底面无需手工镜像。J1 和 U7 采用封装参考点，须在工厂预览中核吸取点与零度。J1 背面 (100, −134.65)，180°。U7 背面 (90.2524, −127.4912)，0°。
-- 保护 U7 进音处的 Ø0.50 mm 非镀声孔，检查 J1 壳脚补焊及壳下 VBUS、VLED 过孔盖油绝缘。灯面 V 标记指向 LED 一脚。U6 必须是带外接天线座的 `ESP32-S3-MINI-1U-N8`，避免按旧封装库名误配 S2。
+- 保护 U7 进音处的 Ø0.50 mm 非镀声孔，检查 J1 壳脚补焊及壳下 VBUS、VLED 过孔的阻焊绝缘。灯面 V 标记指向 LED 一脚。U6 必须是带外接天线座的 `ESP32-S3-MINI-1U-N8`，避免按旧封装库名误配 S2。
 - 板载 U15 已占用 J12 第 5–8 脚，勿接旧功放板。普通版 J15/J16 悬空。选装扬声器前核对阻抗、功率及[无滤波时串联电感大于 10 µH 的要求][amp]。两端为桥接输出，均不得接地或接示波器地夹。
 
 | 位置 | 接法 | 实际作用 |
@@ -89,15 +120,15 @@ L3 的 I²C 时钟线已绕出 U9 本体投影。装机时仍须筛查螺钉、�
 
 | 检查记录 | 结果与范围 |
 | --- | --- |
-| [专业版网表][net] · [规则][rules] | 10 张原理图，板上 870 个编号脚，846 个接入 150 条网络，24 个 NC。发布记录中 ERC、DRC、飞线均为 0。原理图另有 RT2 两脚 |
+| [专业版网表][net] · [规则][rules] | 10 张原理图，板上 870 个编号脚，846 个接入 150 条网络，24 个 NC。原理图另有 RT2 两脚。编辑器检查的运行时间与适用范围见[工程记录][details] |
 | [Gerber 与钻带][fab] | 883 个编号焊盘，643 个过孔、4 个 J1 镀槽、7 个非镀孔。重建连接无开短路。异网铜距最小约 0.131 mm，非镀孔至铜 0.207 mm，板边至铜 0.242 mm，过孔钻边至开窗 0.110 mm |
-| [贴片与钢网][sites] | 9 个空贴位共去掉 33 个锡膏开口。实装正面 460、背面 362。默认全量导出须重新筛选 |
+| [贴片与钢网][sites] | 9 个空贴位共去掉 33 条锡膏记录。实装正面 460、背面 362 条，J1 含 4 对重叠开口。默认全量导出须重新筛选 |
 
 这些数值来自源文件和生产图形，未包含板厂蚀刻、钻偏、贴装和装配误差。[查看完整工程说明][details]。
 
 ## 复核物料表
 
-在[完整仓库][tag]的本页目录下执行。只用 Python 标准库，无需联网。依次复查发布工程与接线、三份派生表和报价数据。两项均不能替代专业版 DRC 和板厂 DFM。
+在[完整仓库][tag]的本页目录下执行。只用 Python 标准库，无需联网。依次复查发布工程与接线、三份派生表和报价数据。仍须进行专业版 DRC 和板厂 DFM。
 
 ```sh
 H="../../../hardware/lceda"
@@ -106,33 +137,33 @@ python3 -B build_bom.py "$H" --check
 python3 -B pricing/calculate.py --check
 ```
 
-[生成脚本](build_bom.py)核对[发布文件摘要][sums]、板端实装属性、BOM、CPL、物料记录、坐标、钻带及钢网。去掉 `--check` 可在本目录重建三份表。库存与单价单独保存在[询价目录](pricing/)。
+[生成脚本](build_bom.py)核对 8 份直接输入与[发布文件摘要][sums]、板端实装属性、BOM、CPL、物料记录、坐标、钻带及钢网。去掉 `--check` 可在本目录重建三份表。库存与单价单独保存在[询价目录](pricing/)。
 
-[tag]: https://github.com/vegure/light-ring/tree/main
-[project]: https://github.com/vegure/light-ring/tree/main/hardware/lceda/LightRing-v0.6.2
-[release]: https://github.com/vegure/light-ring/tree/main/hardware/lceda/release
-[entry]: https://github.com/vegure/light-ring/blob/main/hardware/lceda/LightRing-v0.6.2/LightRing-v0.6.2.eprj3
-[pcb]: https://github.com/vegure/light-ring/blob/main/hardware/lceda/LightRing-v0.6.2/pcb/light-ring.epcb2
-[front]: https://github.com/vegure/light-ring/blob/main/hardware/lceda/verification/top.png
-[back]: https://github.com/vegure/light-ring/blob/main/hardware/lceda/verification/bottom.png
-[pads]: https://github.com/vegure/light-ring/blob/main/hardware/lceda/verification/pads.png
-[gerber]: https://github.com/vegure/light-ring/blob/main/hardware/lceda/release/LightRing-v0.6.2-Gerber.zip
-[process]: https://github.com/vegure/light-ring/blob/main/hardware/lceda/release/LightRing-v0.6.2-process.txt
-[bom]: https://github.com/vegure/light-ring/blob/main/hardware/lceda/release/Main_BOM.xlsx
-[cpl]: https://github.com/vegure/light-ring/blob/main/hardware/lceda/release/Main_CPL.xlsx
-[manual]: https://github.com/vegure/light-ring/blob/main/hardware/lceda/release/Manual_NTC.csv
-[stencil]: https://github.com/vegure/light-ring/blob/main/hardware/lceda/release/LightRing-v0.6.2-Stencil.zip
-[rt2]: https://github.com/vegure/light-ring/blob/main/hardware/lceda/assembly/rt2.md
-[wire]: https://github.com/vegure/light-ring/blob/main/hardware/lceda/assembly/rt2.svg
-[charge]: https://github.com/vegure/light-ring/blob/main/hardware/lceda/assembly/charge.md
-[tdk]: https://github.com/vegure/light-ring/blob/main/hardware/lceda/verification/tdk.md
-[sites]: https://github.com/vegure/light-ring/blob/main/hardware/lceda/verification/placements.csv
-[details]: https://github.com/vegure/light-ring/blob/main/hardware/lceda/README.md
-[net]: https://github.com/vegure/light-ring/blob/main/hardware/lceda/verification/netlist.json
-[rules]: https://github.com/vegure/light-ring/blob/main/hardware/lceda/verification/rules.json
-[fab]: https://github.com/vegure/light-ring/blob/main/hardware/lceda/verification/fabrication.json
-[usb]: https://github.com/vegure/light-ring/blob/main/hardware/lceda/verification/usb.json
-[sums]: https://github.com/vegure/light-ring/blob/main/hardware/lceda/verification/SHA256SUMS
+[tag]: ../../../
+[project]: ../../../hardware/lceda/LightRing-v0.6.2
+[release]: ../../../hardware/lceda/release
+[entry]: ../../../hardware/lceda/LightRing-v0.6.2/LightRing-v0.6.2.eprj3
+[pcb]: ../../../hardware/lceda/LightRing-v0.6.2/pcb/light-ring.epcb2
+[front]: ../../../hardware/lceda/verification/top.png
+[back]: ../../../hardware/lceda/verification/bottom.png
+[pads]: ../../../hardware/lceda/verification/pads.png
+[gerber]: ../../../hardware/lceda/release/LightRing-v0.6.2-Gerber.zip
+[process]: ../../../hardware/lceda/release/LightRing-v0.6.2-process.txt
+[bom]: ../../../hardware/lceda/release/Main_BOM.xlsx
+[cpl]: ../../../hardware/lceda/release/Main_CPL.xlsx
+[manual]: ../../../hardware/lceda/release/Manual_NTC.csv
+[stencil]: ../../../hardware/lceda/release/LightRing-v0.6.2-Stencil.zip
+[rt2]: ../../../hardware/lceda/assembly/rt2.md
+[wire]: ../../../hardware/lceda/assembly/rt2.svg
+[charge]: ../../../hardware/lceda/assembly/charge.md
+[tdk]: ../../../hardware/lceda/verification/tdk.md
+[sites]: ../../../hardware/lceda/verification/placements.csv
+[details]: ../../../hardware/lceda/README.md
+[net]: ../../../hardware/lceda/verification/netlist.json
+[rules]: ../../../hardware/lceda/verification/rules.json
+[fab]: ../../../hardware/lceda/verification/fabrication.json
+[usb]: ../../../hardware/lceda/verification/usb.json
+[sums]: ../../../hardware/lceda/verification/SHA256SUMS
 [firmware]: ../../../firmware/README.md
 [heat]: ../../thermal-assembly-v0.6.9/README.md
 [bench]: ../../power-v0.6.2/README.md

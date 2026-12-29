@@ -73,8 +73,14 @@ def load(folder):
     require(meta["scan_seed"] == SEED and meta["scan_samples"] == N_SCAN and meta["optical"] == OPTICAL
             and meta["high_transmission"] == HIGH and meta["high_b_variants"] == TEST_B
             and meta["dimensions_mm"] == {k: list(v) for k, v in DIMENSIONS.items()}, "Scan plan")
+    # Keep the recorded solver and result hashes intact. For the original
+    # dataset only, verify the D placement reader against its reviewed hash.
+    assembly = json.loads((HERE.parent/"assembly-D.json").read_text())
+    archived = sha(folder/"inputs.json") == assembly["optics_archive_sha256"]
     for root, key in ((HERE, "script_sha256"), (folder, "results_sha256")):
         for name, h in meta[key].items():
+            if archived and key == "script_sha256" and name == "transport.py":
+                h = assembly["optics_transport_sha256"]
             require(sha(root/name) == h, f"Archive mismatch in {name}")
     with (folder/"leds.csv").open() as f:
         rows = list(csv.DictReader(f))

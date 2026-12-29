@@ -2,13 +2,13 @@
 
 一枚直径 84 mm 的桌面光环。按中心键切换氛围、音乐律动、水平提示、转盘和指南针。三圈共 76 颗 RGB 灯，声音和倾斜都能改变灯效。
 
-**[播放 48 秒宣传片](https://vegure.github.io/light-ring/#product)**　·　[28 秒竖版](https://vegure.github.io/light-ring/media/short-v0.6.9.mp4)　·　[在线分解整机](https://vegure.github.io/light-ring/v0.6.9/#explode)　·　[查物料与五套预算](https://vegure.github.io/light-ring/#bom)
+**[播放 48 秒宣传片](https://vegure.github.io/light-ring/#product)**　·　[28 秒竖版](https://vegure.github.io/light-ring/media/short-v0.6.9.mp4)　·　[在线分解整机](https://vegure.github.io/light-ring/v0.6.9/#explode)　·　[查装配 D 物料与五套预算](docs/industrial-design/electronics/pricing/README.md)
 
 https://github.com/user-attachments/assets/0e024a7f-6521-4288-a5b4-ce4f2d986c9a
 
 [横版高清与中文字幕](https://vegure.github.io/light-ring/#product)　·　[分镜与 4K 原图](video/v0.6.9/README.md)　·　[固件与按键操作](firmware/README.md)　·　[历史演示](video/history/README.md)
 
-> **v0.6.9 · 首件试制前**　结构和固件为 v0.6.9，主板为 v0.6.2。影片由装配模型、固件灯帧与模拟光场渲染。装配、温升和光效均待实物验证。音乐模式使用麦克风，当前装配不含扬声器。水平提示用于粗略找平，指南针需校准后在电池供电、远离磁扰、静置时观察。
+> **v0.6.9 · 首件试制前**　结构和固件为 v0.6.9，主板为 v0.6.2 装配 D。影片由装配模型、固件灯帧与模拟光场渲染。装配、温升和光效均待实物验证。音乐模式使用麦克风，当前装配不含扬声器。水平提示用于粗略找平，指南针需校准后在电池供电、远离磁扰、静置时观察。
 
 [四层主板](#四层主板)　/　[结构与装配](#结构与装配)　/　[嘉立创打样预算](#嘉立创打样预算)　/　[热仿真](#热仿真)　/　[光学仿真](#光学仿真)　/　[制造文件](#制造文件)
 
@@ -16,17 +16,19 @@ https://github.com/user-attachments/assets/0e024a7f-6521-4288-a5b4-ce4f2d986c9a
 
 [![正面 36、24、16 颗灯与中心键。背面布置主控、传感器、功放与电源。](docs/industrial-design/images/pcb.png)](https://vegure.github.io/light-ring/v0.6.9/#reverse)
 
-**[交互查 250 个贴装位置](https://vegure.github.io/light-ring/#bom)** · [嘉立创 EDA 工程](hardware/lceda/LightRing-v0.6.2/) · [电路与投产确认项](docs/industrial-design/electronics/README.md) · [按料号查看 BOM](docs/industrial-design/electronics/bom.md)
+**[查 250 个贴装位置](docs/industrial-design/electronics/placements.csv)** · [10 页原理图](hardware/lceda/verification/LightRing-v0.6.2-D-Schematic.pdf) · [嘉立创 EDA 工程](hardware/lceda/LightRing-v0.6.2/) · [电路与投产确认项](docs/industrial-design/electronics/README.md) · [按料号查看 BOM](docs/industrial-design/electronics/bom.md)
 
 | 功能 | 器件与设计 | 首件要点 |
 | --- | --- | --- |
 | 主控与发光 | U6 ESP32-S3-MINI-1U-N8，D101–D176 为 WS2812B-2020-V6。正面 153 位，背面 97 位 | 逐灯核对方向、颜色、位序和实际电流。无线功能另需天线 |
 | 拾音与姿态 | U7 ICS-43434，U8 LSM6DS3TR-C，U9 MMC5603NJ，U15 MAX98357A | 保护 U7 的 Ø0.50 mm 声孔，复核 U9 方向及磁扰。功放默认关断 |
 | 电源与温控 | U2 BQ24074，603450 / 1,000 mAh 参考包。两路板温取高值，另有独立的电池温度保护 | 3 只后焊 NTC 单独备料。参考包与充电器仍有 [5 mV 容差重叠](docs/industrial-design/electronics/README.md#接真电芯前)，先用电池模拟器核验 |
-| 制板与 USB | Ø74 mm、四层 FR-4、1.6 mm、外铜 1 oz / 内铜 0.5 oz、绿油白字、沉金 | 指定 JLC04161H-3313，L4 与 L3 均须按工厂实做叠层复算 90 Ω ±10% 差分阻抗 |
+| 制板与 USB | Ø74 mm、四层 FR-4、1.6 mm、外铜 1 oz / 内铜 0.5 oz、绿油白字、沉金 | 采用免费 JLC04161H-3313，90 Ω 为差分设计目标。不购买精密阻抗管控。首件核对叠层，测试正反插、枚举、烧录与传输 |
 | 印刷与贴装 | U9 为 0.40 mm 节距 WLP，4 个 Ø0.24 mm 锡膏开口。C26、C27 为软端头电容 | 局部 0.08 mm 钢网待厂方批准。核对 C49296929 批次卷标，查 U2、U9、U15 隐蔽焊点 |
 
-原生工程检查覆盖 10 页原理图，PCB 有 290 个位置，含不贴装和机械位。48 种贴片料逐位匹配 BOM 与 CPL。工程接线、位号和层数检查不能替代工厂 DFM、实测阻抗或首件焊接检查。[制造与贴装工程确认单](hardware/lceda/release/LightRing-v0.6.2-process.txt)需随生产资料单独核对。
+**领料按装配 D 核对，板上仍印 v0.6.2。** 保留 76 颗灯的位置、顺序、型号和原有灯效逻辑。5 种富捷 FRP 共用在 31 个位置。R24 改用 R27 的 249 kΩ，R25 改用 R6 的 100 kΩ，两处都须贴装，勿混用原阻值。分压倍率仍为 3.49，3.7 V 时分压电流增加约 9.54 µA，首件需测静态电流与欠压动作。[32 个位号的变化](hardware/lceda/verification/changes-D.csv) · [电池采样验收](hardware/lceda/assembly/charge.md)
+
+原生工程 10 页、290 个板端位置，严格 ERC、DRC 及飞线为零。46 种机贴料逐位匹配 250 个实装位。四层铜与钻孔按成品文件独立复核，150 个网络未发现开短路。详见[核查报告](hardware/lceda/verification/CHECK_D.md)及[生产文件](hardware/lceda/release/)。送厂须附[工艺确认单](hardware/lceda/release/LightRing-v0.6.2-process.txt)，本分支以同批文件为准。公开 Pages 上的展示和早期归档可能仍对应原装配。
 
 ## 结构与装配
 
@@ -49,14 +51,14 @@ https://github.com/user-attachments/assets/0e024a7f-6521-4288-a5b4-ce4f2d986c9a
 
 | 项目 | 5 套 | 依据及边界 |
 | --- | ---: | --- |
-| 裸 PCB | ¥353.83 | [官网参数](docs/industrial-design/electronics/pricing/evidence/setup.png) · 板费 50、沉金 103.83、阻抗管控 200。过孔处理按 Gerber 与工艺单确认 |
-| SMT 元器件 | ¥779.89 | [逐料库存与价格](docs/industrial-design/electronics/pricing/five.csv) · 净用 1,250 件，含预留共 1,960 件。已含缺料占位 |
-| 双面 SMT 加工 | ¥999.70 | [费率推导](docs/industrial-design/electronics/pricing/README.md) · 按 813 个贴片铜盘/板预估，含 J1 和 X 光预留，特殊钢网另核 |
-| **PCBA 小计** | **¥2,133.43** | 约 ¥426.69/块。正式 SMT 报价仍需审核及核料 |
+| 裸 PCB | ¥153.83 | [官网参数](docs/industrial-design/electronics/pricing/evidence/setup.png) · 四层板 50、1 µin 沉金 103.83、阻抗管控 0。临近焊盘的过孔需确认盖油和绝缘 |
+| SMT 元器件 | ¥791.50 | [逐料库存与价格](docs/industrial-design/electronics/pricing/five.csv) · 净用 1,250 件，含预留 1,895 件。45 种公库料 ¥762.04，R3 另按 50 颗剪带 ¥29.45。按未舍入金额求和 |
+| 双面 SMT 加工 | ¥983.70 | [费率推导](docs/industrial-design/electronics/pricing/README.md) · 标准型双面、46 种上料、每板按 813 点估计，含 J1 和 30 颗 X 光检查预留，特殊钢网另核 |
+| **PCBA 小计** | **¥1,929.03** | 约 ¥385.81/块。正式价格以工厂审板、核料及计点为准 |
 | SLA 正式件 | ¥188.90 | [官网试算截图](enclosure/product/v0.6.9/production/evidence/five.png) · 120 小时档，25 件，未税未含运费 |
-| **PCBA 加正式打印件** | **¥2,322.33** | 约 ¥464.47/套。不同税费口径的预算合计，未计电池、手装探头、导热件、五金、工装、整机装配和运费等 |
+| **PCBA 加正式打印件** | **¥2,117.93** | 约 ¥423.59/套。未统一税费口径，电池、手装探头、导热件、五金、工装、整机装配和运费等另计 |
 
-**R3 尚未齐料。** [松下 ERJU2RD1201X / C543790](https://www.jlc-smt.com/lcsc/search?q=C543790) 当时仅见 1 颗，净用 5 颗还差 4 颗，计划备 40 颗还差 39 颗。以 ¥0.235/颗暂列 ¥9.40。其余 47 种库存当时覆盖计划，共 ¥770.49，未锁料。原始板件归档中的旧库存只供追溯。[查询同型号采购线索与计价方法](docs/industrial-design/electronics/pricing/README.md)
+**R3 须落实客供。** [松下 ERJU2RD1201X / C543790](https://www.jlc-smt.com/lcsc/search?q=C543790) 的公库快照仅 1 颗，净用 5 颗，差 4 颗。预算采用[同型号整段剪带](docs/industrial-design/electronics/pricing/evidence/R3-CT.png)单独采购并预入库，不混用公库余料。先确认带长、型号及交期。每套 3 只手装 NTC 另计，五套约 ¥96.79。单算 PCBA 与这批探头约 ¥2,025.82，未含手装工费。
 
 ### SLA 打印参数
 
@@ -66,7 +68,7 @@ https://github.com/user-attachments/assets/0e024a7f-6521-4288-a5b4-ce4f2d986c9a
 | 暗扣上盖、键帽 | 8001 半透明，不细磨、不喷油 | ¥58.75 + ¥8.85 | 1.50 mm 扣臂、0.60 mm 根缝、0.80 mm 槽底、0.10 mm 键帽空程 |
 | 下隔光架、连续上环 | 9600 哑光白，原面 | ¥8.85 + ¥8.85 | 1.00 mm 薄壁、环件翘曲、串光与四点实测压缩量 |
 
-正式件选 72 / 48 小时档分别为 ¥202.90 / ¥385.80。按 120 小时档，5 套另加一组 9000HE 共用工装合计 ¥197.75，再含三种基础试片为 ¥208.52。先做一套、工装和基础试片共 ¥57.40。[切换交期](https://vegure.github.io/light-ring/#quote) · [逐件报价、截图与材料参数](enclosure/product/v0.6.9/production/README.md)
+正式件选 72 / 48 小时档分别为 ¥202.90 / ¥385.80。按 120 小时档，5 套另加一组 9000HE 共用工装合计 ¥197.75，再含三种基础试片为 ¥208.52。先做一套、工装和基础试片共 ¥57.40。[分档报价](enclosure/product/v0.6.9/production/quote.csv) · [逐件报价、截图与材料参数](enclosure/product/v0.6.9/production/README.md)
 
 [树脂工艺参数](https://www.jlc-3dp.cn/processParam)中，100 mm 以内未喷涂且无变形的零件一般尺寸参考 ±0.20 mm，孔径另按 ±0.30 mm。[JLC Black 物性表](https://www.jlc-3dp.cn/technicalColumnsDetails/47786.html)脚注列出使用及保存条件为 25 °C 以下、相对湿度 38% 以下。应先核实真实工作环境与材料批次的适用性。受载热变形温度不能当作长期工作温限。
 
@@ -116,8 +118,8 @@ https://github.com/user-attachments/assets/0e024a7f-6521-4288-a5b4-ce4f2d986c9a
 
 | 用途 | 下载与复核 |
 | --- | --- |
-| 制板 | [Gerber 与钻孔](https://vegure.github.io/light-ring/electronics/release/LightRing-v0.6.2-Gerber.zip) · [钢网](https://vegure.github.io/light-ring/electronics/release/LightRing-v0.6.2-Stencil.zip) · [工程确认单](hardware/lceda/release/LightRing-v0.6.2-process.txt) |
-| 贴片 | [嘉立创 BOM](https://vegure.github.io/light-ring/electronics/release/Main_BOM.xlsx) · [CPL 坐标](https://vegure.github.io/light-ring/electronics/release/Main_CPL.xlsx) · [后焊 NTC](hardware/lceda/release/Manual_NTC.csv) · [备料与报价](docs/industrial-design/electronics/pricing/five.csv) |
+| 制板 | [Gerber 与钻孔](hardware/lceda/release/LightRing-v0.6.2-Gerber.zip) · [钢网](hardware/lceda/release/LightRing-v0.6.2-Stencil.zip) · [工程确认单](hardware/lceda/release/LightRing-v0.6.2-process.txt) |
+| 贴片 | [嘉立创 BOM](hardware/lceda/release/Main_BOM.xlsx) · [CPL 坐标](hardware/lceda/release/Main_CPL.xlsx) · [后焊 NTC](hardware/lceda/release/Manual_NTC.csv) · [备料与报价](docs/industrial-design/electronics/pricing/five.csv) |
 | 结构打样 | [总装与零件 STEP](https://vegure.github.io/light-ring/files/LightRing-v0.6.9-STEP.zip) · [正式件 STL](https://vegure.github.io/light-ring/files/LightRing-v0.6.9-SLA.zip) · [工装、试片与选配件](https://vegure.github.io/light-ring/files/LightRing-v0.6.9-Fitting.zip) · [打印工艺卡](enclosure/product/v0.6.9/print.txt) |
 | 整机装配 | [结构与外购件 BOM](enclosure/product/v0.6.9/BOM.csv) · [打印件报价](enclosure/product/v0.6.9/production/quote.csv) · [侧壁实测表](enclosure/product/v0.6.9/output/edge-measure.csv) · [裁片图](enclosure/product/v0.6.9/output/drawings/) |
 | 仿真与复核 | [热仿真原始曲线与热点场](https://vegure.github.io/light-ring/thermal/v0.6.9/reference/histories.zip) · [光学试验台与数据](https://vegure.github.io/light-ring/files/LightRing-v0.6.9-Optics.zip) · [文件 SHA-256](https://vegure.github.io/light-ring/checksums-v0.6.9.txt) · [工程索引](docs/industrial-design/README.md) |

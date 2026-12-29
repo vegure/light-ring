@@ -2,40 +2,70 @@
   "date_CN": "2026-12-29",
   "currency": "CNY",
   "boards": 5,
+  "assembly": "D",
+  "materials": 46,
+  "planned_qty": 1895,
   "pcb_items": {
-    "lot": "50",
+    "lot": "50.00",
     "ENIG": "103.83",
-    "impedance": "200"
+    "impedance": "0.00"
   },
-  "pcb": "353.83",
+  "pcb": "153.83",
   "smt_items": {
     "engineering_and_standard_stencil": "400",
-    "reels": "384",
+    "reels": "368",
     "placement": "40.65",
     "J1_solder_allowance": "22.00",
     "X_ray_allowance": "150",
     "pack": "3.054760"
   },
-  "smt": "999.70",
+  "smt": "983.70",
+  "smt_exact": "983.704760",
+  "pad_counts_per_board": {
+    "copper_records": 813,
+    "unique_lands": 809,
+    "shell_slots": 4,
+    "paste_records": 822
+  },
   "missing": [
     "C543790"
   ],
+  "customer_supplied_codes": [
+    "C543790"
+  ],
+  "probe_items_separate": {
+    "104NT-4-R025H42G": "69.27",
+    "103AT-2": "27.52"
+  },
+  "probes_separate_CNY": "96.79",
   "net": {
-    "with_placeholder": "710.0035",
-    "stocked": "708.8285",
-    "parts_CNY": "710.00",
-    "PCBA_CNY": "2063.54"
+    "with_placeholder": "715.012285",
+    "stocked": "705.95725",
+    "customer_supplied": "9.055035",
+    "total_CNY": "715.012285",
+    "parts_CNY": "715.01",
+    "PCBA_exact_CNY": "1852.547045",
+    "PCBA_CNY": "1852.55",
+    "per_board_CNY": "370.51"
   },
   "plan": {
-    "with_placeholder": "779.8905",
-    "stocked": "770.4905",
-    "parts_CNY": "779.89",
-    "PCBA_CNY": "2133.43"
+    "with_placeholder": "791.496750",
+    "stocked": "762.04405",
+    "customer_supplied": "29.452700",
+    "total_CNY": "791.496750",
+    "parts_CNY": "791.50",
+    "PCBA_exact_CNY": "1929.031510",
+    "PCBA_CNY": "1929.03",
+    "per_board_CNY": "385.81"
   },
   "plan_at_net_tiers": {
-    "with_placeholder": "780.1625",
-    "stocked": "770.7625",
-    "parts_CNY": "780.16",
-    "PCBA_CNY": "2133.70"
+    "with_placeholder": "852.866400",
+    "stocked": "762.31605",
+    "customer_supplied": "90.550350",
+    "total_CNY": "852.866400",
+    "parts_CNY": "852.87",
+    "PCBA_exact_CNY": "1990.401160",
+    "PCBA_CNY": "1990.40",
+    "per_board_CNY": "398.08"
   }
 }

@@ -28,7 +28,11 @@
     "net_classes": 2,
     "numbered_pins": 870
   },
+  "approved_resistor_changes": 32,
+  "assembly": "D",
   "baseline": "KiCad v0.6 bare-board pins, with FSR_BIAS -> RT2_BIAS and FSR_ADC -> RT2_ADC, J6 and J7 now used for assembly.",
+  "baseline_commit": "95dd321e9ebe09c1aea18859100b8ad3ade1e78a",
+  "checked_at": "2026-12-29T13:12:19+08:00",
   "drc_state": "passed",
   "drc_total": 0,
   "drc_types": {},
@@ -50,13 +54,25 @@
       "2": "J7.1"
     }
   },
+  "fojan_0402_fitted": 31,
+  "ipc_d356a": {
+    "matched_numbered_pads": 883,
+    "matched_numbered_pins": 870,
+    "nc_numbered_pins": 24,
+    "npth": 7,
+    "unexpected": 0,
+    "via_net_counts_match": 643
+  },
   "kicad_classes": {
     "Default": 164,
     "Power": 9,
     "Rail": 1
   },
+  "leds_unchanged": 76,
+  "native_drc_failed_items": 0,
   "native_netlist_scope": "Only devices converted to PCB. RT2 is a required manual assembly item. J6/J7 pads are not two additional fitted parts.",
   "native_review_required": false,
+  "native_smt_groups": 46,
   "nonidentical_pin_keys": {
     "name": 554,
     "props": 870
@@ -70,5 +86,14 @@
     "Symbol": 290
   },
   "pcb_bom_positions": 250,
-  "schematic_bom_positions": 251
+  "schematic_bom_groups_including_manual_RT2": 47,
+  "schematic_bom_positions": 251,
+  "source_format": {
+    "errors": 0,
+    "files": 11,
+    "info_cross_file_resolved_against_manifest": 11,
+    "warnings": 0
+  },
+  "strict_drc": true,
+  "strict_erc": true
 }

@@ -36,7 +36,26 @@ def check():
         assert (
             sha256((out / key).read_bytes()).hexdigest() == cad["files_sha256"][key]
         ), key
-    for k, tag in cad["locked_sources"].items():
+    assembly = json.loads((out.parent / "assembly-D.json").read_text())
+    assert sha256((out / "checks.json").read_bytes()).hexdigest() == assembly["cad_checks_sha256"]
+    locked = assembly["locked_sources"]
+    pcb = "hardware/light-ring.kicad_pcb"
+    assert locked.keys() == cad["locked_sources"].keys()
+    assert locked[pcb] == cad["locked_sources"][pcb]
+    # Only the CPL and two comment-only firmware revisions differ from the
+    # archived thermal inputs. Check both manifests before replaying either.
+    tags = HERE / "inputs"
+    prior, current = tags / "tag-archive.json", tags / "tag.json"
+    assert sha256(prior.read_bytes()).hexdigest() == assembly["original_tag_sha256"]
+    assert sha256(current.read_bytes()).hexdigest() == assembly["current_tag_sha256"]
+    allowed = json.loads(prior.read_text())
+    cpl = "hardware/lceda/verification/placements.csv"
+    allowed[cpl] = locked[cpl]
+    assert assembly["core_sha256"].keys() == {"src/power.c", "src/sense.c"}
+    for name, expected in assembly["core_sha256"].items():
+        allowed["firmware/components/core/" + name] = expected
+    assert json.loads(current.read_text()) == allowed
+    for k, tag in locked.items():
         # The public repository retains the early KiCad prototype at the root.
         # Verify the exact CAD datum inside the frozen pre-migration archive.
         archive = root / "hardware/lceda/baseline/LightRing-v0.6-KiCad.zip"

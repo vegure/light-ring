@@ -6,7 +6,7 @@
 
 #define LOW_EXIT_HOLD_MS 5000
 #define CRITICAL_HOLD_MS 2000
-#define POWER_STABLE_MS 500 /* about 7 x the VBAT divider time constant */
+#define POWER_STABLE_MS 500 /* Qualification window shared by battery, sensor and unplug checks */
 #define MAX_POWER_GAP_MS 150 /* 100 ms nominal plus scheduling margin */
 #define CC_QUIET_MV 150
 #define CC_ENTER_MV 760

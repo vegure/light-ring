@@ -87,12 +87,16 @@ function initParts(data) {
     add(p.code,p.lib);
     add(refs,pins.length+" 位 / 板");
     add(p.qty+" / "+p.plan,"净需 / 备料");
-    add((p.missing?"暂列 ":"")+yuan(p.cost),p.missing?"仅余 "+p.stock+" 颗":"库存 "+p.stock.toLocaleString("zh-CN"),p.missing?"low":"");
+    const supplied=p.code==="C543790";
+    add(yuan(p.cost),supplied?"客供 · 公库 "+p.stock+" 颗":"库存 "+p.stock.toLocaleString("zh-CN"),p.missing?"low":"");
     const panel=element("div","","part-body");
     panel.append(element("p",[p.note,p.catalog?"原厂目录号 "+p.catalog:"", "五套计划备料 "+p.plan+" 件",
-      (p.missing?"缺 "+p.missing+" 件 · 参考占位 ":"备料档 ")+"¥"+p.price+"/件"].filter(Boolean).join("　·　")));
+      (supplied?"公库净缺 "+(p.qty-p.stock)+" 颗，按同型号客供剪带 ":"备料档 ")+"¥"+p.price+"/件",
+      supplied?"外购库存快照 "+p.pricingStock.toLocaleString("zh-CN")+" 颗，待核连续带及入库":""].filter(Boolean).join("　·　")));
     const links=element("div","","links");
-    for(const [title,url] of [["嘉立创 SMT ↗",p.source],["立创商城 ↗",p.shop]]){
+    const sources=[["嘉立创 SMT ↗",p.smt],["立创商城 ↗",p.shop]];
+    if(supplied) sources.unshift(["DigiKey 剪带 ↗",p.source]);
+    for(const [title,url] of sources){
       const a=element("a",title);
       a.href=url;
       links.append(a);

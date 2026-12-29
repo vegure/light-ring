@@ -47,11 +47,19 @@ def read_data():
                           note=b["说明"], catalog=b["TDK目录号"], lib=p["料库"], loc=loc,
                           stock=int(p["库存快照"]), missing=int(p["计划缺口"]),
                           qty=int(p["五套净量"]), plan=int(p["五套计划"]), price=p["计划量档单价"],
-                          cost=p["计划金额"], source=p["来源"], shop=b["LCSC链接"]))
-    assert len(items) == 48 and sum(len(p["loc"]) for p in items) == len(pins) == 250
-    assert sum(p["plan"] for p in items) == 1960
+                          cost=p["计划金额"], source=p["来源"], shop=b["LCSC链接"],
+                          smt=p["SMT来源"], supply=p["供料方式"], pricingStock=int(p["计价库存"])))
+    assert len(items) == 46 and sum(len(p["loc"]) for p in items) == len(pins) == 250
+    assert sum(p["plan"] for p in items) == 1895
     budget = load(P / "budget.json")
-    assert sum(D(p["cost"]) for p in items) == D(budget["plan"]["with_placeholder"])
+    assert sum(D(p["cost"]) for p in items) == D(budget["plan"]["total_CNY"])
+    assert [p["code"] for p in items if p["missing"]] == budget["customer_supplied_codes"] == ["C543790"]
+    assert budget["assembly"] == "D" and sum(p["qty"] for p in items) == 1250
+    assert all(p["plan"] <= p["pricingStock"] for p in items)
+    assert D(budget["pcb_items"]["impedance"]) == 0
+    html = (HERE / "index.html").read_text()
+    for cost in (budget["pcb"], budget["smt"], budget["plan"]["parts_CNY"], budget["plan"]["PCBA_CNY"]):
+        assert f"¥{D(cost):,.2f}" in html
     cases = load(M / "production/quotes.json")["cases"]
     prints = {k: cases[k]["prices"] for k in ("five", "tools", "three", "trial")}
     assert prints["five"]["120"] == "188.90"
@@ -111,10 +119,13 @@ def render_pages(out, kits):
     for src in sorted((ROOT / "hardware/lceda/release").glob("*")):
         if src.is_file() and not src.name.startswith("."):
             copy(src, "electronics/release/" + src.name)
+    for name in ("LightRing-v0.6.2-D-Schematic.pdf", "changes-D.csv"):
+        copy(ROOT/"hardware/lceda/verification"/name, "electronics/" + name)
     for f in ("bom.csv", "placements.csv"):
         copy(E/f, "electronics/" + f)
     for f in ("budget.json", "smt-prices.json", "five.csv", "evidence/pcb.png", "evidence/R3.png",
-              "evidence/setup.png"):
+              "evidence/setup.png", "evidence/R3-CT.png", "terms.json",
+              "LightRing-v0.6.2-D-cost-5.xlsx", "LightRing-v0.6.2-D-cost-5.pdf"):
         copy(P/f, "electronics/pricing/" + f)
     copy(M / "preview/assembly.html", "v0.6.9/index.html")
     gauge = (M/"gauges.html").read_text(encoding="utf-8")
@@ -137,7 +148,7 @@ def render_pages(out, kits):
             if f.is_file() and not any(p.startswith((".", "__")) for p in f.relative_to(O).parts):
                 entry = zipfile.ZipInfo("optics/"+f.relative_to(O).as_posix(), (2026,12,29,0,0,0))
                 z.writestr(entry, f.read_bytes(), compress_type=zipfile.ZIP_DEFLATED)
-        for relative in ("print.txt", "output/walls.csv", "output/checks.json"):
+        for relative in ("print.txt", "output/walls.csv", "output/checks.json", "assembly-D.json"):
             entry = zipfile.ZipInfo(relative,(2026,12,29,0,0,0))
             z.writestr(entry,(M/relative).read_bytes(),compress_type=zipfile.ZIP_DEFLATED)
     put("files/LightRing-v0.6.9-Optics.zip",buf.getvalue())

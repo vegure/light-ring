@@ -546,5 +546,11 @@
       }
     }
   ],
-  "reference_scope": "Plane coverage includes the inter-trace strip and excludes drill voids. Extended straight runs enter via antipads. No impedance measurement is implied."
+  "reference_scope": "Plane coverage includes the inter-trace strip and excludes drill voids. Extended straight runs enter via antipads. No impedance measurement is implied.",
+  "assembly": "D",
+  "equivalence": {
+    "method": "Original projection measurements on the listed input_sha256. For D the routing and plane geometry are identical, checked by component/network and Gerber comparison. Fresh EDA lengths in rules.json, fabrication equivalence in independent-d/result.json. 90 ohm design target only. Free JLC04161H-3313, no paid impedance control or test.",
+    "reference_commit": "95dd321e9ebe09c1aea18859100b8ad3ade1e78a",
+    "verified_pcb_sha256": "e3fea03517a355a7eff532ed564a403edbc1fab73627367b9dbe5e55417ddde5"
+  }
 }

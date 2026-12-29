@@ -22,7 +22,7 @@ VERSION = "LightRing-v0.6.9"
 PARTS = set("rear-closed front button baffle upper".split())
 TOOLS = {"cradle", "receiver", "lift"}
 SEPARATE_REPORTS = ("optics", "production")
-CORE_HASH = "53e6715bb97352c9a0d5bf8639ebd0c720032e043d2a9b1ff11671a512e7b8c3"
+CORE_HASH = "bebfb1dc3519f64be69a58ac54239d15306c1677f7ceea4b2db62f5174cf4533"
 
 # Use the same locked KiCad member as the mechanical generator. The historic
 # filename in checks.json is a manifest key, not the top-level KiCad project.
@@ -61,21 +61,16 @@ def inputs(scene, fixtures):
     assert cad["mechanical_version"] == fit["version"] == "0.6.9"
     assert cad["pcb_version"] == fit["board_version"] == "0.6.2"
     assert cad["variant"] == edge["variant"] == "closed"
-    logs = ROOT / "SHA256SUMS"
     original = ROOT / "enclosure/product/v0.6.8/output/checks.json"
-    locked = cad["locked_sources"]
+    # The archived CAD remains bound to its original assembly. Check the
+    # qualified D population against its own files, including the CPL.
+    assembly = load(HERE / "assembly-D.json")
+    assert digest(OUT / "checks.json") == assembly["cad_checks_sha256"]
+    locked = assembly["locked_sources"]
+    assert locked.keys() == cad["locked_sources"].keys()
+    assert locked[PCB_KEY] == cad["locked_sources"][PCB_KEY]
     assert len(locked) == 4 and PCB_KEY in locked
-    available = {
-        k: v
-        for k, v in locked.items()
-        if (ARCHIVE if k == PCB_KEY else ROOT / k).is_file()
-    }
-    if not logs.is_file() or original.is_file():
-        assert available == locked
-    else:
-        # The extracted inspection kit omits source PCB files by design.
-        assert "hardware/lceda/verification/placements.csv" in available
-    for key, expected in available.items():
+    for key, expected in locked.items():
         source = ARCHIVE if key == PCB_KEY else ROOT / key
         assert not source.is_symlink() and source_sha256(key) == expected, key
     assert len(cad["files_sha256"]) == 54
@@ -192,8 +187,10 @@ def inputs(scene, fixtures):
             v["contours"] == 1
             and digest(OUT / "drawings" / (k + ".dxf")) == v["sha256"]
         )
+    for name, key in (("tag.json", "current"), ("tag-archive.json", "original")):
+        assert digest(ROOT / TH / "inputs" / name) == assembly[key + "_tag_sha256"]
     matches(ROOT, load(ROOT / TH / "inputs/tag.json"))
-    fw_manifest = FW / "validation-v0.6.9/second/manifest-original-final.sha256"
+    fw_manifest = FW / "validation-v0.6.9/assembly-D-inputs.sha256"
     assert digest(fw_manifest) == CORE_HASH
     source = {
         k: v
@@ -203,7 +200,7 @@ def inputs(scene, fixtures):
     matches(FW, source)
     print(
         "Verified 54 CAD files, 3 DXFs, 47 meshes, 4 placements for feet, 4 bridges,",
-        len(available),
+        len(locked),
         "board source files, housing, motion, tolerance witnesses and 42 firmware inputs.",
     )
     return cad, source
@@ -377,6 +374,9 @@ def files(scene, fixtures, cad, application):
         "hardware/lceda/assembly/rt2.md",
         "hardware/lceda/assembly/rt2.svg",
         "hardware/lceda/verification/placements.csv",
+        "hardware/lceda/release/LightRing-v0.6.2-Gerber.zip",
+        "hardware/lceda/LightRing-v0.6.2/pcb/light-ring.epcb2",
+        "hardware/lceda/baseline/LightRing-v0.6-KiCad.zip",
         "hardware/lceda/LightRing-v0.6.2/sch/light-ring-power/light-ring-power.esch2",
         "docs/power-v0.6.2/spots.json",
         "voice-gateway/README.md",
@@ -405,8 +405,8 @@ def files(scene, fixtures, cad, application):
         "打印只取 enclosure/product/v0.6.9/output/stl 的五件，单位 mm。工装、分档备件、试片另选。\n"
         "assembly-mesh 仅供回读。总装 STEP、三维与试装路径参见结构目录。\n"
         "先做无电假包试装。夹持、寿命余量和充电仍须验证，热结果是仿真值。\n"
-        "随包附固件源码、编译检查及热模型重算输入。没有烧录镜像。主板生产包与历史 CAD 参数库未附。\n"
-        "硬件目录中的原电源页只给充电说明定位，不能作为完整 EDA 工程使用。\n"
+        "随包附固件源码、编译检查及装配 D 热模型的核验输入。未附烧录镜像。\n"
+        "硬件目录用于核对板层和电源。投产须从仓库取同一提交的完整生产包，勿混用历史 KiCad 基准。\n"
         "可用 shasum -a 256 -c SHA256SUMS 复核，再在结构目录运行 python3 release.py。\n"
     ).encode()
     return rootfiles

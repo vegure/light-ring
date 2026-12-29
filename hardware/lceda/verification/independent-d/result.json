@@ -1,0 +1,1026 @@
+{
+  "U9_mask_clearance_mm": 0.09000000000000341,
+  "artwork": {
+    "G1": {
+      "identical_no_comments": false,
+      "original_sha256_no_comments": "2a7f3f68061afe08807081d9811adcb687c96ad7ee4ed829e3101f2ffa4456f7",
+      "selected_commands_match": true,
+      "selected_original_sha256": "746f62f9e427b78091bd1424965fc966596be3fd4e53287caec541aef675761c",
+      "selected_sha256": "746f62f9e427b78091bd1424965fc966596be3fd4e53287caec541aef675761c",
+      "unused_tools_base": [
+        "15"
+      ],
+      "unused_tools_native": [
+        "15"
+      ],
+      "updated_sha256_no_comments": "91f1f55ee82d924a4e32bda2ee6094368dc65178b1d0c93a41abd4849bd69759"
+    },
+    "G2": {
+      "identical_no_comments": false,
+      "original_sha256_no_comments": "de47ced73ddd3685f09cb9274d4851327c8db70dfe4844d4ac142376ba920acb",
+      "selected_commands_match": true,
+      "selected_original_sha256": "12f07a4c639b872da6de4085738410c5febefe6bfb5e231e2014061c1d023342",
+      "selected_sha256": "12f07a4c639b872da6de4085738410c5febefe6bfb5e231e2014061c1d023342",
+      "unused_tools_base": [
+        "19"
+      ],
+      "unused_tools_native": [
+        "18"
+      ],
+      "updated_sha256_no_comments": "ff8dcd6296b63929627d18c450875c4c4ab49ce0f34b8e73e7097b1b89bc5f9d"
+    },
+    "GBL": {
+      "identical_no_comments": false,
+      "original_sha256_no_comments": "71f9df466d0a2ff1e72d3799055153b31880d4d39361b43979d7a69928295281",
+      "selected_commands_match": true,
+      "selected_original_sha256": "f47150a1e2e9ae9a9c93cc1328996ae0510176b7a47ae9010509c5abf2621434",
+      "selected_sha256": "f47150a1e2e9ae9a9c93cc1328996ae0510176b7a47ae9010509c5abf2621434",
+      "unused_tools_base": [
+        "19"
+      ],
+      "unused_tools_native": [
+        "17"
+      ],
+      "updated_sha256_no_comments": "cb126613812373b76c43bb1736fb3b517f249a36dde853e2aa8da8e578c00cb7"
+    },
+    "GBO": {
+      "identical_no_comments": false,
+      "original_sha256_no_comments": "fb5316e124d91899a4711badf9ec9365593456dca4c1c809327c73e80dc4d311",
+      "selected_commands_match": true,
+      "selected_original_sha256": "42c7c7415fb49290f6e342aceac058d2372e1e97162dbf68f843b1caf356db85",
+      "selected_sha256": "42c7c7415fb49290f6e342aceac058d2372e1e97162dbf68f843b1caf356db85",
+      "unused_tools_base": [
+        "12"
+      ],
+      "unused_tools_native": [
+        "12"
+      ],
+      "updated_sha256_no_comments": "a4fb35cd951661925cf99965dc12642f7c85dacd1c60cf1dd55fc42159a5023e"
+    },
+    "GBP": {
+      "identical_no_comments": false,
+      "original_sha256_no_comments": "a9b046ce2e9e9daa44c86533a311c3d8e696e82cefd8dd92b965a07d432bbc0e",
+      "selected_commands_match": true,
+      "selected_original_sha256": "a2f6160ee6296faaddb70ea0fb7c52c6ec5e9e1a7bda3e980f53256cbcf9f57c",
+      "selected_sha256": "a2f6160ee6296faaddb70ea0fb7c52c6ec5e9e1a7bda3e980f53256cbcf9f57c",
+      "unused_tools_base": [
+        "16"
+      ],
+      "unused_tools_native": [
+        "17"
+      ],
+      "updated_sha256_no_comments": "c5dd1cc18ca6bd78318067d4ac59ae54cc1e6cfc99c0751145968c185cc93f54"
+    },
+    "GBS": {
+      "identical_no_comments": false,
+      "original_sha256_no_comments": "77614aac720306188a30c605a99ef34038faa22c6f8da9928739caa410a9a901",
+      "selected_commands_match": true,
+      "selected_original_sha256": "98b53654b79580972c7cd9583d5881f26c73c686e6be274c2650ea2ad8859d0a",
+      "selected_sha256": "98b53654b79580972c7cd9583d5881f26c73c686e6be274c2650ea2ad8859d0a",
+      "unused_tools_base": [
+        "19"
+      ],
+      "unused_tools_native": [
+        "18"
+      ],
+      "updated_sha256_no_comments": "37a5ea43282be3eac0a0d525b9adec8e46dc5a2e27944127fee0a3984dc597ab"
+    },
+    "GKO": {
+      "identical_no_comments": false,
+      "original_sha256_no_comments": "d449a58eb3a1f441295ad244ea820180b246fa9af57c35b35216f780247aaea0",
+      "selected_commands_match": true,
+      "selected_original_sha256": "c4f94f980c56aadd1ea1533767ffc0fac15d06043a4ab2de68616590845afa07",
+      "selected_sha256": "c4f94f980c56aadd1ea1533767ffc0fac15d06043a4ab2de68616590845afa07",
+      "unused_tools_base": [
+        "11"
+      ],
+      "unused_tools_native": [
+        "11"
+      ],
+      "updated_sha256_no_comments": "14f22b260280794cbcc41eff067ee1c37d00f8f8ff54dee7f03765268bd76e87"
+    },
+    "GTL": {
+      "identical_no_comments": false,
+      "original_sha256_no_comments": "ca8096d2cd6379dfedc834a660da04d69a105d06fd81c97fc4ad60291de42846",
+      "selected_commands_match": true,
+      "selected_original_sha256": "58edb5504e1aca95bd230f22305278af6b88bed077339d2f50e73065ff0f90cb",
+      "selected_sha256": "58edb5504e1aca95bd230f22305278af6b88bed077339d2f50e73065ff0f90cb",
+      "unused_tools_base": [
+        "16"
+      ],
+      "unused_tools_native": [
+        "15"
+      ],
+      "updated_sha256_no_comments": "ab9294a1a60451877e4cb4666d1e524564eae40bac66eb3666e9138804956105"
+    },
+    "GTO": {
+      "identical_no_comments": false,
+      "original_sha256_no_comments": "89e5429ea8f6f5a1ca1dd2d253fe0ee8f83c5bc0270e0681a1d5d2002fbd53f5",
+      "selected_commands_match": true,
+      "selected_original_sha256": "5c06f43b3101cbaef8e7e778aa8ab192c29270b99f118fceceff0d539f8d203d",
+      "selected_sha256": "5c06f43b3101cbaef8e7e778aa8ab192c29270b99f118fceceff0d539f8d203d",
+      "unused_tools_base": [
+        "11"
+      ],
+      "unused_tools_native": [
+        "11"
+      ],
+      "updated_sha256_no_comments": "ff9b16a7941a1b22a7092160820183c56619697a0b3faec06d2399035ca3275f"
+    },
+    "GTP": {
+      "identical_no_comments": false,
+      "original_sha256_no_comments": "465839f41ea1dc7b6b3f6b0e9d2b5110663e8d23c6f5f66e16814366204392b8",
+      "selected_commands_match": true,
+      "selected_original_sha256": "1f5fa585b88860661ed97c12d1acf81f324ffc1d903b03d341a8ebcbe2b5a75d",
+      "selected_sha256": "1f5fa585b88860661ed97c12d1acf81f324ffc1d903b03d341a8ebcbe2b5a75d",
+      "unused_tools_base": [
+        "19"
+      ],
+      "unused_tools_native": [
+        "19"
+      ],
+      "updated_sha256_no_comments": "d9de6d879ec652d06d713d64b25ec7436fe1730cf485d2d8b359742b78661eb8"
+    },
+    "GTS": {
+      "identical_no_comments": false,
+      "original_sha256_no_comments": "59716cf3f0d7921787ba750cf457b0677aa9fae726f612c3c5b0fd7597849ac8",
+      "selected_commands_match": true,
+      "selected_original_sha256": "869cb78992cca1b8d8b3dd0548c530b97f64956b4507c8de0245fbff8cf7b9fa",
+      "selected_sha256": "869cb78992cca1b8d8b3dd0548c530b97f64956b4507c8de0245fbff8cf7b9fa",
+      "unused_tools_base": [
+        "16"
+      ],
+      "unused_tools_native": [
+        "17"
+      ],
+      "updated_sha256_no_comments": "adf86f37e2115fb9a5ffd04d4877347889914ab0b987b4fefe59c6f038c27444"
+    },
+    "NPTH": {
+      "identical_no_comments": true,
+      "original_sha256_no_comments": "1eca44e96f99e1b02c357bebbff3d1ffa0257ac13ed82107123025c2aa3a813e",
+      "selected_commands_match": true,
+      "selected_original_sha256": "1eca44e96f99e1b02c357bebbff3d1ffa0257ac13ed82107123025c2aa3a813e",
+      "selected_sha256": "1eca44e96f99e1b02c357bebbff3d1ffa0257ac13ed82107123025c2aa3a813e",
+      "unused_tools_base": [],
+      "unused_tools_native": [],
+      "updated_sha256_no_comments": "1eca44e96f99e1b02c357bebbff3d1ffa0257ac13ed82107123025c2aa3a813e"
+    },
+    "PTH": {
+      "identical_no_comments": true,
+      "original_sha256_no_comments": "b3811e46cb17054366c9e52ff03b14a6f3bdb818fce06cf72dfbc08f07a87c40",
+      "selected_commands_match": true,
+      "selected_original_sha256": "b3811e46cb17054366c9e52ff03b14a6f3bdb818fce06cf72dfbc08f07a87c40",
+      "selected_sha256": "b3811e46cb17054366c9e52ff03b14a6f3bdb818fce06cf72dfbc08f07a87c40",
+      "unused_tools_base": [],
+      "unused_tools_native": [],
+      "updated_sha256_no_comments": "b3811e46cb17054366c9e52ff03b14a6f3bdb818fce06cf72dfbc08f07a87c40"
+    }
+  },
+  "clearance": {
+    "G1": {
+      "approx_edge_mm": 0.2417589,
+      "min_approx_gap_mm": 0.1373136,
+      "pair": [
+        "GND",
+        "USB_DP"
+      ],
+      "unassigned_area_mm2": 0,
+      "unassigned_islands": 0
+    },
+    "G2": {
+      "approx_edge_mm": 0.2417589,
+      "min_approx_gap_mm": 0.1373136,
+      "pair": [
+        "GND",
+        "USB_DP"
+      ],
+      "unassigned_area_mm2": 0,
+      "unassigned_islands": 0
+    },
+    "GBL": {
+      "approx_edge_mm": 0.2417589,
+      "min_approx_gap_mm": 0.1333596,
+      "pair": [
+        "USB_DM",
+        "CC1"
+      ],
+      "unassigned_area_mm2": 0,
+      "unassigned_islands": 0
+    },
+    "GTL": {
+      "approx_edge_mm": 0.2417589,
+      "min_approx_gap_mm": 0.1313331,
+      "pair": [
+        "GND",
+        "LED_D64"
+      ],
+      "unassigned_area_mm2": 0,
+      "unassigned_islands": 0
+    }
+  },
+  "copper": {
+    "G1": {
+      "area_after_drill_mm2": 4014.7163748180174,
+      "area_before_drill_mm2": 4079.4644782087325,
+      "commands_match": false,
+      "geometry_xor_vs_original_mm2": 0.0,
+      "islands": 357
+    },
+    "G2": {
+      "area_after_drill_mm2": 3437.6473988511343,
+      "area_before_drill_mm2": 3502.39550224185,
+      "commands_match": false,
+      "geometry_xor_vs_original_mm2": 0.0,
+      "islands": 402
+    },
+    "GBL": {
+      "area_after_drill_mm2": 3366.9288307898987,
+      "area_before_drill_mm2": 3431.676934180602,
+      "commands_match": false,
+      "geometry_xor_vs_original_mm2": 0.0,
+      "islands": 404
+    },
+    "GTL": {
+      "area_after_drill_mm2": 3504.2514374929033,
+      "area_before_drill_mm2": 3568.999540883611,
+      "commands_match": false,
+      "geometry_xor_vs_original_mm2": 0.0,
+      "islands": 521
+    }
+  },
+  "copper_connectivity": {
+    "barrel_layer_hits": {
+      "4": 647
+    },
+    "barrel_reach_mm": 0.0005,
+    "connected_nets": 150,
+    "independent_NC": 24,
+    "opens": {},
+    "shorts": {},
+    "terminals": 1526
+  },
+  "csv_checks": {
+    "codes": 46,
+    "library_counts": {
+      "基础库": 7,
+      "扩展库": 39
+    },
+    "net_qty_5": 1250,
+    "pick_point_offsets_mm": {
+      "J1": 1.513,
+      "U7": 0.3268
+    },
+    "placements": 250,
+    "planned_qty_5": 1895,
+    "sha256": {
+      "placements.csv": "b98cf56e65bdee15753403714c112cfbb0ba65b0180a8ded4847c18af467941e",
+      "sourcing.csv": "ed80cfe7899e31ee4e9f15ec4d12cd0fa03ec1da21f9a1d2c0697e804fbc0bc1"
+    },
+    "snapshot_shortage_vs_net": {
+      "C543790": 4
+    },
+    "snapshot_shortage_vs_plan": {
+      "C543790": 49
+    },
+    "stock_is_live": false
+  },
+  "derived_paste": {
+    "before_DNP": {
+      "1": 468,
+      "2": 387
+    },
+    "removed": {
+      "C25": 2,
+      "C30": 2,
+      "C31": 2,
+      "C5": 2,
+      "D2": 2,
+      "Q4": 3,
+      "R5": 2,
+      "U10": 6,
+      "U11": 12
+    },
+    "retained": {
+      "1": 460,
+      "2": 362
+    }
+  },
+  "drills": {
+    "NPTH": {
+      "count": 7,
+      "identical_to_original": true,
+      "max_design_delta_mm": 1.350703599534619e-07,
+      "types": {
+        "0.5 mm Point": 1,
+        "0.65 mm Point": 2,
+        "2.2 mm Point": 4
+      }
+    },
+    "PTH": {
+      "count": 647,
+      "identical_to_original": true,
+      "max_design_delta_mm": 1.7404597823579253e-07,
+      "types": {
+        "0.3 mm Point": 643,
+        "0.6 mm LineString": 4
+      }
+    }
+  },
+  "geometry": {
+    "FOOTPRINT.FILL": {
+      "changed_record_count": 0,
+      "count": 194,
+      "data_sha256": "7cf1b58fec1a6759d20e82fe54828e83faedeb6f76ba86012793b3d76aa22572"
+    },
+    "FOOTPRINT.PAD": {
+      "changed_record_count": 0,
+      "count": 890,
+      "data_sha256": "c4c3f1619b1033ba20fd0fc54623dff5e2661905a7343b13dc4f7e5e47afce80"
+    },
+    "FOOTPRINT.POLY": {
+      "changed_record_count": 0,
+      "count": 1972,
+      "data_sha256": "7105e0b5c98cd1824469fa8225badae3bc6ec7c7fa12e4070992cc78aed21695"
+    },
+    "FOOTPRINT.STRING": {
+      "changed_record_count": 0,
+      "count": 287,
+      "data_sha256": "c727163145aa96429e1f1b6aa787d8b9db086d36242e5d20b7d0e7a895bea77f"
+    },
+    "PCB.ARC": {
+      "changed_record_count": 0,
+      "count": 4,
+      "data_sha256": "e4a4e5c93a38eb4e3fe6c45f4c3444568f5f02e286ea205cf3a46e2766f4aaf3"
+    },
+    "PCB.COMPONENT": {
+      "changed_record_count": 0,
+      "count": 290,
+      "data_sha256": "9f2eadf86b05ffe6af429956af8dbd6ea7b90b68401ba030900cee9a480f5cb5"
+    },
+    "PCB.LAYER_PHYS": {
+      "changed_record_count": 0,
+      "count": 13,
+      "data_sha256": "1c886a81f2913980207c9b81c7197e88ee938017df3a8db9153c0be3906e88f3"
+    },
+    "PCB.LINE": {
+      "changed_record_count": 0,
+      "count": 2407,
+      "data_sha256": "d3354308da41cb7bf381c18fbed4c2e6537457bd2ca79948f77914edfb3b7c37"
+    },
+    "PCB.NET": {
+      "changed_record_count": 0,
+      "count": 14,
+      "data_sha256": "6a03e2b7d6d2594c4483691f767e26790dec707dd5489268eac9490ad3c5fa4e"
+    },
+    "PCB.PAD_NET": {
+      "changed_record_count": 0,
+      "count": 890,
+      "data_sha256": "5cf988f298c65c87805c48ec3e149b3f099f5385c28be40b53c9977b73af9f91"
+    },
+    "PCB.POLY": {
+      "changed_record_count": 0,
+      "count": 1,
+      "data_sha256": "a4279f606137c8d4c0380af7e7b8492bf14ad5f53f8aaaef19ff4e72d7681c2a"
+    },
+    "PCB.POUR": {
+      "changed_record_count": 0,
+      "count": 8,
+      "data_sha256": "e4a55a80658591d1acb8de79304e23a69878a9d8e7ff3f717c65de81a3dbe955"
+    },
+    "PCB.POURED": {
+      "changed_record_count": 0,
+      "count": 8,
+      "data_sha256": "b3265dc7de25709ec019fd5d0aaa57aedc814360bf2de99060b6f577dbf16e79"
+    },
+    "PCB.REGION": {
+      "changed_record_count": 0,
+      "count": 3,
+      "data_sha256": "072bff6008d39d5a2bcac547bf596df1d5ecf422969e416f21a21b42ecb7fac9"
+    },
+    "PCB.RULE": {
+      "changed_record_count": 0,
+      "count": 16,
+      "data_sha256": "9c5e38fd622f7d8ee6e27a0a47cc1f1820b8bbd582f31c87bb24233265ad3664"
+    },
+    "PCB.RULE_SELECTOR": {
+      "changed_record_count": 0,
+      "count": 20,
+      "data_sha256": "2cd887836a5c115489d91b2de29aedf4a3b58abd2d2a0244de5e879798a9726f"
+    },
+    "PCB.SILK_OPTS": {
+      "changed_record_count": 0,
+      "count": 2,
+      "data_sha256": "937e766199678f5b93343d1b7f33e06859b04e79fb5ade8c14688f7a04c017ae"
+    },
+    "PCB.STRING": {
+      "changed_record_count": 0,
+      "count": 29,
+      "data_sha256": "900c18dafae8d055e9bfb75bd83ed5e943d048472d099faf72081ffec3eaee85"
+    },
+    "PCB.VIA": {
+      "changed_record_count": 0,
+      "count": 643,
+      "data_sha256": "382e24bbc5281ba15f23ce4a5644c629b84667e030a9c1172359a1762e5d241c"
+    },
+    "SYMBOL.PIN": {
+      "changed_record_count": 0,
+      "count": 272,
+      "data_sha256": "cc216a4dbc911cdb951011a3f505170d56b232ed6552beae44eb8e8717e88ce3"
+    }
+  },
+  "gko": {
+    "center": [
+      100,
+      -100
+    ],
+    "nominal_diameter_mm": 74
+  },
+  "implementation": {
+    "firmware_and_keymap": "not evaluated",
+    "geometry_library": "shapely 2.2.0",
+    "native_erc_drc": "not run by this external checker"
+  },
+  "paste": {
+    "GBP": {
+      "DNP_or_testpad_overlaps": 0,
+      "aligned_components": 97,
+      "independent_stencil_matches": true,
+      "raw_count": 387,
+      "removed": 25,
+      "unique": 358,
+      "windows": 362
+    },
+    "GTP": {
+      "DNP_or_testpad_overlaps": 0,
+      "aligned_components": 153,
+      "independent_stencil_matches": true,
+      "raw_count": 468,
+      "removed": 8,
+      "unique": 460,
+      "windows": 460
+    }
+  },
+  "pins": {
+    "NPTH": 7,
+    "board": 870,
+    "nc": 24,
+    "nets": 150,
+    "physical": 883,
+    "rt2": 2,
+    "rt2_terminal_1": "J6 RT2_BIAS",
+    "rt2_terminal_2": "J7 RT2_ADC"
+  },
+  "project_name": "LightRing-v0.6.2",
+  "project_sha256": {
+    "LightRing-v0.6.2.eprj3": "144f13cc5f1bfa94939115dcdbdd5a5209f36b2b8751cf7403155201b05d7c99",
+    "pcb/light-ring.epcb2": "e3fea03517a355a7eff532ed564a403edbc1fab73627367b9dbe5e55417ddde5",
+    "sch/light-ring-audio/light-ring-audio.ecfg": "0822d61823d6421d0ef921b5fae55a8872dddd17957fdacee57e6d1608757db1",
+    "sch/light-ring-audio/light-ring-audio.esch2": "55d2a30e45e198ef82e00819e6406efc9f302088d5548e8fd3dcfaf1233d5d3b",
+    "sch/light-ring-inner/light-ring-inner.ecfg": "092f85a999d57d1ad0f7c6526c7c7be41e2e347ee8a3b9b34eb4ca842c3bdd33",
+    "sch/light-ring-inner/light-ring-inner.esch2": "d91767b62d27e49790b16e2989d975c7efe7356f6c8cc5f66b0fdbce1a0c65e7",
+    "sch/light-ring-led-drive/light-ring-led-drive.ecfg": "a314f6840af7a3dd678330f66ae5d63c37dd2093290fb5b6484aea2e31916ff1",
+    "sch/light-ring-led-drive/light-ring-led-drive.esch2": "e15ad402a207ecf71e2515fc62c3068100d8963108518e7132d4de901be453c2",
+    "sch/light-ring-mcu/light-ring-mcu.ecfg": "f8b171667ced82040446ca782b31ba8cb82f14ed643ffc007649c80f2471715a",
+    "sch/light-ring-mcu/light-ring-mcu.esch2": "31cea4ad0167c9726775c7fcb8a81c3c90b7821aea0647bef4712f9e75b963b4",
+    "sch/light-ring-middle/light-ring-middle.ecfg": "c49ddcb2ff362e2c1738c601cfcbe214781ea27aa53ae5c17eb01383285801ab",
+    "sch/light-ring-middle/light-ring-middle.esch2": "2ef087721b3f185ce6c3ae1ae0d457277438df16982e22e8338f2194a2af6abc",
+    "sch/light-ring-outer/light-ring-outer.ecfg": "7722515153b4e75daacd91384e5656d67bc321d36bb313bc38b31042d10e61eb",
+    "sch/light-ring-outer/light-ring-outer.esch2": "10518c13db238552acbd56074099282dff4a399427c5b3e09eb69c519fae3f70",
+    "sch/light-ring-power/light-ring-power.ecfg": "6229f10bf227153a1951865ee4bc9be80bc88bf792fbed6bdce241d0beae8c0b",
+    "sch/light-ring-power/light-ring-power.esch2": "1f30b0d5767bf5ff31c85364376d2b002e561f39fe8c89bce46d17bb5dfece4e",
+    "sch/light-ring-sensors/light-ring-sensors.ecfg": "a1801159a58532908380cef28e2b1f8daf19a7f9777543538d96c85ab1b25caa",
+    "sch/light-ring-sensors/light-ring-sensors.esch2": "1add3e5ff39141a8e6164a2458661bd55ada254710cd08703208fe0f3472e179",
+    "sch/light-ring-usb/light-ring-usb.ecfg": "98718ff071be8fed5c377ad36ce9bf37c60d35b34a69f03573875d0692326137",
+    "sch/light-ring-usb/light-ring-usb.esch2": "4656f75d6430f2960a84bbba84030a55c446e914f2b76f33f86fb4b08564978d",
+    "sch/light-ring/light-ring.ecfg": "703d2095d0436e298998a4b1714e05bfa3d4772080214134ea46e468da2dd777",
+    "sch/light-ring/light-ring.esch2": "d0614ea7e99e013569e1af840a8be182b40a62ec7b2061c1ace4749841f7dcb8"
+  },
+  "raw_gerber": {
+    "nonpaste_unchanged": 11,
+    "sha256": "4ef23df907b8acbfb1bfe3e7748743e202ebb7811d5dccc72f48b4a8060fc66e"
+  },
+  "reference_files": {
+    "arcgeom.py": "683ac0a1196ba40d3ee4298e7a99044afcbf48d8e8e4aecdf260287ac550fc25",
+    "check_v062.py": "b647097f6f6237571cfb3e27994c2cfe3fbaaff9c817e874333ac6a6413e8c82",
+    "copper.py": "294773149b2b0f1013aa923d1f84462b3dda9d33ecaa888ea861823b3a9d20f0",
+    "old_board": "90cf9fbcf522c715ccf3e514f39c92ea306aad6eee95e17f7c56bcf7b275e2b6",
+    "pins.csv": "95784c94b9a74b2d78bf629298b9938ed0e5374e5db7b6852d3654c7f9db5afa"
+  },
+  "release": {
+    "bom_codes": 46,
+    "highest_shift_from_original_mm": 0.0,
+    "locations": 250,
+    "manual_ntc_per_board": 3,
+    "max_angle_delta_deg": 5.684341886080802e-14,
+    "max_distance_from_board_mm": 2.0097183471152322e-14,
+    "sha256": {
+      "LightRing-v0.6.2-Gerber.zip": "696edcb69794461ab68515b202322eca959a07cdd886eda4b4a671ac0fb16000",
+      "LightRing-v0.6.2-Stencil.zip": "cee12e45eecb617e385a719975ec15aee6829bfff252c71fe74d3f139cc965c2",
+      "Main_BOM.xlsx": "7b7b7c075a9ebc5a1ea960e0420ef85f6238dfbab7dd510656ba21fa1ed6606f",
+      "Main_CPL.xlsx": "c65ee516b1985d2f6eab71c8713f004dda074386437805c8086a90aa4dbb4369",
+      "Manual_NTC.csv": "6366d18f8ec9c3a4a178759f2b6087ce9d1f53b8623685b59ba83fe49782490d"
+    },
+    "sides": {
+      "Bottom": 97,
+      "Top": 153
+    }
+  },
+  "repour": {
+    "U9_mask_clearance_mm": 0.09000000000000341,
+    "artwork": {
+      "G1": {
+        "identical_no_comments": false,
+        "selected_commands_match": true
+      },
+      "G2": {
+        "identical_no_comments": false,
+        "selected_commands_match": true
+      },
+      "GBL": {
+        "identical_no_comments": false,
+        "selected_commands_match": false
+      },
+      "GBO": {
+        "identical_no_comments": false,
+        "selected_commands_match": true
+      },
+      "GBS": {
+        "identical_no_comments": false,
+        "selected_commands_match": true
+      },
+      "GKO": {
+        "identical_no_comments": false,
+        "selected_commands_match": true
+      },
+      "GTL": {
+        "identical_no_comments": false,
+        "selected_commands_match": false
+      },
+      "GTO": {
+        "identical_no_comments": false,
+        "selected_commands_match": true
+      },
+      "GTS": {
+        "identical_no_comments": false,
+        "selected_commands_match": true
+      },
+      "NPTH": {
+        "identical_no_comments": true,
+        "selected_commands_match": true
+      },
+      "PTH": {
+        "identical_no_comments": true,
+        "selected_commands_match": true
+      }
+    },
+    "clearance": {
+      "G1": {
+        "approx_edge_mm": 0.2417589,
+        "min_approx_gap_mm": 0.1373136,
+        "pair": [
+          "GND",
+          "USB_DP"
+        ],
+        "unassigned_area_mm2": 0,
+        "unassigned_islands": 0
+      },
+      "G2": {
+        "approx_edge_mm": 0.2417589,
+        "min_approx_gap_mm": 0.1373136,
+        "pair": [
+          "GND",
+          "USB_DP"
+        ],
+        "unassigned_area_mm2": 0,
+        "unassigned_islands": 0
+      },
+      "GBL": {
+        "approx_edge_mm": 0.2417589,
+        "min_approx_gap_mm": 0.1333596,
+        "pair": [
+          "USB_DM",
+          "CC1"
+        ],
+        "unassigned_area_mm2": 0,
+        "unassigned_islands": 0
+      },
+      "GTL": {
+        "approx_edge_mm": 0.2417589,
+        "min_approx_gap_mm": 0.1313331,
+        "pair": [
+          "GND",
+          "LED_D64"
+        ],
+        "unassigned_area_mm2": 0,
+        "unassigned_islands": 0
+      }
+    },
+    "copper": {
+      "G1": {
+        "area_after_drill_mm2": 4014.7163748180174,
+        "area_before_drill_mm2": 4079.4644782087325,
+        "commands_match": false,
+        "geometry_xor_vs_original_mm2": 0.0,
+        "islands": 357,
+        "xor_vs_primary_mm2": 0.0
+      },
+      "G2": {
+        "area_after_drill_mm2": 3437.6473988511343,
+        "area_before_drill_mm2": 3502.39550224185,
+        "commands_match": false,
+        "geometry_xor_vs_original_mm2": 0.0,
+        "islands": 402,
+        "xor_vs_primary_mm2": 0.0
+      },
+      "GBL": {
+        "area_after_drill_mm2": 3366.9288307898987,
+        "area_before_drill_mm2": 3431.676934180602,
+        "commands_match": false,
+        "geometry_xor_vs_original_mm2": 0.0,
+        "islands": 404,
+        "xor_vs_primary_mm2": 0.0
+      },
+      "GTL": {
+        "area_after_drill_mm2": 3504.2514379495033,
+        "area_before_drill_mm2": 3568.999541340211,
+        "commands_match": false,
+        "geometry_xor_vs_original_mm2": 4.5659999878960855e-07,
+        "islands": 521,
+        "xor_vs_primary_mm2": 4.5659999878960855e-07
+      }
+    },
+    "copper_connectivity": {
+      "barrel_layer_hits": {
+        "4": 647
+      },
+      "barrel_reach_mm": 0.0005,
+      "connected_nets": 150,
+      "independent_NC": 24,
+      "opens": {},
+      "shorts": {},
+      "terminals": 1526
+    },
+    "drills": {
+      "NPTH": {
+        "count": 7,
+        "identical_to_original": true,
+        "max_design_delta_mm": 1.350703599534619e-07,
+        "types": {
+          "0.5 mm Point": 1,
+          "0.65 mm Point": 2,
+          "2.2 mm Point": 4
+        }
+      },
+      "PTH": {
+        "count": 647,
+        "identical_to_original": true,
+        "max_design_delta_mm": 1.7404597823579253e-07,
+        "types": {
+          "0.3 mm Point": 643,
+          "0.6 mm LineString": 4
+        }
+      }
+    },
+    "fallback_from_primary": [],
+    "gko": {
+      "center": [
+        100,
+        -100
+      ],
+      "nominal_diameter_mm": 74
+    },
+    "physical_layers": [
+      "G1",
+      "G2",
+      "GBL",
+      "GBO",
+      "GBP",
+      "GBS",
+      "GKO",
+      "GTL",
+      "GTO",
+      "GTP",
+      "GTS",
+      "NPTH",
+      "PTH"
+    ],
+    "raw_sha256": "06508e0f4c285ed168cbc01ef7fb884bea8c6a1cb2fb69d655a36904a6f3639a",
+    "result": "PASS",
+    "selected_sizes": {
+      "C26.1": [
+        [
+          0.45,
+          0.55
+        ],
+        [
+          0.45,
+          0.55
+        ]
+      ],
+      "C26.2": [
+        [
+          0.45,
+          0.55
+        ],
+        [
+          0.45,
+          0.55
+        ]
+      ],
+      "C27.1": [
+        [
+          0.45,
+          0.55
+        ],
+        [
+          0.45,
+          0.55
+        ]
+      ],
+      "C27.2": [
+        [
+          0.45,
+          0.55
+        ],
+        [
+          0.45,
+          0.55
+        ]
+      ],
+      "R24.1": [
+        [
+          0.54,
+          0.64
+        ],
+        [
+          0.54,
+          0.64
+        ]
+      ],
+      "R24.2": [
+        [
+          0.54,
+          0.64
+        ],
+        [
+          0.54,
+          0.64
+        ]
+      ],
+      "R25.1": [
+        [
+          0.54,
+          0.64
+        ],
+        [
+          0.54,
+          0.64
+        ]
+      ],
+      "R25.2": [
+        [
+          0.54,
+          0.64
+        ],
+        [
+          0.54,
+          0.64
+        ]
+      ],
+      "U9.A1": [
+        [
+          0.23,
+          0.23
+        ],
+        [
+          0.31,
+          0.31
+        ]
+      ],
+      "U9.A2": [
+        [
+          0.23,
+          0.23
+        ],
+        [
+          0.31,
+          0.31
+        ]
+      ],
+      "U9.B1": [
+        [
+          0.23,
+          0.23
+        ],
+        [
+          0.31,
+          0.31
+        ]
+      ],
+      "U9.B2": [
+        [
+          0.23,
+          0.23
+        ],
+        [
+          0.31,
+          0.31
+        ]
+      ]
+    },
+    "strokes": {
+      "matched": {
+        "ARC": 4,
+        "LINE": 2407
+      },
+      "max_arc_sampled_error_mm": 4.260397628141068e-06,
+      "max_endpoint_mm": 7.071067814109929e-06,
+      "max_width_mm": 1.000000000001e-06
+    },
+    "unfiltered_paste_matches_primary_raw": {
+      "GBP": true,
+      "GTP": true
+    }
+  },
+  "result": "PASS",
+  "scope": "D",
+  "selected_sizes": {
+    "C26.1": [
+      [
+        0.45,
+        0.55
+      ],
+      [
+        0.45,
+        0.55
+      ]
+    ],
+    "C26.2": [
+      [
+        0.45,
+        0.55
+      ],
+      [
+        0.45,
+        0.55
+      ]
+    ],
+    "C27.1": [
+      [
+        0.45,
+        0.55
+      ],
+      [
+        0.45,
+        0.55
+      ]
+    ],
+    "C27.2": [
+      [
+        0.45,
+        0.55
+      ],
+      [
+        0.45,
+        0.55
+      ]
+    ],
+    "R24.1": [
+      [
+        0.54,
+        0.64
+      ],
+      [
+        0.54,
+        0.64
+      ]
+    ],
+    "R24.2": [
+      [
+        0.54,
+        0.64
+      ],
+      [
+        0.54,
+        0.64
+      ]
+    ],
+    "R25.1": [
+      [
+        0.54,
+        0.64
+      ],
+      [
+        0.54,
+        0.64
+      ]
+    ],
+    "R25.2": [
+      [
+        0.54,
+        0.64
+      ],
+      [
+        0.54,
+        0.64
+      ]
+    ],
+    "U9.A1": [
+      [
+        0.23,
+        0.23
+      ],
+      [
+        0.31,
+        0.31
+      ]
+    ],
+    "U9.A2": [
+      [
+        0.23,
+        0.23
+      ],
+      [
+        0.31,
+        0.31
+      ]
+    ],
+    "U9.B1": [
+      [
+        0.23,
+        0.23
+      ],
+      [
+        0.31,
+        0.31
+      ]
+    ],
+    "U9.B2": [
+      [
+        0.23,
+        0.23
+      ],
+      [
+        0.31,
+        0.31
+      ]
+    ]
+  },
+  "sources": {
+    "assembled": 250,
+    "board_sites": 290,
+    "changed_count": 32,
+    "changed_refs": [
+      "R6",
+      "R7",
+      "R8",
+      "R9",
+      "R10",
+      "R11",
+      "R12",
+      "R13",
+      "R14",
+      "R19",
+      "R20",
+      "R21",
+      "R24",
+      "R25",
+      "R26",
+      "R28",
+      "R29",
+      "R30",
+      "R31",
+      "R32",
+      "R33",
+      "R34",
+      "R35",
+      "R38",
+      "R39",
+      "R40",
+      "R41",
+      "R42",
+      "R44",
+      "R47",
+      "R51",
+      "R53"
+    ],
+    "four_layers_3313": true,
+    "lcsc_types": 46,
+    "mpn_types": 46,
+    "schematic_pins": 872,
+    "schematic_positions": 291,
+    "schematic_sheets": 10
+  },
+  "strokes": {
+    "matched": {
+      "ARC": 4,
+      "LINE": 2407
+    },
+    "max_arc_sampled_error_mm": 4.260397628141068e-06,
+    "max_endpoint_mm": 7.071067814109929e-06,
+    "max_width_mm": 1.000000000001e-06
+  },
+  "warnings": [
+    "Snapshot SMT shortage vs. planning qty: {'C543790': 49}. Re-check supply before ordering. This is a data-integrity check, not factory approval."
+  ]
+}

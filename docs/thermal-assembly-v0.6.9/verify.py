@@ -400,10 +400,18 @@ def norm(data):
     return {k: v for k, v in data.items() if k not in ("keyframes",)}
 
 
+def reference_signature():
+    """The published histories predate D. Newly recorded histories use D."""
+    current = fingerprint()
+    if filedata(REF / "audit.json")["signature"] == current:
+        return current
+    return fingerprint(archived=True)
+
+
 def verify(root, record=False, subset=False):
     check_inputs()
     check()
-    sig = fingerprint()
+    sig = fingerprint() if root else reference_signature()
     baseline = REF / "histories.zip"
     if record and not root:
         raise ValueError("A full study is required to record new values")
