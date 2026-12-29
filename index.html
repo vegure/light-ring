@@ -2,545 +2,208 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b2030">
-<meta name="description" content="Light Ring 工业设计档案。在线拆解 Ø84 mm 掌上灯盘，观看 v0.6.7 影片，对照通风与封闭底座的温升，按位号查立创料号，核对四层板、双面 SMT 和树脂打印条件。">
-<meta property="og:title" content="Light Ring · 从灯效到整机">
-<meta property="og:image" content="https://vegure.github.io/light-ring/media/exploded.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081622">
+<title>Light Ring · 三圈光，五种玩法 | v0.6.9</title>
+<meta name="description" content="一枚直径 84 mm 的互动光环。从三圈 LED、四层 PCB 到可拆机身，查看三维装配、热与光仿真，核对嘉立创五套打样预算和制造文件。">
+<meta property="og:title" content="Light Ring · 76 颗灯，一枚掌上光环">
+<meta property="og:image" content="https://vegure.github.io/light-ring/media/cover-v0.6.9.jpg">
 <meta property="og:type" content="website">
-<title>Light Ring · 工业设计与制造</title>
-<link rel="icon" href="media/rings.svg" type="image/svg+xml">
-<link rel="stylesheet" href="design.css?v=sla67">
-<script>
-function openAssemblyLink(){
- if(/^#(fit|shell|root|pad|face|reverse|explode|assembly|disassembly|screw|button)$/.test(location.hash))
-   location.replace('v0.6.7/'+location.hash);
-}
-openAssemblyLink();
-addEventListener('hashchange',openAssemblyLink);
-</script>
+<link rel="icon" href="mark69.svg" type="image/svg+xml">
+<link rel="stylesheet" href="ring69.css">
+<script defer src="ringData69.js"></script>
+<script defer src="temperatures69.js"></script>
+<script defer src="ring69.js"></script>
 </head>
-<body id="top">
-<a class="skip" href="#mechanics">跳到工程内容</a>
-<header class="mast">
- <div class="rail">
- <a href="#top" class="brand"><img alt="" width="34" height="34" src="media/rings.svg">Light Ring</a>
- <nav aria-label="设计章节">
- <a href="#product">功能</a><a href="#mechanics">结构</a><a href="#optics">光学</a><a href="#thermal">热仿真</a><a href="#pcb">主板</a><a href="#print">3D 打印</a><a href="#bom">查物料</a><a href="#downloads">下载</a>
- </nav>
- <a class="repo" href="https://github.com/vegure/light-ring">GitHub ↗</a>
- </div>
+<body>
+<a class="skip" href="#product">跳到影片</a>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#product" aria-label="Light Ring 首页"><img width="32" height="32" alt="" src="mark69.svg">Light Ring <small>v0.6.9</small></a>
+    <nav aria-label="章节"><a href="#product">影片</a><a href="#pcb">主板</a><a href="#structure">结构</a><a href="#quote">报价</a><a href="#thermal">温升</a><a href="#optics">光效</a><a href="#downloads">文件</a></nav>
+    <a class="top-cta" href="v0.6.9/">三维装配 <span aria-hidden="true">↗</span></a>
+  </div>
 </header>
 <main>
-<dialog id="short-film" aria-label="Light Ring 竖屏短片">
- <div><b>Light Ring · 00:30</b><button type="button" aria-label="关闭短片">关闭 ×</button></div>
- <video width="1080" height="1920" controls preload="none" playsinline poster="media/short-v0.6.7.jpg" aria-label="v0.6.7 竖屏短片，30 秒"><source src="media/short-v0.6.7.mp4" type="video/mp4"></video>
-</dialog>
-<section class="intro" id="product">
- <div class="rail">
-  <div class="feature">
-   <div class="hero-copy">
-    <div class="eyebrow"><i></i>工业设计档案　/　v0.6.7</div>
-    <h1>把三圈光<br>装进 <span>84 mm</span></h1>
-    <p>76 颗 RGB 灯珠共用一块四层板。轻按中心键，掌中的光环能跟着音乐起伏，也能显示倾角和方向。</p>
-    <div class="jump"><a class="action" href="v0.6.7/#explode">拆开看整机 <b>↗</b></a><a href="#bom">查物料和用量 ↓</a></div>
-    <div class="jump study-actions"><a href="thermal/v0.6.7/#film">热仿真影片 · 09:25 ↗</a><a href="thermal/v0.6.7/#lab">并排看温度 ↗</a></div>
-   </div>
-   <figure class="film">
-    <div class="player"><video id="promo" poster="media/cover-v0.6.7.jpg" width="1920" height="1080" controls playsinline preload="none" aria-label="Light Ring 五种玩法和选装语音演示，v0.6.7 渲染">
-     <source src="media/promo-v0.6.7.mp4" type="video/mp4"><track kind="subtitles" src="media/promo-v0.6.7.zh-CN.vtt" srclang="zh" label="简体中文">
-     <a href="media/promo-v0.6.7.mp4">打开功能片</a>
-    </video><button id="start-film" hidden aria-label="播放 84 秒功能宣传片"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M10 6 L26 16 L10 26 Z"/></svg></button></div>
-    <figcaption><span>功能片　01:24　·　v0.6.7 渲染</span><span class="seeks"><button data-seek="9">00:09 拆解</button><button data-seek="16.12">00:16 主板</button><button data-seek="28">00:28 灯效</button><button data-seek="52">00:52 语音</button></span></figcaption>
-    <div class="film-more"><a href="media/short-v0.6.7.mp4" id="play-short">竖屏短片 · 00:30 ↗</a><a href="media/promo-v0.6.7.mp4" download>下载横版 1080p ↓</a><a href="media/exploded-v0.6.7.jpg">分解图 ↗</a></div>
-   </figure>
-  </div>
-  <div class="legend"><div><b>五种玩法</b>氛围灯、音乐律动、水平仪、转盘、指南针。语音片段为预设演示，实机需配备扬声器、语音固件、Wi-Fi 和<a href="https://github.com/vegure/light-ring/tree/v0.6.6/voice-gateway">自建网关</a>。</div><div><b>版本说明</b>宣传片、热场和光场都采用 Ø84 mm 的 v0.6.7 结构。影片展示选装扬声器，热模型对照通风和封闭底座。主板和固件沿用 v0.6.2，首件待试制。</div></div>
- </div>
-</section>
-<section id="mechanics" class="chapter">
- <div class="rail">
-  <div class="running"><span>01　结构设计</span><span>SLA　 /　Ø84 × 19.34 mm 壳身</span></div>
-  <div class="summary"><h2>拿掉上盖，主板仍然锁在底座上</h2><p>让固定螺钉停在灯面下方，给整圈隔光壁留出空间。三个独立暗扣只负责合盖，检修时用三片塑料楔依次起盖。</p></div>
-  <div class="switches" aria-label="选择装配图" role="group">
-   <button aria-pressed="true" data-plate="layers">整机分解</button><button aria-pressed="false" data-plate="baffle">上下隔光环</button><button aria-pressed="false" data-plate="fit">卡扣与预压</button>
-   <a id="scene" href="v0.6.7/#explode">进入交互爆炸图 ↗</a>
-  </div>
-  <figure class="plate wide"><a id="detail" href="media/exploded.png" title="打开原图"><img src="media/exploded.png" width="2000" height="1140" alt="通风版分解图，从上盖、导音管和连续上环到四耳下架、灯板、电池包络与底座" id="plate-image" fetchpriority="high"></a>
-  <figcaption><span id="plate-note">沿轴向拉开各层，配色用于区分零件。603450 为参考包络，实物待定。</span><a id="full-plate" href="media/exploded.png">查看原图 ↗</a></figcaption></figure>
-  <div class="rowlinks" aria-label="三维模型入口"><b>三维操作</b><a href="v0.6.7/#shell">旋转整机</a><a href="v0.6.7/#assembly">逐步装配</a><a href="v0.6.7/#disassembly">三楔拆盖</a><a href="v0.6.7/#root">弹臂根部</a><a href="v0.6.7/#screw">螺钉剖面</a><a href="v0.6.7/#pad">软垫剖面</a><a href="v0.6.7/#button">键帽行程</a></div>
-  <ol class="path">
-   <li><h3>从背面装螺母</h3><p>把四颗黄铜 M2 螺母放进六角窝，用四孔托具一起托住，翻正底座。断电干装时用绝缘样块代替电池。</p></li>
-   <li><h3>锁住下架和主板</h3><p>M2×12 黄铜螺钉依次穿过下架小耳、PA66 硬垫与主板。四孔对角分次锁紧，撤托具，查板弯和螺尾，再贴防掉膜。</p></li>
-   <li><h3>给上环留出回弹量</h3><p>四片含胶厚 2.00 mm 的软垫合盖后名义厚 1.65 mm。导音管对准 250° 声孔，检查键帽能回弹后再扣盖。</p></li>
-  </ol>
-  <p class="note"><strong>数字装配检查</strong>　三种底座共检查 2,527 对静态组合，其中 453 对精确求交。1,734 对指定装拆路径未见阻挡。模型简化了柔性线束和焊点，实物还要查树脂翘曲、弹臂白化与异响。<a href="https://github.com/vegure/light-ring/blob/main/enclosure/product/v0.6.7/fit.md">公差、干涉与反例 ↗</a></p>
- </div>
-</section>
-<section id="optics" class="chapter ink">
- <div class="rail">
-  <div class="running"><span>02　光学仿真</span><span>v0.6.6　 /　v0.6.7</span></div>
-  <div class="summary"><h2>中圈少漏了一点光，声孔旁仍有暗区</h2><p>把两版外壳放在同一个 84 mm 画幅里。逐灯发射光子，追踪折射、反射、散射和吸收，再叠加固件输出的 RGB 码值。两版用同一曝光。</p></div>
-  <div class="pair image-first">
-   <figure class="plate"><a href="v0.6.7/optics/bench.html"><img src="media/compare.png" width="2112" height="1416" alt="两代上盖在同一曝光下分别显示中亮彩虹、三色分圈、中圈白光和单灯绿光" loading="lazy"></a>
-    <figcaption><span>上排 Ø80 mm　/　下排 Ø84 mm</span><a href="media/compare.png">查看原图 ↗</a></figcaption>
-   </figure>
-   <div class="copy">
-    <div class="result"><small>只亮中圈时，正面出光进入相邻圈的比例</small><strong>8.12% <span>→</span> 7.76%</strong></div>
-    <p>76 颗灯等量发光时，正面出光率从 35.45% 降至 35.19%。假设白色隔光件有 5% 的透射概率，新版中圈串光会升到 9.47%。</p>
-    <p>在导音管所在的 250° 窗口，外圈主亮带仍有该带周向平均值的 <b>96.5%</b>，内缘只有 <b>72.7%</b>。首件应固定曝光，分别看两条带。</p>
-    <div class="jump"><a class="action" href="v0.6.7/optics/bench.html">选一颗灯试试 <b>↗</b></a><a href="https://github.com/vegure/light-ring/blob/main/enclosure/product/v0.6.7/optics/README.md">光学报告 ↗</a></div>
-   </div>
-  </div>
-  <details class="movie"><summary>播放 32 秒灯效对比 <span>双版本　/　无声</span></summary>
-   <video preload="none" playsinline controls width="1920" height="1080" aria-label="两版灯效对比，无声仿真" src="v0.6.7/optics/light.mp4"><a href="v0.6.7/optics/light.mp4">播放光学模拟</a></video>
-  </details>
-  <div class="rowlinks"><a href="media/outer.png">外圈分区图</a><a href="https://github.com/vegure/light-ring/blob/main/enclosure/product/v0.6.7/optics/data/new.csv">76 颗灯的出光数据</a><a href="https://github.com/vegure/light-ring/blob/main/enclosure/product/v0.6.7/optics/data/materials.csv">材料参数对照</a><a href="https://github.com/vegure/light-ring/blob/main/enclosure/product/v0.6.7/optics/trace.cpp">追光算法</a><a download href="files/LightRing-ME-v0.6.7-optics.zip">光场复核包</a></div>
-  <p class="fine">35 组模拟包含相同发射样本的配对比较。主光场的 12,528,000 个光子包中有 15 个未分类。树脂透射率、灯珠配光和打印纹理未经实测，不据此给出流明或照度。</p>
- </div>
-</section>
-<section id="thermal" class="chapter">
- <div class="rail">
-  <div class="running"><span>03　整机热仿真</span><span>Ø84 mm　 /　嘉立创 SLA</span></div>
-  <div class="summary"><h2>两道侧槽，能降温多少？</h2><p>25 °C 环境下平放架空，两款底座的中亮热图几乎重合。30 分钟后，封闭底座的电芯热点约 38.54 °C，通风底座约 38.52 °C。用未取整的数据相减，差约 0.026 °C。</p></div>
-  <div class="pair image-first">
-   <figure class="plate"><a href="thermal/v0.6.7/#lab"><img src="media/sla-map.png" width="1680" height="1000" loading="lazy" alt="上排封闭、下排通风，同色标显示中亮 30 分钟、边充边亮 10 分钟、高温遮挡 30 分钟时的四层板热场及电芯读数"></a>
-   <figcaption><span>白圈为主板热点，接上 USB 后移至 U2 附近。</span><a href="media/sla-map.png">查看原图 ↗</a></figcaption></figure>
-   <div class="copy">
-    <div class="result"><small>通风版中亮半小时，平放时换气带走的热量</small><strong>0.047 J</strong></div>
-    <p>整机同期产生约 2,027 J 热量。通风底座还有两处挡片，会改变内部气隙。固定热源和底座，仅开关换气，PCB 峰值在平放时降低约 0.0004 °C，竖放约 0.006 °C。材料和装配偏差会淹没这种差别。</p>
-    <div class="jump"><a class="action" href="thermal/v0.6.7/#lab">并排看两版热场 <b>↗</b></a><a href="thermal/v0.6.7/#air">分离换气的作用 ↗</a></div>
-   </div>
-  </div>
-  <ol class="path">
-   <li><h3><a href="thermal/v0.6.7/?chapter=4#film">01:05　剖分装配模型</a></h3><p>把 5 件树脂件、四层铜、647 处镀孔与镀槽、603450 电池放回装配位置。84 × 84 个方格，每格 36 条采样线，合计 47,422 个温度节点。</p></li>
-   <li><h3><a href="thermal/v0.6.7/?chapter=11#film">03:37　把灯效换算成热量</a></h3><p>每 10 ms 运行一次固件，按 76 颗 LED 的颜色和电流区分发光、吸光和芯片发热。再加入主控、充电、电源变换和电池损耗。</p></li>
-   <li><h3><a href="thermal/v0.6.7/?chapter=15#film">05:03　让板温控制功率</a></h3><p>按 1 秒热步联立求解，再把 RT1、RT2 送回控制器。高亮最多 60 秒，外供时 RGB 预算最多 100 mA。充电电流另算。</p></li>
-  </ol>
-  <div class="therm-table">
-   <div class="tempScroll" tabindex="0" aria-label="两款底座的峰值温度对照"><table class="stats">
-    <caption>平放峰值，封闭 / 通风，单位 °C</caption>
-    <thead><tr><th>环境与工况</th><th>主板</th><th>电芯</th><th>可触面</th></tr></thead>
-    <tbody><tr><td><a href="thermal/v0.6.7/?case=idle&amp;t=300#lab">25° · 静置 30 分</a></td><td>35.64 / 35.62</td><td>29.29 / 29.28</td><td>28.48 / 28.48</td></tr>
-    <tr><td><a href="thermal/v0.6.7/?case=medium&amp;t=1800#lab">25° · 中亮 30 分</a></td><td>44.23 / 44.19</td><td>38.54 / 38.52</td><td>34.52 / 34.51</td></tr>
-    <tr><td><a href="thermal/v0.6.7/?case=long&amp;t=3600#lab">25° · 中亮 60 分</a></td><td>45.88 / 45.83</td><td class="high">40.47 / 40.44</td><td>36.12 / 36.10</td></tr>
-    <tr><td><a href="thermal/v0.6.7/?case=usb&amp;t=600#lab">25° · 边充边亮 30 分</a></td><td>45.99 / 45.99</td><td>30.93 / 30.92</td><td>29.51 / 29.50</td></tr>
-    <tr><td><a href="thermal/v0.6.7/?case=warm&amp;t=1800#lab">35° · 高亮转中亮 30 分</a></td><td>47.27 / 47.24</td><td class="high">42.85 / 42.84</td><td class="high">40.66 / 40.65</td></tr>
-    <tr><td><a href="thermal/v0.6.7/?case=blocked&amp;t=1800#lab">35° · 背面受阻 30 分</a></td><td>48.47 / 48.44</td><td class="high">44.38 / 44.36</td><td class="high">43.10 / 43.09</td></tr></tbody>
-   </table></div>
-   <div class="copy">
-    <h3>接上 USB 后，两版一度相差 3.79 °C</h3>
-    <p>边充边亮时，两版都降额了 20 次。在<a href="thermal/v0.6.7/?case=usb&amp;pose=flat&amp;t=600&amp;plot=heat_W#lab">第 600 秒</a>，一版已恢复输入，另一版仍在限流。各自完整半小时的主板峰值相差不到 0.01 °C。要判断散热能力，需要对齐两边的发热功率。</p>
-    <p><a href="thermal/v0.6.7/#pairs">16 种工况 × 两种姿态 × 两种底座 ↗</a></p>
-   </div>
-  </div>
-  <div class="pair image-first filmstrip">
-   <figure class="plate">
-    <video id="process67" poster="thermal/v0.6.7/poster.jpg" width="1920" height="1080" playsinline controls preload="none" aria-label="从装配几何、网格、热源到温度场，v0.6.7 普通话讲解">
-     <source src="thermal/v0.6.7/LightRing-v0.6.7-thermal.mp4" type="video/mp4">
-     <track kind="chapters" src="thermal/v0.6.7/thermal.chapters.vtt" srclang="zh" label="章节">
-     <track kind="subtitles" src="thermal/v0.6.7/thermal.zh-CN.vtt" srclang="zh" label="中文（画面已含字幕）">
-     <a href="thermal/v0.6.7/LightRing-v0.6.7-thermal.mp4">播放 MP4</a>
-    </video>
-   </figure>
-   <div class="copy">
-    <h3>看完整的建模过程 · 09:25</h3>
-    <p>从一颗灯的位置出发，切开灯盘、检查铜层，再沿着热量流动的路径看电芯如何升温。上盖和键帽按 8001，下架和上环按 9600，底座按 JLC Black。导热率、比热等采用同类材料的代理值。</p>
-    <div class="jump"><a class="action" href="thermal/v0.6.7/#film">按章播放 <b>↗</b></a><a href="thermal/v0.6.7/#method">核对物性与复算 ↗</a></div>
-   </div>
-  </div>
-  <p class="note warning"><strong>首轮台架到 40 °C 即停。</strong> 以电芯模拟块和可触面先到者为准。25 °C 平放持续中亮时，封闭和通风版的电芯分别约在 45 分 32 秒和 46 分 07 秒到线。表中越线后的结果仅供排查风险。JLC Black 资料的使用温湿度限制仍需厂商确认，样机优先核对电池两侧间隙，不能靠侧槽放宽限流或停机条件。<a href="https://github.com/vegure/light-ring/tree/main/docs/industrial-design/thermal-v0.6.7">详细结果与边界 ↗</a></p>
- </div>
-</section>
-<section id="pcb" class="chapter white">
- <div class="rail">
-  <div class="running"><span>04　主板与贴装</span><span>PCB v0.6.2　 /　嘉立创 EDA</span></div>
-  <div class="summary"><h2>四层圆板的两面，分别留给光和传感器</h2><p>外、中、内圈各有 36、24、16 颗灯，正面另有去耦电容和按键。背面集成无线模组、惯性传感器、磁力计、麦克风和功放。板心到 USB-C 的方向也是装配基准。</p></div>
-  <figure class="plate wide"><a href="media/pcb.png"><img width="2000" height="916" loading="lazy" src="media/pcb.png" alt="主板灯面与背面贴装位置对照。正面 153 个位置，背面 97 个。U7 通过左下声孔进音。"></a>
-   <figcaption><span>按贴片坐标和三维模型标注，器件外形简化。查铜皮与开窗请用生产图层。</span><a href="https://github.com/vegure/light-ring/blob/main/docs/industrial-design/electronics/README.md">查看 Gerber 图 ↗</a></figcaption>
-  </figure>
-  <div class="rowlinks"><b>在线核对</b><a href="v0.6.7/#face">灯面</a><a href="v0.6.7/#reverse">背面</a><a href="https://github.com/vegure/light-ring/tree/v0.6.6/hardware/lceda">EDA 源工程</a><a href="https://github.com/vegure/light-ring/tree/v0.6.6/firmware">ESP-IDF 固件</a><a href="https://github.com/vegure/light-ring/blob/main/docs/industrial-design/electronics/README.md">板厂确认单</a><a href="https://www.jlc.com/portal/vtechnology.html">嘉立创工艺能力 ↗</a></div>
-  <div class="matrix">
-   <div><h3>板材与叠层</h3><p>Ø74 × 1.6 mm，四层 FR-4，外铜 1 oz、内铜 0.5 oz。绿油白字、沉金、过孔双面盖油。双面 SMT，需确认工艺边、定位点和拼板后坐标。</p></div>
-   <div><h3>USB 差分阻抗</h3><p>目标 90 Ω ±10%。线宽 / 铜边间距在 L4 为 0.16 / 0.24 mm，在 L3 为 0.14 / 0.26 mm。按 JLC04161H-3313 向板厂确认两种截面。</p></div>
-   <div><h3>U9 四球 WLP</h3><p>节距 0.40 mm，阻焊桥名义宽 0.09 mm。四个 Ø0.24 mm 锡膏开口，建议局部 0.08 mm 钢网。待确认减薄区和脱模，首板做印刷与 X 光检查。</p></div>
-   <div><h3>C26 / C27 软端头</h3><p>立创 <a href="https://www.lcsc.com/product-detail/C49296929.html">C49296929</a>，TDK 0402、1 nF、50 V、X7R。需核对卷盘标签与软端头批次。锡膏已缩至 0.42 × 0.52 mm，制网时避免重复缩孔。</p></div>
-  </div>
-  <p class="note"><strong>实装数据</strong>　从 290 个 PCB 位置中去掉 31 个裸盘或孔位、9 个空贴位，得到 250 个贴装位。另有 3 只独立后焊探头。J6/J7 接 U2 顶面 100 kΩ 的 RT2，电芯另用两只探头。<a href="#bom">按位号查料 ↓</a></p>
- </div>
-</section>
-<section id="print" class="chapter">
- <div class="rail">
-  <div class="running"><span>05　结构件与打印</span><span>通风版　 /　嘉立创 SLA</span></div>
-  <div class="summary"><h2>先试一个扣，再试整圈配合</h2><p>100 mm 以内树脂件的一般尺寸精度参考 ±0.20 mm，孔径参考 ±0.30 mm。三个暗扣、四处压垫和一根导音管要同时合适。先试一套并记录四点实隙，再确定其余四套的选配。</p></div>
-  <div class="pair image-first">
-   <figure class="plate"><a href="media/sections.png"><img loading="lazy" width="3600" height="2700" src="media/sections.png" alt="弹臂根缝和有限元应变、螺母窝和托具、隔光壁与软垫剖面"></a><figcaption><span>压入坡面时，单臂根部峰值应变估计为 0.802%</span><a href="media/sections.png">放大剖面 ↗</a></figcaption></figure>
-   <div class="copy checks">
-    <h3>支撑清得干净吗？</h3><p>弹臂增厚至 1.50 mm，根缝从约 0.18 放到 0.60 mm，内根圆角 R0.70。检查残胶和发白。弹性计算无法预测开合寿命。</p>
-    <h3>螺母能稳坐且退出吗？</h3><p>4.00 mm 对边黄铜螺母配 4.40 mm 六角窝。用 4.30 / 4.40 / 4.50 mm 试条确认止转，四孔一起试，检查螺钉有效咬合。</p>
-    <h3>合盖后会压到哪里？</h3><p>软垫目标压缩 10%–25%，每点反力大于零且不超过 14.1 mN。四点共用一种下架高度。另查导音管反力 ≤20 mN，留意 0.80 mm 上盖槽底。</p>
-    <div class="jump"><a href="v0.6.7/measure.html" class="action">填写首件实测表 <b>↗</b></a><a href="https://github.com/vegure/light-ring/blob/main/enclosure/product/v0.6.7/fit.md">公差核算 ↗</a></div>
-   </div>
-  </div>
-  <div id="quote">
-   <div class="quote-top"><div><h3>嘉立创打印试算</h3><p>国内站 · 2026 年 12 月 28 日 · 人民币，未税未含运费</p></div>
-    <div class="selects">
-     <label>打印组合<select id="batch"><option value="one">一套正式件</option><option value="trial">一套＋工装＋3 试片</option><option value="pilot">一套＋工装＋9 试片</option><option value="five" selected>五套正式件</option><option value="tools">五套＋工装</option><option value="three">五套＋工装＋3 试片</option><option value="all">五套＋工装＋9 试片</option></select></label>
-     <label>生产交期<select id="hours"><option value="120">120 小时</option><option value="72">72 小时</option><option value="48">48 小时</option></select></label>
+<section id="product" class="night hero" aria-labelledby="film-label">
+  <h1 id="film-label" class="sr">Light Ring 掌上互动光环，三圈光，五种玩法</h1>
+  <div class="wrap">
+    <div class="stage">
+      <video id="film" aria-label="Light Ring v0.6.9 产品宣传片" controls playsinline preload="none" poster="media/cover-v0.6.9.jpg" width="1920" height="1080">
+        <source src="media/promo-v0.6.9.mp4" type="video/mp4">
+        <track kind="subtitles" srclang="zh-CN" label="简体中文" src="media/promo-v0.6.9.zh-CN.vtt">
+        <a href="media/promo-v0.6.9.mp4">播放宣传片</a>
+      </video>
+      <button class="play fill" id="play" hidden><span aria-hidden="true"></span>播放影片 <b>00:48</b></button>
     </div>
-   </div>
-   <div class="pricebox">
-    <div aria-live="polite" aria-atomic="true"><p id="quote-scope">五套正式件 · 5 款 25 件</p><output id="price">¥189.30</output><p id="quote-body">每套 ¥37.86</p></div>
-    <a href="v0.6.7/production/evidence/five.png" id="evidence">核对原始截图 ↗</a>
-   </div>
-   <table class="stats items"><caption id="row-caption">120 小时档逐件明细</caption>
-    <thead><tr><th>打印件</th><th>树脂</th><th>件数</th><th>单价 ¥</th><th>小计 ¥</th></tr></thead>
-    <tbody id="items"><tr><td>三扣上盖</td><td>8001 半透明</td><td>5</td><td>11.75</td><td>58.75</td></tr><tr><td>标准键帽</td><td>8001 半透明</td><td>5</td><td>1.77</td><td>8.85</td></tr><tr><td>四耳下隔光架</td><td>9600 哑光白</td><td>5</td><td>1.77</td><td>8.85</td></tr><tr><td>连续上隔光环</td><td>9600 哑光白</td><td>5</td><td>1.77</td><td>8.85</td></tr><tr><td>双槽通风底座</td><td>JLC Black 黑色</td><td>5</td><td>20.80</td><td>104.00</td></tr></tbody>
-   </table>
-   <p class="fine" id="price-note">价格来自官网已保存的完整组合。本表只含打印费，未含裸 PCB、元器件、SMT、标准件、软料、电池或人工。工装包括一件四孔托具和三片塑料楔，多套共用。交期不含物流，审图后可能调价。</p>
-   <div class="rowlinks"><b>原料与工艺</b><a href="https://www.jlc-3dp.cn/materialDetail/834f581a7e074c66a07fce174e1f9503.html">8001 ↗</a><a href="https://www.jlc-3dp.cn/materialDetail/042b67386b1645a58c241d01a729d450.html">9600 ↗</a><a href="https://www.jlc-3dp.cn/materialDetail/282e5458e1724a469e7c802bb7fab2c8.html">JLC Black ↗</a><a href="https://www.jlc-3dp.cn/materialDetail/eb15acd2d5ff494dbdb993433a215d7e.html">9000HE ↗</a><a href="https://www.jlc-3dp.cn/processParam">工艺精度 ↗</a><a href="https://github.com/vegure/light-ring/blob/main/enclosure/product/v0.6.7/production/README.md">全部报价与截图 ↗</a></div>
+    <div class="chapters" id="chapters" aria-label="跳到横版影片章节">
+      <button data-time="8"><i>00:08</i>分解整机</button><button data-time="14"><i>00:14</i>主板与导热</button><button data-time="20"><i>00:20</i>氛围</button><button data-time="24"><i>00:24</i>音乐</button><button data-time="32"><i>00:32</i>水平</button><button data-time="36"><i>00:36</i>转盘</button><button data-time="40"><i>00:40</i>指南针</button>
+    </div>
+    <div class="reel">
+      <p>三维渲染与灯效模拟 · 使用扩散参考参数 · 配乐来自项目原片</p>
+      <div><button id="vertical">切换竖版 · 28 秒</button><a href="media/promo-v0.6.9.mp4" id="openfilm">单独播放 ↗</a></div>
+    </div>
+    <p id="film-status" role="status"></p>
   </div>
+</section>
+<section class="wrap intro">
+  <div><p class="eyebrow">Light Ring　/　设计样机</p><h2>把声音与姿态，<br>变成三圈流动的光。</h2></div>
+  <div><p class="lead">在桌上铺开彩虹，让节拍推着光点绕圈。拿起它，看光环随倾斜移动，或让转盘帮你做个选择。</p>
+  <p>一枚中心键切换五种模式。音乐模式用麦克风拾音，装配中未装扬声器。水平模式用于粗略找平。指南针需远离磁扰、校准后用电池供电并静置观察。</p>
+  <div class="links"><a href="https://github.com/vegure/light-ring/tree/main/firmware">固件与操作</a><a href="https://github.com/vegure/light-ring/tree/main/video/v0.6.9">影片与制作说明</a></div></div>
+</section>
+<section id="pcb" class="band">
+  <div class="wrap">
+    <div class="kicker"><span>01</span> PCB v0.6.2</div>
+    <div class="split"><h2>76 颗灯的正反面</h2><p>直径 74 mm 的四层板。正面排下 36、24、16 颗灯，每颗旁边各放一颗电容。背面留给运算、拾音、姿态感知和电源管理。</p></div>
+    <figure class="wide">
+      <a href="media/pcb.png"><img loading="lazy" src="media/pcb.png" alt="主板正面 153 个贴装位和背面 97 个贴装位，两面均将 USB-C 朝下"></a>
+      <figcaption><span>根据贴装坐标绘制。两面都以 USB-C 朝下观察。</span><span class="links"><a href="v0.6.9/#face">转动灯面</a><a href="v0.6.9/#reverse">转动背面</a></span></figcaption>
+    </figure>
+    <div class="cols">
+      <article><h3>光与控制</h3><p>ESP32-S3-MINI-1U-N8 驱动 WS2812B-2020-V6 灯链。三圈共用时序，固件按整圈 RGB 电流预算缩放亮度。无线功能需另配天线。</p></article>
+      <article><h3>声音与姿态</h3><p>ICS-43434 通过板上小声孔拾音。LSM6DS3TR-C 感知倾斜，MMC5603NJ 测量磁场。板载 MAX98357A 功放留给可选扬声器。</p></article>
+      <article><h3>电池与温控</h3><p>BQ24074 管理 USB-C 和单节电池供电。两路板温取高值，三只后焊 NTC 独立列料。实物电池的保护阈值与充电窗口仍须配对。</p></article>
+    </div>
+    <details class="notes">
+      <summary>制板、钢网和首件确认项</summary>
+      <div class="note-body">
+       <p><strong>板材与 USB</strong>　FR-4、1.6 mm、外层 1 oz / 内层 0.5 oz、绿油白字、1 μin 沉金。指定 JLC04161H-3313，要求回传 L4 与 L3 主段的 90 Ω ±10% 计算。过孔按 Gerber 及双面盖油要求确认。</p>
+       <p><strong>背面 U9</strong>　0.40 mm 节距 WLP，四个 Ø0.24 mm 锡膏开口。局部钢网厚 0.08 mm 尚待工厂批准。首件复核 U2、U9、U15 的隐蔽焊点，检查 U7 声孔与 J1 壳脚。</p>
+       <p><strong>批次核对</strong>　C26、C27 的 C49296929 需取得 TDK 软端头卷标对应证据。另查 R3 备料、换层阻抗、贴片方向、拼板工艺边、三只后焊探头和电池保护板。上电前先用电池模拟器。</p>
+       <div class="links"><a href="electronics/release/LightRing-v0.6.2-process.txt">制造确认单</a><a href="https://github.com/vegure/light-ring/tree/main/docs/industrial-design/electronics">主板工程说明</a></div>
+      </div>
+    </details>
+    <div id="bom" class="subhead">
+      <div><h3>嘉立创物料查询</h3><p>48 种贴片料 · 250 位 · 5 套净用 1,250 件</p></div>
+      <div class="links"><a href="electronics/pricing/five.csv">下载含价表</a><a href="electronics/bom.csv">含手装与选件</a></div>
+    </div>
+    <div class="tools" role="search">
+      <label class="sr" for="find">按位号、完整型号、制造商或立创编号查找</label>
+      <input type="search" id="find" spellcheck="false" placeholder="输入位号、型号、品牌或立创编号">
+      <label class="sr" for="scope">筛选料库</label>
+      <select id="scope"><option value="">全部贴片料</option><option>库存不足</option><option>基础库</option><option>扩展库</option></select>
+      <button class="quiet" id="clear">重置</button>
+    </div>
+    <div class="examples"><span>快速定位</span><button data-part="D127">D127</button><button data-part="U9">U9</button><button data-part="C49296929">C26 / C27</button><button data-part="R3">R3 缺料</button><output id="found" aria-live="polite"></output></div>
+    <div id="items"></div>
+    <div class="pager" id="pager"><button id="back">上一页</button><span id="page"></span><button id="next">下一页</button></div>
+    <noscript><p><a href="electronics/pricing/five.csv">打开全部 48 种物料价格</a></p></noscript>
+    <p class="small">点开物料查看每个焊位的坐标、朝向与锡膏开口数。坐标沿用 EDA 原点。库存取自 2026-12-29 嘉立创 SMT 料库，金额按计划备料档计算。三只后焊 NTC 另列。</p>
+  </div>
+</section>
+<section class="wrap" id="structure">
+  <div class="kicker"><span>02</span> 结构 v0.6.9</div>
+  <div class="split"><h2>拆开这枚光环</h2><p>外径 84 mm，总高 20.84 mm。上盖藏有三处暗扣，四颗螺钉只固定 PCB 和隔光架小耳，给连续的隔光环留出空间。</p></div>
+  <figure class="wide">
+    <a href="v0.6.9/#explode" aria-label="打开可旋转的装配爆炸图"><img loading="lazy" width="2208" height="1242" src="media/exploded-v0.6.9.jpg" alt="从透光上盖到封闭底座及脚垫的分解图，演示四段绝缘导热件与电池的位置"></a>
+    <figcaption><span>47 组模型 · 879 个实体 · 点图在线分解</span><a href="media/exploded-v0.6.9.jpg">放大标注图 ↗</a></figcaption>
+  </figure>
+  <div class="launch"><a class="fill" href="v0.6.9/#explode">在线转动与分解 ↗</a><div class="links"><a href="v0.6.9/#assembly">逐步装配</a><a href="v0.6.9/#disassembly">拆卸上部</a><a href="v0.6.9/#section">电池剖面</a><a href="v0.6.9/#bridge">侧壁导热件</a></div></div>
+  <div class="cols">
+   <article><h3>从底座装起</h3><p>四孔托具定位底装六角螺母。用 M2 × 12 黄铜半圆头螺钉穿过小耳与 PCB。上下隔光件之间软垫名义预压 17.5%，四点都要量。</p></article>
+   <article><h3>热从哪里走</h3><p>底面为连续 3.40 mm 树脂底板，无散热孔或铜片。四段可拆的绝缘导热件连接板边与侧壁。低脚垫把底面抬离桌面 0.50 mm。</p></article>
+   <article><h3>电池还剩多少空间</h3><p>按含保护板 53 × 34 × 6 mm 的 603450 参考包，减去底胶和绝缘膜后留 0.65 mm。增厚与偏差合计 0.50 mm 时只余 0.15 mm，先用假包试装。粘接后只拆上部，禁止撬包或直接提板。</p></article>
+  </div>
+  <aside class="warn"><h3>首件需要实量</h3><p>名义模型核查了 1,007 对装配关系和 1,453 对运动关系。各取 512 组极限公差组合，软垫组有 212 组硬碰，紧固件组有 12 组轴向不合格。这些是极限组合计数，不能用来估算良率。键帽空程只有 0.10 mm，上盖槽底仅 0.80 mm。需逐件核对扣臂回弹、螺母窝止转、软垫压缩、引线和导热贴实隙。</p><div class="links"><a href="v0.6.9/gauges.html">输入实测尺寸</a><a href="v0.6.9/inspection.pdf">六页检查报告</a><a href="v0.6.9/acceptance.csv">验收表</a></div></aside>
+</section>
+<section id="quote" class="band">
+ <div class="wrap">
+  <div class="kicker"><span>03</span> 嘉立创　/　2026-12-29</div>
+  <div class="split"><h2>打样五套，要花多少？</h2><p>五块 PCBA 约 <strong>¥2,133.43</strong>。加 120 小时档的 25 件正式打印件约 <strong>¥2,322.33</strong>。这是板件与打印件预算，电池、后焊探头、导热件、五金、整机装配及运费另计。</p></div>
+  <dl class="money">
+   <div><dt>裸 PCB</dt><dd>¥353.83</dd><dd><a href="electronics/pricing/evidence/setup.png">官网参数试算 ↗</a></dd></div>
+   <div><dt>贴片元件</dt><dd>¥779.89</dd><dd><a href="electronics/pricing/five.csv">1,960 件备料 ↗</a></dd></div>
+   <div><dt>双面 SMT 加工</dt><dd>¥999.70</dd><dd><a href="https://github.com/vegure/light-ring/tree/main/docs/industrial-design/electronics/pricing">公开费率估算 ↗</a></dd></div>
+   <div><dt>SLA 正式件 · 120 小时</dt><dd>¥188.90</dd><dd><a href="v0.6.9/production/evidence/five.png">官网逐件试算 ↗</a></dd></div>
+  </dl>
+  <aside class="warn"><h3>缺 4 颗 R3 才够净用</h3><p>松下 ERJU2RD1201X（C543790）在 SMT 料库仅见 1 颗，计划备料 40 颗。按 ¥0.235/颗暂列 ¥9.40，其余 47 种可见库存覆盖计划。正式 SMT 报价还需审板、确认阶梯钢网与实际收费点数。</p><div class="links"><a href="electronics/pricing/evidence/R3.png">库存截图</a><a href="https://www.jlc-smt.com/lcsc/search?q=C543790">查看实时料页</a><a href="https://github.com/vegure/light-ring/tree/main/docs/industrial-design/electronics/pricing">费用推导与未计项</a></div></aside>
+  <div class="subhead"><div><h3>打印工艺与交期</h3><p>SLA 树脂 · 原色 · 无附加打磨、喷漆或镶螺母 · 每种 5 件</p></div>
+   <div class="toggle" role="group" aria-label="切换正式件交期"><button data-hours="120" aria-pressed="true">120 小时</button><button data-hours="72" aria-pressed="false">72 小时</button><button data-hours="48" aria-pressed="false">48 小时</button></div></div>
+  <div class="two print-price">
+   <div>
+    <table><caption class="sr">当前 5 套正式打印件的材料、数量与金额</caption>
+     <thead><tr><th>打印件</th><th>材料 / 颜色</th><th>数量</th><th>小计</th></tr></thead>
+     <tbody id="print-rows"><tr><td>封闭底座</td><td>JLC Black 黑色</td><td>5</td><td>¥103.60</td></tr><tr><td>上盖</td><td>8001 半透明</td><td>5</td><td>¥58.75</td></tr><tr><td>键帽</td><td>8001 半透明</td><td>5</td><td>¥8.85</td></tr><tr><td>下隔光架</td><td>9600 哑光白</td><td>5</td><td>¥8.85</td></tr><tr><td>连续上环</td><td>9600 哑光白</td><td>5</td><td>¥8.85</td></tr></tbody>
+    </table>
+    <p class="small">官网试算未税，未含运费。SMT 元件页为含税价，两类金额未做税率换算。五套正式件按各档独立页面核对，其余组合按页面同步显示的档位读取。</p>
+   </div>
+   <div class="receipt" aria-live="polite"><p id="eta">5 套正式件 · 120 小时</p><strong id="print-sum">¥188.90</strong><span id="per-print">每套 ¥37.78</span>
+    <dl><div><dt>含一组共用工装</dt><dd id="with-tools">¥197.75</dd></div><div><dt>再含三种基础试片</dt><dd id="with-tests">¥208.52</dd></div></dl>
+    <a href="v0.6.9/production/evidence/five.png" id="receipt">查看所选交期截图 ↗</a>
+   </div>
+  </div>
+  <div class="two cautions">
+    <div><h3>尺寸公差</h3><p>按<a href="https://www.jlc-3dp.cn/processParam">嘉立创树脂工艺参数</a>，100 mm 以内无变形且未喷涂件参考 ±0.20 mm，孔径另按 ±0.30 mm。1.50 mm 扣臂、0.60 mm 根缝和 1.00 mm 隔光壁须做首件。</p></div>
+    <div><h3>底座材料需确认</h3><p><a href="https://www.jlc-3dp.cn/technicalColumnsDetails/47786.html">JLC Black 物性表</a>脚注要求使用及保存温度在 25 °C 以下、相对湿度在 38% 以下。热变形温度 54–65 °C 是受载测试值。须先向厂方核实适用条件。</p></div>
+  </div>
+  <div class="links"><a href="v0.6.9/print.txt">首件工艺卡</a><a href="v0.6.9/production/quote.csv">正式件、工装和试片</a><a href="https://github.com/vegure/light-ring/tree/main/enclosure/product/v0.6.9/production">报价截图与材料参数</a></div>
  </div>
 </section>
-<section id="materials" class="chapter white">
- <div class="rail">
-  <div class="running"><span>06　整机物料</span><span>通风版　 /　单套与五套</span></div>
-  <div class="summary"><h2>从位号查到立创料号</h2><p>试搜 U9、D127 或 C49296929。五套净用 1,250 件贴片和 15 只后焊探头。数量未计损耗或起订量，库存、料价与贴装费需按询价日复核。</p></div>
-  <section id="bom" aria-label="交互物料清单">
-<style>
-#bom{
-  --lr-ink:#102838;--lr-dim:#526169;--lr-teal:#00675f;--lr-paper:#fffefa;--lr-line:#d6dbd7;
-  --lr-tint:#ecf4ef;--lr-base:#f6f5f0;--lr-mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
-  font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
-  font-variant-numeric:tabular-nums;color:var(--lr-ink);text-align:left;letter-spacing:normal;
-  width:100%;max-width:1120px;min-width:0;margin-inline:auto;padding:0;scroll-margin-top:88px
-}
-#bom,#bom *{box-sizing:border-box}
-#bom [hidden]{display:none!important}
-#bom :is(input,select,button){color:inherit;background:none;min-width:0;box-shadow:none;border:none;font:inherit;letter-spacing:inherit;text-align:inherit;padding:0;margin:0;border-radius:0}
-#bom :is(button,select,summary){cursor:pointer}
-#bom a{color:var(--lr-teal);text-decoration:underline;text-underline-offset:3px;text-decoration-color:#93b5aa;overflow-wrap:anywhere}
-#bom a:hover{color:#00413f;text-decoration-color:currentColor}
-#bom :focus-visible{outline:3px solid #039b91;outline-offset:3px}
-#bom .lrm-controls{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-#bom .lrm-search{display:flex;gap:10px;align-items:center;flex:1 1 260px;padding:0 12px;border:1px solid #9faca9;background:var(--lr-paper);border-radius:6px;min-width:0}
-#bom .lrm-search:focus-within{border-color:var(--lr-teal);box-shadow:0 0 0 2px #b5d8ce}
-#bom .lrm-search svg{width:20px;height:20px;flex:none;color:var(--lr-teal)}
-#bom .lrm-search input{height:46px;font-size:16px;outline:none;width:100%;appearance:none}
-#bom .lrm-search input::-webkit-search-cancel-button{display:none}
-#bom .lrm-search input::placeholder{font-size:14px;color:#697476;opacity:1}
-#bom .lrm-search button{flex:none;width:36px;text-align:right;color:var(--lr-teal);font-size:13px;white-space:nowrap;min-height:40px}
-#bom .lrm-counts,#bom .lrm-group,#bom .lrm-filter,#bom .lrm-pages,#bom .lrm-side,#bom .lrm-actions,#bom .lrm-buttons{display:flex;align-items:center}
-#bom .lrm-counts{gap:12px;font-size:14px;color:var(--lr-dim)}
-#bom .lrm-group{border:1px solid #9faca9;border-radius:6px;padding:3px;background:var(--lr-paper)}
-#bom .lrm-group button{padding:8px 20px;font-weight:600;min-height:38px;border-radius:4px;color:var(--lr-ink)}
-#bom .lrm-group button[aria-pressed=true]{background:var(--lr-teal);color:white}
-#bom .lrm-filter{gap:4px 18px;margin:12px 0 0;border-bottom:1px solid #bac6c2;flex-wrap:wrap}
-#bom .lrm-filter button{min-height:44px;display:inline-flex;align-items:center;gap:6px;color:var(--lr-dim);font-size:14px;border-bottom:3px solid transparent}
-#bom .lrm-filter button[aria-pressed=true]{font-weight:650;color:var(--lr-teal);border-bottom-color:currentColor}
-#bom .lrm-filter button:hover{color:var(--lr-teal)}
-#bom .lrm-filter small{font:12px var(--lr-mono);color:inherit}
-#bom .lrm-mobile{display:none}
-#bom .lrm-report{display:flex;align-items:baseline;justify-content:space-between;padding:13px 0;gap:6px 16px;font-size:13px;flex-wrap:wrap;color:var(--lr-dim)}
-#bom .lrm-report strong{color:var(--lr-ink);font-size:14px}
-#bom .lrm-report span{white-space:nowrap}
-#bom .lrm-results{border-block:1px solid #8e9f9e;background:var(--lr-paper);scroll-margin-top:96px}
-#bom .lrm-row{display:grid;grid-template-columns:80px minmax(0,1.5fr) minmax(0,1fr) 80px 160px 22px;gap:12px;align-items:center;line-height:1.45;padding:11px 15px;overflow-wrap:anywhere}
-#bom .lrm-head{background:#e8ebe6;color:#46575e;font-size:13px;font-weight:600;padding-block:8px}
-#bom .lrm-row>:nth-child(4){text-align:right}
-#bom .lrm-row>:nth-child(5){padding-left:14px}
-#bom .lrm-entry{margin:0;padding:0;border:0;border-bottom:1px solid var(--lr-line);border-radius:0;background:none}
-#bom .lrm-entry:last-child{border-bottom:0}
-#bom summary.lrm-row{list-style:none;background:none;color:inherit;font-weight:400;font-size:14px}
-#bom summary.lrm-row::-webkit-details-marker{display:none}
-#bom summary.lrm-row::marker{content:""}
-#bom summary.lrm-row::after{display:none}
-#bom summary.lrm-row:is(:hover,:focus-visible),#bom .lrm-entry[open] summary.lrm-row{background:var(--lr-tint)}
-#bom .lrm-cat{font-size:13px;color:var(--lr-dim)}
-#bom .lrm-name strong{display:block;font-weight:630;font-size:15px}
-#bom .lrm-row small{display:block;color:var(--lr-dim);font-size:13px;font-weight:400;line-height:1.5;margin-top:3px}
-#bom .lrm-row .lrm-warn{color:#8f450f}
-#bom .lrm-num{white-space:nowrap;display:inline-flex;align-items:baseline;justify-content:flex-end;gap:4px;font-size:13px}
-#bom .lrm-num b{font:600 18px var(--lr-mono)}
-#bom .lrm-side{gap:4px 10px;flex-wrap:wrap;font-size:13px}
-#bom .lrm-side a{font-weight:550}
-#bom .lrm-plus{font-size:22px;display:block;text-align:center;font-weight:400;color:var(--lr-teal)}
-#bom .lrm-plus::before{content:"+"}
-#bom .lrm-entry[open] .lrm-plus::before{content:"−"}
-#bom .lrm-entry[open] .lrm-cat{color:var(--lr-teal);font-weight:600}
-#bom .lrm-focus{color:var(--lr-teal);font-weight:700}
-#bom .lrm-detail{padding:12px 18px 16px;background:#f4f8f4;color:#27404a;font-size:14px;overflow-wrap:anywhere;line-height:1.65;box-shadow:inset 3px 0 var(--lr-teal)}
-#bom .lrm-detail p{margin:0 0 5px;color:inherit;font:inherit;max-width:none;letter-spacing:normal}
-#bom .lrm-detail p:last-child{margin:0}
-#bom .lrm-locate{display:grid;gap:12px 24px;grid-template-columns:148px minmax(0,1fr) minmax(0,1fr);align-items:center}
-#bom .lrm-map{display:block;width:100%;max-width:144px;height:auto;margin:0 auto}
-#bom .lrm-text{font-size:13px;color:var(--lr-dim)}
-#bom .lrm-detail select,#bom .lrm-mobile select{min-height:40px;max-width:100%;border:1px solid #93ada5;border-radius:4px;padding:5px 10px;background:var(--lr-paper);font-size:16px;font-weight:600}
-#bom .lrm-detail select{margin:0 10px 6px 0}
-#bom .lrm-pages{justify-content:space-between;font-size:13px;color:var(--lr-dim);padding:12px 0;gap:8px;flex-wrap:wrap}
-#bom .lrm-buttons{gap:12px}
-#bom .lrm-buttons button,#bom .lrm-reset{font-size:14px;color:var(--lr-teal);font-weight:600;border:1px solid #95b3ac;min-height:40px;border-radius:5px;padding:5px 12px;background:var(--lr-paper)}
-#bom button:disabled{color:#727f80;opacity:.65;cursor:default}
-#bom .lrm-empty{text-align:center;padding:26px 12px}
-#bom .lrm-empty button{display:block;margin:12px auto 0}
-#bom .lrm-actions{gap:6px 18px;flex-wrap:wrap;font-size:14px;margin-top:12px}
-#bom .lrm-actions a{padding-block:5px}
-#bom .lrm-actions a:last-child{margin-left:auto;font-weight:650}
-#bom .lrm-note{font-size:13px;color:var(--lr-dim);margin:9px 0 0;max-width:none;line-height:1.6}
-@media(max-width:940px){
- #bom .lrm-row{grid-template-columns:66px minmax(0,1.44fr) minmax(0,1fr) 69px 103px 20px;gap:8px;padding-inline:10px}
- #bom .lrm-row>:nth-child(5){padding-left:4px}
- #bom .lrm-filter{gap:0 12px}
- #bom .lrm-locate{gap:10px 18px;grid-template-columns:120px 1fr 1fr}
-}
-@media(max-width:760px){
- #bom .lrm-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
- #bom .lrm-search{grid-column:1/-1}
- #bom .lrm-filter,#bom .lrm-counts>span,#bom .lrm-head{display:none}
- #bom .lrm-mobile{display:block;min-width:0}
- #bom .lrm-mobile select{width:100%;min-height:44px;font-size:15px}
- #bom .lrm-group button{padding:6px 14px}
- #bom .lrm-report{line-height:1.6;display:block}
- #bom .lrm-report>span{display:none}
- #bom summary.lrm-row{grid-template-columns:minmax(0,1fr) auto 20px;grid-template-areas:"cat num btn" "model model model" "ref ref ref" "link link link";gap:4px 8px;padding:11px 12px}
- #bom .lrm-cat{grid-area:cat;font-weight:600;color:var(--lr-teal)}
- #bom .lrm-name{grid-area:model}
- #bom .lrm-ref{grid-area:ref}
- #bom .lrm-row small{display:inline;margin:0}
- #bom .lrm-name small{display:block}
- #bom .lrm-ref small::before{content:" · "}
- #bom .lrm-num{grid-area:num}
- #bom .lrm-side{grid-area:link;padding-left:0!important;gap:2px 18px}
- #bom .lrm-side a{padding:5px 0;font-size:14px}
- #bom .lrm-plus{grid-area:btn;line-height:1}
- #bom .lrm-detail{padding:10px 12px 14px}
- #bom .lrm-locate{grid-template-columns:minmax(88px,32%) minmax(0,1fr);gap:10px 12px}
- #bom .lrm-caption{grid-column:1/-1}
- #bom .lrm-buttons{gap:8px}
- #bom .lrm-pages{justify-content:center}
- #bom .lrm-actions{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px}
- #bom .lrm-actions a:last-child{margin-left:0;grid-column:1/-1}
-}
-@media(max-width:390px){
- #bom .lrm-group button{padding-inline:10px}
- #bom .lrm-actions a{font-size:13px}
- #bom .lrm-pages>span{width:100%;text-align:center}
- #bom .lrm-search input::placeholder{font-size:13px}
- #bom .lrm-detail{font-size:13px}
-}
-</style>
-<div class="lrm-controls">
-  <div class="lrm-search" role="search">
-    <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="6" stroke="currentColor" fill="none" stroke-width="1.8"/><path d="M13 13L18 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-    <input type="search" aria-label="查物料、位号、型号或立创编号" placeholder="查位号、型号、立创编号或零件名" autocomplete="off" spellcheck="false">
-    <button type="button" hidden>清除</button>
+<section id="thermal" class="night">
+ <div class="wrap">
+  <div class="kicker"><span>04</span> v0.6.9　/　闭环热仿真</div>
+  <div class="split"><h2>热量怎样到达电芯？</h2><p>25 °C、满电、普通木桌上活动一小时，电芯热点的模型峰值为 <strong>33.62 °C</strong>。前 15 分钟中亮，随后低亮。40 °C 是这个室温工况的电芯设计目标。</p></div>
+  <div class="cols steps">
+    <article><h3>几何与网格</h3><p>装配场景投影到 84 × 84 个 1 mm 网格，每格用 36 条射线求厚度。四层 Gerber 以 0.025 mm 栅格积分，保留过孔、板边接触和电池分层。</p></article>
+    <article><h3>热源与散热</h3><p>用固件输出估算 76 颗灯、电源及主控损耗，叠加电芯和保护板内阻发热。通过板边导热件、气隙、外壳、脚垫和桌面传热，同时考虑对流与辐射。</p></article>
+    <article><h3>温控反馈</h3><p>瞬态有限体积模型每秒求温度，RT1、RT2 向每 10 ms 运行的固件逻辑反馈。高亮单次 60 秒，中高亮共享 900 秒。板温过高可提前退档或关灯。</p></article>
   </div>
-  <div class="lrm-mobile"><select aria-label="物料类别"></select></div>
-  <div class="lrm-counts"><span>净用量</span><div class="lrm-group" role="group" aria-label="套数">
-    <button type="button" data-kits="1" aria-pressed="true">1 套</button><button type="button" data-kits="5" aria-pressed="false">5 套</button>
-  </div></div>
-</div>
-<div class="lrm-filter" role="group" aria-label="按类别筛选"></div>
-<div class="lrm-report"><div aria-live="polite"></div><span>展开条目查看位号图或验料要求</span></div>
-<div class="lrm-results">
-  <div class="lrm-row lrm-head" aria-hidden="true"><span>类别</span><span>型号与名称</span><span>位号或规格</span><span>净用量</span><span>原始资料</span><span></span></div>
-  <div class="lrm-list"></div>
-</div>
-<div class="lrm-pages">
-  <span></span><div class="lrm-buttons"><button type="button">上一页</button><span></span><button type="button">下一页</button></div>
-</div>
-<noscript>本页需要 JavaScript 才能筛选。也可打开下方的四张 CSV 表。</noscript>
-<div class="lrm-actions">
-  <a download href="electronics/bom.csv">电子物料 CSV ↓</a>
-  <a download href="electronics/placements.csv">贴装位号 CSV ↓</a>
-  <a download href="v0.6.7/production/nonprinted.csv">非打印件 CSV ↓</a>
-  <a download href="v0.6.7/production/five.csv">五套打印件 CSV ↓</a>
-  <a target="_blank" rel="noopener" href="https://github.com/vegure/light-ring/blob/main/docs/industrial-design/electronics/README.md">电路与制造说明 ↗</a>
-</div>
-<p class="lrm-note">按物料整行显示净用量，已合并主板和电池的重复参照。选配件按启用该功能列量。未计损耗、工装与试片。电池型号待定，先用模拟器验证，严禁短接 J3 与 J5。</p>
-<script>
-(() => {
-'use strict';
-const root=document.getElementById('bom');
-const pick=s=>root.querySelector(s), all=s=>Array.from(root.querySelectorAll(s));
-const rows=[{"cat":"裸板","label":"","name":"Light Ring v0.6.2","ref":"PCB","qty":1,"unit":"片","note":"Ø74 mm 四层 1.6 mm，另传工艺确认单","maker":"","code":"","catalog":"","package":"","link":"https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/release/LightRing-v0.6.2-Gerber.zip","vendor":"","memo":"Light Ring v0.6.2 四层主板。不在打印报价内。样板先断电试配"},{"cat":"贴片","label":"","name":"ESP32-S3-MINI-1U-N8","ref":"U6","qty":1,"unit":"件","note":"主控模组，外接天线座","maker":"Espressif","code":"C2980299","catalog":"","package":"ESP32-S3-MINI-1U","link":"https://www.jlc-smt.com/lcsc/search?q=C2980299","vendor":"https://www.lcsc.com/product-detail/C2980299.html","sites":[["U6",1,100.0,-73.0,0.0,73,"ESP32-S3-MINI-1U-N8"]]},{"cat":"贴片","label":"","name":"WS2812B-2020-V6","ref":"D101–D176","qty":76,"unit":"件","note":"RGB 灯珠，V 标记指一脚","maker":"Worldsemi","code":"C52917434","catalog":"","package":"PLCC-4 2x2mm","link":"https://www.jlc-smt.com/lcsc/search?q=C52917434","vendor":"https://www.lcsc.com/product-detail/C52917434.html","sites":[["D101",0,133.8706,-97.0367,-85.0,4,"WS2812B-2020-V6"],["D102",0,132.8415,-91.2002,-75.0,4,"WS2812B-2020-V6"],["D103",0,130.8145,-85.631,-65.0,4,"WS2812B-2020-V6"],["D104",0,127.8512,-80.4984,-55.0,4,"WS2812B-2020-V6"],["D105",0,124.0416,-75.9584,-45.0,4,"WS2812B-2020-V6"],["D106",0,119.5016,-72.1488,-35.0,4,"WS2812B-2020-V6"],["D107",0,114.369,-69.1855,-25.0,4,"WS2812B-2020-V6"],["D108",0,108.7998,-67.1585,-15.0,4,"WS2812B-2020-V6"],["D109",0,102.9633,-66.1294,-5.0,4,"WS2812B-2020-V6"],["D110",0,97.0367,-66.1294,5.0,4,"WS2812B-2020-V6"],["D111",0,91.2002,-67.1585,15.0,4,"WS2812B-2020-V6"],["D112",0,85.631,-69.1855,25.0,4,"WS2812B-2020-V6"],["D113",0,80.4984,-72.1488,35.0,4,"WS2812B-2020-V6"],["D114",0,75.9584,-75.9584,45.0,4,"WS2812B-2020-V6"],["D115",0,72.1488,-80.4984,55.0,4,"WS2812B-2020-V6"],["D116",0,69.1855,-85.631,65.0,4,"WS2812B-2020-V6"],["D117",0,67.1585,-91.2002,75.0,4,"WS2812B-2020-V6"],["D118",0,66.1294,-97.0367,85.0,4,"WS2812B-2020-V6"],["D119",0,66.1294,-102.9633,95.0,4,"WS2812B-2020-V6"],["D120",0,67.1585,-108.7998,105.0,4,"WS2812B-2020-V6"],["D121",0,69.1855,-114.369,115.0,4,"WS2812B-2020-V6"],["D122",0,72.1488,-119.5016,125.0,4,"WS2812B-2020-V6"],["D123",0,75.9584,-124.0416,135.0,4,"WS2812B-2020-V6"],["D124",0,80.4984,-127.8512,145.0,4,"WS2812B-2020-V6"],["D125",0,85.631,-130.8145,155.0,4,"WS2812B-2020-V6"],["D126",0,91.2002,-132.8415,165.0,4,"WS2812B-2020-V6"],["D127",0,98.0,-133.9411,180.0,4,"WS2812B-2020-V6"],["D128",0,102.0,-133.9411,180.0,4,"WS2812B-2020-V6"],["D129",0,108.7998,-132.8415,-165.0,4,"WS2812B-2020-V6"],["D130",0,114.369,-130.8145,-155.0,4,"WS2812B-2020-V6"],["D131",0,119.5016,-127.8512,-145.0,4,"WS2812B-2020-V6"],["D132",0,124.0416,-124.0416,-135.0,4,"WS2812B-2020-V6"],["D133",0,127.8512,-119.5016,-125.0,4,"WS2812B-2020-V6"],["D134",0,130.8145,-114.369,-115.0,4,"WS2812B-2020-V6"],["D135",0,132.8415,-108.7998,-105.0,4,"WS2812B-2020-V6"],["D136",0,133.8706,-102.9633,-95.0,4,"WS2812B-2020-V6"],["D137",0,124.0,-100.0,-90.0,4,"WS2812B-2020-V6"],["D138",0,123.1822,-93.7883,-75.0,4,"WS2812B-2020-V6"],["D139",0,120.7846,-88.0,-60.0,4,"WS2812B-2020-V6"],["D140",0,116.9706,-83.0294,-45.0,4,"WS2812B-2020-V6"],["D141",0,112.0,-79.2154,-30.0,4,"WS2812B-2020-V6"],["D142",0,106.2117,-76.8178,-15.0,4,"WS2812B-2020-V6"],["D143",0,100.0,-76.0,0.0,4,"WS2812B-2020-V6"],["D144",0,93.7883,-76.8178,15.0,4,"WS2812B-2020-V6"],["D145",0,88.0,-79.2154,30.0,4,"WS2812B-2020-V6"],["D146",0,83.0294,-83.0294,45.0,4,"WS2812B-2020-V6"],["D147",0,79.2154,-88.0,60.0,4,"WS2812B-2020-V6"],["D148",0,76.8178,-93.7883,75.0,4,"WS2812B-2020-V6"],["D149",0,76.0,-100.0,90.0,4,"WS2812B-2020-V6"],["D150",0,76.8178,-106.2117,105.0,4,"WS2812B-2020-V6"],["D151",0,79.2154,-112.0,120.0,4,"WS2812B-2020-V6"],["D152",0,83.0294,-116.9706,135.0,4,"WS2812B-2020-V6"],["D153",0,88.0,-120.7846,150.0,4,"WS2812B-2020-V6"],["D154",0,93.7883,-123.1822,165.0,4,"WS2812B-2020-V6"],["D155",0,100.0,-124.0,180.0,4,"WS2812B-2020-V6"],["D156",0,106.2117,-123.1822,-165.0,4,"WS2812B-2020-V6"],["D157",0,112.0,-120.7846,-150.0,4,"WS2812B-2020-V6"],["D158",0,116.9706,-116.9706,-135.0,4,"WS2812B-2020-V6"],["D159",0,120.7846,-112.0,-120.0,4,"WS2812B-2020-V6"],["D160",0,123.1822,-106.2117,-105.0,4,"WS2812B-2020-V6"],["D161",0,115.0,-100.0,-90.0,4,"WS2812B-2020-V6"],["D162",0,113.8582,-94.2597,-67.0,4,"WS2812B-2020-V6"],["D163",0,110.6066,-89.3934,-45.0,4,"WS2812B-2020-V6"],["D164",0,105.7403,-86.1418,-22.0,4,"WS2812B-2020-V6"],["D165",0,100.0,-85.0,0.0,4,"WS2812B-2020-V6"],["D166",0,94.2597,-86.1418,23.0,4,"WS2812B-2020-V6"],["D167",0,89.3934,-89.3934,45.0,4,"WS2812B-2020-V6"],["D168",0,86.1418,-94.2597,68.0,4,"WS2812B-2020-V6"],["D169",0,85.0,-100.0,90.0,4,"WS2812B-2020-V6"],["D170",0,86.1418,-105.7403,113.0,4,"WS2812B-2020-V6"],["D171",0,89.3934,-110.6066,135.0,4,"WS2812B-2020-V6"],["D172",0,94.2597,-113.8582,158.0,4,"WS2812B-2020-V6"],["D173",0,100.0,-115.0,180.0,4,"WS2812B-2020-V6"],["D174",0,105.7403,-113.8582,-157.0,4,"WS2812B-2020-V6"],["D175",0,110.6066,-110.6066,-135.0,4,"WS2812B-2020-V6"],["D176",0,113.8582,-105.7403,-112.0,4,"WS2812B-2020-V6"]]},{"cat":"贴片","label":"","name":"MMC5603NJ","ref":"U9","qty":1,"unit":"件","note":"三轴磁力计，确认阶梯钢网","maker":"MEMSIC","code":"C404328","catalog":"","package":"WLP-4","link":"https://www.jlc-smt.com/lcsc/search?q=C404328","vendor":"https://www.lcsc.com/product-detail/C404328.html","sites":[["U9",1,70.5,-100.0,-90.0,4,"MMC5603NJ"]]},{"cat":"后焊","label":"","name":"104NT-4-R025H42G","ref":"RT2 U2 顶面 · J6/J7","qty":1,"unit":"只","note":"100 kΩ ±3% · B25/85 4267 K ±2%","maker":"SEMITEC","code":"","catalog":"","package":"","link":"https://www.semitec-global.com/uploads/2022/01/P18-NT-Thermistor.pdf","vendor":""},{"cat":"打印件","name":"三扣上盖","ref":"front.stl","qty":1,"unit":"件","note":"8001 · 半透明 · 无附加处理","memo":"通风版正式件，试片和共用工具另计。","link":"v0.6.7/production/five.csv"},{"cat":"五金软料","name":"锁紧螺钉","ref":"黄铜半圆头内六角全牙 M2×12 P0.40","qty":4,"unit":"颗","note":"头下长度实测分选。头径3.50–3.80高1.50–1.80。量根肩和内六角并查磁性。不得用低头短杆混装","link":"v0.6.7/production/nonprinted.csv"},{"cat":"另备","label":"电池待定","name":"单节带保护板电池","ref":"J2/J3","qty":1,"unit":"只","note":"603450 仅为参考。先用模拟器，电气配合未放行","maker":"","code":"","catalog":"","package":"","link":"https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/assembly/charge.md","vendor":"","memo":"603450 带保护板参考包络53×34×6。未锁定采购型号。仅作几何参照。不得凭尺寸判定充电保护兼容"},{"cat":"贴片","label":"","name":"C2012X7R1E475K125AB","ref":"C1、C9–C11","qty":4,"unit":"件","note":"4.7 µF · 25 V","maker":"TDK","code":"C2167521","catalog":"","package":"0805","link":"https://www.jlc-smt.com/lcsc/search?q=C2167521","vendor":"https://www.lcsc.com/product-detail/C2167521.html","sites":[["C1",1,111.05,-127.2,0.0,2,"4.7uF/25V"],["C9",1,76.5,-80.5,0.0,2,"4.7uF"],["C10",1,128.6,-86.6,0.0,2,"4.7uF"],["C11",1,92.8,-133.6,0.0,2,"4.7uF"]]},{"cat":"贴片","label":"","name":"CL21A106KAYNNNE","ref":"C2–C3、C16","qty":3,"unit":"件","note":"10 µF","maker":"Samsung Electro-Mechanics","code":"C15850","catalog":"","package":"0805","link":"https://www.jlc-smt.com/lcsc/search?q=C15850","vendor":"https://www.lcsc.com/product-detail/C15850.html","sites":[["C2",1,106.6,-123.7,90.0,2,"10uF"],["C3",1,113.4,-124.0,90.0,2,"10uF"],["C16",1,90.1,-79.12,180.0,2,"10uF"]]},{"cat":"贴片","label":"","name":"CL05B104KO5NNNC","ref":"C4、C8、C15、C17、C19–C23、C28、C32–C33、C101–C176","qty":88,"unit":"件","note":"100 nF","maker":"Samsung Electro-Mechanics","code":"C1525","catalog":"","package":"0402","link":"https://www.jlc-smt.com/lcsc/search?q=C1525","vendor":"https://www.lcsc.com/product-detail/C1525.html","sites":[["C4",1,106.6,-127.25,90.0,2,"100nF"],["C8",1,103.399999,-126.6,0.0,2,"100nF"],["C15",1,118.45,-127.0,90.0,2,"100nF"],["C17",1,90.91,-77.25,180.0,2,"100nF"],["C19",1,90.91,-75.78,180.0,2,"100nF"],["C20",1,90.91,-71.49,180.0,2,"100nF"],["C21",1,91.6,-130.65,-90.0,2,"100nF"],["C22",1,131.0,-97.3,0.0,2,"100nF"],["C23",1,131.0,-102.7,0.0,2,"100nF"],["C28",1,89.7,-121.75,90.0,2,"100nF"],["C32",1,86.9,-133.3,0.0,2,"100nF"],["C33",1,124.82,-119.43,0.0,2,"100nF"],["C101",0,134.0,-100.0,180.0,2,"100nF"],["C102",0,133.4835,-94.096,-170.0,2,"100nF"],["C103",0,131.9495,-88.3713,-160.0,2,"100nF"],["C104",0,129.4449,-83.0,-150.0,2,"100nF"],["C105",0,126.0455,-78.1452,-140.0,2,"100nF"],["C106",0,121.8548,-73.9545,-130.0,2,"100nF"],["C107",0,117.0,-70.5551,-120.0,2,"100nF"],["C108",0,111.6287,-68.0504,-110.0,2,"100nF"],["C109",0,105.904,-66.5165,-100.0,2,"100nF"],["C110",0,100.0,-66.0,-90.0,2,"100nF"],["C111",0,94.096,-66.5165,-80.0,2,"100nF"],["C112",0,88.3713,-68.0504,-70.0,2,"100nF"],["C113",0,83.0,-70.5551,-60.0,2,"100nF"],["C114",0,78.1452,-73.9545,-50.0,2,"100nF"],["C115",0,73.9545,-78.1452,-40.0,2,"100nF"],["C116",0,70.5551,-83.0,-30.0,2,"100nF"],["C117",0,68.0505,-88.3713,-20.0,2,"100nF"],["C118",0,66.5165,-94.096,-10.0,2,"100nF"],["C119",0,66.0,-100.0,0.0,2,"100nF"],["C120",0,66.5165,-105.904,10.0,2,"100nF"],["C121",0,68.0505,-111.6287,20.0,2,"100nF"],["C122",0,70.5551,-117.0,30.0,2,"100nF"],["C123",0,73.9545,-121.8548,40.0,2,"100nF"],["C124",0,78.1452,-126.0455,50.0,2,"100nF"],["C125",0,83.0,-129.4449,60.0,2,"100nF"],["C126",0,88.3713,-131.9495,70.0,2,"100nF"],["C127",0,94.096,-133.4835,80.0,2,"100nF"],["C128",0,100.0,-134.0,90.0,2,"100nF"],["C129",0,105.904,-133.4835,100.0,2,"100nF"],["C130",0,111.6287,-131.9495,110.0,2,"100nF"],["C131",0,117.0,-129.4449,120.0,2,"100nF"],["C132",0,121.8548,-126.0455,130.0,2,"100nF"],["C133",0,126.0455,-121.8548,140.0,2,"100nF"],["C134",0,129.4449,-117.0,150.0,2,"100nF"],["C135",0,131.9495,-111.6287,160.0,2,"100nF"],["C136",0,133.4835,-105.904,170.0,2,"100nF"],["C137",0,123.7947,-103.1326,173.0,2,"100nF"],["C138",0,123.7947,-96.8674,-172.0,2,"100nF"],["C139",0,122.1731,-90.8156,-157.0,2,"100nF"],["C140",0,119.0405,-85.3897,-142.0,2,"100nF"],["C141",0,114.6103,-80.9595,-127.0,2,"100nF"],["C142",0,109.1844,-77.8269,-112.0,2,"100nF"],["C143",0,103.1326,-76.2053,-97.0,2,"100nF"],["C144",0,96.8674,-76.2053,-82.0,2,"100nF"],["C145",0,90.8156,-77.8269,-67.0,2,"100nF"],["C146",0,85.3897,-80.9595,-52.0,2,"100nF"],["C147",0,80.9595,-85.3897,-37.0,2,"100nF"],["C148",0,77.8269,-90.8156,-22.0,2,"100nF"],["C149",0,76.2053,-96.8674,-7.0,2,"100nF"],["C150",0,76.2053,-103.1326,8.0,2,"100nF"],["C151",0,77.8269,-109.1844,23.0,2,"100nF"],["C152",0,80.9595,-114.6103,38.0,2,"100nF"],["C153",0,85.3897,-119.0405,53.0,2,"100nF"],["C154",0,90.8156,-122.1731,68.0,2,"100nF"],["C155",0,96.8674,-123.7947,83.0,2,"100nF"],["C156",0,103.1326,-123.7947,98.0,2,"100nF"],["C157",0,109.1844,-122.1731,113.0,2,"100nF"],["C158",0,114.6103,-119.0405,128.0,2,"100nF"],["C159",0,119.0405,-114.6103,143.0,2,"100nF"],["C160",0,122.1731,-109.1844,158.0,2,"100nF"],["C161",0,114.7118,-102.9264,169.0,2,"100nF"],["C162",0,114.7118,-97.0736,-169.0,2,"100nF"],["C163",0,112.472,-91.6664,-146.0,2,"100nF"],["C164",0,108.3336,-87.528,-124.0,2,"100nF"],["C165",0,102.9264,-85.2882,-101.0,2,"100nF"],["C166",0,97.0736,-85.2882,-79.0,2,"100nF"],["C167",0,91.6664,-87.528,-56.0,2,"100nF"],["C168",0,87.528,-91.6664,-34.0,2,"100nF"],["C169",0,85.2882,-97.0736,-11.0,2,"100nF"],["C170",0,85.2882,-102.9264,11.0,2,"100nF"],["C171",0,87.528,-108.3336,34.0,2,"100nF"],["C172",0,91.6664,-112.472,56.0,2,"100nF"],["C173",0,97.0736,-114.7118,79.0,2,"100nF"],["C174",0,102.9264,-114.7118,101.0,2,"100nF"],["C175",0,108.3336,-112.472,124.0,2,"100nF"],["C176",0,112.472,-108.3336,146.0,2,"100nF"]]},{"cat":"贴片","label":"","name":"C1608X5R1E475KT000E","ref":"C6","qty":1,"unit":"件","note":"4.7 µF · 25 V X5R","maker":"TDK","code":"C76615","catalog":"C1608X5R1E475K080AC","package":"0603","link":"https://www.jlc-smt.com/lcsc/search?q=C76615","vendor":"https://www.lcsc.com/product-detail/C76615.html","sites":[["C6",1,80.4,-127.55,180.0,2,"4.7uF"]]},{"cat":"贴片","label":"","name":"CL10A106KP8NNNC","ref":"C7、C24、C34","qty":3,"unit":"件","note":"10 µF","maker":"Samsung Electro-Mechanics","code":"C19702","catalog":"","package":"0603","link":"https://www.jlc-smt.com/lcsc/search?q=C19702","vendor":"https://www.lcsc.com/product-detail/C19702.html","sites":[["C7",1,87.0,-127.55,90.0,2,"10uF"],["C24",1,69.9,-98.25,180.0,2,"10uF"],["C34",1,124.5,-118.05,0.0,2,"10uF"]]},{"cat":"贴片","label":"","name":"C1005X5R1V105KT000E","ref":"C18、C29","qty":2,"unit":"件","note":"1 µF · 35 V X5R","maker":"TDK","code":"C694272","catalog":"C1005X5R1V105K050BC","package":"0402","link":"https://www.jlc-smt.com/lcsc/search?q=C694272","vendor":"https://www.lcsc.com/product-detail/C694272.html","sites":[["C18",1,109.12,-78.95,0.0,2,"1uF"],["C29",1,92.6,-122.5,90.0,2,"1uF"]]},{"cat":"贴片","label":"","name":"C1005X7R1H102KT000S","ref":"C26–C27","qty":2,"unit":"件","note":"1 nF · 50 V X7R 软端头，逐批核卷标和目录号，缺证暂停","maker":"TDK","code":"C49296929","catalog":"C1005X7R1H102K050BE","package":"0402","link":"https://www.jlc-smt.com/lcsc/search?q=C49296929","vendor":"https://www.lcsc.com/product-detail/C49296929.html","sites":[["C26",1,90.91,-74.35,180.0,2,"1nF"],["C27",1,90.91,-72.92,180.0,2,"1nF"]]},{"cat":"贴片","label":"","name":"SMF5.0A","ref":"D1","qty":1,"unit":"件","note":"VBUS 瞬态抑制","maker":"R+O","code":"C19077497","catalog":"","package":"SMF","link":"https://www.jlc-smt.com/lcsc/search?q=C19077497","vendor":"https://www.lcsc.com/product-detail/C19077497.html","sites":[["D1",1,89.7,-132.4,90.0,2,"SMF5.0A"]]},{"cat":"贴片","label":"","name":"PESD5V0S1BL,315","ref":"D3–D4","qty":2,"unit":"件","note":"CC 防静电","maker":"Nexperia","code":"C84374","catalog":"","package":"SOD-882","link":"https://www.jlc-smt.com/lcsc/search?q=C84374","vendor":"https://www.lcsc.com/product-detail/C84374.html","sites":[["D3",1,102.8,-128.599999,0.0,2,"PESD5V0S1BL"],["D4",1,97.3,-128.55,0.0,2,"PESD5V0S1BL"]]},{"cat":"贴片","label":"","name":"TYPE-C-31-M-12","ref":"J1","qty":1,"unit":"件","note":"USB-C，按 Ref 复核，四个壳脚另查补焊","maker":"Korean Hroparts Elec","code":"C165948","catalog":"","package":"USB-C 16P","link":"https://www.jlc-smt.com/lcsc/search?q=C165948","vendor":"https://www.lcsc.com/product-detail/C165948.html","sites":[["J1",1,100.0,-134.65,180.0,16,"TYPE-C-31-M-12"]]},{"cat":"贴片","label":"","name":"FS8205A","ref":"Q1","qty":1,"unit":"件","note":"电池低端保护双管","maker":"TECH PUBLIC","code":"C2830320","catalog":"","package":"SOT-23-6","link":"https://www.jlc-smt.com/lcsc/search?q=C2830320","vendor":"https://www.lcsc.com/product-detail/C2830320.html","sites":[["Q1",1,103.0,-122.9,0.0,6,"FS8205A"]]},{"cat":"贴片","label":"","name":"AO3401A","ref":"Q2","qty":1,"unit":"件","note":"灯环高边开关","maker":"AOS","code":"C15127","catalog":"","package":"SOT-23","link":"https://www.jlc-smt.com/lcsc/search?q=C15127","vendor":"https://www.lcsc.com/product-detail/C15127.html","sites":[["Q2",1,113.6,-130.4,0.0,3,"AO3401A"]]},{"cat":"贴片","label":"","name":"2N7002","ref":"Q3、Q5","qty":2,"unit":"件","note":"开关和充电许可","maker":"JSCJ","code":"C8545","catalog":"","package":"SOT-23","link":"https://www.jlc-smt.com/lcsc/search?q=C8545","vendor":"https://www.lcsc.com/product-detail/C8545.html","sites":[["Q3",1,113.3,-119.8,0.0,3,"2N7002"],["Q5",1,95.2,-122.6,0.0,3,"2N7002"]]},{"cat":"贴片","label":"","name":"ERJ2RKF5101X","ref":"R1–R2","qty":2,"unit":"件","note":"5.1 kΩ","maker":"Panasonic","code":"C278598","catalog":"","package":"0402","link":"https://www.jlc-smt.com/lcsc/search?q=C278598","vendor":"https://www.lcsc.com/product-detail/C278598.html","sites":[["R1",1,104.2,-128.3,90.0,2,"5.1k"],["R2",1,95.88,-128.3,90.0,2,"5.1k"]]},{"cat":"贴片","label":"","name":"ERJU2RD1201X","ref":"R3","qty":1,"unit":"件","note":"1.2 kΩ 0.5% · 输入限流设定","maker":"Panasonic","code":"C543790","catalog":"","package":"0402","link":"https://www.jlc-smt.com/lcsc/search?q=C543790","vendor":"https://www.lcsc.com/product-detail/C543790.html","sites":[["R3",1,113.35,-126.8,90.0,2,"1.2k 0.5%"]]},{"cat":"贴片","label":"","name":"RK73H1ETTP4421F","ref":"R4","qty":1,"unit":"件","note":"4.42 kΩ 1% · 充电电流设定","maker":"KOA","code":"C307320","catalog":"","package":"0402","link":"https://www.jlc-smt.com/lcsc/search?q=C307320","vendor":"https://www.lcsc.com/product-detail/C307320.html","sites":[["R4",1,108.45,-127.1,90.0,2,"4.42k 1%"]]},{"cat":"贴片","label":"","name":"ERJ2RKF1003X","ref":"R6–R9、R12、R14、R19、R26、R29–R30、R38–R41、R47、R51","qty":16,"unit":"件","note":"100 kΩ 1%","maker":"Panasonic","code":"C192169","catalog":"","package":"0402","link":"https://www.jlc-smt.com/lcsc/search?q=C192169","vendor":"https://www.lcsc.com/product-detail/C192169.html","sites":[["R6",1,103.4,-125.3,0.0,2,"100k"],["R7",1,106.8,-121.3,0.0,2,"100k"],["R8",1,117.6,-118.1,0.0,2,"100k"],["R9",1,116.0,-118.3,90.0,2,"100k"],["R12",1,118.6,-125.5,0.0,2,"100k"],["R14",1,121.0,-128.6,90.0,2,"100k"],["R19",1,112.399999,-133.199999,90.0,2,"100k"],["R26",1,110.0,-75.8,0.0,2,"100k"],["R29",1,130.699998,-116.2,0.0,2,"100k"],["R30",1,96.699999,-126.2,90.0,2,"100k"],["R38",1,105.9,-132.899998,90.0,2,"100k 1%"],["R39",1,88.87,-73.2,0.0,2,"100k 1%"],["R40",1,93.5,-129.4,0.0,2,"100k 1%"],["R41",1,86.6,-73.2,0.0,2,"100k 1%"],["R47",1,95.1,-125.2,0.0,2,"100k"],["R51",1,121.31,-124.35,-90.0,2,"100k"]]},{"cat":"贴片","label":"","name":"ERJ2RKF1000X","ref":"R10、R20、R31–R35","qty":7,"unit":"件","note":"100 Ω","maker":"Panasonic","code":"C413063","catalog":"","package":"0402","link":"https://www.jlc-smt.com/lcsc/search?q=C413063","vendor":"https://www.lcsc.com/product-detail/C413063.html","sites":[["R10",1,106.399999,-135.0,90.0,2,"100"],["R20",1,114.199999,-132.8,0.0,2,"100"],["R31",1,127.0,-106.0,0.0,2,"100"],["R32",1,127.0,-108.0,0.0,2,"100"],["R33",1,127.0,-110.0,0.0,2,"100"],["R34",1,127.0,-112.0,0.0,2,"100"],["R35",1,127.0,-113.4,0.0,2,"100"]]},{"cat":"贴片","label":"","name":"ERJ2RKF1001X","ref":"R11","qty":1,"unit":"件","note":"1 kΩ","maker":"Panasonic","code":"C242161","catalog":"","package":"0402","link":"https://www.jlc-smt.com/lcsc/search?q=C242161","vendor":"https://www.lcsc.com/product-detail/C242161.html","sites":[["R11",1,105.0,-125.8,90.0,2,"1k"]]},{"cat":"贴片","label":"","name":"ERJ2RKF1002X","ref":"R13、R21、R28、R44、R53","qty":5,"unit":"件","note":"10 kΩ 1%","maker":"Panasonic","code":"C191123","catalog":"","package":"0402","link":"https://www.jlc-smt.com/lcsc/search?q=C191123","vendor":"https://www.lcsc.com/product-detail/C191123.html","sites":[["R13",1,116.4,-131.5,90.0,2,"10k"],["R21",1,109.12,-77.53,180.0,2,"10k"],["R28",1,75.3,-121.0,0.0,2,"10k"],["R44",1,90.0,-123.399999,0.0,2,"10k 1%"],["R53",1,122.15,-119.45,0.0,2,"10k"]]},{"cat":"贴片","label":"","name":"CRCW12060000Z0EA","ref":"R15","qty":1,"unit":"件","note":"0 Ω · 灯环直供，必须装","maker":"Vishay","code":"C190124","catalog":"","package":"1206","link":"https://www.jlc-smt.com/lcsc/search?q=C190124","vendor":"https://www.lcsc.com/product-detail/C190124.html","sites":[["R15",1,109.5,-133.349999,180.0,2,"0R"]]},{"cat":"贴片","label":"","name":"ERJ2RKF2701X","ref":"R22–R23","qty":2,"unit":"件","note":"2.7 kΩ","maker":"Panasonic","code":"C413089","catalog":"","package":"0402","link":"https://www.jlc-smt.com/lcsc/search?q=C413089","vendor":"https://www.lcsc.com/product-detail/C413089.html","sites":[["R22",1,111.2,-77.0,0.0,2,"2.7k"],["R23",1,109.2,-80.0,0.0,2,"2.7k"]]},{"cat":"贴片","label":"","name":"CRCW04022M49FKED","ref":"R24","qty":1,"unit":"件","note":"2.49 MΩ 1%","maker":"Vishay","code":"C3009317","catalog":"","package":"0402","link":"https://www.jlc-smt.com/lcsc/search?q=C3009317","vendor":"https://www.lcsc.com/product-detail/C3009317.html","sites":[["R24",1,88.87,-76.2,0.0,2,"2.49M 1%"]]},{"cat":"贴片","label":"","name":"ERJ2RKF1004X","ref":"R25","qty":1,"unit":"件","note":"1 MΩ 1%","maker":"Panasonic","code":"C413126","catalog":"","package":"0402","link":"https://www.jlc-smt.com/lcsc/search?q=C413126","vendor":"https://www.lcsc.com/product-detail/C413126.html","sites":[["R25",1,88.87,-74.7,0.0,2,"1M 1%"]]},{"cat":"贴片","label":"","name":"ERJ2RKF2493X","ref":"R27","qty":1,"unit":"件","note":"249 kΩ 1%","maker":"Panasonic","code":"C2076822","catalog":"","package":"0402","link":"https://www.jlc-smt.com/lcsc/search?q=C2076822","vendor":"https://www.lcsc.com/product-detail/C2076822.html","sites":[["R27",1,88.87,-71.7,0.0,2,"249k 1%"]]},{"cat":"贴片","label":"","name":"ERJ2RKF22R0X","ref":"R36–R37","qty":2,"unit":"件","note":"22 Ω · USB 数据串阻","maker":"Panasonic","code":"C413049","catalog":"","package":"0402","link":"https://www.jlc-smt.com/lcsc/search?q=C413049","vendor":"https://www.lcsc.com/product-detail/C413049.html","sites":[["R36",1,101.58,-64.25,180.0,2,"22"],["R37",1,99.26,-64.25,0.0,2,"22"]]},{"cat":"贴片","label":"","name":"ERJ2RKF1503X","ref":"R42","qty":1,"unit":"件","note":"150 kΩ 1%","maker":"Panasonic","code":"C413108","catalog":"","package":"0402","link":"https://www.jlc-smt.com/lcsc/search?q=C413108","vendor":"https://www.lcsc.com/product-detail/C413108.html","sites":[["R42",1,88.87,-70.25,0.0,2,"150k 1%"]]},{"cat":"贴片","label":"","name":"ERJ2RKF1802X","ref":"R43","qty":1,"unit":"件","note":"18 kΩ 1%","maker":"Panasonic","code":"C413098","catalog":"","package":"0402","link":"https://www.jlc-smt.com/lcsc/search?q=C413098","vendor":"https://www.lcsc.com/product-detail/C413098.html","sites":[["R43",1,77.6,-121.0,0.0,2,"18k 1%"]]},{"cat":"贴片","label":"","name":"ERJ2RKF1502X","ref":"R45、R50","qty":2,"unit":"件","note":"15 kΩ 1%","maker":"Panasonic","code":"C413097","catalog":"","package":"0402","link":"https://www.jlc-smt.com/lcsc/search?q=C413097","vendor":"https://www.lcsc.com/product-detail/C413097.html","sites":[["R45",1,87.2,-124.87,0.0,2,"15k 1%"],["R50",1,92.1,-124.8,0.0,2,"15k 1%"]]},{"cat":"贴片","label":"","name":"ERJ2RKF1152X","ref":"R46","qty":1,"unit":"件","note":"11.5 kΩ 1%","maker":"Panasonic","code":"C409882","catalog":"","package":"0402","link":"https://www.jlc-smt.com/lcsc/search?q=C409882","vendor":"https://www.lcsc.com/product-detail/C409882.html","sites":[["R46",1,90.0,-124.5,0.0,2,"11.5k 1%"]]},{"cat":"贴片","label":"","name":"ERJ2RKF4702X","ref":"R48","qty":1,"unit":"件","note":"47 kΩ 1%","maker":"Panasonic","code":"C413103","catalog":"","package":"0402","link":"https://www.jlc-smt.com/lcsc/search?q=C413103","vendor":"https://www.lcsc.com/product-detail/C413103.html","sites":[["R48",1,97.8,-122.4,90.0,2,"47k 1%"]]},{"cat":"贴片","label":"","name":"ERJ2RKF6802X","ref":"R49","qty":1,"unit":"件","note":"68 kΩ 1%","maker":"Panasonic","code":"C77607","catalog":"","package":"0402","link":"https://www.jlc-smt.com/lcsc/search?q=C77607","vendor":"https://www.lcsc.com/product-detail/C77607.html","sites":[["R49",1,110.25,-129.55,90.0,2,"68k 1%"]]},{"cat":"贴片","label":"","name":"0603WAF2001T5E","ref":"R52","qty":1,"unit":"件","note":"2 kΩ","maker":"UNI-ROYAL","code":"C22975","catalog":"","package":"0603","link":"https://www.jlc-smt.com/lcsc/search?q=C22975","vendor":"https://www.lcsc.com/product-detail/C22975.html","sites":[["R52",1,121.28,-118.03,0.0,2,"2k"]]},{"cat":"贴片","label":"","name":"NCU15WF104D60RC","ref":"RT1","qty":1,"unit":"件","note":"板温 NTC，100 kΩ","maker":"Murata","code":"C426654","catalog":"","package":"0402","link":"https://www.jlc-smt.com/lcsc/search?q=C426654","vendor":"https://www.lcsc.com/product-detail/C426654.html","sites":[["RT1",1,88.85,-68.83,0.0,2,"NCU15WF104D60RC"]]},{"cat":"贴片","label":"","name":"TS-1187A-B-A-B","ref":"SW1","qty":1,"unit":"件","note":"中心按键","maker":"XKB Connection","code":"C318884","catalog":"","package":"TS-1187A","link":"https://www.jlc-smt.com/lcsc/search?q=C318884","vendor":"https://www.lcsc.com/product-detail/C318884.html","sites":[["SW1",0,100.0,-100.0,0.0,4,"TS-1187A-B-A-B"]]},{"cat":"贴片","label":"","name":"USBLC6-2SC6","ref":"U1","qty":1,"unit":"件","note":"USB 数据保护","maker":"TECH PUBLIC","code":"C2827654","catalog":"","package":"SOT-23-6","link":"https://www.jlc-smt.com/lcsc/search?q=C2827654","vendor":"https://www.lcsc.com/product-detail/C2827654.html","sites":[["U1",1,100.0,-127.12,-90.0,6,"USBLC6-2SC6"]]},{"cat":"贴片","label":"","name":"BQ24074RGTR","ref":"U2","qty":1,"unit":"件","note":"线性充电与电源路径，顶部贴 RT2","maker":"Texas Instruments","code":"C54313","catalog":"","package":"VQFN-16 3x3mm","link":"https://www.jlc-smt.com/lcsc/search?q=C54313","vendor":"https://www.lcsc.com/product-detail/C54313.html","sites":[["U2",1,110.0,-123.8,0.0,20,"BQ24074RGTR"]]},{"cat":"贴片","label":"","name":"DW01A","ref":"U3","qty":1,"unit":"件","note":"单节锂电保护","maker":"PUOLOP","code":"C351410","catalog":"","package":"SOT-23-6","link":"https://www.jlc-smt.com/lcsc/search?q=C351410","vendor":"https://www.lcsc.com/product-detail/C351410.html","sites":[["U3",1,107.6,-130.1,0.0,6,"DW01A"]]},{"cat":"贴片","label":"","name":"TLV75733PDBVR","ref":"U4","qty":1,"unit":"件","note":"3.3 V 稳压","maker":"Texas Instruments","code":"C485517","catalog":"","package":"SOT-23-5","link":"https://www.jlc-smt.com/lcsc/search?q=C485517","vendor":"https://www.lcsc.com/product-detail/C485517.html","sites":[["U4",1,84.1,-126.9,0.0,5,"TLV75733PDBVR"]]},{"cat":"贴片","label":"","name":"SN74LV1T34DCKR","ref":"U5","qty":1,"unit":"件","note":"灯带数据电平转换","maker":"Texas Instruments","code":"C78541","catalog":"","package":"SC-70-5","link":"https://www.jlc-smt.com/lcsc/search?q=C78541","vendor":"https://www.lcsc.com/product-detail/C78541.html","sites":[["U5",1,116.0,-126.3,0.0,5,"SN74LV1T34DCKR"]]},{"cat":"贴片","label":"","name":"ICS-43434","ref":"U7","qty":1,"unit":"件","note":"底部进音，保护声孔","maker":"TDK InvenSense","code":"C5656610","catalog":"","package":"LGA-6 3.5x2.65mm","link":"https://www.jlc-smt.com/lcsc/search?q=C5656610","vendor":"https://www.lcsc.com/product-detail/C5656610.html","sites":[["U7",1,90.2524,-127.4912,0.0,9,"ICS-43434"]]},{"cat":"贴片","label":"","name":"LSM6DS3TR-C","ref":"U8","qty":1,"unit":"件","note":"六轴惯性传感器","maker":"STMicroelectronics","code":"C967633","catalog":"","package":"LGA-14 3x2.5mm","link":"https://www.jlc-smt.com/lcsc/search?q=C967633","vendor":"https://www.lcsc.com/product-detail/C967633.html","sites":[["U8",1,131.0,-100.0,180.0,14,"LSM6DS3TR-C"]]},{"cat":"贴片","label":"","name":"TLV6700DDCR","ref":"U13","qty":1,"unit":"件","note":"电芯温度窗口","maker":"Texas Instruments","code":"C2868382","catalog":"","package":"SOT-23-6","link":"https://www.jlc-smt.com/lcsc/search?q=C2868382","vendor":"https://www.lcsc.com/product-detail/C2868382.html","sites":[["U13",1,86.9,-122.5,0.0,6,"TLV6700DDCR"]]},{"cat":"贴片","label":"","name":"TLV803EA30DBZR","ref":"U14","qty":1,"unit":"件","note":"监控 3.3 V，确认尾码和脚序","maker":"Texas Instruments","code":"C5218924","catalog":"","package":"SOT-23","link":"https://www.jlc-smt.com/lcsc/search?q=C5218924","vendor":"https://www.lcsc.com/product-detail/C5218924.html","sites":[["U14",1,85.6,-130.999999,0.0,3,"TLV803EA30DBZR"]]},{"cat":"贴片","label":"","name":"MAX98357AETE+T","ref":"U15","qty":1,"unit":"件","note":"板载功放，默认装配，扬声器另选","maker":"Analog Devices","code":"C910544","catalog":"","package":"TQFN-16 3x3mm","link":"https://www.jlc-smt.com/lcsc/search?q=C910544","vendor":"https://www.lcsc.com/product-detail/C910544.html","sites":[["U15",1,124.0,-122.2,0.0,20,"MAX98357AETE+T"]]},{"cat":"后焊","label":"","name":"103AT-2","ref":"电芯 TS · J4/J5","qty":1,"unit":"只","note":"10 kΩ ±1% · B25/85 3435 K ±1%","maker":"SEMITEC","code":"","catalog":"","package":"","link":"https://www.semitec-global.com/uploads/2022/01/P12-13-AT-Thermistor.pdf","vendor":""},{"cat":"后焊","label":"","name":"104NT-4-R025H42G","ref":"电芯窗口 · J13/J14","qty":1,"unit":"只","note":"100 kΩ ±3% · B25/85 4267 K ±2%","maker":"SEMITEC","code":"","catalog":"","package":"","link":"https://www.semitec-global.com/uploads/2022/01/P18-NT-Thermistor.pdf","vendor":""},{"cat":"另备","label":"","name":"绝缘套管","ref":"RT2","qty":2,"unit":"段","note":"两线分套，成形后单线外径 ≤0.35 mm","maker":"","code":"","catalog":"","package":"","link":"https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/assembly/rt2.md","vendor":""},{"cat":"另备","label":"","name":"柔性绝缘支点","ref":"RT2","qty":4,"unit":"个","note":"另备电子级绝缘导热胶和绝缘固定胶，按工艺用量","maker":"","code":"","catalog":"","package":"","link":"https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/assembly/rt2.md","vendor":""},{"cat":"另备","label":"","name":"电池侧线束","ref":"J2/J3 · J4/J5 · J13/J14","qty":1,"unit":"组","note":"电源两线加两对独立探头线，计入随件引线","maker":"","code":"","catalog":"","package":"","link":"https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/assembly/charge.md","vendor":""},{"cat":"选配","label":"无线功能","name":"外接天线及馈线","ref":"U6 天线座","qty":1,"unit":"套","note":"启用射频时需要，核对接口和净空","maker":"","code":"","catalog":"","package":"","link":"https://www.espressif.com/sites/default/files/documentation/esp32-s3-mini-1_mini-1u_datasheet_en.pdf","vendor":""},{"cat":"选配","label":"扬声器选配","name":"CMS-160903-18SP-X8","ref":"J15/J16","qty":1,"unit":"只","note":"外形参考，未确认电感，普通版不装","maker":"Same Sky","code":"","catalog":"","package":"","link":"https://www.sameskydevices.com/product/resource/cms-160903-18sp-x8.pdf#page=2","vendor":""},{"cat":"选配","label":"扬声器选配","name":"双线与绝缘固定材料","ref":"J15/J16","qty":1,"unit":"组","note":"另验密封与声路，两输出均不得接地","maker":"","code":"","catalog":"","package":"","link":"https://www.analog.com/media/en/technical-documentation/data-sheets/max98357a-max98357b.pdf#page=33","vendor":""},{"cat":"五金软料","name":"螺母","ref":"黄铜六角 M2 AF4.00 厚1.60 P0.40","qty":4,"unit":"只","note":"查实际对边和对角。试装AF4.40座内可退出且止转","link":"v0.6.7/production/nonprinted.csv"},{"cat":"五金软料","name":"绝缘硬垫","ref":"白色 PA66 内2.50 外5.00 厚0.50","qty":4,"unit":"片","note":"成品绝缘件。平整无毛刺。不得金属替代","link":"v0.6.7/production/nonprinted.csv"},{"cat":"五金软料","name":"上环软垫","ref":"Ø3.00 背胶超软泡棉总厚2.00","qty":4,"unit":"片","note":"含胶自由厚。按各点实隙选配。10%–25%压缩时各点反力大于0且不超过14.1mN。不可沿用1mm旧垫","link":"v0.6.7/production/nonprinted.csv"},{"cat":"五金软料","name":"导音管","ref":"柔软不透光 OD3 ID1.5 名义长5.84","qty":1,"unit":"段","note":"按两密封面实高修配。实测≤20mN且两端贴合。优先确认真实料管","link":"v0.6.7/production/nonprinted.csv"},{"cat":"五金软料","name":"底部防掉贴","ref":"Ø8 非导电贴膜总厚0.15","qty":4,"unit":"片","note":"贴合面干净。撤托后贴。含内凹时离螺尾≥0.25。无锁螺纹作用","link":"v0.6.7/production/nonprinted.csv"},{"cat":"五金软料","name":"脚垫","ref":"Ø8 平底自粘硅胶总高3.00","qty":4,"unit":"枚","note":"检查四脚共面和底板离桌。保持风道畅通","link":"v0.6.7/production/nonprinted.csv"},{"cat":"打印件","name":"标准键帽","ref":"button.stl","qty":1,"unit":"件","note":"8001 · 半透明 · 无附加处理","memo":"通风版正式件，试片和共用工具另计。","link":"v0.6.7/production/five.csv"},{"cat":"打印件","name":"四耳下隔光架","ref":"baffle.stl","qty":1,"unit":"件","note":"9600 · 哑光白 · 无附加处理","memo":"通风版正式件，试片和共用工具另计。","link":"v0.6.7/production/five.csv"},{"cat":"打印件","name":"连续上隔光环","ref":"upper.stl","qty":1,"unit":"件","note":"9600 · 哑光白 · 无附加处理","memo":"通风版正式件，试片和共用工具另计。","link":"v0.6.7/production/five.csv"},{"cat":"打印件","name":"双槽通风底座","ref":"rear-vent.stl","qty":1,"unit":"件","note":"JLC Black · 黑色 · 无附加处理","memo":"通风版正式件，试片和共用工具另计。","link":"v0.6.7/production/five.csv"}];
-const input=pick('.lrm-search input'), clear=pick('.lrm-search button');
-const list=pick('.lrm-list'), menu=pick('.lrm-mobile select'), pages=pick('.lrm-pages');
-const [prev,next]=all('.lrm-buttons button'), report=pick('.lrm-report div');
-const classes=['全部','贴片','后焊','裸板','打印件','五金软料','另备','选配'];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-const norm=s=>String(s).normalize('NFKC').toUpperCase().replace(/×/g,'X').replace(/[Μµ]/g,'U').replace(/Ω/g,'').replace(/\s+/g,'');
-const excluded=new Set('C5 C25 C30 C31 D2 Q4 R5 U10 U11'.split(' '));
-const pageSize=8;
-let group=classes[0], kits=1, page=0, hits=[], query='';
-const data=rows.map((r,id)=>{
-  const refs=r.sites?r.sites.map(s=>s[0]):(r.ref.match(/\b(?:RT|U|J)\d+\b/g)||[]);
-  const search=[r.cat,r.label,r.name,r.maker,r.ref,r.package,r.code,r.catalog,r.note,r.memo,...refs];
-  if(r.sites)search.push(...new Set(r.sites.map(s=>s[6])));
-  return {...r,id,refs,text:norm(search.filter(Boolean).join('|'))};
-});
-const sets=new Map(classes.map(k=>[k,k===classes[0]?data:data.filter(r=>r.cat===k)]));
-const patterns=classes.map(k=>[esc(k),sets.get(k).length]);
-pick('.lrm-filter').innerHTML=patterns.map(([k,n])=>'<button type="button">'+k+' <small>'+n+'</small></button>').join('');
-menu.innerHTML=patterns.map(([k,n])=>'<option value="'+k+'">'+k+' · '+n+'</option>').join('');
-const filters=all('.lrm-filter button');
-function score(row){
-  if(!query)return 0;
-  if(row.sites&&row.refs.includes(query))return 0;
-  if(row.code===query||norm(row.name)===query||(row.catalog&&norm(row.catalog)===query))return 1;
-  if(row.refs.includes(query))return row.cat==='另备'?3:2;
-  if(excluded.has(query))return Infinity;
-  if(row.text.includes(query))return 4;
-  return Infinity;
-}
-function link(url,title){
-  const target=url.startsWith('https:')?' target="_blank" rel="noopener noreferrer"':' download';
-  return '<a href="'+esc(url)+'"'+target+'>'+esc(title)+'</a>';
-}
-function sitePanel(node,row,index){
-  const [ref,back,x,y,angle,windows,value]=row.sites[index];
-  // Same orientation as the released artwork. Flip X only for the back view.
-  const focus=node.parentElement.querySelector('.lrm-focus');
-  if(focus)focus.textContent=ref;
-  const point=(a,b)=>[(a-100)*(back?-1:1),-(b+100)];
-  const [u,v]=point(x,y);
-  let dots='';
-  for(const [,side,a,b] of row.sites){
-    if(side!==back)continue;
-    const [cx,cy]=point(a,b);
-    dots+='<circle cx="'+cx+'" cy="'+cy+'" r="1.03" fill="#548d86"/>';
-  }
-  const options=row.sites.map(([id,side],i)=>'<option value="'+i+'"'+(index===i?' selected':'')+'>'+id+' · '+(side?'背面':'灯面')+'</option>').join('');
-  const selector=row.sites.length===1?'<strong>'+ref+' · '+(back?'背面':'灯面')+'</strong>':
-    '<select aria-label="定位同型号贴装位">'+options+'</select>';
-  node.innerHTML='<svg class="lrm-map" viewBox="-43 -43 86 92" role="img" aria-label="'+ref+' 位号位置，USB-C 向下">'+
-    '<circle r="37" stroke="#517278" stroke-width=".8" fill="#fffefa"/>'+
-    '<g stroke="#d7e2dc" stroke-width=".5" fill="none"><circle r="28.5"/><circle r="13"/><path d="M-37 0H37M0-37V37"/></g>'+
-    '<path d="M-5 37H5" stroke="#314c51" stroke-width="2.5"/>'+dots+
-    '<circle cx="'+u+'" cy="'+v+'" r="3.3" stroke="#c14c20" stroke-width=".9" fill="none"/>'+
-    '<circle cx="'+u+'" cy="'+v+'" r="1.18" fill="#c14c20" stroke="#fffefa" stroke-width=".35"/>'+
-    '<text x="0" y="45" font-size="5.8" text-anchor="middle" fill="#36525c">USB-C</text></svg>'+
-    '<div>'+selector+'<p>X '+x+' mm<br>Y '+y+' mm<br>转角 '+angle+'° · '+windows+' 个膏窗</p>'+
-    '<p class="lrm-text">板心 (100, −100) mm</p></div>'+
-    '<div class="lrm-caption"><p><b>'+esc(row.maker)+' · '+esc(row.package)+'</b></p>'+
-    '<p>'+esc(row.note||value)+'</p>'+(row.catalog?'<p>TDK 目录号 '+esc(row.catalog)+'</p>':'')+
-    '<p class="lrm-text">橙点为 '+ref+'，每板该位一件。'+(row.sites.some(s=>s[1]===back&&s[0]!==ref)?'青点表示同面同料。':'')+
-    (back?'背视图已左右翻转，表中坐标仍用原始值。':'灯面朝上，USB-C 在下。')+'</p></div>';
-  const select=node.querySelector('select');
-  if(select)select.onchange=()=>{
-    sitePanel(node,row,Number(select.value));
-    node.querySelector('select').focus({preventScroll:true});
-  };
-}
-function renderRow(r,auto){
-  const el=document.createElement('details');
-  el.className='lrm-entry';
-  el.dataset.row=r.id;
-  const exact=!!r.sites&&r.refs.includes(query);
-  const ref=exact&&r.sites.length>1?'<b class="lrm-focus">'+query+'</b> · 同料 '+r.qty+' 位':esc(r.ref);
-  const sub=r.sites?[r.maker,r.package].join(' · '):r.cat==='打印件'?r.note:r.maker||r.label;
-  let note='';
-  if(r.sites){
-    const b=r.sites.filter(s=>s[1]).length;
-    note=(r.qty>b?'灯面 '+(r.qty-b):'')+(b&&b<r.qty?' / ':'')+(b?'背面 '+b:'');
-  }
-  const source=r.code?link(r.vendor,r.code)+link(r.link,'SMT ↗'):
-    link(r.link,r.link.startsWith('https:')?(r.cat==='裸板'?'Gerber ↗':'资料 ↗'):'原表 ↓');
-  el.innerHTML='<summary class="lrm-row"><span class="lrm-cat">'+esc(r.cat)+'</span>'+
-    '<span class="lrm-name"><strong>'+esc(r.name)+'</strong>'+(sub?'<small'+(r.label==='电池待定'?' class="lrm-warn"':'')+'>'+esc(sub)+'</small>':'')+'</span>'+
-    '<span class="lrm-ref">'+ref+(note?'<small>'+note+'</small>':'')+'</span>'+
-    '<span class="lrm-num"><b>'+r.qty*kits+'</b>'+esc(r.unit)+'</span>'+
-    '<span class="lrm-side">'+source+'</span><span class="lrm-plus" aria-hidden="true"></span></summary>'+
-    '<div class="lrm-detail'+(r.sites?' lrm-locate':'')+'"></div>';
-  const panel=el.lastElementChild;
-  if(r.sites)sitePanel(panel,r,exact?r.refs.indexOf(query):0);
-  else panel.innerHTML='<p>'+esc(r.note)+'</p>'+(r.memo?'<p>'+esc(r.memo)+'</p>':'');
-  el.open=auto;
-  return el;
-}
-function draw(){
-  const start=pageSize*page, shown=hits.slice(start,start+pageSize), n=hits.length;
-  const stats=['贴片','后焊','打印件'].map((cat,i)=>{
-    const count=hits.filter(r=>r.cat===cat).reduce((sum,r)=>sum+r.qty,0)*kits;
-    return !count?'':count+[' 件贴片',' 只探头',' 件打印件'][i];
-  }).filter(Boolean);
-  report.innerHTML='<strong>匹配 '+n+' 项</strong> · '+kits+' 套'+(stats.length?'含 '+stats.join('、'):'净用量');
-  list.replaceChildren();
-  shown.forEach((r,i)=>list.appendChild(renderRow(r,!!query&&!page&&!i&&score(r)<=2)));
-  if(!n){
-    const somewhere=query&&data.some(r=>Number.isFinite(score(r)));
-    const message=excluded.has(query)?query+' 是本版空贴位，无需备料。':
-      somewhere?'当前分类没有匹配项。试试在全部类别中查找。':'未找到匹配项。可输入 U9、C1525 或「上盖」。';
-    list.innerHTML='<div class="lrm-empty">'+esc(message)+'<button class="lrm-reset" type="button">'+
-      (somewhere?'搜索全部类别':'重置筛选')+'</button></div>';
-    pick('.lrm-reset').onclick=()=>{if(!somewhere)input.value='';apply(classes[0]);input.focus({preventScroll:true})};
-  }
-  pages.hidden=n<=pageSize;
-  pick('.lrm-pages>span').textContent='显示 '+(start+1)+'–'+(start+shown.length)+' 项，共 '+n+' 项';
-  pick('.lrm-buttons span').textContent=(page+1)+' / '+Math.ceil(n/pageSize);
-  prev.disabled=page===0;
-  next.disabled=start+pageSize>=n;
-  pick('.lrm-head span:nth-child(4)').textContent=kits+' 套净量';
-}
-function apply(cat){
-  group=cat;page=0;query=norm(input.value);
-  clear.hidden=!input.value;
-  filters.forEach((button,i)=>button.setAttribute('aria-pressed',String(classes[i]===group)));
-  menu.value=group;
-  hits=sets.get(group).filter(r=>Number.isFinite(score(r))).sort((a,b)=>score(a)-score(b));
-  draw();
-}
-function turn(delta){
-  page+=delta;draw();
-  const target=pick('.lrm-results');
-  if(target.getBoundingClientRect().top<0)target.scrollIntoView({block:'start'});
-  pick('.lrm-entry summary')?.focus({preventScroll:true});
-}
-filters.forEach((button,i)=>button.onclick=()=>apply(classes[i]));
-menu.onchange=()=>apply(menu.value);
-all('.lrm-group button').forEach(button=>button.onclick=()=>{
-  kits=Number(button.dataset.kits);
-  for(const b of all('.lrm-group button'))b.setAttribute('aria-pressed',String(b===button));
-  const open=all('.lrm-entry').map(e=>[e.open,e.querySelector('select')?.value]);
-  draw();
-  all('.lrm-entry').forEach((e,i)=>{
-    const [expanded,site]=open[i];
-    e.open=expanded;
-    if(site!==undefined)sitePanel(e.lastElementChild,data[e.dataset.row],Number(site));
-  });
-});
-input.oninput=()=>apply(group);
-clear.onclick=()=>{input.value='';apply(group);input.focus({preventScroll:true})};
-prev.onclick=()=>turn(-1);next.onclick=()=>turn(1);
-apply(group);
-})();
-</script>
-</section>
-
-  <p class="note"><strong>按工序取表。</strong> 上面是整机备料和验收用量。工厂贴片请用原版 Main_BOM.xlsx 与 Main_CPL.xlsx，避免把手焊、选装、树脂件和工装混入生产坐标。<a href="#downloads">取生产表 ↓</a></p>
+  <div class="plot" id="heat-panel" hidden>
+   <div class="plot-top"><label for="scenario">模拟工况</label><select id="scenario">
+    <option value="desk">25 °C · 满电普通木桌</option><option value="under">25 °C · 厚电池包与板温低读</option><option value="occluded">25 °C · 不利装配再叠加遮挡</option><option value="t30">30 °C · 中亮启动</option><option value="t35">35 °C · 高温退档</option><option value="t40">40 °C · 保护观察</option><option value="usb">25 °C · USB-C 冷启动（25% 电量）</option>
+   </select><a id="deep" href="thermal/v0.6.9/#desk">查看该工况的完整数据 ↗</a></div>
+   <div id="metrics" class="peak-row"></div>
+   <canvas id="chart" aria-label="一小时电芯、主板及外壳瞬态温度曲线。可用下方滑块读取数据。" role="img"></canvas>
+   <div class="slider"><label for="cursor">读取时刻</label><input id="cursor" type="range" min="0" max="3600" step="1" value="900"><output id="clock" for="cursor"></output></div>
+   <div class="reading" id="reading"></div>
+   <p id="event" aria-live="polite"></p>
+  </div>
+  <figure id="plot-still"><img loading="lazy" src="media/thermal-v0.6.9.svg" alt="满电普通木桌温度曲线，电芯热点 33.62、外壳 32.35、PCB 40.92 摄氏度"></figure>
+  <p class="small">60 个主工况，30 组网格和时间步复核。电芯峰值最大差 0.038 °C，只说明数值离散的一致性。参考电池内阻、接触热阻与探头偏差仍需台架校准。35 °C 时主要靠提前熄灯控制发热，40 °C 时电芯已越过目标。高温模拟不能证明壳材适用或电池安全。</p>
+  <div class="launch"><a class="fill" href="thermal/v0.6.9/#desk">打开 60 个工况与热点截面 ↗</a><div class="links"><a href="https://github.com/vegure/light-ring/tree/main/docs/thermal-assembly-v0.6.9">方法与结果</a><a href="thermal/v0.6.9/reference/summary.csv">汇总 CSV</a><a href="media/thermal-v0.6.9.svg">普通工况截面图</a></div></div>
  </div>
 </section>
-<section id="downloads" class="chapter ink">
- <div class="rail">
-  <div class="running"><span>07　生产资料</span><span>主板 v0.6.2　 /　结构 v0.6.7</span></div>
-  <div class="summary"><h2>按工序取文件</h2><p>打印用毫米制 1∶1 单件 STL。上盖按自由态打印，装配 STEP 中的卡扣与软垫已变形。正式件、工装、试片和备选底座分开取用。</p></div>
-  <div class="files">
-   <div><h3>首件与五套</h3><span><a href="files/LightRing-ME-v0.6.7-trial.zip" download>首件 STL · 10 款 12 件</a><a href="v0.6.7/production/trial.csv" download>首件数量 CSV</a><a href="files/LightRing-ME-v0.6.7-five.zip" download>五套正式 STL · 5 款 25 件</a><a href="v0.6.7/production/five.csv" download>五套数量 CSV</a></span></div>
-   <div><h3>三维结构与工装</h3><span><a href="files/LightRing-ME-v0.6.7-step.zip" download>总装与单件 STEP</a><a href="files/LightRing-ME-v0.6.7-print.zip" download>完整 STL · 24 个选项</a><a href="v0.6.7/print.txt">打印要求</a><a href="v0.6.7/production/nonprinted.csv" download>五金与软料</a><a href="v0.6.7/production/quote.csv" download>打印核价表</a></span></div>
-   <div><h3>制板与钢网</h3><span><a href="electronics/release/LightRing-v0.6.2-Gerber.zip" download>四层 Gerber</a><a href="electronics/release/LightRing-v0.6.2-Stencil.zip" download>钢网</a><a href="electronics/release/LightRing-v0.6.2-process.txt">工艺要求</a><a href="https://github.com/vegure/light-ring/tree/v0.6.6/hardware/lceda">嘉立创 EDA 工程 ↗</a></span></div>
-   <div><h3>双面 SMT 与后焊</h3><span><a href="electronics/release/Main_BOM.xlsx" download>实装 BOM</a><a href="electronics/release/Main_CPL.xlsx" download>贴片坐标 CPL</a><a href="electronics/release/Manual_NTC.csv" download>后焊温度探头</a><a href="https://github.com/vegure/light-ring/blob/main/docs/industrial-design/electronics/bom.md">立创料号与商品页 ↗</a></span></div>
-   <div><h3>仿真与校验</h3><span><a href="https://github.com/vegure/light-ring/tree/main/enclosure/product/v0.6.7/optics/data">光场与参数</a><a href="files/LightRing-ME-v0.6.7-optics.zip" download>光场复核包</a><a href="thermal/v0.6.7/LightRing-v0.6.7-solver.zip" download>SLA 热模型与复算脚本</a><a href="thermal/v0.6.7/LightRing-v0.6.7-timeseries.zip" download>64 组逐秒曲线</a><a href="thermal/v0.6.7/sensitivity.csv" download>39 组固定热源对照</a><a href="files/SHA256SUMS.txt">SHA-256 清单</a></span></div>
+<section class="wrap" id="optics">
+  <div class="kicker"><span>05</span> v0.6.9　/　光学仿真</div>
+  <div class="split"><h2>同一张灯面，三种光场</h2><p>单独点亮中圈时，有多少正面出光落到相邻两圈？答案取决于半透明上盖的散射，也取决于白色隔光壁的遮光能力。</p></div>
+  <figure class="wide opt"><a href="v0.6.9/optics/images/materials.png"><img loading="lazy" src="v0.6.9/optics/images/materials.png" alt="三种 8001 光学假设在同一曝光下的出光与串光模拟，点图放大"></a><figcaption>三组均使用 v0.6.9 的灯位、盖板与隔光件。宣传片采用扩散参考。</figcaption></figure>
+  <div class="two">
+    <div>
+     <h3>用真实零件约束模型</h3>
+     <p>从 47 组装配网格和 76 个贴装位置出发，用蒙特卡洛方法追踪界面反射、折射、树脂内散射与吸收。32 组整机计算共追踪 1.31328 亿条光路，含独立复算。另算 6 组平片。</p>
+     <p><a href="https://www.jlc-3dp.cn/technicalColumnsDetails/60021.html">嘉立创 8001 专栏</a>提到半透明原件透光率超过 85%，未说明试片厚度和接收角。表中的两组高透参数是以 1.50 mm 平片为条件的假设。实物亮度、色差和均匀度尚待标定。</p>
+    </div>
+    <div>
+      <table class="material"><caption>1.50 mm 上盖 · 计算值</caption>
+       <thead><tr><th>输入</th><th>平片透射</th><th>整机出光</th><th>中圈串光</th></tr></thead>
+       <tbody><tr><td>高透 A</td><td>85.67%</td><td>62.55%</td><td>2.77%</td></tr><tr><td>高透 B</td><td>86.22%</td><td>61.51%</td><td>3.46%</td></tr><tr><td>扩散参考</td><td>45.23%</td><td>35.19%</td><td>7.76%</td></tr></tbody>
+      </table>
+      <p class="small">整机出光率按 76 灯等量发射，取正面出光占总发射量的比例。中圈串光只点亮中圈，以落入相邻两圈的光除以此次正面出光。</p>
+    </div>
   </div>
-  <div class="rowlinks current-media"><b>v0.6.7 影片</b><a href="media/promo-v0.6.7.mp4" download>宣传片 01:24</a><a href="media/short-v0.6.7.mp4" download>竖屏 00:30</a><a href="thermal/v0.6.7/LightRing-v0.6.7-thermal.mp4" download>热仿真 09:25</a><a href="thermal/v0.6.7/LightRing-v0.6.7-thermal.zh-CN.srt" download>热仿真中文字幕</a></div>
-  <aside class="caution"><h3>首件验证的顺序</h3>
-  <p><b>先干装。</b> 断电用绝缘样块查声孔、按键、螺尾、四点反力和电池空间。建议室温拆装 20 次，合盖后 24、72 小时复查。等曝光对比 250° 附近的光斑和白料漏光。</p>
-  <p><b>再限流通电。</b> 先用浮地双向电池模拟器，J3 和 J5 严禁短接。603450 仍是 53 × 34 × 6 mm 的参考包络。充电上限 4.230 V 与参考保护过充下限 4.225 V 重叠 5 mV。核实电芯和保护板批次、停充、热响应与膨胀空间后再接真电池。<a href="https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/assembly/charge.md">电池接线与验收 ↗</a></p>
-  </aside>
-  <footer><p>LIGHT RING　 /　工业设计档案</p><div><a href="https://github.com/vegure/light-ring">项目首页</a><a href="https://github.com/vegure/light-ring/tree/main/video/history">历史影片</a><a href="thermal/field.html">旧版 PETG 热场</a><a href="v0.6.6/">旧版三维</a><a href="https://github.com/vegure/light-ring/releases/tag/v0.6.6">v0.6.6 发布页</a><a href="#top">回顶部 ↑</a></div></footer>
+  <details class="notes">
+   <summary>厚度公差、白色隔光件和试片计划</summary>
+   <div class="note-body">
+    <p>把上盖名义 1.50 mm 做 ±0.20 mm 厚度扫描。在高透 B 参数下，中圈串光从 1.30 mm 时的 2.74% 变到 1.70 mm 时的 4.32%。薄端若连带槽底减至 0.60 mm，已低于工艺建议，只用于风险分析。</p>
+    <p>若 9600 哑光白隔光件另有 5% 透射通道，高透 B 名义厚度的中圈串光升到 4.86%。建议同批打印上盖阶梯片与 1 mm 白色壁片，测厚度、总透射、直透和角分布，再用单圈、单灯照片校准。光学校准片不在三种基础装配试片的报价内。</p>
+    <a href="v0.6.9/optics/images/tolerance.png"><img loading="lazy" src="v0.6.9/optics/images/tolerance.png" alt="上盖厚度、装配间隙与隔光壁参数敏感性"></a>
+   </div>
+  </details>
+  <div class="launch"><a class="fill" href="v0.6.9/optics/bench.html">逐灯查看 31 个工况 ↗</a><div class="links"><a href="https://github.com/vegure/light-ring/tree/main/enclosure/product/v0.6.9/optics">建模与复算</a><a href="v0.6.9/optics/data/summary.csv">工况表</a><a href="v0.6.9/optics/images/effects.png">同曝光灯效图</a></div></div>
+</section>
+<section class="band" id="downloads">
+ <div class="wrap">
+  <div class="kicker"><span>06</span> 交付文件</div>
+  <div class="split"><h2>从源文件到首件</h2><p>结构与固件为 v0.6.9，主板为 v0.6.2。打样前应先核实材料、缺料与特殊工艺，再用无电假包试装。</p></div>
+  <div class="downloads">
+   <div><h3>主板及贴片</h3><a href="electronics/release/LightRing-v0.6.2-Gerber.zip">Gerber 与钻孔</a><a href="electronics/release/LightRing-v0.6.2-Stencil.zip">钢网</a><a href="electronics/release/Main_BOM.xlsx">嘉立创 BOM</a><a href="electronics/release/Main_CPL.xlsx">贴片坐标</a><a href="electronics/release/Manual_NTC.csv">后焊 NTC</a><a href="electronics/release/LightRing-v0.6.2-process.txt">工程确认单</a><a href="https://github.com/vegure/light-ring/tree/main/hardware/lceda/LightRing-v0.6.2">EDA 工程 ↗</a></div>
+   <div><h3>结构与打印</h3><a href="files/LightRing-v0.6.9-STEP.zip">总装、主板与零件 STEP</a><a href="files/LightRing-v0.6.9-SLA.zip">五种正式件 STL 与工艺卡</a><a href="files/LightRing-v0.6.9-Fitting.zip">工装、试片与选配件</a><a href="v0.6.9/BOM.csv">五金、绝缘及辅料 BOM</a><a href="v0.6.9/production/five.csv">5 套打印件含价清单</a><a href="v0.6.9/output/edge-layout.svg">四段侧壁导热件定位</a><a href="https://github.com/vegure/light-ring/tree/main/enclosure/product/v0.6.9">结构工程 ↗</a></div>
+   <div><h3>数据与媒体</h3><a href="thermal/v0.6.9/reference/histories.zip">温度曲线及截面场 · 75 MiB</a><a href="files/LightRing-v0.6.9-Optics.zip">光学模型、数据及试验台</a><a href="media/promo-v0.6.9.mp4">横版宣传片 · 48 秒</a><a href="media/short-v0.6.9.mp4">竖版宣传片 · 28 秒</a><a href="https://github.com/vegure/light-ring/tree/main/video/v0.6.9">4K 分解图及影片源码 ↗</a><a href="https://github.com/vegure/light-ring/tree/main/firmware">固件与测试 ↗</a><a href="checksums-v0.6.9.txt">在线文件 SHA-256</a></div>
+  </div>
  </div>
 </section>
 </main>
-<script type="application/json" id="quote-data">{"one":{"count":5,"hours":120,"prices":{"48":77.27,"72":40.65,"120":37.86},"screenshot":"evidence/one.png","rows":[["三扣上盖","8001 半透明",1,11.75,11.75],["标准键帽","8001 半透明",1,1.77,1.77],["四耳下隔光架","9600 哑光白",1,1.77,1.77],["连续上隔光环","9600 哑光白",1,1.77,1.77],["双槽通风底座","JLC Black 黑色",1,20.8,20.8]]},"five":{"count":25,"hours":120,"prices":{"48":386.35,"72":203.25,"120":189.3},"screenshot":"evidence/five.png","rows":[["三扣上盖","8001 半透明",5,11.75,58.75],["标准键帽","8001 半透明",5,1.77,8.85],["四耳下隔光架","9600 哑光白",5,1.77,8.85],["连续上隔光环","9600 哑光白",5,1.77,8.85],["双槽通风底座","JLC Black 黑色",5,20.8,104]]},"fast":{"count":25,"hours":72,"prices":{"48":386.35,"72":203.25,"120":189.3},"screenshot":"evidence/fast.png","rows":[["三扣上盖","8001 半透明",5,12.27,61.35],["标准键帽","8001 半透明",5,1.77,8.85],["四耳下隔光架","9600 哑光白",5,1.77,8.85],["连续上隔光环","9600 哑光白",5,1.77,8.85],["双槽通风底座","JLC Black 黑色",5,23.07,115.35]]},"tools":{"count":29,"hours":120,"prices":{"48":425.55,"72":210.33,"120":196.38},"screenshot":"evidence/tools.png","rows":[["三扣上盖","8001 半透明",5,11.75,58.75],["标准键帽","8001 半透明",5,1.77,8.85],["四耳下隔光架","9600 哑光白",5,1.77,8.85],["连续上隔光环","9600 哑光白",5,1.77,8.85],["双槽通风底座","JLC Black 黑色",5,20.8,104],["四孔托具","9000HE 白色",1,1.77,1.77],["拆盖楔","9000HE 白色",3,1.77,5.31]]},"three":{"count":32,"hours":120,"prices":{"48":454.47,"72":221.84,"120":207.15},"screenshot":"evidence/three.png","rows":[["三扣上盖","8001 半透明",5,11.75,58.75],["标准键帽","8001 半透明",5,1.77,8.85],["四耳下隔光架","9600 哑光白",5,1.77,8.85],["连续上隔光环","9600 哑光白",5,1.77,8.85],["双槽通风底座","JLC Black 黑色",5,20.8,104],["四孔托具","9000HE 白色",1,1.77,1.77],["拆盖楔","9000HE 白色",3,1.77,5.31],["三档螺母窝","JLC Black 黑色",1,4.5,4.5],["单扣上件","8001 半透明",1,1.77,1.77],["单扣下件","JLC Black 黑色",1,4.5,4.5]]},"trial":{"count":12,"hours":120,"prices":{"48":145.39,"72":59.24,"120":55.71},"screenshot":"evidence/trial.png","rows":[["三扣上盖","8001 半透明",1,11.75,11.75],["标准键帽","8001 半透明",1,1.77,1.77],["四耳下隔光架","9600 哑光白",1,1.77,1.77],["连续上隔光环","9600 哑光白",1,1.77,1.77],["双槽通风底座","JLC Black 黑色",1,20.8,20.8],["四孔托具","9000HE 白色",1,1.77,1.77],["拆盖楔","9000HE 白色",3,1.77,5.31],["三档螺母窝","JLC Black 黑色",1,4.5,4.5],["单扣上件","8001 半透明",1,1.77,1.77],["单扣下件","JLC Black 黑色",1,4.5,4.5]]},"pilot":{"count":18,"hours":120,"prices":{"48":201.1,"72":72.96,"120":69.06},"screenshot":"evidence/pilot.png","rows":[["三扣上盖","8001 半透明",1,11.75,11.75],["标准键帽","8001 半透明",1,1.77,1.77],["四耳下隔光架","9600 哑光白",1,1.77,1.77],["连续上隔光环","9600 哑光白",1,1.77,1.77],["双槽通风底座","JLC Black 黑色",1,20.8,20.8],["四孔托具","9000HE 白色",1,1.77,1.77],["拆盖楔","9000HE 白色",3,1.77,5.31],["三档螺母窝","JLC Black 黑色",1,4.5,4.5],["单扣上件","8001 半透明",1,1.77,1.77],["单扣下件","JLC Black 黑色",1,4.5,4.5],["孔距环","9600 哑光白",1,1.77,1.77],["等厚见证片","9600 哑光白",1,1.77,1.77],["合盖试片","8001 半透明",1,1.77,1.77],["单耳试片","9600 哑光白",1,1.77,1.77],["上环试片","9600 哑光白",1,1.77,1.77],["合缝试片","JLC Black 黑色",1,4.5,4.5]]},"all":{"count":38,"hours":120,"prices":{"48":510.18,"72":235.56,"120":220.5},"screenshot":"evidence/all.png","rows":[["三扣上盖","8001 半透明",5,11.75,58.75],["标准键帽","8001 半透明",5,1.77,8.85],["四耳下隔光架","9600 哑光白",5,1.77,8.85],["连续上隔光环","9600 哑光白",5,1.77,8.85],["双槽通风底座","JLC Black 黑色",5,20.8,104],["四孔托具","9000HE 白色",1,1.77,1.77],["拆盖楔","9000HE 白色",3,1.77,5.31],["三档螺母窝","JLC Black 黑色",1,4.5,4.5],["单扣上件","8001 半透明",1,1.77,1.77],["单扣下件","JLC Black 黑色",1,4.5,4.5],["孔距环","9600 哑光白",1,1.77,1.77],["等厚见证片","9600 哑光白",1,1.77,1.77],["合盖试片","8001 半透明",1,1.77,1.77],["单耳试片","9600 哑光白",1,1.77,1.77],["上环试片","9600 哑光白",1,1.77,1.77],["合缝试片","JLC Black 黑色",1,4.5,4.5]]}}</script>
-<script src="design.js?v=sla67"></script>
+<footer class="night"><div class="wrap"><a href="#product">Light Ring　↑</a><div><a href="https://github.com/vegure/light-ring">GitHub 工程 ↗</a><a href="https://github.com/vegure/light-ring/tree/main/video/history">历史版本 ↗</a></div></div></footer>
 </body>
 </html>

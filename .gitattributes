@@ -1,0 +1,13 @@
+# Preserve files covered by the published SHA-256 manifest.
+v0.6.9/** -text -diff linguist-generated=true
+thermal/v0.6.9/** -text -diff linguist-generated=true
+electronics/** -text
+media/*v0.6.9* -text
+ringData69.js -text -diff linguist-generated=true
+temperatures69.js -text -diff linguist-generated=true
+*.csv -text whitespace=cr-at-eol
+*.html -text
+*.css -text
+*.js -text
+*.svg -text
+checksums-v0.6.9.txt -text

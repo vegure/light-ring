@@ -47,14 +47,14 @@ SMT,U9,MEMSIC,MMC5603NJ,C404328,https://www.lcsc.com/product-detail/C404328.html
 SMT,U13,Texas Instruments,TLV6700DDCR,C2868382,https://www.lcsc.com/product-detail/C2868382.html,https://www.jlc-smt.com/lcsc/search?q=C2868382,SOT-23-6,1,5,件,0,1,,电芯温度窗口
 SMT,U14,Texas Instruments,TLV803EA30DBZR,C5218924,https://www.lcsc.com/product-detail/C5218924.html,https://www.jlc-smt.com/lcsc/search?q=C5218924,SOT-23,1,5,件,0,1,,监控 3.3 V，确认尾码和脚序
 SMT,U15,Analog Devices,MAX98357AETE+T,C910544,https://www.lcsc.com/product-detail/C910544.html,https://www.jlc-smt.com/lcsc/search?q=C910544,TQFN-16 3x3mm,1,5,件,0,1,,板载功放，默认装配，扬声器另选
-裸板,PCB,,Light Ring v0.6.2,,,https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/release/LightRing-v0.6.2-Gerber.zip,,1,5,片,,,,Ø74 mm 四层 1.6 mm，另传工艺确认单
+裸板,PCB,,Light Ring v0.6.2,,,https://github.com/vegure/light-ring/blob/main/hardware/lceda/release/LightRing-v0.6.2-Gerber.zip,,1,5,片,,,,Ø74 mm 四层 1.6 mm，另传工艺确认单
 手装,RT2 U2 顶面 · J6/J7,SEMITEC,104NT-4-R025H42G,,,https://www.semitec-global.com/uploads/2022/01/P18-NT-Thermistor.pdf,,1,5,只,,,,100 kΩ ±3% · B25/85 4267 K ±2%
 手装,电芯 TS · J4/J5,SEMITEC,103AT-2,,,https://www.semitec-global.com/uploads/2022/01/P12-13-AT-Thermistor.pdf,,1,5,只,,,,10 kΩ ±1% · B25/85 3435 K ±1%
 手装,电芯窗口 · J13/J14,SEMITEC,104NT-4-R025H42G,,,https://www.semitec-global.com/uploads/2022/01/P18-NT-Thermistor.pdf,,1,5,只,,,,100 kΩ ±3% · B25/85 4267 K ±2%
-自备,RT2,,绝缘套管,,,https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/assembly/rt2.md,,2,10,段,,,,两线分套，成形后单线外径 ≤0.35 mm
-自备,RT2,,柔性绝缘支点,,,https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/assembly/rt2.md,,4,20,个,,,,另备电子级绝缘导热胶和绝缘固定胶，按工艺用量
-自备,J2/J3 · J4/J5 · J13/J14,,电池侧线束,,,https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/assembly/charge.md,,1,5,组,,,,电源两线加两对独立探头线，计入随件引线
-待定,J2/J3,,单节带保护板电池,,,https://github.com/vegure/light-ring/blob/v0.6.6/hardware/lceda/assembly/charge.md,,1,5,只,,,,603450 仅为参考。先用模拟器，电气配合未放行
+自备,RT2,,绝缘套管,,,https://github.com/vegure/light-ring/blob/main/hardware/lceda/assembly/rt2.md,,2,10,段,,,,两线分套，成形后单线外径 ≤0.35 mm
+自备,RT2,,柔性绝缘支点,,,https://github.com/vegure/light-ring/blob/main/hardware/lceda/assembly/rt2.md,,4,20,个,,,,另备电子级绝缘导热胶和绝缘固定胶，按工艺用量
+自备,J2/J3 · J4/J5 · J13/J14,,电池侧线束,,,https://github.com/vegure/light-ring/blob/main/hardware/lceda/assembly/charge.md,,1,5,组,,,,电源两线加两对独立探头线，计入随件引线
+待定,J2/J3,,单节带保护板电池,,,https://github.com/vegure/light-ring/blob/main/hardware/lceda/assembly/charge.md,,1,5,只,,,,603450 仅为参考。先用模拟器，电气配合未放行
 无线功能,U6 天线座,,外接天线及馈线,,,https://www.espressif.com/sites/default/files/documentation/esp32-s3-mini-1_mini-1u_datasheet_en.pdf,,1,5,套,,,,启用射频时需要，核对接口和净空
 扬声器选配,J15/J16,Same Sky,CMS-160903-18SP-X8,,,https://www.sameskydevices.com/product/resource/cms-160903-18sp-x8.pdf#page=2,,1,5,只,,,,外形参考，未确认电感，普通版不装
 扬声器选配,J15/J16,,双线与绝缘固定材料,,,https://www.analog.com/media/en/technical-documentation/data-sheets/max98357a-max98357b.pdf#page=33,,1,5,组,,,,另验密封与声路，两输出均不得接地
