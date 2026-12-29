@@ -76,6 +76,7 @@ def chapters():
 
 def encode(work, target, lite):
     rate = FPS // 2 if lite else FPS
+    # A single x264 worker makes the rate-constrained web cut reproducible.
     frames = ",".join(str(int(start * rate) / rate) for start in CHAPTERS)
     source = (
         ["-threads", "3", "-i", str(target / (NAME + ".mp4"))]
@@ -128,7 +129,7 @@ def encode(work, target, lite):
         "-preset",
         "medium",
         "-threads:v",
-        "4",
+        "1" if lite else "4",
         "-crf",
         "20" if lite else "15",
         "-maxrate",
