@@ -171,6 +171,66 @@ function startFilm(){
   if(location.hash==="#voice")playVoice();
 }
 
+function startAgent(){
+  const film=$("agent-film"), product=$("film"), button=$("agent-play");
+  if(!film)return;
+  const jump=$("agent-jump"), status=$("agent-status"), language=$("agent-language");
+  const tracks=all("#agent-film track");
+  let pending=null, request=0;
+  // Keep the concept clip independent of the product film's horizontal/vertical cuts.
+  for(const [current,other] of [[film,product],[product,film]]){
+    current.addEventListener("play",()=>{
+      if(!current.paused && !other.paused)other.pause();
+    });
+  }
+  addEventListener("hashchange",()=>{
+    if(location.hash==="#agent" && !product.paused)product.pause();
+  });
+  function seek(){
+    if(pending!==null && film.readyState>=1){
+      film.currentTime=pending;
+      pending=null;
+    }
+  }
+  function sync(){
+    button.textContent=film.ended?"重新播放":!film.paused?"暂停":film.currentTime?"继续播放":"播放演示";
+    if(!film.paused)status.textContent="";
+  }
+  function play(){
+    const ticket=++request;
+    status.textContent="";
+    if(!product.paused)product.pause();
+    if(pending!==null && !film.readyState)film.preload="metadata";
+    seek();
+    film.play().catch(err=>{
+      if(ticket!==request || err.name==="AbortError")return;
+      sync();
+      status.textContent=err.name==="NotAllowedError"
+        ?"请点击播放器中的播放按钮。":"当前浏览器未能播放，可单独打开 1080p 影片。";
+    });
+  }
+  film.addEventListener("loadedmetadata",seek);
+  for(const event of ["play","pause","ended","seeked"])film.addEventListener(event,sync);
+  button.addEventListener("click",()=>film.paused?play():film.pause());
+  // Leave the selected option in place while navigating with the arrow keys.
+  jump.addEventListener("blur",()=>{jump.value="";});
+  jump.addEventListener("pointerdown",()=>{jump.value="";});
+  jump.addEventListener("change",()=>{
+    if(jump.value==="")return;
+    pending=Number(jump.value);
+    if(document.activeElement!==jump)jump.value="";
+    play();
+  });
+  language.addEventListener("change",()=>{
+    for(const t of tracks)t.track.mode=t.srclang===language.value?"showing":"disabled";
+  });
+  film.textTracks?.addEventListener("change",()=>{
+    language.value=tracks.find(t=>t.track.mode==="showing")?.srclang || "";
+  });
+  button.hidden=jump.hidden=$("agent-subtitles").hidden=false;
+  sync();
+}
+
 function initTiming(data){
   const select=$("timing-mode"), chart=$("timing");
   const ms=value=>(value/1000).toFixed(3)+" ms";
@@ -393,6 +453,7 @@ function markLink(){
     else a.removeAttribute("aria-current");
   }
 }
+startAgent();
 startFilm();
 if(window.ringData610){ initParts(ringData610.parts); initPrint(ringData610); }
 if(window.temperatures610) initHeat(temperatures610);

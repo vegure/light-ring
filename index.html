@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#081622">
 <title>Light Ring · 三圈光，五种玩法 | v0.6.10</title>
-<meta name="description" content="一枚直径 84 mm 的互动光环。从三圈 LED、四层 PCB 到可拆机身，查看英语语音示例、三维装配、温升、光效与算力仿真，核对嘉立创五套打样预算和制造文件。">
+<meta name="description" content="一枚直径 84 mm 的互动光环。看英语语音示例与 Agent 状态同步概念动画，查看四层 PCB、三维装配、温升、光效与算力仿真，核对嘉立创五套打样预算和制造文件。">
 <meta property="og:title" content="Light Ring v0.6.10 · 76 颗灯，一枚掌上光环">
 <meta property="og:image" content="https://vegure.github.io/light-ring/media/cover-v0.6.10.jpg">
 <meta property="og:type" content="website">
 <link rel="icon" href="mark610.svg" type="image/svg+xml">
-<link rel="stylesheet" href="ring610.css?rev=voice2">
+<link rel="stylesheet" href="ring610.css?rev=agent1">
 <script defer src="ringData610.js?rev=voice1"></script>
 <script defer src="temperatures610.js"></script>
-<script defer src="ring610.js?rev=voice2"></script>
+<script defer src="ring610.js?rev=agent1"></script>
 </head>
 <body>
 <a class="skip" href="#product">跳到影片</a>
@@ -28,6 +28,7 @@
 <section id="product" class="night hero" aria-labelledby="film-label">
   <h1 id="film-label" class="sr">Light Ring 掌上互动光环，三圈光，五种玩法</h1>
   <div class="wrap">
+    <div class="film-index"><span>产品宣传片</span><a id="agent-entry" href="#agent">Agent 状态同步 · 40 秒概念片 <span aria-hidden="true">↓</span></a></div>
     <div class="stage" id="voice">
       <video id="film" aria-label="Light Ring v0.6.10 横版宣传片" aria-describedby="voice-note" controls playsinline preload="none" poster="media/cover-v0.6.10.jpg" width="1920" height="1080">
         <source src="media/promo-v0.6.10-voice.mp4" type="video/mp4">
@@ -58,6 +59,56 @@
   <p>中心键切换默认五种玩法。音乐律动只需麦克风。水平模式用于粗略找平。指南针需远离磁扰、校准后用电池供电并静置观察。</p>
   <p>想让光环开口回答，还需语音固件、外接天线和扬声器，并配置 Wi-Fi 与语音网关。演示画面为三维渲染，使用扩散参考参数。</p>
   <div class="links"><a href="#voice">看英语问答</a><a href="https://github.com/vegure/light-ring/tree/main/firmware">固件与操作</a><a href="https://github.com/vegure/light-ring/tree/main/video/v0.6.10-voice">影片与制作说明</a></div></div>
+</section>
+<section id="agent" class="night" aria-labelledby="agent-title">
+  <div class="wrap agent-layout">
+    <div class="agent-heading">
+      <p class="eyebrow">概念动画　/　40 秒</p>
+      <h2 id="agent-title">Agent 状态同步</h2>
+      <p id="agent-note">轻点，再按住中心键发出指令。看灯光就能分清 Agent 正在执行、等你确认，还是在等服务响应。片中英文回复模拟电脑端播报，任务和额度均为示例，未接入实机或真实账号。</p>
+    </div>
+    <div class="agent-view">
+      <div class="stage">
+        <video id="agent-film" controls playsinline preload="none" width="960" height="540" poster="media/agent-v0.6.10.jpg" aria-labelledby="agent-title" aria-describedby="agent-note">
+          <source src="media/agent-v0.6.10-lite.mp4" type="video/mp4">
+          <track kind="subtitles" srclang="zh-CN" label="简体中文" src="media/agent-v0.6.10.zh-CN.vtt">
+          <track kind="subtitles" srclang="en" label="English" src="media/agent-v0.6.10.en.vtt">
+          <a href="media/agent-v0.6.10-lite.mp4">播放概念片</a>
+        </video>
+      </div>
+      <div class="agent-tools">
+        <button id="agent-play" type="button" class="fill" aria-controls="agent-film" hidden>播放演示</button>
+        <select id="agent-jump" aria-label="跳到演示片段并播放" aria-controls="agent-film" hidden>
+          <option value="">跳到片段</option>
+          <option value="0">00:00 连接</option>
+          <option value="2.5">00:02.5 语音发令</option>
+          <option value="6.5">00:06.5 执行中</option>
+          <option value="11">00:11 等待用户回复</option>
+          <option value="15.5">00:15.5 再次语音</option>
+          <option value="19">00:19 重试</option>
+          <option value="21.5">00:21.5 完成</option>
+          <option value="24.5">00:24.5 语音查额度</option>
+          <option value="29">00:29 等待服务</option>
+          <option value="31">00:31 额度显示</option>
+          <option value="38">00:38 片尾</option>
+        </select>
+        <label id="agent-subtitles" hidden>字幕 <select id="agent-language" aria-controls="agent-film"><option value="">关闭</option><option value="zh-CN">简体中文</option><option value="en" lang="en">English</option></select></label>
+        <a href="media/agent-v0.6.10.mp4" id="agent-hd">单独播放 1080p ↗</a>
+      </div>
+      <p id="agent-status" role="status"></p>
+    </div>
+    <div class="agent-info">
+      <ul class="agent-key" aria-label="灯效含义">
+        <li>青色 · 录音</li><li>蓝色 · 执行</li><li>琥珀色 · 等待用户</li><li>绿色 · 完成</li>
+        <li>紫色 · 等待服务</li><li>双色 · 额度</li>
+      </ul>
+      <p>剩余额度示例</p>
+      <dl class="agent-quota">
+        <div><dt>外圈 · 本时段</dt><dd>75%</dd></div>
+        <div><dt>中圈 · 本周</dt><dd>50%</dd></div>
+      </dl>
+    </div>
+  </div>
 </section>
 <section id="pcb" class="band">
   <div class="wrap">
