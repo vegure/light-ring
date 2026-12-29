@@ -1,0 +1,8 @@
+# Python 3.12, with a C++17 compiler for the shell / motion tests.
+cadquery==2.5.2
+cadquery-ocp==7.7.2
+ezdxf==1.4.5
+numpy==2.2.6
+scipy==1.18.1
+trimesh==5.2.6
+shapely==2.2.0
