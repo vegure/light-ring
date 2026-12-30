@@ -9,6 +9,7 @@ protocol SessionSource: Actor {
     func diagnostics() async -> [String]
     func refreshQuota(for session: AgentSession) async throws -> Quota?
     func send(_ text: String, to session: AgentSession) async throws
+    nonisolated func revokePulse()
     func shutdown() async
 }
 
@@ -20,6 +21,7 @@ extension AgentBridge: SessionSource {}
 final class Console: ObservableObject {
     enum Origin: Equatable { case screen, device(UInt16) }
     @Published private(set) var live = false
+    @Published private(set) var monitorOnly = false
     @Published private(set) var shelf = SessionShelf()
     @Published private(set) var progress: WorkProgress?
     @Published private(set) var showingQuota = false
@@ -64,7 +66,8 @@ final class Console: ObservableObject {
 
     let bluetooth = RingBluetooth()
     private let voice: any SpeechIO
-    private let makeSource: () -> any SessionSource
+    private let makeSource: (() -> any SessionSource)?
+    let pinnedSocket: URL?
     private var bridge: (any SessionSource)?
     private var poll: Task<Void, Never>?
     private var heartbeat: Task<Void, Never>?
@@ -81,8 +84,9 @@ final class Console: ObservableObject {
     private var authorizingID = UUID()
     var openWindow: (() -> Void)?
 
-    init(automate: Bool = true, speech: (any SpeechIO)? = nil,
-         makeSource: @escaping () -> any SessionSource = { AgentBridge() }) {
+    init(automate: Bool = true, speech: (any SpeechIO)? = nil, pinnedSocket: URL? = nil,
+         makeSource: (() -> any SessionSource)? = nil) {
+        self.pinnedSocket = pinnedSocket
         voice = speech ?? MacVoice()
         self.makeSource = makeSource
         loadExamples()
@@ -117,6 +121,7 @@ final class Console: ObservableObject {
                     self?.tick()
                 }
             }
+            if pinnedSocket != nil { connect(monitor: true) }
         }
     }
 
@@ -171,18 +176,19 @@ final class Console: ObservableObject {
         publish(force: true)
     }
 
-    func connect() {
+    func connect(monitor: Bool = false) {
         guard !live else { return }
         invalidate()
         physicalMic = false
         shelf.clear()
         diagnostics = []
+        monitorOnly = monitor || pinnedSocket != nil
         live = true
         lastUpdate = Date()
         lastData = Date()
         hint = "正在读取本机 Agent 会话…"
         publish(force: true)
-        let local = makeSource()
+        let local = makeSource?() ?? (monitorOnly ? AgentBridge.monitor(codexSocket: pinnedSocket) : AgentBridge())
         bridge = local
         poll = Task { [weak self] in
             while !Task.isCancelled {
@@ -198,7 +204,12 @@ final class Console: ObservableObject {
     func accept(_ sessions: [AgentSession], notes: [String]) {
         guard live else { return }
         let previous = selected
-        shelf.replace(sessions)
+        shelf.replace(monitorOnly ? sessions.map { row in
+            var safe = row
+            safe.canSend = false
+            if safe.provider == .claude { safe.quota = nil }
+            return safe
+        } : sessions)
         lastUpdate = Date()
         if diagnostics != notes { diagnostics = notes }
         if previous?.key != selected?.key {
@@ -224,14 +235,22 @@ final class Console: ObservableObject {
         publish()
     }
 
-    func disconnect() {
+    private func closeBridge() {
         poll?.cancel()
         poll = nil
-        if let bridge { Task { await bridge.shutdown() } }
+        if let bridge {
+            bridge.revokePulse()
+            Task { await bridge.shutdown() }
+        }
         bridge = nil
+    }
+
+    func disconnect() {
+        closeBridge()
         invalidate()
         physicalMic = false
         live = false
+        monitorOnly = false
         diagnostics = []
         loadExamples()
     }
@@ -255,11 +274,9 @@ final class Console: ObservableObject {
 
     func stop() {
         heartbeat?.cancel()
-        poll?.cancel()
+        closeBridge()
         invalidate()
         bluetooth.disconnect()
-        if let bridge { Task { await bridge.shutdown() } }
-        bridge = nil
     }
 
     private func invalidate() {
@@ -465,6 +482,10 @@ final class Console: ObservableObject {
 
     func query(announce: Bool = false) {
         guard let session = selected, !onAir, !requesting else { return }
+        guard !(monitorOnly && session.provider == .claude) else {
+            hint = "只读连接下，Claude Code 仅同步状态，未查询额度。"
+            return
+        }
         stopOverlay()
         let revision = shelf.revision
         let request = refreshID
@@ -639,7 +660,7 @@ final class Console: ObservableObject {
     }
 
     func confirm(_ reviewed: Draft) {
-        guard draft?.id == reviewed.id, !sending, let bridge,
+        guard !monitorOnly, draft?.id == reviewed.id, !sending, let bridge,
               let target = reviewed.target(in: shelf, now: Date()) else {
             draft = nil
             hint = "会话或草稿已失效。"

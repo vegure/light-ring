@@ -2,12 +2,14 @@
 import json
 import os
 from pathlib import Path
+import runpy
 import shlex
 import stat
 import subprocess
 import tempfile
 import time
 import unittest
+from unittest import mock
 
 HELPER = Path(__file__).resolve().parents[1] / "ClaudeMod" / "bridge.py"
 SID = "abcdefab-4444-4444-8888-001122334455"
@@ -20,7 +22,7 @@ class HookAdapter(unittest.TestCase):
         self.home = Path(home.name)
         self.path = self.home / "Library/Application Support/LightRing/Bridge-v1"
         self.path.mkdir(mode=0o700, parents=True)
-        (self.path / "active").write_text("test")
+        (self.path / "active").write_text(SID.upper())
         self.record = {"session_id":SID, "hook_event_name":"UserPromptSubmit", "cwd":"/private/Example",
                        "prompt":"do not copy", "transcript_path":"/never/read", "payload":{"other":"private"}}
 
@@ -73,6 +75,50 @@ class HookAdapter(unittest.TestCase):
         pulse.unlink()
         self.run_cli("hook", "claude")
         self.assertEqual(self.run_cli("lease"), "")
+        self.assertEqual(self.records(), [])
+
+    def test_observation_contains_no_usage_or_folder(self):
+        (self.path / "active").write_text("observe:" + SID.upper())
+        row = dict(self.record, hook_event_name="SessionStart", source="startup", model="example-only",
+                   permission_mode="default", session_title="do not copy",
+                   rate_limits={"five_hour": {"used_percentage": 32.1}})
+        self.assertEqual(self.run_cli("hook", "claude", row=row), "")
+        self.assertEqual(self.run_cli("status", row=row).strip(), "Light Ring · observation only")
+        records = {p.name: json.loads(p.read_text()) for p in self.records()}
+        self.assertEqual(set(records), {f"claude-hook-{SID}.json", f"claude-reset-{SID}.json"})
+        self.assertEqual(set(records[f"claude-hook-{SID}.json"]), {"id", "at", "kind", "event"})
+        self.assertEqual(set(records[f"claude-reset-{SID}.json"]), {"id", "at", "kind", "invalidatedAt"})
+        self.assertNotIn("private", str(records))
+        self.assertTrue(self.run_cli("lease").strip())
+
+    def test_observation_and_stale_generation_cannot_open_fifo(self):
+        with mock.patch.dict(os.environ, {"HOME": str(self.home)}, clear=True):
+            receive = runpy.run_path(str(HELPER))["receive"]
+        lease = "ffeeddcc-aaaa-bbbb-cccc-000000000000"
+        pulse = self.path / "active"
+        for active in ("observe:" + SID.upper(), lease.upper(), SID, "test", SID.upper()+"\n", ""):
+            pulse.write_text(active)
+            with mock.patch.object(os, "open", wraps=os.open) as opened:
+                receive(SID, lease, SID.upper())
+                self.assertEqual([call.args[0] for call in opened.call_args_list], [pulse])
+
+    def test_codex_compact_keeps_current_state_and_session_end_clears_it(self):
+        (self.path / "active").write_text("observe:" + SID.upper())
+        row = dict(self.record, session_id=SID.upper(), hook_event_name="SessionStart",
+                   source="startup", model="example-only", permission_mode="default")
+        self.run_cli("hook", "codex", row=row)
+        file, = self.records()
+        self.assertEqual(json.loads(file.read_text())["id"], SID)
+        self.run_cli("hook", "codex", row=dict(self.record, hook_event_name="PostToolUse",
+                                              tool_name="example", tool_response="do not copy"))
+        saved = file.read_bytes()
+        self.assertEqual(set(json.loads(saved)), {"id", "at", "kind", "event"})
+        self.assertEqual(json.loads(saved)["event"], "PostToolUse")
+        self.run_cli("hook", "codex", row=dict(row, source="compact"))
+        self.assertEqual(file.read_bytes(), saved)
+        self.run_cli("hook", "codex", row=dict(self.record, hook_event_name="SessionEnd", reason="exit"))
+        self.assertEqual(self.records(), [])
+        self.run_cli("hook", "codex", row=dict(row, source="compact"))
         self.assertEqual(self.records(), [])
 
     def test_status_redraw_does_not_age_or_revive_reading(self):

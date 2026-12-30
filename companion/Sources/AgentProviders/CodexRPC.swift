@@ -1,8 +1,19 @@
 import CryptoKit
+import Darwin
 import Foundation
 
 typealias Object = [String: Any]
-enum RPCFailure: Error { case unsupportedParameters }
+enum RPCFailure: Error {
+    case unsupportedParameters, directory, endpoint, upgrade
+    var diagnostic: String {
+        switch self {
+        case .unsupportedParameters: return "请求参数不受支持"
+        case .directory: return "套接字目录校验失败"
+        case .endpoint: return "套接字类型或权限不匹配"
+        case .upgrade: return "共享服务握手失败"
+        }
+    }
+}
 
 /// A single, read-only JSON-RPC connection. `proxy` is a raw byte tunnel to
 /// the daemon's local WebSocket, whereas --stdio speaks JSON Lines directly.
@@ -14,9 +25,43 @@ final class CodexRPC {
     private(set) var newLimits: Object?
     private(set) var accountRevision = 0
 
-    init(executable: URL, shared: Bool, deadline: Deadline) throws {
+    /// Foundation may shorten /private/tmp to /tmp, so compare canonical
+    /// POSIX paths and check permissions on the actual directories.
+    static func socketPath(_ url: URL) throws -> String {
+        func resolved(_ path: String) throws -> String {
+            guard let p = realpath(path, nil) else { throw RPCFailure.endpoint }
+            defer { free(p) }
+            return String(cString: p)
+        }
+        func checkParent(_ path: String) throws {
+            let dir = try resolved((path as NSString).deletingLastPathComponent)
+            var info = stat()
+            guard lstat(dir, &info) == 0, info.st_mode & S_IFMT == S_IFDIR,
+                  info.st_uid == getuid(), info.st_mode & 0o077 == 0 else { throw RPCFailure.directory }
+        }
+        guard url.isFileURL, url.path.hasPrefix("/"), !url.path.utf8.contains(0) else { throw RPCFailure.endpoint }
+        try checkParent(url.path)
+        let target = try resolved(url.path)
+        try checkParent(target)
+        var file = stat()
+        guard lstat(target, &file) == 0, file.st_uid == getuid(),
+              file.st_mode & S_IFMT == S_IFSOCK, file.st_mode & 0o077 == 0 else { throw RPCFailure.endpoint }
+        return target
+    }
+
+    init(executable: URL, shared: Bool, deadline: Deadline, network: [String: String] = [:],
+         socket: URL? = nil) throws {
         self.shared = shared
-        child = try ClientProcess(executable, ["app-server", shared ? "proxy" : "--stdio"])
+        var args = ["app-server", shared ? "proxy" : "--stdio"]
+        if let socket {
+            // The optional integration test uses a private, per-run local server.
+            // Never silently fall back to a different server or to TCP.
+            // The official launcher publishes a symlink to a per-instance socket.
+            // Check both directories and pass the resolved endpoint to the proxy.
+            guard shared else { throw RPCFailure.endpoint }
+            args += ["--sock", try Self.socketPath(socket)]
+        }
+        child = try ClientProcess(executable, args, codexNetwork: network)
         if shared { try upgrade(deadline) }
         _ = try request("initialize", ["clientInfo": [
             "name": "light_ring_companion", "title": "Light Ring Companion", "version": "0.7.0"
@@ -28,6 +73,28 @@ final class CodexRPC {
     func takeLimits() -> Object? {
         defer { newLimits = nil }
         return newLimits
+    }
+
+    func requireCurrentThread(_ id: String, _ deadline: Deadline) throws {
+        let result = try request("thread/list", [
+            "includedThreadIds": [id], "limit": 1, "currentAccountOnly": true,
+            "useStateDbOnly": true, "sortKey": "updated_at"
+        ], deadline)
+        guard let rows = result["data"] as? [Object], rows.count == 1,
+              Snapshot.uuid(rows[0]["id"]) == id else { throw BridgeError.expired }
+    }
+
+    func limits(_ deadline: Deadline) throws -> Quota? {
+        let result: Object
+        do {
+            result = try request("account/rateLimits/read", ["excludeResetCreditDetails": true], deadline)
+        } catch RPCFailure.unsupportedParameters {
+            // Older official protocol. A timeout never triggers another request.
+            result = try request("account/rateLimits/read", nil, deadline)
+        }
+        _ = takeLimits()
+        let date = Date()
+        return Snapshot.quota(result, provider: .codex, observed: date, now: date)
     }
 
     func request(_ method: String, _ params: Object?, _ deadline: Deadline) throws -> Object {
@@ -48,6 +115,13 @@ final class CodexRPC {
                    let limits = params["rateLimits"] as? Object, limits["limitId"] as? String == "codex" {
                     newLimits = params
                 } else if event == "account/updated" {
+                    // AccountUpdatedNotification explicitly guarantees that
+                    // workspaceRoutingReady is initial discovery for the same
+                    // authenticated owner. It can arrive during a cold quota
+                    // read. All other (including older, missing) reasons revoke
+                    // the binding, even when planType looks unchanged.
+                    if let params = object["params"] as? Object,
+                       params["reason"] as? String == "workspaceRoutingReady" { continue }
                     newLimits = nil
                     accountRevision += 1
                 }
@@ -92,7 +166,7 @@ final class CodexRPC {
         }
         guard lines.first?.hasPrefix("HTTP/1.1 101 ") == true,
               headers["upgrade"]?.lowercased() == "websocket",
-              headers["sec-websocket-accept"] == expected else { throw BridgeError.unavailable }
+              headers["sec-websocket-accept"] == expected else { throw RPCFailure.upgrade }
     }
 
     private func writeFrame(_ body: Data, opcode: UInt8, _ deadline: Deadline) throws {

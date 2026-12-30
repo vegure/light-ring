@@ -64,16 +64,26 @@ enum Snapshot {
         } else if let pid = row["pid"] as? Int, pid > 0, let started = row["startedAt"] as? Int, started > 0 {
             id = "proc-\(pid)-\(started)"
         } else { return nil }
-        return AgentSession(id: id, provider: .claude, label: label(row["cwd"], fallback: "Claude"),
-                            phase: claudePhase(row), updatedAt: now)
+        var result = AgentSession(id: id, provider: .claude, label: label(row["cwd"], fallback: "Claude"),
+                                  phase: claudePhase(row), updatedAt: now)
+        result.source = .claudeCLI
+        return result
     }
 
     static func codex(_ row: Object, now: Date, shared: Bool) -> AgentSession? {
         guard let id = uuid(row["id"]) else { return nil }
         // A new stdio instance cannot observe arbitrary existing Desktop/IDE turns.
         let phase = shared ? codexPhase(row["status"] as? Object) : .unknown
-        return AgentSession(id: id, provider: .codex, label: label(row["cwd"], fallback: "Codex"),
-                            phase: phase, updatedAt: now, canSend: shared && (phase == .running || phase == .idle))
+        let direct = (row["canAcceptDirectInput"] as? NSNumber).map {
+            CFGetTypeID($0) == CFBooleanGetTypeID() && $0.boolValue
+        } ?? false
+        let root = uuid(row["sessionId"]) == id && row["parentThreadId"] as? String == nil
+            && row["forkedFromId"] as? String == nil && row["attachedToThreadId"] as? String == nil
+        var result = AgentSession(id: id, provider: .codex, label: label(row["cwd"], fallback: "Codex"),
+                                  phase: phase, updatedAt: now,
+                                  canSend: shared && direct && root && (phase == .running || phase == .idle))
+        result.source = shared && phase != .unknown ? .shared : .index
+        return result
     }
 
     static func quota(_ json: Object, provider: Provider, observed: Date, now: Date) -> Quota? {

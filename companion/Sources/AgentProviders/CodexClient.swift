@@ -8,7 +8,10 @@ struct SessionList: Sendable {
 /// Mutable RPC state is exclusively owned by queue, including teardown.
 final class CodexClient: @unchecked Sendable {
     private let queue = SerialCLI(.codex)
+    private let limitQueue = SerialCLI(.codex)
     private let executable: URL?
+    private let desktopNetwork: (@Sendable (Deadline) -> [String: String])?
+    private let monitorSocket: URL?
     private let folder: BridgeFolder
     private var server: CodexRPC?
     private var retryProxy = Date.distantPast
@@ -17,14 +20,20 @@ final class CodexClient: @unchecked Sendable {
     private var accountRevision = 0
     private var binding = UUID()
     private var visible = Set<String>()
+    private var index = Set<String>()
+    private var latestRequest = UUID()
 
     init(_ config: ClientConfig) {
         executable = config.codex
+        desktopNetwork = config.desktopNetwork
+        monitorSocket = config.monitoring ? config.monitorSocket : nil
         folder = config.folder
     }
 
     func shutdown() async {
+        async let stopLimits: Void = limitQueue.close()
         await queue.close { self.clear() }
+        await stopLimits
     }
 
     private func clear() {
@@ -40,6 +49,7 @@ final class CodexClient: @unchecked Sendable {
         observedLimits = nil
         accountRevision = 0
         visible.removeAll()
+        index.removeAll()
         binding = UUID()
     }
 
@@ -47,17 +57,24 @@ final class CodexClient: @unchecked Sendable {
         guard let executable else { throw BridgeError.unavailable }
         if server?.running == false { clear() }
         if server?.shared != true && Date() >= retryProxy {
-            retryProxy = Date().addingTimeInterval(45)
-            if let shared = try? CodexRPC(executable: executable, shared: true, deadline: deadline.limited(to: 1)) {
+            retryProxy = Date().addingTimeInterval(monitorSocket == nil ? 45 : 2)
+            do {
+                let shared = try CodexRPC(executable: executable, shared: true,
+                                          deadline: deadline.limited(to: monitorSocket == nil ? 1 : 2),
+                                          socket: monitorSocket)
                 clear()
                 server = shared
+            } catch {
+                if monitorSocket != nil { throw error }
             }
         }
         if let server { return server }
+        guard monitorSocket == nil else { throw BridgeError.unavailable }
         guard Date() >= retryCLI else { throw BridgeError.unavailable }
         try deadline.check()
         retryCLI = Date().addingTimeInterval(10)
-        let local = try CodexRPC(executable: executable, shared: false, deadline: deadline)
+        let network = desktopNetwork?(deadline) ?? [:]
+        let local = try CodexRPC(executable: executable, shared: false, deadline: deadline, network: network)
         server = local
         return local
     }
@@ -91,6 +108,30 @@ final class CodexClient: @unchecked Sendable {
             guard let id = Snapshot.uuid(row["id"]), loaded.isEmpty || loaded.contains(id) else { continue }
             rows[id] = Snapshot.codex(row, now: Date(), shared: loaded.contains(id))
         }
+        index = Set(rows.keys)
+        // The official state DB omits new empty and ephemeral sessions.
+        // Only ask the same live server about IDs it has just advertised.
+        // Never fetch turns, resume a thread or grant delivery based on this.
+        for id in loaded.subtracting(index).sorted().prefix(32) {
+            let response: Object
+            do {
+                response = try server.request("thread/read", ["threadId": id, "includeTurns": false], deadline)
+            } catch BridgeError.unavailable { continue } // unloaded during the snapshot
+            guard let raw = response["thread"] as? Object, raw["parentThreadId"] as? String == nil,
+                  raw["forkedFromId"] as? String == nil, raw["attachedToThreadId"] as? String == nil,
+                  var live = Snapshot.codex(raw, now: Date(), shared: true), live.id == id else { continue }
+            if raw["ephemeral"] as? Bool != true {
+                // An interactive CLI can allocate a non-ephemeral root before
+                // its first turn. Do not expose any unindexed history/labels.
+                guard raw["ephemeral"] as? Bool == false, raw["preview"] as? String == "",
+                      Snapshot.uuid(raw["sessionId"]) == id, live.phase == .idle,
+                      let created = Snapshot.number(raw["createdAt"]),
+                      (-2...600).contains(Date().timeIntervalSince1970 - created) else { continue }
+                live.label = "Codex · 新会话"
+            }
+            live.canSend = false
+            rows[id] = live
+        }
         visible = Set(rows.keys)
         if server.accountRevision != accountRevision {
             accountRevision = server.accountRevision
@@ -120,14 +161,21 @@ final class CodexClient: @unchecked Sendable {
                 rows = try list(rpc, deadline: deadline)
                 status = rpc.shared ? "Codex · 本机共享服务" : "Codex · 独立服务，活动状态依赖 Hooks"
             } catch {
+                if monitorSocket != nil {
+                    let stage = server == nil ? "连接" : "会话列表"
+                    let reason = (error as? RPCFailure)?.diagnostic ?? (error as? BridgeError)?.errorDescription
+                    status = "Codex · " + stage + "失败 · " + (reason ?? "未知原因")
+                }
                 clear()
             }
             for record in folder.records(for: .codex, now: Date()) where record.kind == "hook" {
                 let id = record.session.id
                 if let value = rows[id], value.phase != .unknown { continue }
                 var session = record.session
-                // A matching local summary and a recent live hook are both required.
-                session.canSend = rows[id] != nil && (session.phase == .idle || session.phase == .running)
+                if let indexed = rows[id] { session.label = indexed.label }
+                // A Hook's session_id may be shared by a thread tree. Only
+                // direct, loaded root threads can authorize a delivery target.
+                session.canSend = false
                 rows[id] = session
             }
             let values = rows.values.map { value in
@@ -138,29 +186,38 @@ final class CodexClient: @unchecked Sendable {
                 }
                 return row
             }
+            let hooks = values.filter { $0.source == .hook }.count
+            if hooks != 0 { status = "Codex · Hooks 已连接 \(hooks) 个会话" }
             return SessionList(rows: values, diagnostic: status)
         }) ?? unavailable
     }
 
+    private enum LimitRead: Sendable {
+        case result(Quota?)
+        case local(URL, [String: String])
+    }
+
     func quota(for session: AgentSession) async throws -> Quota? {
-        try await queue.perform({ [self] deadline in
+        let request = UUID()
+        let read: LimitRead = try await queue.perform({ [self] deadline in
+            latestRequest = request
             observedLimits = nil
             guard let expected = session.binding, visible.contains(session.id),
-                  expected == binding else { return nil }
+                  expected == binding else { return .result(nil) }
             let rpc = try connection(deadline)
             guard expected == binding else { throw BridgeError.expired }
-            let result: Object
+            // An existing daemon cannot inherit the GUI's loopback proxy. For
+            // an indexed session use a dedicated, official read-only client.
+            // Never switch servers for a pinned socket or an ephemeral thread.
+            if rpc.shared, monitorSocket == nil, index.contains(session.id), let executable,
+               let network = desktopNetwork?(deadline), network["HTTPS_PROXY"] != nil {
+                return .local(executable, network)
+            }
             do {
-                do {
-                    result = try rpc.request("account/rateLimits/read",
-                                             ["excludeResetCreditDetails": true], deadline)
-                } catch RPCFailure.unsupportedParameters {
-                    // Older protocol: retry only an explicit invalid-params
-                    // reply. Never repeat a slow request or grant any credits.
-                    result = try rpc.request("account/rateLimits/read", nil, deadline)
-                }
-                _ = rpc.takeLimits()
+                let quota = try rpc.limits(deadline)
                 guard accountRevision == rpc.accountRevision else { throw BridgeError.expired }
+                observedLimits = quota
+                return .result(quota)
             } catch {
                 // Fully decoded application errors leave framing intact. An
                 // interrupted read or account change retires this connection.
@@ -169,24 +226,46 @@ final class CodexClient: @unchecked Sendable {
                 }
                 throw error
             }
-            let date = Date()
-            observedLimits = Snapshot.quota(result, provider: .codex, observed: date, now: date)
-            return observedLimits
         }, seconds: 8)
+        switch read {
+        case let .result(quota): return quota
+        case let .local(executable, network):
+            // Keep session polling and Hooks responsive while waiting for the network.
+            let quota = try await limitQueue.perform({ deadline in
+                let local = try CodexRPC(executable: executable, shared: false, deadline: deadline, network: network)
+                defer { local.close() }
+                let revision = local.accountRevision
+                try local.requireCurrentThread(session.id, deadline)
+                guard revision == local.accountRevision else { throw BridgeError.expired }
+                let value = try local.limits(deadline)
+                try local.requireCurrentThread(session.id, deadline)
+                guard revision == local.accountRevision else { throw BridgeError.expired }
+                return value
+            }, seconds: 8)
+            return try await queue.perform { [self] deadline in
+                guard latestRequest == request, let rpc = server, rpc.shared, rpc.running,
+                      session.binding == binding, index.contains(session.id) else { throw BridgeError.expired }
+                do {
+                    try rpc.requireCurrentThread(session.id, deadline)
+                    guard rpc.accountRevision == accountRevision else { throw BridgeError.expired }
+                } catch {
+                    clear()
+                    throw error
+                }
+                _ = rpc.takeLimits()
+                observedLimits = quota
+                return quota
+            }
+        }
     }
 
     func send(_ text: String, to session: AgentSession) async throws {
         try await queue.perform { [self] deadline in
             guard let executable, Snapshot.uuid(session.id) == session.id else { throw BridgeError.expired }
             let rpc = try connection(deadline)
-            var current = try read(session.id, rpc, deadline)
-            if current.phase == .unknown,
-               let hook = folder.records(for: .codex, now: Date()).first(where: {
-                   $0.kind == "hook" && $0.session.id == session.id
-               }) {
-                current = hook.session
-            }
-            guard session.binding == binding, rpc.accountRevision == accountRevision, visible.contains(session.id),
+            let current = try read(session.id, rpc, deadline)
+            guard current.canSend, session.source == .shared, session.binding == binding,
+                  rpc.accountRevision == accountRevision, index.contains(session.id),
                   current.phase == session.phase, current.phase == .idle || current.phase == .running else {
                 throw BridgeError.expired
             }

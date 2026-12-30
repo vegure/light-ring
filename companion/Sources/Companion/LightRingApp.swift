@@ -43,7 +43,7 @@ struct Instructions: View {
             Text("01    虚拟光环").font(.headline).foregroundStyle(Ink.mint)
             Text("选择离线示例，可以播放测试、重试或切换九种状态。虚拟环显示与固件相同的 LED 帧，屏幕辉光仅供预览。设置的电流上限只影响预览。")
             Text("02    连接本机").font(.headline).foregroundStyle(Ink.mint)
-            Text("选择「本机 Agent」后再选会话。Codex 独立服务需要 Hooks 获取其他窗口的状态。Claude 额度需要状态栏或 Mod，投递需要 Mod。下方为可选接入命令。")
+            Text("先选「本机 Agent」和「只读联调」，再开目标会话。Codex 独立服务通过 Hooks 获取其他窗口的状态。只读时可查 Codex 额度，Claude Code 仅同步状态。")
             LocalSetupView()
             Text("03    语音与实体按键").font(.headline).foregroundStyle(Ink.mint)
             Text("选择输入语言并启用本机听写。按住虚拟中心键，或在设备页授权后用实体按键，看到青色再说话，松开识别。试试 Status、Quota、Next session。普通文字需在电脑确认，授权留在原窗口。")
@@ -112,10 +112,15 @@ struct RootView: View {
             .sheet(isPresented: $model.showTask) { TaskSheet(model: model) }
             .sheet(item: $model.draft) { review in ReviewSheet(review: review, model: model) }
             .confirmationDialog("连接本机 Agent？", isPresented: $model.askConnect) {
-                Button("连接 Codex 和 Claude Code") { model.connect() }
+                Button("只读联调 · 禁止投递") { model.connect(monitor: true) }
+                if model.pinnedSocket == nil {
+                    Button("连接并允许电脑确认后投递") { model.connect() }
+                }
                 Button("取消", role: .cancel) {}
             } message: {
-                Text("将启动本机 CLI 查询会话状态。点击查询或语音询问时，可能通过当前登录请求限额。不会自动更改配置或发送任务。")
+                Text(model.pinnedSocket == nil
+                    ? "只读联调可查看两种客户端的状态，并按需查询 Codex 额度。Claude Code 在此模式下仅同步状态。启用投递后，普通文字仍需逐条预览和确认。"
+                    : "此窗口已绑定本机指定的 Codex 共享服务。仅允许查看状态和 Codex 额度。")
             }
             .onAppear {
                 model.openWindow = { openWindow(id: "console"); NSApplication.shared.activate(ignoringOtherApps: true) }
@@ -128,7 +133,7 @@ private struct MenuPanel: View {
     @ObservedObject var model: Console
     @Environment(\.openWindow) var openWindow
     var body: some View {
-        Text(model.live ? "本机 Agent" : "离线示例")
+        Text(model.live ? (model.monitorOnly ? "本机 Agent · 只读" : "本机 Agent") : "离线示例")
         if let s = model.selected {
             Text("\(s.provider.title) · \(s.phase.title)")
             if let quota = s.quota?.valid(at: Date()) {
@@ -142,7 +147,9 @@ private struct MenuPanel: View {
             Button("\(model.shelf.selection == s.key ? "✓ " : "")\(s.provider.title) · \(s.label) · \(s.key.suffix)") { model.select(s.key) }
         }
         Divider()
-        Button("查询额度") { model.query(announce: true) }.disabled(model.selected == nil)
+        let statusOnly = model.monitorOnly && model.selected?.provider == .claude
+        Button(statusOnly ? "Claude Code 仅同步状态" : "查询额度") { model.query(announce: true) }
+            .disabled(model.selected == nil || statusOnly || model.requesting)
         Button("打开 Light Ring") { openWindow(id: "console"); NSApplication.shared.activate(ignoringOtherApps: true) }
         Button("退出 Light Ring") { model.stop(); NSApp.terminate(nil) }.keyboardShortcut("q")
     }
@@ -150,9 +157,25 @@ private struct MenuPanel: View {
 
 @main
 struct LightRingApp: App {
-    @StateObject private var model = Console()
+    @StateObject private var model: Console
     init() {
         let args = CommandLine.arguments
+        let pinned: URL?
+        if args.dropFirst().first == "--observe-codex" {
+            guard args.count == 3, args[2].hasPrefix("/") else { exit(64) }
+            pinned = URL(fileURLWithPath: args[2])
+        } else { pinned = nil }
+        _model = StateObject(wrappedValue: Console(pinnedSocket: pinned))
+        if args.dropFirst().first == "--verify-live" {
+            let _ = NSApplication.shared
+            NSApp.setActivationPolicy(.prohibited)
+            Task { @MainActor in
+                let code = await LiveCheck.run(Array(args.dropFirst(2)))
+                exit(code)
+            }
+            RunLoop.main.run()
+            exit(2)
+        }
         if args.count == 3 && ["--snapshot", "--snapshot-quota", "--snapshot-approval"].contains(args[1]) {
             // Reproducible rendering from offline fixtures only. Never capture the desktop.
             let _ = NSApplication.shared

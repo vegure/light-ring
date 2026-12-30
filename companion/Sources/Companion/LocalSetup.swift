@@ -11,14 +11,17 @@ enum LocalSetup: String, CaseIterable, Identifiable {
     var id: String { rawValue }
     var description: String {
         switch self {
-        case .codex: return "只打印配置。检查后合入受信项目的 .codex/hooks.json，保留原有项，重启目标窗口并检查 /hooks。移动应用后须更新路径。"
-        case .claude: return "在目标项目中启动兼容 Mod 的新会话。仅本次加载，允许同步状态、读取主会话已报告的额度和接收你确认过的普通文字。"
+        case .codex: return "仅打印配置。已安装本项目的 Hooks 时无需重复添加。用 /hooks 核对来源和信任状态，再打开新会话。"
+        case .claude: return "启动加载私有 Mod 的新会话。启动器会进入已登记的仓库。连接时选择只读联调，Claude Code 只同步状态。"
         case .status: return "旧版 CLI 可临时加载 Hooks 和额度状态栏。这会替换本次会话的状态栏，收到模型回复后才可能看到额度。退出即停用。"
         }
     }
 
-    static var bundled: URL? {
-        guard let dir = Bundle.main.resourceURL?.appendingPathComponent("ClaudeMod") else { return nil }
+    // Claude Code generates local type declarations in its plugin directory.
+    // Keep them out of the signed app and the tracked project sources.
+    static var installed: URL? {
+        let dir = FileManager.default.homeDirectoryForCurrentUser
+            .appendingPathComponent("Library/Application Support/LightRing/Integration-v1/ClaudeMod")
         let files = ["bridge.py", ".claude-plugin/plugin.json", "hooks/hooks.json", "hooks/register.js"]
         return files.allSatisfy { FileManager.default.isReadableFile(atPath: dir.appendingPathComponent($0).path) } ? dir : nil
     }
@@ -31,7 +34,12 @@ enum LocalSetup: String, CaseIterable, Identifiable {
         let helper = "/usr/bin/python3 -I " + quoted(directory.appendingPathComponent("bridge.py").path)
         switch self {
         case .codex: return helper + " config codex"
-        case .claude: return "claude --plugin-dir " + quoted(path)
+        case .claude:
+            let launcher = directory.deletingLastPathComponent().appendingPathComponent("claude-light-ring")
+            if directory == Self.installed, FileManager.default.isExecutableFile(atPath: launcher.path) {
+                return quoted(launcher.path)
+            }
+            return "claude --plugin-dir " + quoted(path)
         case .status: return "claude --settings \"$(\(helper) config claude-status)\""
         }
     }
@@ -52,7 +60,7 @@ struct LocalSetupView: View {
                 ForEach(LocalSetup.allCases) { option in Text(option.rawValue).tag(option) }
             }.pickerStyle(.segmented).labelsHidden()
             Text(choice.description).fixedSize(horizontal: false, vertical: true)
-            if let directory = LocalSetup.bundled, let command = choice.command(directory) {
+            if let directory = LocalSetup.installed, let command = choice.command(directory) {
                 Text(command).font(.system(.caption, design: .monospaced))
                     .textSelection(.enabled).fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -66,7 +74,9 @@ struct LocalSetupView: View {
                     }
                 }
             } else {
-                Text("未找到打包的接入脚本，请按仓库的接入指南操作。").foregroundStyle(.secondary)
+                Text("请按 companion/INSTALL.md 在可信的 Light Ring 仓库根目录预览安装计划。检查后再使用 --install。").foregroundStyle(.secondary)
+                Text("/usr/bin/python3 -I companion/Scripts/install-integration.py")
+                    .font(.system(.caption, design: .monospaced)).textSelection(.enabled)
             }
         }
     }

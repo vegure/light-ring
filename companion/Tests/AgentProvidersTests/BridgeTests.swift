@@ -1,3 +1,4 @@
+import Darwin
 import Foundation
 import Testing
 @testable import AgentProviders
@@ -14,16 +15,22 @@ private struct Lab {
     let state: URL
     let bridge: AgentBridge
 
-    init(shared: Bool = false, noCodex: Bool = false, observeOnly: Bool = false) throws {
+    init(shared: Bool = false, noCodex: Bool = false, observeOnly: Bool = false, monitoring: Bool = false,
+         desktop: Bool = false) throws {
         dir = FileManager.default.temporaryDirectory.appendingPathComponent("ring-test-" + UUID().uuidString)
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: false)
         cli = dir.appendingPathComponent("fixture")
         state = dir.appendingPathComponent("Library/Application Support/LightRing/Bridge-v1")
         try FileManager.default.copyItem(at: integration.appendingPathComponent("tests/fake_cli.py"), to: cli)
         try FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: cli.path)
-        bridge = AgentBridge(config: ClientConfig(codex: noCodex ? nil : cli, claude: cli,
-                                                 state: state, observeOnly: observeOnly))
+        var config = ClientConfig(codex: noCodex ? nil : cli, claude: cli, state: state,
+                                  observeOnly: observeOnly, monitoring: monitoring)
+        if desktop {
+            config.desktopNetwork = { _ in ["HTTPS_PROXY": "http://localhost:44555", "INTERNAL": "omitted"] }
+        }
+        bridge = AgentBridge(config: config)
         if shared { try mark("shared") }
+        if desktop { try mark("desktop") }
     }
 
     func mark(_ name: String) throws { try Data().write(to: dir.appendingPathComponent(name)) }
@@ -41,6 +48,198 @@ private struct Lab {
 
 @Suite("AgentProvidersTests", .serialized)
 struct AgentProvidersTests {
+    @Test func exitRevokesBeforeAsyncShutdownAndCannotRearm() async throws {
+        let lab = try Lab(shared: true, monitoring: true)
+        #expect(await lab.bridge.beginObservation())
+        let pulse = lab.state.appendingPathComponent("active")
+        let current = Task { await lab.bridge.sessions() }
+        lab.bridge.revokePulse()
+        #expect(!FileManager.default.fileExists(atPath: pulse.path))
+        _ = await current.value
+        #expect(!(await lab.bridge.beginObservation()))
+        let next = AgentBridge(config: ClientConfig(codex: nil, claude: nil, state: lab.state, monitoring: true))
+        #expect(await next.beginObservation())
+        await lab.bridge.shutdown()
+        #expect(await next.ownsObservation())
+        await next.shutdown()
+        await lab.finish()
+    }
+
+    @Test func daemonQuotaUsesAValidatedIndependentReader() async throws {
+        let lab = try Lab(shared: true, monitoring: true, desktop: true)
+        try lab.mark("slow-quota")
+        let target = try #require(await lab.bridge.sessions().first { $0.provider == .codex && $0.id == first })
+        let read = Task { try await lab.bridge.refreshQuota(for: target) }
+        for _ in 0..<160 {
+            if !lab.read("local-query").isEmpty { break }
+            try await Task.sleep(for: .milliseconds(20))
+        }
+        #expect(lab.read("local-query") == "1")
+        try lab.mark("approval")
+        let next = try #require(await lab.bridge.sessions().first { $0.provider == .codex && $0.id == first })
+        #expect(next.phase == .approval && next.quota == nil)
+        #expect(try await read.value?.weekly?.remaining == 50)
+        #expect(lab.read("local-check") == "11" && lab.read("shared-check") == "1")
+        #expect(lab.read("shared-query").isEmpty && lab.read("delivery").isEmpty)
+        await lab.finish()
+    }
+
+    @Test func independentQuotaFailsClosedOnLossOfOwnership() async throws {
+        for reason in ["unmatched", "changed", "switch-account"] {
+            let lab = try Lab(shared: true, monitoring: true, desktop: true)
+            try lab.mark(reason)
+            let t = try #require(await lab.bridge.sessions().first { $0.provider == .codex && $0.id == first })
+            await #expect(throws: BridgeError.expired) { _ = try await lab.bridge.refreshQuota(for: t) }
+            #expect(lab.read("local-query") == (reason == "unmatched" ? "" : "1"))
+            #expect(lab.read("shared-query").isEmpty)
+            #expect(await lab.bridge.sessions().allSatisfy { $0.quota == nil })
+            await lab.finish()
+        }
+    }
+
+    @Test func macSocketAliasesCheckTheEndpointAndBothParents() throws {
+        let files = FileManager.default
+        let name = "lr-" + UUID().uuidString
+        let dir = URL(fileURLWithPath: "/private/tmp/" + name)
+        try files.createDirectory(at: dir, withIntermediateDirectories: false, attributes: [.posixPermissions: 0o700])
+        defer { try? files.removeItem(at: dir) }
+        let target = dir.appendingPathComponent("instance")
+        try files.createDirectory(at: target, withIntermediateDirectories: false, attributes: [.posixPermissions: 0o700])
+        let socketFile = target.appendingPathComponent("service.sock")
+        let entry = dir.appendingPathComponent("published.sock")
+        let fd = socket(AF_UNIX, SOCK_STREAM, 0)
+        try #require(fd >= 0)
+        defer { Darwin.close(fd) }
+        var address = sockaddr_un()
+        address.sun_family = sa_family_t(AF_UNIX)
+        let length = MemoryLayout<sockaddr_un>.size
+        address.sun_len = UInt8(length)
+        try #require(socketFile.path.utf8.count + 1 < MemoryLayout.size(ofValue: address.sun_path))
+        withUnsafeMutableBytes(of: &address.sun_path) { $0.copyBytes(from: socketFile.path.utf8) }
+        let bound = withUnsafePointer(to: &address) { addr in
+            addr.withMemoryRebound(to: sockaddr.self, capacity: 1) { Darwin.bind(fd, $0, socklen_t(length)) }
+        }
+        try #require(bound == 0)
+        try files.setAttributes([.posixPermissions: 0o600], ofItemAtPath: socketFile.path)
+        try files.createSymbolicLink(at: entry, withDestinationURL: socketFile)
+        for path in [entry.path, "/tmp/" + name + "/published.sock", socketFile.path] {
+            #expect(try CodexRPC.socketPath(URL(fileURLWithPath: path)) == socketFile.path)
+        }
+        for changed in [dir, target, socketFile] {
+            try files.setAttributes([.posixPermissions: 0o755], ofItemAtPath: changed.path)
+            #expect(throws: RPCFailure.self) { try CodexRPC.socketPath(entry) }
+            try files.setAttributes([.posixPermissions: 0o700], ofItemAtPath: changed.path)
+        }
+        #expect(throws: RPCFailure.self) { try CodexRPC.socketPath(target) }
+    }
+
+    @Test func sameOwnerRoutingIsNotASignOut() async throws {
+        let lab = try Lab(shared: true, monitoring: true)
+        try lab.mark("route-ready")
+        let session = try #require(await lab.bridge.sessions().first { $0.provider == .codex })
+        #expect(try await lab.bridge.refreshQuota(for: session)?.weekly?.remaining == 50)
+        #expect(await lab.bridge.sessions().first { $0.id == session.id }?.binding == session.binding)
+        try lab.mark("unknown-reason")
+        await #expect(throws: BridgeError.expired) { _ = try await lab.bridge.refreshQuota(for: session) }
+        let next = try #require(await lab.bridge.sessions().first { $0.provider == .codex })
+        #expect(next.binding != session.binding && next.quota == nil)
+        #expect(lab.read("quota") == "11" && lab.read("delivery").isEmpty)
+        await lab.finish()
+    }
+
+    @Test func secondClientCannotOverwriteOrStopObserver() async throws {
+        let lab = try Lab(shared: true, monitoring: true)
+        _ = await lab.bridge.sessions()
+        let pulse = lab.state.appendingPathComponent("active")
+        let owner = try String(contentsOf: pulse, encoding: .utf8)
+        #expect(owner.hasPrefix("observe:"))
+        #expect(await lab.bridge.ownsObservation())
+        let other = AgentBridge(config: ClientConfig(codex: lab.cli, claude: nil, state: lab.state))
+        let watcher = AgentBridge(config: ClientConfig(codex: nil, claude: nil, state: lab.state, monitoring: true))
+        try lab.hook("codex-hook-\(first)", ["kind":"hook","id":first,"at":Date().timeIntervalSince1970,
+                                          "event":"SessionStart"])
+        #expect(await watcher.sessions().isEmpty)
+        #expect(!(await watcher.ownsObservation()))
+        #expect(!(await watcher.beginObservation()))
+        await watcher.shutdown()
+        let rows = await other.sessions()
+        #expect(!rows.isEmpty && rows.allSatisfy { !$0.canSend })
+        #expect(await other.diagnostics().contains { $0.contains("桥接权限") })
+        await other.shutdown()
+        #expect(try String(contentsOf: pulse, encoding: .utf8) == owner)
+        await lab.bridge.shutdown()
+        #expect(!FileManager.default.fileExists(atPath: pulse.path))
+        await lab.finish()
+    }
+
+    @Test func loopbackProxyOnlyForOfficialClient() {
+        for value in ["http://localhost:80", "http://127.0.0.1:23456/", "https://[::1]:65535"] {
+            #expect(DesktopProxy.loopback(value + "\n") == value)
+        }
+        for invalid in ["http://localhost:0", "http://localhost:65536", "ftp://localhost:80",
+                        "http://user@127.0.0.1:80", "https://localhost:8443/forward",
+                        "http://127.0.0.1:80/?query", "http://127.0.0.1:80/#secret",
+                        "http://localhost:80\nanything", "http://localhost.invalid:80",
+                        " http://127.0.0.1:80", "http://[::]:80", "http://localhost:80/pac"] {
+            #expect(DesktopProxy.loopback(invalid) == nil)
+        }
+        let env = DesktopProxy.settings(env: ["http_proxy": "http://localhost:80", "OTHER": "ignored"]) {
+            $0 == "HTTPS_PROXY" ? "http://127.0.0.1:8123\n" : nil
+        }
+        #expect(env == ["HTTP_PROXY": "http://localhost:80", "HTTPS_PROXY": "http://127.0.0.1:8123",
+                        "NO_PROXY": "localhost,127.0.0.1,::1"])
+        #expect(DesktopProxy.settings(env: ["HTTPS_PROXY": "https://external.invalid:443"]) { _ in nil }.isEmpty)
+    }
+
+    @Test func ephemeralThreadsAreReadOnlyEvenWhenShared() async throws {
+        let lab = try Lab(shared: true)
+        try lab.mark("empty")
+        let rows = await lab.bridge.sessions().filter { $0.provider == .codex }
+        #expect(rows.count == 2 && lab.read("metadata") == "11")
+        #expect(rows.allSatisfy { $0.source == .shared && $0.phase == .idle && !$0.canSend })
+        var target = try #require(rows.first)
+        #expect(try await lab.bridge.refreshQuota(for: target)?.weekly?.remaining == 50)
+        target.canSend = true
+        let forged = target
+        await #expect(throws: BridgeError.expired) { try await lab.bridge.send("Test", to: forged) }
+        #expect(lab.read("delivery").isEmpty)
+        for name in ["child", "foreign"] {
+            try lab.mark(name)
+            let roots = await lab.bridge.sessions().filter { $0.provider == .codex }
+            #expect(roots.map(\.id) == [first])
+            try FileManager.default.removeItem(at: lab.dir.appendingPathComponent(name))
+        }
+        try lab.mark("terminal")
+        let terminal = try #require(await lab.bridge.sessions().first { $0.id == second && $0.provider == .codex })
+        #expect(terminal.source == .shared && terminal.phase == .idle && !terminal.canSend)
+        #expect(!terminal.label.contains("project"))
+        await lab.finish()
+    }
+
+    @Test func activeObservationRejectsSubmissionAndClaudeLimits() async throws {
+        let lab = try Lab(shared: true, monitoring: true)
+        let root = try #require(await lab.bridge.sessions().first { $0.provider == .codex })
+        let pulse = lab.state.appendingPathComponent("active")
+        let value = try String(contentsOf: pulse, encoding: .utf8)
+        #expect(value.hasPrefix("observe:") && UUID(uuidString: String(value.dropFirst(8))) != nil)
+        let now = Date().timeIntervalSince1970
+        try lab.hook("claude-mod-\(first)", ["id":first,"kind":"mod","status":"idle","at":now,
+            "canSend":true,"lease":second,"quotaAt":now,"rate_limits":["five_hour":["used_percentage":24]]])
+        let rows = await lab.bridge.sessions()
+        let mod = try #require(rows.first { $0.provider == .claude && $0.source == .mod })
+        #expect(rows.allSatisfy { !$0.canSend && $0.quota == nil })
+        #expect(try await lab.bridge.refreshQuota(for: mod) == nil)
+        #expect(lab.read("quota").isEmpty)
+        #expect(try await lab.bridge.refreshQuota(for: root)?.short?.remaining == 75)
+        for session in [root, mod] {
+            await #expect(throws: BridgeError.rejected) { try await lab.bridge.send("Test", to: session) }
+        }
+        #expect(lab.read("delivery").isEmpty)
+        await lab.bridge.shutdown()
+        #expect(!FileManager.default.fileExists(atPath: pulse.path))
+        await lab.finish()
+    }
+
     @Test func slowQuotaDoesNotConsumeFollowingSnapshotBudget() async throws {
         let lab = try Lab(shared: true)
         try lab.mark("slow-quota")
@@ -211,7 +410,7 @@ struct AgentProvidersTests {
                                               "rate_limits":["five_hour":["used_percentage":30]]])
         let active = await lab.bridge.sessions()
         let one = try #require(active.first { $0.provider == .codex && $0.id == first })
-        #expect(one.phase == .running && one.canSend)
+        #expect(one.phase == .running && !one.canSend && one.source == .hook)
         #expect(active.first { $0.provider == .codex && $0.id == second }?.phase == .unknown)
         let other = try #require(active.first { $0.provider == .claude && $0.id == first })
         #expect(other.quota?.short?.remaining == 70 && !other.canSend)
@@ -262,7 +461,7 @@ struct AgentProvidersTests {
         let lease = UUID().uuidString.lowercased()
         let now = Date().timeIntervalSince1970
         for id in [first, second] {
-            try lab.hook("claude-mod-\(id)", ["kind":"mod", "at":now, "id":id, "lease":lease, "status":"idle"])
+            try lab.hook("claude-mod-\(id)", ["kind":"mod", "at":now, "id":id, "lease":lease, "status":"idle", "canSend":true])
         }
         let active = await lab.bridge.sessions()
         let target = try #require(active.first { $0.id == first })
@@ -279,7 +478,8 @@ struct AgentProvidersTests {
         let task = Process()
         task.executableURL = URL(fileURLWithPath: "/usr/bin/python3")
         task.environment = ["HOME": lab.dir.path, "PATH": "/usr/bin:/bin"]
-        task.arguments = ["-I", integration.appendingPathComponent("ClaudeMod/bridge.py").path, "receive", first, lease]
+        let owner = try String(contentsOf: lab.state.appendingPathComponent("active"), encoding: .utf8)
+        task.arguments = ["-I", integration.appendingPathComponent("ClaudeMod/bridge.py").path, "receive", first, lease, owner]
         let output = Pipe()
         task.standardOutput = output
         try task.run()
@@ -301,7 +501,7 @@ struct AgentProvidersTests {
         _ = await lab.bridge.sessions()
         let now = Date().timeIntervalSince1970
         let lease = UUID().uuidString
-        let blank: Object = ["kind":"mod", "at":now, "id":first, "lease":lease, "status":"idle"]
+        let blank: Object = ["kind":"mod", "at":now, "id":first, "lease":lease, "status":"idle", "canSend":true]
         var mod = blank
         mod["quotaAt"] = now - 601
         mod["rate_limits"] = ["five_hour":["used_percentage":5]]
@@ -335,7 +535,7 @@ struct AgentProvidersTests {
         let bridge = AgentBridge(config: ClientConfig(codex:nil, claude:nil, state:lab.state))
         _ = await bridge.sessions()
         let now = Date().timeIntervalSince1970
-        try lab.hook("claude-mod-\(first)", ["kind":"mod", "status":"idle", "at":now,
+        try lab.hook("claude-mod-\(first)", ["kind":"mod", "status":"idle", "at":now, "canSend":true,
                                            "id":first,"lease":UUID().uuidString])
         let initial = await bridge.sessions()
         let allowed = try #require(initial.first)

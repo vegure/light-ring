@@ -3,6 +3,7 @@
 import base64
 import hashlib
 import json
+import os
 from pathlib import Path
 import struct
 import sys
@@ -73,6 +74,9 @@ if shared:
     wire_out.flush()
 else:
     assert argv[1] == "--stdio"
+    if mode("desktop"):
+        assert os.environ["HTTPS_PROXY"] == "http://localhost:44555"
+        assert "INTERNAL" not in os.environ
 count("starts")
 
 
@@ -116,7 +120,8 @@ def reply(message):
 
 def row(sid):
     flags = ["waitingOnApproval"] if mode("approval") else []
-    return {"cwd": "/" + private + "/project", "id": sid, "preview": private,
+    return {"cwd": "/" + private + "/project", "id": sid, "sessionId": sid, "preview": private,
+            "canAcceptDirectInput": not mode("indirect"),
             "status": {"type": "active", "activeFlags": flags} if sid == one else
                       {"type": "active", "activeFlags": ["waitingOnUserInput"]}}
 
@@ -142,13 +147,30 @@ while True:
         elif method == "thread/read":
             assert packet["params"]["includeTurns"] is False
             result = {"thread": row(packet["params"]["threadId"])}
+            if mode("empty"):
+                count("metadata")
+                result["thread"].update(status={"type": "idle"}, ephemeral=True)
+                if packet["params"]["threadId"] == two:
+                    if mode("terminal"):
+                        result["thread"].update(ephemeral=False, preview="", createdAt=int(time.time()))
+                    if mode("foreign"):
+                        result["thread"]["ephemeral"] = False
+                    if mode("child"):
+                        result["thread"]["parentThreadId"] = one
         elif method == "thread/list":
             assert packet["params"]["limit"] <= 32
             assert packet["params"]["currentAccountOnly"] and packet["params"]["useStateDbOnly"]
-            if shared:
-                assert packet["params"]["includedThreadIds"] == [one, two]
-            result = {"data": [row(one), row(two)]}
+            if packet["params"]["limit"] == 1:
+                assert packet["params"]["includedThreadIds"] == [one]
+                count("shared-check" if shared else "local-check")
+                mismatch = mode("unmatched") or (mode("changed") and mode("quota"))
+                result = {"data": [row(two if mismatch else one)]}
+            else:
+                if shared:
+                    assert packet["params"]["includedThreadIds"] == [one, two]
+                result = {"data": [] if mode("empty") else [row(one), row(two)]}
         elif method == "account/rateLimits/read":
+            count("shared-query" if shared else "local-query")
             count("quota")
             if mode("legacy-params") and "params" in packet:
                 reply({"id": packet["id"], "error": {"code": -32602, "message": "invalid params"}})
@@ -157,6 +179,9 @@ while True:
                 assert packet["params"] == {"excludeResetCreditDetails": True}
             if mode("switch-account"):
                 reply({"method": "account/updated", "params": {}})
+            if mode("route-ready") or mode("unknown-reason"):
+                reason = "unknown" if mode("unknown-reason") else "workspaceRoutingReady"
+                reply({"method": "account/updated", "params": {"reason": reason}})
             if mode("delayed"):
                 time.sleep(9)
             if mode("slow-quota"):

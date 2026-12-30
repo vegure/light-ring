@@ -7,6 +7,7 @@ import Testing
 
 private actor LocalSessions: SessionSource {
     var commands: [String] = []
+    var queries: [Provider] = []
     var timeout = false
     func forceTimeout() { timeout = true }
     func sessions() -> [AgentSession] {
@@ -20,11 +21,13 @@ private actor LocalSessions: SessionSource {
     }
     func diagnostics() -> [String] { ["Test"] }
     func refreshQuota(for session: AgentSession) async throws -> Quota? {
+        queries.append(session.provider)
         if timeout { throw BridgeError.timeout }
         try await Task.sleep(for: .milliseconds(30))
         return Quota(short: QuotaWindow(remaining: 23))
     }
     func send(_ text: String, to session: AgentSession) { commands.append(session.id + " " + text) }
+    nonisolated func revokePulse() {}
     func shutdown() {}
 }
 
@@ -61,6 +64,65 @@ private func event(_ m: Console, _ code: UInt8, _ seq: UInt16, _ gesture: UInt16
 
 @Suite("Companion offline integration", .serialized) @MainActor
 struct ConsoleTests {
+    @Test func pinnedSocketForcesObservationEvenAfterAReconnect() async throws {
+        let bridge = LocalSessions()
+        let m = Console(automate: false, speech: Microphone(), pinnedSocket: URL(fileURLWithPath: "/example.sock")) { bridge }
+        defer { m.stop() }
+        for _ in 0..<2 {
+            m.connect()
+            try await waitUntil { !m.shelf.sessions.isEmpty }
+            #expect(m.live && m.monitorOnly && m.shelf.sessions.allSatisfy { !$0.canSend })
+            m.disconnect()
+        }
+        #expect(await bridge.commands.isEmpty)
+    }
+
+    @Test func observerWalksAgentsWithoutSendingOrQueryingClaude() async throws {
+        let bridge = LocalSessions()
+        let m = Console(automate: false, speech: Microphone()) { bridge }
+        defer { m.stop() }
+        m.connect(monitor: true)
+        try await waitUntil { m.shelf.sessions.count >= 2 }
+        var rows = m.shelf.sessions
+        for i in rows.indices {
+            rows[i].canSend = true
+            rows[i].quota = Quota(weekly: QuotaWindow(remaining: 10))
+            rows[i].source = rows[i].provider == .codex ? .shared : .mod
+        }
+        m.accept(rows, notes: [])
+        let c = try #require(rows.first { $0.provider == .codex })
+        let a = try #require(rows.first { $0.provider == .claude })
+        #expect(m.monitorOnly && m.live && m.shelf.sessions.allSatisfy { !$0.canSend })
+        m.select(c.key)
+        m.query()
+        try await waitUntil { m.showingQuota }
+        #expect(m.frame.packet[14] == 23 && m.frame.packet[15] == 255)
+        let old = m.shelf.token
+        m.select(a.key)
+        #expect(m.shelf.token != old && !m.showingQuota && m.selected?.quota == nil)
+        m.query()
+        event(m, 2, 1)
+        #expect(!m.requesting && !m.showingQuota && m.frame.packet[3] == 0)
+        #expect(m.frame.packet[14] == 255 && m.frame.packet[15] == 255)
+        #expect(await bridge.queries == [.codex])
+        #expect(await bridge.commands.isEmpty)
+        m.disconnect()
+        #expect(!m.monitorOnly && !m.live)
+    }
+
+    @Test func quotaRendererChecksBothMarkersIncludingMissingShortWindow() {
+        for a in [nil, 0, 1, 50, 99, 100] as [Int?] {
+            for b in [nil, 0, 1, 50, 99, 100] as [Int?] {
+                let q = Quota(short: a.map { QuotaWindow(remaining: $0) },
+                              weekly: b.map { QuotaWindow(remaining: $0) })
+                let row = AgentSession(id: "sample", provider: .codex, label: "sample", phase: .idle, quota: q)
+                let state = RingSnapshot(session: row, token: 1, quota: true)
+                #expect(LiveCheck.validPixels(state, quota: q, cap: 30))
+                #expect(!LiveCheck.validPixels(state, quota: q, cap: 0))
+            }
+        }
+    }
+
     @Test func visibleTimeoutSurvivesReplacementUntilManualSelection() async throws {
         let bridge = LocalSessions()
         await bridge.forceTimeout()

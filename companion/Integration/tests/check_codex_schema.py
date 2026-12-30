@@ -37,6 +37,7 @@ def check(binary):
         fields("v2/ThreadListParams", ["includedThreadIds", "currentAccountOnly", "useStateDbOnly", "sortKey", "limit"])
         fields("v2/ThreadListResponse", ["id", "cwd", "status"], "Thread")
         fields("v2/ThreadReadParams", ["threadId", "includeTurns"])
+        fields("v2/ThreadReadResponse", ["id", "ephemeral", "parentThreadId", "status"], "Thread")
         fields("v2/ThreadLoadedListResponse", ["data"])
         fields("ClientRequest", ["excludeResetCreditDetails"], "GetAccountRateLimitsParams")
         flags = load("v2/ThreadReadResponse")["definitions"]["ThreadActiveFlag"]["enum"]
@@ -45,6 +46,11 @@ def check(binary):
         fields("v2/GetAccountRateLimitsResponse", ["rateLimits", "rateLimitsByLimitId"])
         fields("v2/GetAccountRateLimitsResponse", ["usedPercent", "resetsAt", "windowDurationMins"], "RateLimitWindow")
         fields("v2/AccountRateLimitsUpdatedNotification", ["rateLimits"])
+        update = load("v2/AccountUpdatedNotification")
+        if "reason" in update["properties"]:
+            reasons = update["definitions"]["AccountUpdateReason"]["enum"]
+            if "workspaceRoutingReady" not in reasons:
+                raise RuntimeError("Check the current account routing notification contract")
         print("PASS · Codex App Server local JSON schema (no provider connection)")
 
 

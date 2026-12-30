@@ -4,6 +4,23 @@ import Testing
 
 @Suite("Agent provider fields")
 struct SnapshotTests {
+    @Test func deliveryRequiresAnIdentifiedRootWhichAcceptsDirectInput() {
+        let id = UUID().uuidString.lowercased()
+        let root: Object = ["id": id, "sessionId": id, "canAcceptDirectInput": true, "status": ["type": "idle"]]
+        func ready(_ row: Object) -> Bool { Snapshot.codex(row, now: Date(), shared: true)?.canSend == true }
+        #expect(ready(root))
+        for field in ["forkedFromId", "parentThreadId", "attachedToThreadId", "sessionId"] {
+            var copy = root
+            copy[field] = UUID().uuidString.lowercased()
+            #expect(!ready(copy))
+        }
+        for value: Any in [false, NSNull(), 1, "true"] as [Any] {
+            var copy = root
+            copy["canAcceptDirectInput"] = value
+            #expect(!ready(copy))
+        }
+    }
+
     private let now = Date(timeIntervalSince1970: 1_000)
 
     @Test func flagsAndWaitingReasonsTakePriority() {

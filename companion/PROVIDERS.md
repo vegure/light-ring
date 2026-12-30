@@ -14,12 +14,12 @@
 
 电脑端使用已有的本地官方 CLI 及其默认登录。搜索顺序为 `~/.local/bin`、`/opt/homebrew/bin`、`/usr/local/bin`，Codex 还支持应用包中已知的 CLI 位置。请只在可信任的个人账户和本地项目中使用。首次连接不写入 Agent 的配置。点击查询额度时，官方 CLI 可能向服务端发请求。已确认的文字按目标会话原有的模型、计费和权限策略处理。
 
-打包应用已携带四份运行时接入文件，可在「接入与按键说明」选择 Codex Hooks、Claude Mod 或 Claude 状态栏，再复制显示的命令。仅复制不会启动任何服务。用于持久 Hooks 时请先把应用放到稳定路径。移动应用后，务必同步调整配置中的路径。
+**首次联调**请选「只读联调 · 禁止投递」。此模式在界面、接入层和 Claude Mod 三处禁用投递。Claude Code 只提供状态，Mod 不查询身份或用量，不调用子进程，不创建投递绑定。Codex 可按需查询当前账户的额度。不同实例不能抢占对方仍有效的心跳。退出上一个实例或等待过期后再重新连接。
 
-也可直接用仓库里的脚本。以下命令均从本仓库的 `companion/` 目录执行。将路径变量留在当前终端，需要在其他项目中启动时先切换至对应工作目录。
+按[本机安装说明](INSTALL.md)将运行文件复制到用户私有目录，保留已有设置。Claude Code 可能向插件目录生成类型声明，请勿直接加载签名应用包或 Git 源码中的 Mod。下列命令从本仓库的 `companion/` 目录执行。已使用安装器时无需重复追加 Hooks。
 
 ```sh
-mod="$PWD/Integration/ClaudeMod"
+mod="$HOME/Library/Application Support/LightRing/Integration-v1/ClaudeMod"
 helper="$mod/bridge.py"
 ```
 
@@ -33,23 +33,27 @@ helper="$mod/bridge.py"
    ```
 
 3. 审阅后将需要的命令合入受信任项目的 `.codex/hooks.json`，已有同名事件时追加到对应数组。保留已有配置，勿用重定向覆盖文件。只接受自己核对过的 Hook。在需要监控的窗口重启会话，检查 `/hooks`。关闭时移除新增的 `bridge.py hook codex` 项并重新启动该窗口。片段使用本机绝对路径，请勿提交至公开仓库。
-4. 只有当前 CLI 索引中能定位、共享状态或近期 Hook 证实可交互的会话，才开放发送。独立 Hook 的状态有效期为 45 秒，长时间无事件会回到未知。投递采用 `codex queue --thread <UUID> --message <文字>`，不用 `--resume`。队列会按会话自身的调度执行，空闲窗口可能要由用户继续。文字在短命 CLI 进程的参数中可见，勿输入秘密。
+4. 只有完整连接中可由当前账户索引定位，且共享服务确认能直接输入的根线程才开放投递。Hook 的会话标识可能由父子线程共用，故独立 Hook 只更新状态。其有效期为 45 秒，长期无事件时回到未知。投递采用 `codex queue --thread <UUID> --message <文字>`，不用 `--resume`。队列按会话自身的调度执行，空闲窗口可能要由用户继续。文字在短命 CLI 进程的参数中可见，勿输入秘密。
 
-连接先按协议初始化，使用 `thread/loaded/list` 和 `thread/list` 读取当前账户索引。共享模式最多 32 个已加载 ID，独立发现最多 12 个最近会话。请求设置 `currentAccountOnly`、`useStateDbOnly`，投递前用 `thread/read` 复查且禁用 `includeTurns`。旧版本的协议支持可能不同。列表可能附带预览，程序不保留、不显示、不转发预览或自动生成的会话标题。
+连接先按协议初始化，使用 `thread/loaded/list` 和 `thread/list` 读取当前账户索引。共享模式最多 32 个已加载 ID，独立发现最多 12 个最近会话。请求设置 `currentAccountOnly` 和 `useStateDbOnly`。对于共享服务已加载、索引中还没有的会话，仅向同一服务补读 `thread/read` 元数据。可观察临时根会话和最近十分钟创建的空闲、无预览、非分叉根窗口，禁止向这些未索引会话投递。它们显示的是同一服务当前账户的额度。补读和投递前的状态复查都指定 `includeTurns: false`。接口可能附带预览，程序不保留、不显示、不转发预览或自动生成的会话标题。
+
+空窗口刚启动时，官方服务已可返回 `idle`。[Codex 对首轮 Hook 的说明](https://github.com/openai/codex/issues/54353)指出，`SessionStart` 会延到第一轮任务才执行。若要在输入前看见真实状态，必须让窗口与光环连到同一服务，见[本机共享服务](INSTALL.md#本机共享服务)。
+
+**Mac 网络与账户切换**　独立客户端仅采用已有的本机回环 HTTP 或 HTTPS 代理，排除带认证信息、路径、查询串或远端主机的地址。不会复制整个环境或修改系统设置。已运行的共享服务无法继承后设置的代理。若发现本机 HTTPS 代理，已索引会话的额度由同一官方 CLI 的短时独立进程读取。查询前后在独立进程及返回时在共享服务分别按当前账户和精确会话 ID 校验。校验失败就丢弃结果。手动指定的测试套接字全程仅连接该服务。旧版或未知的账户变化会使绑定失效。仅对本机协议明确说明为同一账户启动就绪的 `workspaceRoutingReady` 保留绑定。
 
 参考 [App Server](https://developers.openai.com/codex/app-server/)、[Hooks](https://developers.openai.com/codex/hooks/) 和 [CLI 队列](https://developers.openai.com/codex/cli/reference/#codex-queue)。
 
 ### Claude Code
 
-**新终端推荐只对本次会话开启 Mod**。用支持 Mod 的 Claude Code 在目标项目目录执行，退出此会话后即停用。
+**新终端推荐只对本次会话开启 Mod**。优先使用[安装器生成的启动器](INSTALL.md#加载和停用)。也可以用支持 Mod 的 Claude Code 在目标项目目录执行下列命令，退出此会话后即停用。
 
 ```sh
 claude --plugin-dir "$mod"
 ```
 
-Mod 每 1.5 秒检查一次本机 Companion 心跳。它读取当前会话的 `session.info()`、`session.id()` 和 `session.usage()`，仅在本机空闲且原会话、临时绑定标识、有效期均匹配时调用 `prompt.submit`。收到文字后若用户已切换会话、出现审批或会话忙碌，就丢弃该次投递。命名管道只用于交接一次文字，不把语音内容写入普通文件。若 Agent 拒绝或用户中断，回到原会话查看，不自动重试。Mod 会话状态超过 8 秒即失效。新到的审批、工作中等 Hook 可否决过时的空闲状态。
+Mod 每 1.5 秒检查一次本机 Companion 心跳。只读连接下只观察 `session.info()`、`session.id()` 和状态。在完整连接下还能读取 `session.usage()`，仅在本机空闲且原会话、临时绑定标识、有效期均匹配时调用 `prompt.submit`。收到文字后若用户已切换会话、出现审批或会话忙碌，就丢弃该次投递。命名管道只用于交接一次文字，不把语音内容写入普通文件。若 Agent 拒绝或用户中断，回到原会话查看，不自动重试。Mod 会话状态超过 8 秒即失效。新到的审批、工作中等 Hook 可否决过时的空闲状态。
 
-Mod 在宿主许可时用 `session.identity()` 在内存中比较登录方式、账户和组织的变化。它不传递这些字段，不保存身份文件，也不会请求凭据。若宿主拒绝调用，尊重拒绝。观察到切换账户、登录或退出时，撤销旧绑定及额度，等下一次主会话回答。旧版状态栏不提供账户标识，配套 Hooks 可额外识别会话重启及认证失败。若在外部切换登录且宿主没有发出任何信号，请断开并重开会话后再查。
+完整连接下，Mod 在宿主许可时用 `session.identity()` 在内存中比较登录方式、账户和组织的变化。它不传递这些字段，不保存身份文件，也不会请求凭据。若宿主拒绝调用，尊重拒绝。观察到切换账户、登录或退出时，撤销旧绑定及额度，等下一次主会话回答。旧版状态栏不提供账户标识，配套 Hooks 可额外识别会话重启及认证失败。若在外部切换登录且宿主没有发出任何信号，请断开并重开会话后再查。
 
 **旧 CLI** 可直接使用 `claude agents --json --all` 对应的监控能力。需要订阅数据时，以下命令仅在新启动的会话使用临时 Hooks 和轻量额度状态栏，退出即可还原原来的使用方式。
 
@@ -76,6 +80,7 @@ claude --settings "$(/usr/bin/python3 -I "$helper" config claude-status)"
 ```sh
 ./swiftpm.sh test -j 2 --filter AgentProvidersTests
 /usr/bin/python3 -I Integration/tests/test_bridge.py -v
+/usr/bin/python3 -I -B Integration/tests/test_install.py -v
 /usr/bin/python3 -I Integration/tests/check_codex_schema.py
 /usr/bin/python3 -I Integration/tests/check_claude_mod.py
 ```

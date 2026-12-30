@@ -27,15 +27,30 @@ def uid(value):
     return normalized
 
 
-def active():
+def heartbeat():
+    """Only a fresh, unprefixed Companion generation may accept ordinary text."""
     try:
         directory = ROOT.lstat()
-        pulse = (ROOT / "active").lstat()
-    except OSError:
-        return False
-    return (stat.S_ISDIR(directory.st_mode) and directory.st_uid == os.getuid()
-            and not directory.st_mode & 0o077 and stat.S_ISREG(pulse.st_mode)
-            and pulse.st_uid == os.getuid() and -2 < time.time() - pulse.st_mtime < 12)
+        if not (stat.S_ISDIR(directory.st_mode) and directory.st_uid == os.getuid()
+                and not directory.st_mode & 0o077):
+            return None
+        fd = os.open(ROOT / "active", os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW)
+        try:
+            pulse = os.fstat(fd)
+            if not (stat.S_ISREG(pulse.st_mode) and pulse.st_uid == os.getuid()
+                    and -2 < time.time() - pulse.st_mtime < 12 and pulse.st_size in (36, 44)):
+                return None
+            value = os.read(fd, 45).decode("ascii")
+        finally:
+            os.close(fd)
+        raw = value[8:] if value.startswith("observe:") else value
+        return value if uid(raw).upper() == raw else None
+    except (OSError, ValueError):
+        return None
+
+
+def writable(generation):
+    return generation is not None and len(generation) == 36
 
 
 def write(row, provider):
@@ -102,11 +117,16 @@ def observe(status, provider):
     if provider not in ("codex", "claude") or data.get("agent_id") or data.get("parent_thread_id"):
         return
     row = {"id": uid(data["session_id"]), "at": time.time()}
+    generation = heartbeat()
     if status:
+        if generation and not writable(generation):
+            print("Light Ring · observation only")
+            return
         limits = limit_fields(data.get("rate_limits") or {})
-        if active():
+        if writable(generation):
             status_observation(row, limits)
-            write(row, provider)
+            if heartbeat() == generation:
+                write(row, provider)
             if row["at"] - row.get("quotaAt", 0) > 600:
                 limits = {}
         print("  ".join(f"{label} {100 - limits[key]['used_percentage']:g}% left"
@@ -117,8 +137,14 @@ def observe(status, provider):
         event = data["hook_event_name"]
         if event not in EVENTS and event != "StopFailure":
             return
-        row.update(kind="hook", event=event, folder=Path(data.get("cwd") or "").name[:28])
-    if active():
+        # Automatic compaction can occur mid-turn. The next model request
+        # continues existing work and must not be displayed as an idle session.
+        if provider == "codex" and event == "SessionStart" and data.get("source") == "compact":
+            return
+        row.update(kind="hook", event=event)
+        if writable(generation):
+            row["folder"] = Path(data.get("cwd") or "").name[:28]
+    if generation and heartbeat() == generation:
         auth_error = event == "StopFailure" and data.get("error") in (
             "authentication_failed", "oauth_org_not_allowed", "account_on_hold", "billing_error"
         )
@@ -128,9 +154,10 @@ def observe(status, provider):
         write(row, provider)
 
 
-def receive(identifier, lease):
+def receive(identifier, lease, expected=None):
     identifier, lease = uid(identifier), uid(lease)
-    if not active():
+    generation = heartbeat()
+    if not writable(generation) or (expected is not None and expected != generation):
         return
     fd = os.open(ROOT / f"send-{identifier}-{lease}", os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW)
     try:
@@ -155,7 +182,7 @@ def receive(identifier, lease):
         os.close(fd)
     request = json.loads(chunks)
     text = request["text"]
-    if (request["id"] == identifier and request["lease"] == lease and active()
+    if (request["id"] == identifier and request["lease"] == lease and heartbeat() == generation
             and 0 < request["expires"] - time.time() <= 3 and isinstance(text, str)
             and 0 < len(text.encode("utf-8")) <= 1024 and text == text.strip()
             and not text.startswith(("/", "!")) and all(ord(c) >= 32 for c in text)):
@@ -182,9 +209,9 @@ def main(args):
     if len(args) == 2 and args[0] == "config" and args[1] in ("claude", "claude-status", "codex"):
         config(args[1])
     elif args == ["lease"]:
-        if active():
+        if heartbeat():
             print(uuid.uuid4())
-    elif len(args) == 3 and args[0] == "receive":
+    elif len(args) in (3, 4) and args[0] == "receive":
         receive(*args[1:])
     elif args == ["status"]:
         observe(True, "claude")

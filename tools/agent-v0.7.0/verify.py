@@ -138,6 +138,7 @@ def main():
     evidence = source()
     run(PY + ["hardware/antenna-v0.7.0/check.py"])
     run([sys.executable, "-I", "companion/Integration/tests/test_bridge.py"])
+    run([sys.executable, "-I", "-B", "companion/Integration/tests/test_install.py"])
     if args.host:
         with tempfile.TemporaryDirectory(prefix="ring-test-") as tmp:
             run(["cmake", "-S", "firmware/agent/test", "-B", tmp])

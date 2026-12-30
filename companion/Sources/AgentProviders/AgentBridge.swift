@@ -11,6 +11,7 @@ public actor AgentBridge {
     private var notes = [String]()
     private var closed = false
     private var sending = false
+    private var ownsPulse = false
 
     /// Observation mode does not create, activate, update or prune the bridge
     /// directory. It may read already existing, fresh metadata and CLI snapshots.
@@ -18,6 +19,15 @@ public actor AgentBridge {
         var config = ClientConfig.system()
         config.observeOnly = observeOnly
         self.init(config: config)
+    }
+
+    /// Read-only with a heartbeat for active Hooks and the local Claude Mod.
+    /// No voice/text submission, no Claude quota or identity requests.
+    public static func monitor(codexSocket: URL? = nil) -> AgentBridge {
+        var config = ClientConfig.system()
+        config.monitoring = true
+        config.monitorSocket = codexSocket
+        return AgentBridge(config: config)
     }
 
     init(config: ClientConfig) {
@@ -33,7 +43,7 @@ public actor AgentBridge {
             guard !closed else { return [] }
             return ordered(results)
         }
-        do { try folder.pulse() } catch { /* CLI snapshots still work without optional hooks. */ }
+        renewPulse()
         let task = Task { [codex, claude] in
             async let left = codex.sessions()
             async let right = claude.sessions()
@@ -44,6 +54,9 @@ public actor AgentBridge {
         inFlight = nil
         guard !closed else { return [] }
         notes = values.map(\.diagnostic)
+        if !ownsPulse && !folder.observeOnly {
+            notes.append("未取得本机桥接权限。请检查是否已有其他 Companion 正在运行。")
+        }
         latest = ordered(values)
         return latest
     }
@@ -51,7 +64,8 @@ public actor AgentBridge {
     private func ordered(_ results: [SessionList]) -> [AgentSession] {
         results.flatMap(\.rows).map { value in
             var row = value
-            if folder.observeOnly { row.canSend = false }
+            if !folder.allowsDelivery || !ownsPulse { row.canSend = false }
+            if folder.monitoring && row.provider == .claude { row.quota = nil }
             return row
         }.sorted {
             if $0.provider != $1.provider { return $0.provider == .codex }
@@ -62,6 +76,25 @@ public actor AgentBridge {
     }
 
     public func diagnostics() -> [String] { notes }
+
+    private func renewPulse() {
+        do {
+            try folder.pulse()
+            ownsPulse = !folder.observeOnly
+        } catch { ownsPulse = false }
+    }
+
+    public func beginObservation() -> Bool {
+        guard !closed, folder.monitoring else { return false }
+        renewPulse()
+        return ownsObservation()
+    }
+
+    /// Acceptance must never attest to an observer running on somebody else's
+    /// delivery-enabled heartbeat.
+    public func ownsObservation() -> Bool {
+        !closed && folder.monitoring && ownsPulse && folder.hasCurrentPulse()
+    }
 
     private func bound(_ session: AgentSession) throws -> AgentSession {
         guard !closed, !Task.isCancelled else { throw BridgeError.disconnected }
@@ -77,7 +110,9 @@ public actor AgentBridge {
         let quota: Quota?
         switch row.provider {
         case .codex: quota = try await codex.quota(for: row)
-        case .claude: quota = try await claude.quota(for: row)
+        case .claude:
+            guard !folder.monitoring else { return nil }
+            quota = try await claude.quota(for: row)
         }
         _ = try bound(row)
         return quota
@@ -86,9 +121,11 @@ public actor AgentBridge {
     /// Call only after a local on-screen confirmation of this precise text and
     /// session. A return means queued, not that the agent executed the request.
     public func send(_ text: String, to session: AgentSession) async throws {
-        guard !folder.observeOnly else { throw BridgeError.rejected }
+        guard folder.allowsDelivery else { throw BridgeError.rejected }
         let prompt = try Snapshot.prompt(text)
         let current = try bound(session)
+        guard ownsPulse else { throw BridgeError.rejected }
+        try folder.pulse()
         guard !sending, current.canSend, session.canSend, current.phase == session.phase,
               current.label == session.label else { throw BridgeError.expired }
         sending = true
@@ -99,13 +136,17 @@ public actor AgentBridge {
         }
     }
 
+    /// AppKit's termination callback may be the last synchronous code the
+    /// process executes. Revoke the capability before asynchronous CLI cleanup.
+    public nonisolated func revokePulse() { folder.stop() }
+
     public func shutdown() async {
         guard !closed else { return }
         closed = true
         inFlight?.cancel()
         latest.removeAll()
         notes.removeAll()
-        folder.stop()
+        revokePulse()
         async let left: Void = codex.shutdown()
         async let right: Void = claude.shutdown()
         _ = await (left, right)

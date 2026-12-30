@@ -8,6 +8,11 @@ public enum AgentPhase: UInt8, Sendable, Equatable, Codable {
     case unknown = 0, idle, running, waitingUser, approval, waitingService, success, failed, stopped
 }
 
+/// Where the phase was actually observed. Indexed threads are only a directory.
+public enum PhaseSource: String, Sendable, Equatable {
+    case example, index, shared, hook, claudeCLI, mod
+}
+
 public struct QuotaWindow: Sendable, Equatable {
     public enum Boundary: Sendable { case underOne, overNinetyNine }
     public private(set) var boundary: Boundary?
@@ -48,6 +53,7 @@ public struct Quota: Sendable, Equatable {
 }
 
 public struct AgentSession: Sendable, Equatable {
+    public var source: PhaseSource = .example
     public var id: String
     public var provider: Provider
     public var label: String

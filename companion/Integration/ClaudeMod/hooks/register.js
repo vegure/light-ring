@@ -3,6 +3,7 @@ let installed = false
 let busy = false
 let lease = ''
 let previousID = ''
+let lastPulse = ''
 let account
 let quotaAt = 0
 let invalidatedAt = 0
@@ -10,6 +11,20 @@ let responseAt = 0
 let prior = {}
 let awaitingResponse = false
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
+
+// An observing Companion never accepts prompts and must never persist plan
+// windows. Reject missing, malformed, stale or replaced pulses at each handoff.
+async function heartbeat($, base) {
+  const path = base + 'active'
+  const meta = await $.fs.stat(path)
+  if (!meta || meta.isLink || !Number.isFinite(meta.mtimeMs)) return ''
+  const age = (await $.clock.now()) - meta.mtimeMs
+  if (age < -2000 || age >= 12000) return ''
+  const pulse = await $.fs.read(path)
+  if (typeof pulse !== 'string') return ''
+  const raw = pulse.startsWith('observe:') ? pulse.slice(8) : pulse
+  return raw.length === 36 && raw.toUpperCase() === raw && uuid.test(raw.toLowerCase()) ? pulse : ''
+}
 
 function windows(usage) {
   const limits = {}
@@ -70,33 +85,46 @@ async function tick($) {
     const env = await $.env.get('HOME')
     if (!env || !env.startsWith('/')) return
     const base = env + '/Library/Application Support/LightRing/Bridge-v1/'
-    const pulse = await $.fs.stat(base + 'active')
+    const pulse = await heartbeat($, base)
+    if (!pulse) return
+    const observing = pulse.startsWith('observe:')
+    if (pulse !== lastPulse) {
+      lease = ''
+      lastPulse = pulse
+    }
     const now = (await $.clock.now()) / 1000
-    if (!pulse || pulse.isLink || now - pulse.mtimeMs / 1000 > 12) return
     const info = await $.session.info()
     if (info.platform !== 'macos' || info.isHosted || info.isWorkspaceRemote || !info.state) return
     const id = (await $.session.id()).toLowerCase()
     if (!uuid.test(id)) return
     if (previousID && previousID !== id) clearBinding(now)
-    await observeAccount($, now)
+    if (!observing) await observeAccount($, now)
     const helper = ['/usr/bin/python3', '-I', $.plugin.root + '/bridge.py']
-    if (id !== previousID || !lease) {
-      const key = await $.process.run([...helper, 'lease'], {timeoutMs: 1500})
-      if (key.exitCode !== 0 || !uuid.test(key.stdout.trim())) return
-      lease = key.stdout.trim()
-      previousID = id
+    if (!observing && (id !== previousID || !lease)) {
+      const key = await $.process.run([...helper, 'lease'], {timeoutMs: 1500}).catch(() => undefined)
+      lease = key?.exitCode === 0 && uuid.test(key.stdout.trim()) ? key.stdout.trim() : ''
     }
-    const record = {kind: 'mod', id, lease, status: info.state.status, waitingFor: info.state.waitingFor,
-                    at: now, ...report(await $.session.usage(), now)}
+    previousID = id
+    const status = ['idle', 'busy', 'waiting'].includes(info.state.status) ? info.state.status : 'unknown'
+    const waitingFor = ['permission prompt', 'sandbox request', 'worker request', 'input needed']
+      .includes(info.state.waitingFor) ? info.state.waitingFor : undefined
+    const canSend = !observing && !!lease && status === 'idle'
+    const record = {kind: 'mod', id, lease: lease || undefined, canSend, status, waitingFor, at: now}
+    if (!observing) {
+      const usage = await $.session.usage().catch(() => undefined)
+      Object.assign(record, report(usage || {}, now))
+    }
     const path = base + 'claude-mod-' + id + '.json'
     const meta = (await $.fs.exists(path)) ? await $.fs.stat(path) : null
-    if (meta && meta.isLink) return
+    if ((meta && meta.isLink) || await heartbeat($, base) !== pulse) return
     await $.fs.write(path, JSON.stringify(record), {ifVersion: meta ? meta.version : 0})
-    if (info.state.status !== 'idle') return
+    if (!canSend) return
     const fifo = base + 'send-' + id + '-' + lease
     if (!(await $.fs.exists(fifo))) return
-    const packet = await $.process.run([...helper, 'receive', id, lease], {timeoutMs: 1800})
+    if (await heartbeat($, base) !== pulse) return
+    const packet = await $.process.run([...helper, 'receive', id, lease, pulse], {timeoutMs: 1800})
     if (packet.exitCode !== 0 || !packet.stdout.trim()) return
+    if (await heartbeat($, base) !== pulse) return
     const request = JSON.parse(packet.stdout)
     const checked = (await $.clock.now()) / 1000
     await observeAccount($, checked)
@@ -104,6 +132,7 @@ async function tick($) {
     // A user interaction or /clear between reading and dispatch invalidates this command.
     const fresh = await $.session.info()
     if (fresh.state?.status !== 'idle' || (await $.session.id()).toLowerCase() !== id) return
+    if (await heartbeat($, base) !== pulse || request.expires <= (await $.clock.now()) / 1000) return
     const result = await $.prompt.submit({text: request.text})
     if (result?.drop) $.ui.status('Light Ring · message was not queued')
   } catch {

@@ -18,6 +18,19 @@ public extension AgentSession {
     var key: SessionKey { SessionKey(self) }
 }
 
+public extension PhaseSource {
+    var label: String {
+        switch self {
+        case .example: return "示例"
+        case .index: return "仅有索引"
+        case .shared: return "共享服务"
+        case .hook: return "Hooks"
+        case .claudeCLI: return "Claude CLI"
+        case .mod: return "Claude Mod"
+        }
+    }
+}
+
 public extension Provider {
     var title: String { self == .codex ? "Codex" : "Claude Code" }
 }
@@ -119,6 +132,7 @@ public struct SessionShelf {
         sessions = unique.sorted {
             let left = old[$0.key] ?? Int.max, right = old[$1.key] ?? Int.max
             if left != right { return left < right }
+            if ($0.phase == .unknown) != ($1.phase == .unknown) { return $0.phase != .unknown }
             return ($0.provider == .codex ? 0 : 1, $0.id) < ($1.provider == .codex ? 0 : 1, $1.id)
         }
         // Never redirect a user command to the first available session.

@@ -17,7 +17,9 @@ enum Probe {
             let rows = sessions.filter { $0.provider == provider }
             let known = rows.filter { $0.phase != .unknown }.count
             var result = "no eligible session"
-            if let row = rows.first(where: { $0.quota != nil }) ??
+            if provider == .claude {
+                result = "status only"
+            } else if let row = rows.first(where: { $0.quota != nil }) ??
                 rows.first(where: { $0.binding != nil }) ?? rows.first {
                 do {
                     if let q = try await source.refreshQuota(for: row) {

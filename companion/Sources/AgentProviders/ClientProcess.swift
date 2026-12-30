@@ -129,8 +129,12 @@ struct ClientConfig: Sendable {
     private let generation = UUID()
     private let connectedAt = Date()
     var observeOnly = false
+    var monitoring = false
+    var monitorSocket: URL?
+    var desktopNetwork: (@Sendable (Deadline) -> [String: String])?
     var folder: BridgeFolder {
-        BridgeFolder(url: state, generation: generation, connectedAt: connectedAt, observeOnly: observeOnly)
+        BridgeFolder(url: state, generation: generation, connectedAt: connectedAt, observeOnly: observeOnly,
+                     monitoring: monitoring)
     }
 
     static func system() -> Self {
@@ -145,7 +149,8 @@ struct ClientConfig: Sendable {
             "/Applications/Codex.app/Contents/Resources/codex",
             "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex"
         ]), claude: executable("claude"),
-                    state: home.appendingPathComponent("Library/Application Support/LightRing/Bridge-v1"))
+                    state: home.appendingPathComponent("Library/Application Support/LightRing/Bridge-v1"),
+                    desktopNetwork: { DesktopProxy.current($0) })
     }
 }
 
@@ -160,17 +165,21 @@ final class ClientProcess {
     private var retired = false
     private let maxBytes = 1 << 20
 
-    init(_ executable: URL, _ arguments: [String]) throws {
+    init(_ executable: URL, _ arguments: [String], codexNetwork: [String: String] = [:]) throws {
         process.executableURL = executable
         process.arguments = arguments
         process.currentDirectoryURL = URL(fileURLWithPath: "/")
         let home = FileManager.default.homeDirectoryForCurrentUser.path
-        process.environment = [
+        var environment = [
             "HOME": home, "USER": NSUserName(), "LOGNAME": NSUserName(), "LANG": "en_US.UTF-8",
             "TMPDIR": FileManager.default.temporaryDirectory.path,
             "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
             "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1", "NO_COLOR": "1"
         ]
+        if arguments == ["app-server", "--stdio"] {
+            for key in ["HTTPS_PROXY", "HTTP_PROXY", "NO_PROXY"] { environment[key] = codexNetwork[key] }
+        }
+        process.environment = environment
         process.standardInput = input
         process.standardOutput = output
         process.standardError = FileHandle.nullDevice

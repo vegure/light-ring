@@ -4,10 +4,20 @@ import Darwin
 /// Opt-in Hooks and Mods only write small, filtered metadata records here.
 /// Commands use a short-lived private FIFO: no transcript or spool file.
 struct BridgeFolder: Sendable {
+    private final class Lifetime: @unchecked Sendable {
+        let lock = NSLock()
+        var ended = false
+    }
+    private let lifetime = Lifetime()
     let url: URL
     let generation: UUID
     let connectedAt: Date
     let observeOnly: Bool
+    let monitoring: Bool
+    var allowsDelivery: Bool { !observeOnly && !monitoring }
+    private var pulseData: Data {
+        Data(((monitoring ? "observe:" : "") + generation.uuidString).utf8)
+    }
     private var files: FileManager { .default }
 
     private var privateDirectory: Bool {
@@ -16,27 +26,67 @@ struct BridgeFolder: Sendable {
             info.st_uid == getuid() && info.st_mode & 0o077 == 0
     }
 
+    // The heartbeat also controls the Mod's capabilities. A second instance
+    // must never upgrade or downgrade an active observer in another window.
+    private func withOwnerLock(readOnly: Bool = false, _ operation: (URL, Bool, Bool) throws -> Void) throws {
+        let directory = open(url.path, O_RDONLY | O_DIRECTORY | O_NOFOLLOW)
+        guard directory >= 0 else { throw BridgeError.unavailable }
+        defer { Darwin.close(directory) }
+        let mode = readOnly ? LOCK_SH : LOCK_EX
+        guard privateDirectory else { throw BridgeError.unavailable }
+        var retries = 10
+        while flock(directory, mode | LOCK_NB) != 0 {
+            guard errno == EWOULDBLOCK, retries > 0 else { throw BridgeError.unavailable }
+            retries -= 1
+            usleep(1_000)
+        }
+        let file = url.appendingPathComponent("active")
+        let fd = open(file.path, O_RDONLY | O_NOFOLLOW | O_NONBLOCK)
+        if fd < 0 {
+            guard errno == ENOENT else { throw BridgeError.unavailable }
+            return try operation(file, false, false)
+        }
+        defer { Darwin.close(fd) }
+        var info = stat()
+        guard fstat(fd, &info) == 0, info.st_mode & S_IFMT == S_IFREG, info.st_uid == getuid()
+        else { throw BridgeError.unavailable }
+        var data = [UInt8](repeating: 0, count: 45)
+        let n = Darwin.read(fd, &data, data.count)
+        guard n >= 0 else { throw BridgeError.unavailable }
+        let time = Double(info.st_mtimespec.tv_sec) + Double(info.st_mtimespec.tv_nsec) / 1e9
+        let fresh = Date().timeIntervalSince1970 - time < 12
+        try operation(file, Data(data.prefix(n)) == pulseData, fresh)
+    }
+
     func pulse() throws {
         guard !observeOnly else { return }
+        lifetime.lock.lock()
+        defer { lifetime.lock.unlock() }
+        guard !lifetime.ended else { throw BridgeError.disconnected }
         if !files.fileExists(atPath: url.path) {
             try files.createDirectory(at: url, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
         }
-        guard privateDirectory else { throw BridgeError.unavailable }
-        let file = url.appendingPathComponent("active")
-        try Data(generation.uuidString.utf8).write(to: file, options: .atomic)
+        try withOwnerLock { file, owned, fresh in
+            guard owned || !fresh else { throw BridgeError.unavailable }
+            try pulseData.write(to: file, options: .atomic)
+        }
     }
 
     func stop() {
         guard !observeOnly else { return }
-        let file = url.appendingPathComponent("active")
-        guard privateDirectory else { return }
-        let fd = open(file.path, O_RDONLY | O_NOFOLLOW | O_NONBLOCK)
-        guard fd >= 0 else { return }
-        defer { Darwin.close(fd) }
-        var data = [UInt8](repeating: 0, count: 36)
-        guard Darwin.read(fd, &data, data.count) == 36,
-              String(decoding: data, as: UTF8.self) == generation.uuidString else { return }
-        try? files.removeItem(at: file)
+        lifetime.lock.lock()
+        defer { lifetime.lock.unlock() }
+        lifetime.ended = true
+        try? withOwnerLock { file, owned, _ in
+            if owned { try files.removeItem(at: file) }
+        }
+    }
+
+    func hasCurrentPulse() -> Bool {
+        guard !observeOnly else { return false }
+        var current = false
+        try? withOwnerLock(readOnly: true) { _, owned, fresh in current = owned && fresh }
+        return current
     }
 
     struct Record {
@@ -48,9 +98,11 @@ struct BridgeFolder: Sendable {
     }
 
     func records(for provider: Provider, now: Date) -> [Record] {
-        guard privateDirectory, let names = try? files.contentsOfDirectory(atPath: url.path) else { return [] }
+        guard privateDirectory, observeOnly || hasCurrentPulse(),
+              let names = try? files.contentsOfDirectory(atPath: url.path) else { return [] }
         var rows = [Record]()
         for name in names.filter({ $0.hasPrefix(provider.rawValue + "-") && $0.hasSuffix(".json") }).prefix(512) {
+            if monitoring && name.hasPrefix("claude-status-") { continue }
             let file = url.appendingPathComponent(name)
             let fd = open(file.path, O_RDONLY | O_NOFOLLOW | O_NONBLOCK)
             guard fd >= 0 else { continue }
@@ -106,15 +158,20 @@ struct BridgeFolder: Sendable {
                 }
             }
             let observed = Snapshot.number(row["quotaAt"]).flatMap { time -> Date? in
-                guard provider == .claude, kind != "hook", time > 0, time <= at + 2,
+                guard !monitoring, provider == .claude, kind != "hook", time > 0, time <= at + 2,
                       let windows = row["rate_limits"] as? Object,
                       windows["five_hour"] != nil || windows["seven_day"] != nil else { return nil }
                 return Date(timeIntervalSince1970: time)
             }
-            let quota = observed.flatMap { Snapshot.quota(row, provider: .claude, observed: $0, now: now) }
-            let session = AgentSession(id: id, provider: provider,
+            let quota = monitoring ? nil : observed.flatMap { Snapshot.quota(row, provider: .claude, observed: $0, now: now) }
+            let permitted = (row["canSend"] as? NSNumber).map {
+                CFGetTypeID($0) == CFBooleanGetTypeID() && $0.boolValue
+            } ?? false
+            var session = AgentSession(id: id, provider: provider,
                                        label: Snapshot.label(row["folder"], fallback: provider.rawValue.capitalized),
-                                       phase: phase, updatedAt: date, quota: quota, canSend: lease != nil && phase == .idle)
+                                       phase: phase, updatedAt: date, quota: quota,
+                                       canSend: allowsDelivery && lease != nil && phase == .idle && permitted)
+            session.source = kind == "mod" ? .mod : .hook
             rows.append(Record(session: session, kind: kind, lease: lease,
                                quotaAt: observed, invalidatedAt: cleared))
         }
@@ -122,7 +179,7 @@ struct BridgeFolder: Sendable {
     }
 
     func deliver(_ text: String, id: String, lease: String, deadline: Deadline) throws {
-        guard !observeOnly, privateDirectory, Snapshot.uuid(id) == id,
+        guard allowsDelivery, privateDirectory, Snapshot.uuid(id) == id,
               Snapshot.uuid(lease) == lease else { throw BridgeError.expired }
         let path = url.appendingPathComponent("send-\(id)-\(lease)").path
         guard mkfifo(path, 0o600) == 0 else { throw BridgeError.unavailable }

@@ -55,13 +55,16 @@ final class ClaudeClient: Sendable {
             var row = rows[id] ?? entry.session
             // Either source can veto submission. A live CLI permission request wins.
             if active?[id] == nil || entry.session.phase == .approval ||
-                (row.phase == .idle && entry.session.phase != .idle) {
+                (row.phase == .idle || row.phase == .unknown) && entry.session.phase != .unknown {
                 row.phase = entry.session.phase
+                row.source = .mod
+                row.updatedAt = entry.session.updatedAt
             }
             if let hook = grouped[id]?.first(where: { $0.kind == "hook" }),
                hook.session.updatedAt >= entry.session.updatedAt, hook.session.phase != .idle,
                row.phase != .approval {
                 row.phase = hook.session.phase
+                row.source = .hook
                 row.updatedAt = hook.session.updatedAt
             }
             row.canSend = row.phase == .idle && entry.session.canSend
@@ -74,7 +77,9 @@ final class ClaudeClient: Sendable {
         }
         let detail = active != nil ? "Claude · 本机 CLI" :
             (executable == nil ? "Claude · 未找到 CLI" : "Claude · 本机会话查询不可用")
-        return (SessionList(rows: Array(rows.values), diagnostic: detail), leases)
+        let mods = local.filter { $0.kind == "mod" }.count
+        let note = mods > 0 ? "Claude · Mod 已连接 \(mods) 个会话" : detail
+        return (SessionList(rows: Array(rows.values), diagnostic: note), leases)
     }
 
     func sessions() async -> SessionList {
