@@ -39,7 +39,28 @@ private struct Lab {
     func read(_ name: String) -> String { (try? String(contentsOf: dir.appendingPathComponent(name), encoding: .utf8)) ?? "" }
 
     func hook(_ name: String, _ row: Object) throws {
-        try JSONSerialization.data(withJSONObject: row).write(to: state.appendingPathComponent(name + ".json"))
+        try JSONSerialization.data(withJSONObject: row).write(to: state.appendingPathComponent(name + ".json"), options: .atomic)
+    }
+
+    func enablePush() throws {
+        try #require(mkfifo(dir.appendingPathComponent("events").path, 0o600) == 0)
+    }
+
+    func push(_ text: String) throws {
+        let fd = open(dir.appendingPathComponent("events").path, O_WRONLY | O_NONBLOCK)
+        try #require(fd >= 0)
+        defer { Darwin.close(fd) }
+        let bytes = Array(text.utf8)
+        try #require(Darwin.write(fd, bytes, bytes.count) == bytes.count)
+    }
+
+    // While subscribed, sessions() reads the actor's published cache only.
+    func published(_ matches: (AgentSession) -> Bool) async throws -> AgentSession {
+        for _ in 0..<200 {
+            if let row = await bridge.sessions().first(where: matches) { return row }
+            try await Task.sleep(for: .milliseconds(20))
+        }
+        throw BridgeError.timeout
     }
 
     func finish() async {
@@ -50,6 +71,97 @@ private struct Lab {
 
 @Suite("AgentProvidersTests", .serialized)
 struct AgentProvidersTests {
+    @Test func normalPanelDoesNotWaitForSlowOtherCLIOrRescanItPerEvent() async throws {
+        let lab = try Lab(shared: true, monitoring: true)
+        try lab.enablePush()
+        try lab.mark("slow-other")
+        try lab.mark("empty")
+        let stream = await lab.bridge.updates()
+        defer { withExtendedLifetime(stream) {} }
+        let row = try await lab.published { $0.id == first && $0.provider == .codex }
+        #expect(row.phase == .idle && row.binding != nil)
+        try lab.mark("active-one")
+        try lab.push(String(repeating: "a", count: 25))
+        let running = try await lab.published { $0.id == first && $0.provider == .codex && $0.phase == .running }
+        #expect(running.binding == row.binding && !running.canSend)
+        #expect(lab.read("other-finished").isEmpty)
+        _ = try await lab.published { $0.provider == .claude }
+        try lab.mark("approval")
+        try lab.push("a")
+        _ = try await lab.published { $0.provider == .codex && $0.phase == .approval }
+        let stats = await lab.bridge.observationCounts()
+        #expect(stats.codexReads == 3 && stats.serviceEvents == 2 && stats.claudeLaunches == 1)
+        #expect(lab.read("quota").isEmpty && lab.read("claude") == "1")
+        await lab.finish()
+    }
+
+    @Test func eventsAfterUnexpectedEOFRebindWithoutAUserRefresh() async throws {
+        let lab = try Lab(shared: true, monitoring: true)
+        try lab.enablePush()
+        try lab.mark("empty")
+        let stream = await lab.bridge.updates()
+        defer { withExtendedLifetime(stream) {} }
+        let original = try await lab.published { $0.id == first && $0.provider == .codex }
+        try lab.push("x")
+        let rebound = try await lab.published {
+            $0.provider == .codex && $0.id == first && $0.source == .shared && $0.binding != original.binding
+        }
+        #expect(rebound.quota == nil && !rebound.canSend && lab.read("starts") == "11")
+        try lab.push("u")
+        let replacement = try await lab.published {
+            $0.provider == .codex && $0.id == first && $0.source == .shared && $0.binding != rebound.binding
+        }
+        #expect(replacement.binding != original.binding && lab.read("quota").isEmpty)
+        await lab.finish()
+    }
+
+    @Test func observerPulseDoesNotWakeTheCLIsAndStandaloneHooksReplaceAtomically() async throws {
+        let lab = try Lab(monitoring: true)
+        let stream = await lab.bridge.updates()
+        defer { withExtendedLifetime(stream) {} }
+        _ = try await lab.published { $0.id == first && $0.provider == .codex && $0.phase == .unknown }
+        _ = try await lab.published { $0.provider == .claude }
+        let pulse = lab.state.appendingPathComponent("active")
+        let old = try FileManager.default.attributesOfItem(atPath: pulse.path)
+        let begin = await lab.bridge.observationCounts()
+        try await Task.sleep(for: .milliseconds(5500))
+        let idle = await lab.bridge.observationCounts()
+        let new = try FileManager.default.attributesOfItem(atPath: pulse.path)
+        #expect(idle.pulses >= 1 && idle.fileEvents == 0)
+        #expect(begin.codexReads == idle.codexReads && begin.claudeLaunches == idle.claudeLaunches)
+        #expect(old[.systemFileNumber] as? NSNumber == new[.systemFileNumber] as? NSNumber)
+        #expect((new[.modificationDate] as? Date) != (old[.modificationDate] as? Date))
+        for (event, phase) in [("UserPromptSubmit", AgentPhase.running), ("PermissionRequest", .approval)] {
+            try lab.hook("codex-hook-\(first)", ["kind":"hook", "event":event,
+                                                "at":Date().timeIntervalSince1970, "id":first])
+            let observed = try await lab.published {
+                $0.provider == .codex && $0.id == first && $0.source == .hook && $0.phase == phase
+            }
+            #expect(!observed.canSend)
+        }
+        try FileManager.default.removeItem(at: lab.state.appendingPathComponent("codex-hook-\(first).json"))
+        _ = try await lab.published { $0.provider == .codex && $0.id == first && $0.phase == .unknown }
+        #expect(lab.read("claude") == "1")
+        await lab.finish()
+    }
+
+    @Test func idleSafetyScanAndRealExpiryUseDifferentDeadlines() {
+        let lane = SessionLane(), now = Date()
+        var row = AgentSession(id: first, provider: .codex, label: "Sample", phase: .idle)
+        var sample = SessionList(rows: [row], diagnostic: "sample")
+        #expect(lane.nextDeadline(for: sample, full: true, now: now) == now + 30)
+        #expect(lane.nextDeadline(for: sample, full: false, now: now + 2) == now + 30)
+        row.updatedAt = now - 4
+        for phase in [AgentPhase.success, .stopped, .failed] {
+            row.phase = phase
+            sample = SessionList(rows: [row], diagnostic: "sample")
+            #expect(lane.nextDeadline(for: sample, full: true, now: now) == now + 4)
+        }
+        row.phase = .approval
+        sample = SessionList(rows: [row], diagnostic: "sample")
+        #expect(lane.nextDeadline(for: sample, full: true, now: now) == now + 8)
+    }
+
     @Test func exitRevokesBeforeAsyncShutdownAndCannotRearm() async throws {
         let lab = try Lab(shared: true, monitoring: true)
         #expect(await lab.bridge.beginObservation())
@@ -373,18 +485,20 @@ struct AgentProvidersTests {
 
     @Test func quotaTimeoutRetiresTheTransportBeforeLaterRequests() async throws {
         let lab = try Lab(shared: true)
-        let rows = await lab.bridge.sessions()
-        let target = try #require(rows.first { $0.provider == .codex && $0.id == first })
+        let stream = await lab.bridge.updates()
+        defer { withExtendedLifetime(stream) {} }
+        let target = try await lab.published { $0.provider == .codex && $0.id == first }
         try lab.mark("delayed")
         await #expect(throws: BridgeError.timeout) { try await lab.bridge.refreshQuota(for: target) }
         try FileManager.default.removeItem(at: lab.dir.appendingPathComponent("delayed"))
-        let after = await lab.bridge.sessions()
-        let rebound = try #require(after.first { $0.provider == .codex && $0.id == first })
+        let rebound = try await lab.published { $0.provider == .codex && $0.id == first && $0.binding != target.binding }
         #expect(rebound.binding != target.binding)
         #expect(rebound.quota == nil)
         #expect(lab.read("starts") == "11")
         #expect(lab.read("quota") == "1")
         #expect(try await lab.bridge.refreshQuota(for: rebound)?.weekly?.remaining == 50)
+        _ = try await lab.published { $0.provider == .codex && $0.id == first && $0.quota?.weekly?.remaining == 50 }
+        #expect(lab.read("quota") == "11")
         await lab.finish()
     }
 

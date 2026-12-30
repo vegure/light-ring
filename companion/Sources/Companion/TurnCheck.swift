@@ -85,10 +85,14 @@ enum TurnCheck {
         }
     }
 
-    private static func check(_ m: Console, _ target: AgentSession) -> Bool {
+    private static func check(_ m: Console, _ target: AgentSession, step: Step? = nil) -> Bool {
         let bytes = (0..<4).map { UInt8(truncatingIfNeeded: m.shelf.token >> (8 * $0)) }
-        return m.frame.packet[4...7].elementsEqual(bytes) && LiveCheck.stage(m, target)
-            && validPixels(m.frame, phase: target.phase, cap: m.cap)
+        guard m.selected?.key == target.key, m.frame.packet[4...7].elementsEqual(bytes),
+              validPixels(m.frame, phase: target.phase, cap: m.cap) else { return false }
+        // Separate first validated LED frame from the much slower offscreen
+        // bitmap capture and any subsequent round-trip checks.
+        if let step { LiveCheck.log("turns frame " + step.rawValue) }
+        return LiveCheck.stage(m, target)
     }
 
     private static func roundTrip(_ m: Console, from: AgentSession, via: AgentSession) -> Bool {
@@ -107,14 +111,25 @@ enum TurnCheck {
     }
 
     static func run(_ m: Console, targets: Targets) async -> Bool {
-        let end = ProcessInfo.processInfo.systemUptime + 300
+        // Observe the same snapshots as the panel, with no sampling timer.
+        let (updates, signal) = AsyncStream<Void>.makeStream(bufferingPolicy: .bufferingNewest(1))
+        m.didAcceptSnapshot = { signal.yield(()) }
+        signal.yield(())
+        let timeout = Task {
+            do { try await Task.sleep(for: .seconds(300)) } catch { return }
+            signal.finish()
+        }
+        defer {
+            m.didAcceptSnapshot = nil
+            timeout.cancel()
+            signal.finish()
+        }
         var binding: UUID?
         var seen = [Step]()
         var followingB = false
         var aReturnedIdle = false
         var switches = 0
-        repeat {
-            do { try await Task.sleep(for: .milliseconds(40)) } catch { return false }
+        for await _ in updates {
             let rows = m.shelf.sessions
             // Both target roots must already be present before this observer
             // starts. Fail on a mismatched socket after the first snapshot.
@@ -162,7 +177,7 @@ enum TurnCheck {
                 default: LiveCheck.log("turns B unexpected phase"); return false
                 }
             }
-            // Do not hide a lost selection by reselecting after each poll.
+            // Never hide a lost selection by reselecting after each update.
             guard m.selected?.key == (followingB ? b.key : a.key) else {
                 LiveCheck.log("turns selection lost")
                 return false
@@ -176,7 +191,7 @@ enum TurnCheck {
                 m.select(b.key)
                 followingB = true
             }
-            guard check(m, target) else { LiveCheck.log("turns phase render mismatch"); return false }
+            guard check(m, target, step: step) else { LiveCheck.log("turns phase render mismatch"); return false }
             if step == .approval || step == .stopped {
                 guard roundTrip(m, from: b, via: a) else { LiveCheck.log("turns switch mismatch"); return false }
                 switches += 2
@@ -184,7 +199,7 @@ enum TurnCheck {
             seen.append(step)
             LiveCheck.log("turns " + step.rawValue)
             if step == .stopped { break }
-        } while ProcessInfo.processInfo.systemUptime < end
+        }
         let missing = Step.allCases.filter { !seen.contains($0) }.map(\.rawValue)
         LiveCheck.log("turns switches=\(switches) missing=" + (missing.isEmpty ? "none" : missing.joined(separator: ",")))
         if missing.isEmpty && seen != Step.allCases { LiveCheck.log("turns phase order mismatch") }

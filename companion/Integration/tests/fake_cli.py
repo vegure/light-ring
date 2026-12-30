@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import struct
 import sys
+import threading
 import time
 
 base = Path(__file__).parent
@@ -42,6 +43,9 @@ if argv[0] == "queue":
 if argv[0] == "agents":
     assert argv == ["agents", "--json", "--all"]
     count("claude")
+    if mode("slow-other"):
+        time.sleep(1.6)
+        count("other-finished")
     print(json.dumps([
         {"cwd": "/" + private + "/desk", "name": private, "sessionId": one,
          "kind": "interactive", "status": "idle", "startedAt": 1000, "pid": 22},
@@ -107,15 +111,43 @@ def frame(opcode, data):
     wire_out.write(bytes([opcode]) + length + data)
 
 
+write_lock = threading.Lock()
+
+
 def reply(message):
     data = json.dumps(message).encode()
-    if shared:
-        frame(0x01, data[:7])
-        frame(0x89, b"ping")
-        frame(0x80, data[7:])
-    else:
-        wire_out.write(data + b"\n")
-    wire_out.flush()
+    with write_lock:
+        if shared:
+            frame(0x01, data[:7])
+            frame(0x89, b"ping")
+            frame(0x80, data[7:])
+        else:
+            wire_out.write(data + b"\n")
+        wire_out.flush()
+
+
+def push_changes(fd):
+    # Only the test driver writes to this private FIFO. Unsolicited WS
+    # notifications arrive independently of metadata reads from the panel.
+    while True:
+        code = os.read(fd, 1)
+        if not code:
+            return
+        if code == b"x":
+            return os._exit(0)
+        if code == b"u":
+            reply({"method": "account/updated", "params": {}})
+            continue
+        sid = one if code == b"a" else two
+        current = mode("active-one" if sid == one else "active-two")
+        flags = ["waitingOnApproval"] if mode("approval") else []
+        state = {"type": "active", "activeFlags": flags} if current else {"type": "idle"}
+        reply({"method": "thread/status/changed", "params": {"threadId": sid, "status": state}})
+
+
+if shared and mode("events"):
+    channel = os.open(base / "events", os.O_RDWR)
+    threading.Thread(target=push_changes, args=(channel,), daemon=True).start()
 
 
 def row(sid):

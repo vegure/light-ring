@@ -3,6 +3,8 @@ import Foundation
 struct SessionList: Sendable {
     let rows: [AgentSession]
     let diagnostic: String
+    var unavailable = false
+    var expires: Date?
 }
 
 /// Mutable RPC state is exclusively owned by queue, including teardown.
@@ -26,6 +28,7 @@ final class CodexClient: @unchecked Sendable {
     private var newRoots = Set<String>()
     private var activity = [String: CodexActivity]()
     private var latestRequest = UUID()
+    private var notifications: (@Sendable () -> Void)?
 
     init(_ config: ClientConfig) {
         executable = config.codex
@@ -37,8 +40,31 @@ final class CodexClient: @unchecked Sendable {
 
     func shutdown() async {
         async let stopLimits: Void = limitQueue.close()
-        await queue.close { self.clear() }
+        await queue.close { self.notifications = nil; self.clear() }
         await stopLimits
+    }
+
+    func observe(_ notify: @escaping @Sendable () -> Void) async {
+        try? await queue.perform { [self] _ in
+            guard notifications == nil else { return }
+            notifications = notify
+            if let server, server.shared {
+                do { try listen(server) } catch { clear() }
+            }
+        }
+    }
+
+    private func listen(_ rpc: CodexRPC) throws {
+        guard let notifications else { return }
+        try rpc.observe(on: queue.ioQueue, changed: notifications) { [weak self, weak rpc] in
+            guard let self, let rpc, server === rpc else { return }
+            clear()
+            // Bound reconnect attempts if a daemon keeps dropping the proxy.
+            retryProxy = Date().addingTimeInterval(1)
+            // Avoid launching an unrelated stdio instance in this short gap.
+            retryCLI = retryProxy
+            notifications()
+        }
     }
 
     private func clear() {
@@ -70,6 +96,7 @@ final class CodexClient: @unchecked Sendable {
                 let shared = try CodexRPC(executable: executable, shared: true,
                                           deadline: deadline.limited(to: monitorSocket == nil ? 1 : 2),
                                           socket: monitorSocket)
+                try listen(shared)
                 clear()
                 server = shared
             } catch {
@@ -101,6 +128,7 @@ final class CodexClient: @unchecked Sendable {
         var rows = [String: AgentSession]()
         var roots = Set<String>()
         let revision = server.accountRevision
+        server.beginSnapshot()
         if revision != accountRevision {
             newRoots.removeAll()
             activity.removeAll()
@@ -162,6 +190,7 @@ final class CodexClient: @unchecked Sendable {
             rows[id] = live
         }
         guard server.accountRevision == revision else { throw BridgeError.expired }
+        server.confirmSnapshot(rows, revision: revision)
         newRoots.formIntersection(roots)
         // Keep the display label stable when a fresh CLI root enters the
         // index. Never change the binding or relax the delivery check for it.
@@ -179,6 +208,7 @@ final class CodexClient: @unchecked Sendable {
                 row.phase, sawActivity: starts.contains(id), hook: hook, now: sampledAt)
             if phase != row.phase {
                 row.phase = phase
+                row.updatedAt = activity[id]?.endedAt ?? row.updatedAt
                 row.canSend = false
                 rows[id] = row
             }
@@ -203,7 +233,7 @@ final class CodexClient: @unchecked Sendable {
     }
 
     func sessions() async -> SessionList {
-        let unavailable = SessionList(rows: [], diagnostic: "Codex · 本机服务不可用")
+        let unavailable = SessionList(rows: [], diagnostic: "Codex · 本机服务不可用", unavailable: true)
         return (try? await queue.perform { [self] deadline in
             var rows = [String: AgentSession]()
             var status = executable == nil ? "Codex · 未找到 CLI" : unavailable.diagnostic
@@ -241,7 +271,9 @@ final class CodexClient: @unchecked Sendable {
             }
             let hooks = values.filter { $0.source == .hook }.count
             if hooks != 0 { status = "Codex · Hooks 已连接 \(hooks) 个会话" }
-            return SessionList(rows: values, diagnostic: status)
+            let nextProxy = server?.shared == false && retryProxy > Date() ? retryProxy : nil
+            return SessionList(rows: values, diagnostic: status, unavailable: server == nil && executable != nil,
+                               expires: nextProxy)
         }) ?? unavailable
     }
 

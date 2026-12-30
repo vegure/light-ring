@@ -97,7 +97,7 @@ app="companion/dist/Light Ring.app/Contents/MacOS/LightRing"
 
 ### 双会话任务验收
 
-**只想复查灯效时**，构建应用后运行下方的离线回放。它在临时用户目录内使用模拟 CLI 和应用包内的 Hook，分别验证完整顺序、审批后异常回退，全程不发真实任务。
+**只想复查灯效时**，构建应用后运行下方的离线回放。它在临时用户目录内使用模拟 CLI 和应用包内的 Hook，验证空闲时没有 2 秒轮询、主动推送能够唤醒面板、五种状态顺序、六次切换和审批异常回退，全程不发真实任务。
 
 ```sh
 /usr/bin/python3 -I -B companion/Integration/tests/test_turn_replay.py
@@ -108,7 +108,18 @@ app="companion/dist/Light Ring.app/Contents/MacOS/LightRing"
 1. 在本机私有服务中创建 A、B 两个空闲、只读的临时根会话。只加载这两个会话，B 使用人工审批。另启观察进程 `"$app" --verify-live turns "$LR_SOCKET"`，由发起端在十秒内通过标准输入管道写入一行，格式为 A 的完整 UUID、一个空格、B 的完整 UUID 和换行。不要在命令行参数或公开日志中填写会话编号。
 2. 等待 `turns ready`。发起端在 A 读取公开版本文件，核对最终回答和 `turn/completed` 的 `completed`。等到 `turns A success` 后，在 B 对只读字节统计发起审批请求。
 3. 发起端确认收到对应会话和轮次的人工审批请求，且状态带有 `waitingOnApproval`。看到 `turns B approval` 后中断该轮，不批准命令。确认收到 `interrupted` 且该命令没有执行。
-4. 验收器在五分钟内检查顺序和渲染。通过时输出 `turns switches=6 missing=none` 并以 0 退出。输入无效时返回 64，未满足验收条件返回 2。正式判断还需核对发起端的回执。详见[本次观测](../docs/agent-v0.7.0/README.md#codex-双会话实测)。
+4. 验收器和普通面板共用事件调度，验收器只订阅这两个目标会话。`turns frame A running` 表示选中会话、控制帧及灯珠 RGB 已匹配，随后 `turns A running` 表示离屏渲染及该步附加检查通过。可在发起端用同一单调时钟记录收到各消息的时刻。
+5. 验收器在五分钟内检查顺序和渲染。通过时输出 `turns switches=6 missing=none` 与事件计数，并以 0 退出。输入无效时返回 64，未满足验收条件返回 2。正式判断还需核对发起端的回执。详见[本次观测](../docs/agent-v0.7.0/README.md#codex-双会话实测)。
+
+### 空闲调用量复测
+
+构建应用后从仓库根目录运行。脚本使用隔离的模拟客户端，预热 3 秒后测 30 秒，共两轮。默认测试当前应用。可选 `--baseline` 指向自己构建并信任的旧版应用包，放在独立目录下做同时对照。
+
+```sh
+/usr/bin/python3 -I -B companion/Integration/tests/measure_idle.py
+```
+
+输出的 `index-load`、`metadata`、`other`、`starts` 分别计数索引读取、会话元数据读取、另一模拟客户端的启动和预热后的代理启动。两轮均检查只读心跳，不读真实账户。实测功耗还需要在目标设备上测量。
 
 ## 卸载和测试
 

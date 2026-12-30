@@ -25,6 +25,23 @@ final class CodexRPC {
     private(set) var newLimits: Object?
     private(set) var accountRevision = 0
     private var activity = Set<String>()
+    private struct Observation {
+        let source: DispatchSourceRead
+        let queue: DispatchQueue
+        let changed: @Sendable () -> Void
+        let disconnected: @Sendable () -> Void
+    }
+    private var observation: Observation?
+    private struct PhaseSignal {
+        let phase: AgentPhase?
+        var echo: AgentPhase? = nil
+        var duringRead = false
+    }
+    private var phases = [String: PhaseSignal]()
+    private var sampling = false
+    private var pendingHeader: Data?
+    private var pendingSize: Int?
+    private var fragments: Data?
 
     /// Foundation may shorten /private/tmp to /tmp, so compare canonical
     /// POSIX paths and check permissions on the actual directories.
@@ -70,7 +87,56 @@ final class CodexRPC {
         try send(["method": "initialized"], deadline)
     }
     var running: Bool { child.isRunning }
-    func close() { child.close() }
+    deinit { observation?.source.cancel() }
+
+    func close() {
+        observation?.source.cancel()
+        observation = nil
+        child.close()
+    }
+
+    /// The request reader and idle drain are serialized on the same queue.
+    /// A read source is only a wake-up signal, never a second consumer.
+    func observe(on queue: DispatchQueue, changed: @escaping @Sendable () -> Void,
+                 disconnected: @escaping @Sendable () -> Void) throws {
+        dispatchPrecondition(condition: .onQueue(queue))
+        guard shared, observation == nil else { throw BridgeError.unavailable }
+        let fd = try child.duplicateForReadSource()
+        let source = DispatchSource.makeReadSource(fileDescriptor: fd, queue: queue)
+        source.setCancelHandler { Darwin.close(fd) }
+        source.setEventHandler { [weak self] in self?.drain() }
+        observation = Observation(source: source, queue: queue, changed: changed, disconnected: disconnected)
+        source.activate()
+        scheduleBufferedTail()
+    }
+
+    // A single read can contain both the reply and later notifications.
+    // Dispatch won't signal again for bytes already in our userspace buffer.
+    private func scheduleBufferedTail() {
+        guard child.hasBufferedOutput else { return }
+        observation?.queue.async { [weak self] in self?.drain() }
+    }
+
+    private func drain() {
+        guard let observation else { return }
+        do {
+            let deadline = Deadline(1)
+            // Yield under a burst so a send, snapshot or shutdown can proceed.
+            for _ in 0..<64 {
+                guard let data = try frame(deadline, wait: false) else { return }
+                if data.isEmpty { continue }
+                guard let object = (try? JSONSerialization.jsonObject(with: data)) as? Object else {
+                    throw BridgeError.invalidSnapshot
+                }
+                notification(object)
+            }
+            scheduleBufferedTail()
+        } catch {
+            close()
+            observation.disconnected()
+        }
+    }
+
     func takeLimits() -> Object? {
         defer { newLimits = nil }
         return newLimits
@@ -81,6 +147,26 @@ final class CodexRPC {
     func takeActivity() -> Set<String> {
         defer { activity.removeAll() }
         return activity
+    }
+
+    func beginSnapshot() { sampling = shared }
+
+    /// A quiet snapshot can reveal a transition whose broadcast never arrived.
+    /// Re-arm from actual shared rows before applying any transient Hook state.
+    func confirmSnapshot(_ rows: [String: AgentSession], revision: Int) {
+        guard sampling else { return }
+        sampling = false
+        guard revision == accountRevision else { return }
+        var confirmed = [String: PhaseSignal]()
+        for (id, row) in rows where row.source == .shared {
+            confirmed[id] = PhaseSignal(phase: row.phase)
+        }
+        // A notification during a read already queued a follow-up. Suppress
+        // its echo only in the next read, never on the idle event stream.
+        for (id, signal) in phases where signal.duringRead && signal.phase != confirmed[id]?.phase {
+            confirmed[id, default: PhaseSignal(phase: nil)].echo = signal.phase
+        }
+        phases = confirmed
     }
 
     func requireCurrentThread(_ id: String, _ deadline: Deadline) throws {
@@ -106,39 +192,20 @@ final class CodexRPC {
     }
 
     func request(_ method: String, _ params: Object?, _ deadline: Deadline) throws -> Object {
+        defer { scheduleBufferedTail() }
         requestID += 1
         var msg: Object = ["id": requestID, "method": method]
         msg["params"] = params
         try send(msg, deadline)
         for _ in 0..<256 {
             try deadline.check()
-            let data = try shared ? frame(deadline) : child.next(through: Data([10]), until: deadline)
-            if data.isEmpty { continue }
+            let packet = try shared ? frame(deadline) : child.next(through: Data([10]), until: deadline)
+            guard let data = packet, !data.isEmpty else { continue }
             guard let object = (try? JSONSerialization.jsonObject(with: data)) as? Object else {
                 throw BridgeError.invalidSnapshot
             }
-            if let event = object["method"] as? String {
-                // Do not answer server requests for other clients or handle authorization.
-                if event == "thread/status/changed", shared, object["id"] == nil,
-                   let params = object["params"] as? Object, activity.count < 64,
-                   let id = Snapshot.uuid(params["threadId"]),
-                   (params["status"] as? Object)?["type"] as? String == "active" {
-                    activity.insert(id)
-                } else if event == "account/rateLimits/updated", let params = object["params"] as? Object,
-                   let limits = params["rateLimits"] as? Object, limits["limitId"] as? String == "codex" {
-                    newLimits = params
-                } else if event == "account/updated" {
-                    // AccountUpdatedNotification explicitly guarantees that
-                    // workspaceRoutingReady is initial discovery for the same
-                    // authenticated owner. It can arrive during a cold quota
-                    // read. All other (including older, missing) reasons revoke
-                    // the binding, even when planType looks unchanged.
-                    if let params = object["params"] as? Object,
-                       params["reason"] as? String == "workspaceRoutingReady" { continue }
-                    newLimits = nil
-                    activity.removeAll()
-                    accountRevision += 1
-                }
+            if object["method"] != nil {
+                notification(object)
                 continue
             }
             guard object["id"] as? Int == requestID else { continue }
@@ -150,6 +217,45 @@ final class CodexRPC {
             return result
         }
         throw BridgeError.invalidSnapshot
+    }
+
+    /// Ignore server requests (including approvals) and message/tool contents.
+    /// The wake-up only invalidates the snapshot, never supplies a target.
+    private func notification(_ object: Object) {
+        guard object["id"] == nil, let event = object["method"] as? String else { return }
+        let params = object["params"] as? Object
+        switch event {
+        case "thread/status/changed":
+            guard shared, let id = Snapshot.uuid(params?["threadId"]),
+                  let status = params?["status"] as? Object else { return }
+            if status["type"] as? String == "active", activity.count < 64 { activity.insert(id) }
+            // A repeated notification inside a refresh must not trigger another
+            // request indefinitely. Keep bounded phase metadata only.
+            let phase = Snapshot.codexPhase(status)
+            let prior = phases[id]
+            if phases.count >= 64, prior == nil { phases.removeAll() }
+            phases[id] = PhaseSignal(phase: phase, duringRead: sampling)
+            guard prior?.phase != phase, !sampling || prior?.echo != phase else { return }
+        case "thread/started", "thread/closed", "thread/archived", "thread/unarchived":
+            let thread = params?["thread"] as? Object
+            guard shared, let id = Snapshot.uuid(params?["threadId"] ?? thread?["id"]) else { return }
+            phases[id] = nil
+        case "account/rateLimits/updated":
+            if let params, let limits = params["rateLimits"] as? Object, limits["limitId"] as? String == "codex" {
+                newLimits = params
+            }
+            return
+        case "account/updated":
+            // AccountUpdatedNotification guarantees that workspaceRoutingReady
+            // is initial discovery for the same authenticated owner.
+            guard params?["reason"] as? String != "workspaceRoutingReady" else { return }
+            newLimits = nil
+            activity.removeAll()
+            phases.removeAll()
+            accountRevision += 1
+        default: return
+        }
+        observation?.changed()
     }
 
     private func send(_ obj: Object, _ deadline: Deadline) throws {
@@ -196,35 +302,52 @@ final class CodexRPC {
         try child.write(message, until: deadline)
     }
 
-    private func frame(_ deadline: Deadline) throws -> Data {
-        var body = Data()
-        var fragmented = false
-        while true {
-            try deadline.check()
-            let header = Array(try child.next(count: 2, until: deadline))
-            let opcode = header[0] & 15, final = header[0] & 128 != 0
-            guard header[0] & 112 == 0, header[1] & 128 == 0 else { throw BridgeError.invalidSnapshot }
-            var size = Int(header[1])
+    /// Both the idle reader and the synchronous request path continue the same
+    /// decoder. A partial packet never waits on the idle queue, even after a ping.
+    private func frame(_ deadline: Deadline, wait: Bool = true) throws -> Data? {
+        try deadline.check()
+        if pendingHeader == nil {
+            pendingHeader = try child.next(count: 2, until: deadline, wait: wait)
+        }
+        guard let header = pendingHeader else { return nil }
+        let control = header[header.startIndex], lengthCode = header[header.startIndex + 1]
+        let opcode = control & 15, final = control & 128 != 0
+        guard control & 112 == 0, lengthCode & 128 == 0 else { throw BridgeError.invalidSnapshot }
+        if pendingSize == nil {
+            var size = Int(lengthCode)
             if size >= 126 {
-                let length = try child.next(count: size == 126 ? 2 : 8, until: deadline)
+                guard let length = try child.next(count: size == 126 ? 2 : 8, until: deadline, wait: wait)
+                else { return nil }
                 let n = length.reduce(UInt64(0)) { ($0 << 8) | UInt64($1) }
                 guard n <= 1 << 20 else { throw BridgeError.invalidSnapshot }
                 size = Int(n)
             }
-            guard body.count + size <= 1 << 20,
-                  opcode < 8 || (size <= 125 && final) else { throw BridgeError.invalidSnapshot }
-            let payload = try child.next(count: size, until: deadline)
-            switch opcode {
-            case 8: throw BridgeError.disconnected
-            case 9: try writeFrame(payload, opcode: 10, deadline)
-            case 10: continue
-            case 0, 1:
-                guard fragmented == (opcode == 0) else { throw BridgeError.invalidSnapshot }
-                body.append(payload)
-                if final { return body }
-                fragmented = true
-            default: throw BridgeError.invalidSnapshot
-            }
+            guard opcode < 8 ? (fragments?.count ?? 0) + size <= 1 << 20 : (size <= 125 && final)
+            else { throw BridgeError.invalidSnapshot }
+            pendingSize = size
         }
+        guard let size = pendingSize,
+              let payload = try child.next(count: size, until: deadline, wait: wait) else { return nil }
+        pendingHeader = nil
+        pendingSize = nil
+        switch opcode {
+        case 8: throw BridgeError.disconnected
+        case 9: try writeFrame(payload, opcode: 10, deadline)
+        case 10: break
+        case 0, 1:
+            guard (fragments != nil) == (opcode == 0) else { throw BridgeError.invalidSnapshot }
+            if opcode == 1 {
+                if final { return payload }
+                fragments = payload
+            } else {
+                fragments?.append(payload)
+                if final {
+                    defer { fragments = nil }
+                    return fragments
+                }
+            }
+        default: throw BridgeError.invalidSnapshot
+        }
+        return Data()
     }
 }

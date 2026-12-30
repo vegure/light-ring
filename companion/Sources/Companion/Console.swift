@@ -5,8 +5,8 @@ import Foundation
 import RingCore
 
 protocol SessionSource: Actor {
-    func sessions() async -> [AgentSession]
-    func diagnostics() async -> [String]
+    func updates() async -> AsyncStream<SessionUpdate>
+    func resetFeed() async
     func refreshQuota(for session: AgentSession) async throws -> Quota?
     func send(_ text: String, to session: AgentSession) async throws
     nonisolated func revokePulse()
@@ -36,7 +36,6 @@ final class Console: ObservableObject {
     @Published private(set) var authorizing = false
     @Published private(set) var sending = false
     @Published private(set) var replay: DemoRun?
-    @Published private(set) var lastUpdate = Date()
     @Published private(set) var began = Date()
     @Published var language = SpeechLanguage.english {
         didSet { if language != oldValue { disableVoice() } }
@@ -44,7 +43,18 @@ final class Console: ObservableObject {
     @Published var speakBack = true {
         didSet { if !speakBack { cancelSpeech() } }
     }
-    @Published var draft: Draft?
+    @Published var draft: Draft? {
+        didSet {
+            draftExpiry?.cancel()
+            guard let id = draft?.id else { return }
+            draftExpiry = Task { [weak self] in
+                do { try await Task.sleep(for: .seconds(45)) } catch { return }
+                guard let self, self.draft?.id == id else { return }
+                self.draft = nil
+                self.hint = "原会话已变化或草稿已过期。"
+            }
+        }
+    }
     @Published var text = ""
     @Published var physicalMic = false {
         didSet {
@@ -69,7 +79,10 @@ final class Console: ObservableObject {
     private let makeSource: (() -> any SessionSource)?
     let pinnedSocket: URL?
     private var bridge: (any SessionSource)?
-    private var poll: Task<Void, Never>?
+    private var subscription: Task<Void, Never>?
+    private var stale: Task<Void, Never>?
+    private var draftExpiry: Task<Void, Never>?
+    var didAcceptSnapshot: (() -> Void)?
     private var heartbeat: Task<Void, Never>?
     private var overlay: Task<Void, Never>?
     private var timeline: Task<Void, Never>?
@@ -80,7 +93,6 @@ final class Console: ObservableObject {
     private var lastPacket: RingSnapshot?
     private var lastMeter: TimeInterval = 0
     private var captureID: UUID?
-    private var lastData: Date?
     private var authorizingID = UUID()
     var openWindow: (() -> Void)?
 
@@ -92,6 +104,7 @@ final class Console: ObservableObject {
         loadExamples()
         bluetooth.linkChanged = { [weak self] up in
             guard let self else { return }
+            self.deviceHeartbeat(up)
             self.events = EventFilter()
             self.physicalMic = false
             self.shelf.rotate()
@@ -115,11 +128,12 @@ final class Console: ObservableObject {
                 .sink { [weak self] _ in self?.stop() }.store(in: &subscriptions)
             NotificationCenter.default.publisher(for: NSApplication.didResignActiveNotification)
                 .sink { [weak self] _ in self?.cancelCenter() }.store(in: &subscriptions)
-            heartbeat = Task { [weak self] in
-                while !Task.isCancelled {
-                    do { try await Task.sleep(for: .seconds(2)) } catch { return }
-                    self?.tick()
-                }
+            for name in [NSWorkspace.didWakeNotification, NSWorkspace.sessionDidBecomeActiveNotification] {
+                system.publisher(for: name).receive(on: DispatchQueue.main)
+                    .sink { [weak self] _ in
+                        guard let bridge = self?.bridge else { return }
+                        Task { await bridge.resetFeed() }
+                    }.store(in: &subscriptions)
             }
             if pinnedSocket != nil { connect(monitor: true) }
         }
@@ -147,22 +161,32 @@ final class Console: ObservableObject {
         lastPacket = next
     }
 
-    private func tick() {
-        let age = Date().timeIntervalSince(lastUpdate)
-        if live && !shelf.sessions.isEmpty && (age > 12 || age < -2) {
-            shelf.clear()
-            invalidate()
-            hint = "电脑端状态过期，恢复后请重新选择会话。"
+    // The firmware's six-second link watchdog is independent of agent state.
+    // No paired device means no periodic BLE work.
+    private func deviceHeartbeat(_ connected: Bool) {
+        heartbeat?.cancel()
+        guard connected else { heartbeat = nil; return }
+        heartbeat = Task { [weak self] in
+            while !Task.isCancelled {
+                do { try await Task.sleep(for: .seconds(2)) } catch { return }
+                guard let self else { return }
+                self.publish(force: true)
+            }
         }
-        if let draft, draft.target(in: shelf, now: Date()) == nil {
-            self.draft = nil
-            hint = "原会话已变化或草稿已过期。"
+    }
+
+    private func markPresent() {
+        stale?.cancel()
+        guard !shelf.sessions.isEmpty else { return }
+        stale = Task { [weak self] in
+            do { try await Task.sleep(for: .seconds(12)) } catch { return }
+            guard let self, self.live, !Task.isCancelled else { return }
+            self.shelf.clear()
+            self.invalidate()
+            self.hint = "电脑端状态过期，恢复后请重新选择会话。"
+            self.publish(force: true)
+            await self.bridge?.resetFeed()
         }
-        if live && lastData.map({ Date().timeIntervalSince($0) > 10 }) == true {
-            lastData = Date()
-            objectWillChange.send()  // age quota displays even without new data
-        }
-        publish(force: true)
     }
 
     private func loadExamples() {
@@ -171,7 +195,6 @@ final class Console: ObservableObject {
         shelf.replace(examples)
         shelf.select(examples[0].key)
         progress = WorkProgress(8, of: 12)
-        lastUpdate = Date()
         hint = "离线示例 · 可切换会话，或播放 12 项测试。"
         publish(force: true)
     }
@@ -184,22 +207,17 @@ final class Console: ObservableObject {
         diagnostics = []
         monitorOnly = monitor || pinnedSocket != nil
         live = true
-        lastUpdate = Date()
-        lastData = Date()
         hint = "正在读取本机 Agent 会话…"
         publish(force: true)
         let local = makeSource?() ?? (monitorOnly ? AgentBridge.monitor(codexSocket: pinnedSocket) : AgentBridge())
         bridge = local
-        // The pinned, Codex-only observer keeps one local proxy open. Avoid
-        // launching a second CLI at this cadence in the general desktop mode.
-        let cadence: Duration = (local as? AgentBridge)?.codexOnly == true ? .milliseconds(250) : .seconds(2)
-        poll = Task { [weak self] in
-            while !Task.isCancelled {
-                let sessions = await local.sessions()
-                let notes = await local.diagnostics()
-                guard !Task.isCancelled, self?.bridge === local else { return }
-                self?.accept(sessions, notes: notes)
-                do { try await Task.sleep(for: cadence) } catch { return }
+        subscription = Task { [weak self] in
+            for await change in await local.updates() {
+                guard let self, !Task.isCancelled, self.bridge === local else { return }
+                switch change {
+                case let .snapshot(rows, notes): self.accept(rows, notes: notes)
+                case .alive: self.markPresent()
+                }
             }
         }
     }
@@ -213,7 +231,7 @@ final class Console: ObservableObject {
             if safe.provider == .claude { safe.quota = nil }
             return safe
         } : sessions)
-        lastUpdate = Date()
+        markPresent()
         if diagnostics != notes { diagnostics = notes }
         if previous?.key != selected?.key {
             let interrupted = requesting ? "额度查询过程中连接已变化。" : quotaIssue
@@ -235,12 +253,19 @@ final class Console: ObservableObject {
             }
             hint = phase == .approval ? "有待授权操作，请回到原窗口确认。" : phase.title
         }
+        if let draft, draft.target(in: shelf, now: Date()) == nil {
+            self.draft = nil
+            hint = "原会话已变化或草稿已过期。"
+        }
         publish()
+        didAcceptSnapshot?()
     }
 
     private func closeBridge() {
-        poll?.cancel()
-        poll = nil
+        subscription?.cancel()
+        subscription = nil
+        stale?.cancel()
+        stale = nil
         if let bridge {
             bridge.revokePulse()
             Task { await bridge.shutdown() }

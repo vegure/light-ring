@@ -130,14 +130,28 @@ struct PushToTalk: View {
 struct VirtualRing: View {
     @ObservedObject var model: Console
     @Environment(\.accessibilityReduceMotion) private var reduced
+    @StateObject private var exposure = RingVisibility.Exposure()
     var pausedAt: UInt32?
     var body: some View {
+        let frame = model.frame
         ZStack {
-            TimelineView(.animation(minimumInterval: reduced ? 0.4 : 1/24, paused: pausedAt != nil)) { tick in
-                let t = UInt32(truncatingIfNeeded: Int(max(0, tick.date.timeIntervalSince(model.began)) * 1000))
-                RingFace(snapshot: model.frame, ms: pausedAt ?? t, cap: model.cap, held: model.listening != nil)
+            if let pausedAt {
+                RingFace(snapshot: frame, ms: pausedAt, cap: model.cap, held: model.listening != nil)
+            } else if !exposure.visible {
+                Color.clear
+            } else if let clock = RingTimeline(frame: frame, began: model.began, cap: model.cap, reduced: reduced) {
+                TimelineView(clock) { tick in
+                    RingFace(snapshot: frame, ms: clock.milliseconds(at: tick.date),
+                             cap: model.cap, held: model.listening != nil)
+                }
+                .id(clock)
+            } else {
+                RingFace(snapshot: frame, ms: 0, cap: model.cap, held: model.listening != nil)
             }
             PushToTalk(model: model)
+        }
+        .background {
+            if pausedAt == nil { RingVisibility(visible: $exposure.visible).allowsHitTesting(false) }
         }
         .aspectRatio(1, contentMode: .fit)
     }

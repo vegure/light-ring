@@ -163,18 +163,20 @@ enum LiveCheck {
         } else {
             bridge = AgentBridge.monitor(codexSocket: url)
         }
-        let model = Console(automate: false, pinnedSocket: targets == nil ? nil : url) { bridge }
         guard await bridge.beginObservation() else {
             log("observer heartbeat unavailable")
             await bridge.shutdown()
-            model.stop()
             return 2
         }
+        let model = Console(automate: targets != nil, pinnedSocket: targets == nil ? nil : url) { bridge }
         model.connect(monitor: true)
         log("observer ready")
         let completed: Bool
         if let targets {
             completed = await TurnCheck.run(model, targets: targets)
+            let counts = await bridge.observationCounts()
+            log("turns events service=\(counts.serviceEvents) files=\(counts.fileEvents) reads=\(counts.codexReads)" +
+                " maintenance=\(counts.maintenanceReads) presence=\(counts.pulses) otherCLI=\(counts.claudeLaunches)")
         } else {
             completed = await exercise(model, mode: mode)
         }

@@ -1,9 +1,11 @@
 import Foundation
 
-final class ClaudeClient: Sendable {
+/// The cache and one-shot calls are confined to the same CLI queue.
+final class ClaudeClient: @unchecked Sendable {
     private let queue = SerialCLI(.claude)
     private let executable: URL?
     private let folder: BridgeFolder
+    private var lastCLI: [String: AgentSession]?
 
     init(_ config: ClientConfig) {
         executable = config.claude
@@ -41,14 +43,21 @@ final class ClaudeClient: Sendable {
         }?.session.quota
     }
 
-    private func snapshot(_ deadline: Deadline) -> (SessionList, [String: String]) {
-        let active = try? list(deadline)
+    private func snapshot(_ deadline: Deadline, localOnly: Bool = false) -> (SessionList, [String: String]) {
+        // An atomic Mod heartbeat does not warrant starting another process.
+        // Discovery and pre-delivery checks still require a fresh CLI result.
+        if !localOnly { lastCLI = try? list(deadline) }
+        let active = lastCLI
         var rows = active ?? [:]
         let local = folder.records(for: .claude, now: Date())
         let grouped = Dictionary(grouping: local, by: { $0.session.id })
         var leases = [String: String]()
-        for entry in local where entry.kind == "hook" && rows[entry.session.id] == nil {
-            rows[entry.session.id] = entry.session
+        for entry in local where entry.kind == "hook" {
+            let id = entry.session.id
+            if rows[id] == nil || (localOnly && rows[id]?.phase != .approval &&
+                entry.session.updatedAt > (rows[id]?.updatedAt ?? .distantPast)) {
+                rows[id] = entry.session
+            }
         }
         for entry in local where entry.kind == "mod" {
             let id = entry.session.id
@@ -79,11 +88,18 @@ final class ClaudeClient: Sendable {
             (executable == nil ? "Claude · 未找到 CLI" : "Claude · 本机会话查询不可用")
         let mods = local.filter { $0.kind == "mod" }.count
         let note = mods > 0 ? "Claude · Mod 已连接 \(mods) 个会话" : detail
-        return (SessionList(rows: Array(rows.values), diagnostic: note), leases)
+        let expiry = local.compactMap { item -> Date? in
+            switch item.kind {
+            case "mod": return item.session.updatedAt + 8
+            case "hook": return item.session.updatedAt + 45
+            default: return nil
+            }
+        }.min()
+        return (SessionList(rows: Array(rows.values), diagnostic: note, expires: expiry), leases)
     }
 
-    func sessions() async -> SessionList {
-        (try? await queue.perform { [self] deadline in snapshot(deadline).0 }) ??
+    func sessions(localOnly: Bool = false) async -> SessionList {
+        (try? await queue.perform { [self] deadline in snapshot(deadline, localOnly: localOnly).0 }) ??
             SessionList(rows: [], diagnostic: "Claude · 已断开")
     }
 

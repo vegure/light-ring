@@ -46,6 +46,8 @@ private final class CLITicket<Value: Sendable>: @unchecked Sendable {
 /// A cancelled/replaced connection must not launch a command still waiting on a queue.
 final class SerialCLI: @unchecked Sendable {
     private let queue: DispatchQueue
+    // Pipe readiness and request/response handling must have one reader.
+    var ioQueue: DispatchQueue { queue }
     private let lock = NSLock()
     private var closed = false
 
@@ -61,10 +63,14 @@ final class SerialCLI: @unchecked Sendable {
             try await withCheckedThrowingContinuation { continuation in
                 guard ticket.attach(continuation) else { return }
                 let latestStart = DispatchTime.now() + waitSeconds
-                DispatchQueue.global().asyncAfter(deadline: latestStart) { [weak ticket] in
-                    ticket?.reject(.timeout)
-                }
+                // Cancel this alarm as soon as the serial queue takes the job.
+                // A completed refresh should not wake the app ten seconds later.
+                let alarm = DispatchSource.makeTimerSource(queue: .global())
+                alarm.setEventHandler { [weak ticket] in ticket?.reject(.timeout) }
+                alarm.schedule(deadline: latestStart)
+                alarm.activate()
                 queue.async { [weak self] in
+                    alarm.cancel()
                     if DispatchTime.now() >= latestStart { ticket.reject(.timeout); return }
                     let deadline = Deadline(seconds, closed: { [weak self] in self?.isClosed ?? true })
                     guard let continuation = ticket.begin(deadline) else { return }
@@ -195,6 +201,22 @@ final class ClientProcess {
 
     deinit { close() }
     var isRunning: Bool { !retired && process.isRunning }
+    var hasBufferedOutput: Bool { !buffer.isEmpty }
+
+    /// Dispatch owns the duplicate until its cancellation handler runs. The
+    /// original descriptor remains the sole reader, including for partial frames.
+    func duplicateForReadSource() throws -> Int32 {
+        guard !retired else { throw BridgeError.disconnected }
+        let fd = output.fileHandleForReading.fileDescriptor
+        let flags = fcntl(fd, F_GETFL)
+        guard flags >= 0, fcntl(fd, F_SETFL, flags | O_NONBLOCK) != -1 else {
+            throw BridgeError.unavailable
+        }
+        let copy = fcntl(fd, F_DUPFD_CLOEXEC, 0)
+        guard copy >= 0 else { throw BridgeError.unavailable }
+        return copy
+    }
+
     func close() {
         guard !retired else { return }
         retired = true
@@ -220,19 +242,23 @@ final class ClientProcess {
         }
     }
 
-    private func fill(until deadline: Deadline) throws {
+    @discardableResult
+    private func fill(until deadline: Deadline, wait: Bool = true) throws -> Bool {
         guard !eof else { throw BridgeError.disconnected }
         let fd = output.fileHandleForReading.fileDescriptor
-        try deadline.wait(fd, POLLIN)
+        if wait { try deadline.wait(fd, POLLIN) }
+        else { try deadline.check() }
         var data = [UInt8](repeating: 0, count: 16384)
         let count = Darwin.read(fd, &data, data.count)
-        if count == 0 { eof = true; return }
+        if count == 0 { eof = true; return true }
         if count < 0 {
-            if errno == EINTR || errno == EAGAIN { return }
+            if errno == EINTR { return true }
+            if errno == EAGAIN { return false }
             throw BridgeError.disconnected
         }
         guard buffer.count + count <= maxBytes else { throw BridgeError.invalidSnapshot }
         buffer.append(data, count: count)
+        return true
     }
 
     func next(through separator: Data, until deadline: Deadline) throws -> Data {
@@ -246,9 +272,13 @@ final class ClientProcess {
         }
     }
 
-    func next(count: Int, until deadline: Deadline) throws -> Data {
+    /// A readiness callback may end in the middle of a frame. Leave all bytes
+    /// intact until the requested field is present and return on EAGAIN.
+    func next(count: Int, until deadline: Deadline, wait: Bool = true) throws -> Data? {
         guard (0...maxBytes).contains(count) else { throw BridgeError.invalidSnapshot }
-        while buffer.count < count { try fill(until: deadline) }
+        while buffer.count < count {
+            if try !fill(until: deadline, wait: wait), !wait { return nil }
+        }
         defer { buffer.removeFirst(count) }
         return Data(buffer.prefix(count))
     }

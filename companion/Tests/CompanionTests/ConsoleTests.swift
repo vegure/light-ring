@@ -19,7 +19,11 @@ private actor LocalSessions: SessionSource {
         }
         return rows
     }
-    func diagnostics() -> [String] { ["Test"] }
+    func updates() -> AsyncStream<SessionUpdate> {
+        let rows = sessions()
+        return AsyncStream { $0.yield(.snapshot(rows, ["Test"])) }
+    }
+    func resetFeed() {}
     func refreshQuota(for session: AgentSession) async throws -> Quota? {
         queries.append(session.provider)
         if timeout { throw BridgeError.timeout }

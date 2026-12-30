@@ -28,7 +28,7 @@ struct BridgeFolder: Sendable {
 
     // The heartbeat also controls the Mod's capabilities. A second instance
     // must never upgrade or downgrade an active observer in another window.
-    private func withOwnerLock(readOnly: Bool = false, _ operation: (URL, Bool, Bool) throws -> Void) throws {
+    private func withOwnerLock(readOnly: Bool = false, _ operation: (URL, Bool, Bool, Int32?) throws -> Void) throws {
         let directory = open(url.path, O_RDONLY | O_DIRECTORY | O_NOFOLLOW)
         guard directory >= 0 else { throw BridgeError.unavailable }
         defer { Darwin.close(directory) }
@@ -44,7 +44,7 @@ struct BridgeFolder: Sendable {
         let fd = open(file.path, O_RDONLY | O_NOFOLLOW | O_NONBLOCK)
         if fd < 0 {
             guard errno == ENOENT else { throw BridgeError.unavailable }
-            return try operation(file, false, false)
+            return try operation(file, false, false, nil)
         }
         defer { Darwin.close(fd) }
         var info = stat()
@@ -55,7 +55,7 @@ struct BridgeFolder: Sendable {
         guard n >= 0 else { throw BridgeError.unavailable }
         let time = Double(info.st_mtimespec.tv_sec) + Double(info.st_mtimespec.tv_nsec) / 1e9
         let fresh = Date().timeIntervalSince1970 - time < 12
-        try operation(file, Data(data.prefix(n)) == pulseData, fresh)
+        try operation(file, Data(data.prefix(n)) == pulseData, fresh, fd)
     }
 
     func pulse() throws {
@@ -66,9 +66,15 @@ struct BridgeFolder: Sendable {
         if !files.fileExists(atPath: url.path) {
             try files.createDirectory(at: url, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
         }
-        try withOwnerLock { file, owned, fresh in
+        try withOwnerLock { file, owned, fresh, fd in
             guard owned || !fresh else { throw BridgeError.unavailable }
-            try pulseData.write(to: file, options: .atomic)
+            if owned, let fd {
+                // Renew the locked inode in place. No rename or directory
+                // mutation on each heartbeat, and no write through a symlink.
+                guard futimes(fd, nil) == 0 else { throw BridgeError.unavailable }
+            } else {
+                try pulseData.write(to: file, options: .atomic)
+            }
         }
     }
 
@@ -77,7 +83,7 @@ struct BridgeFolder: Sendable {
         lifetime.lock.lock()
         defer { lifetime.lock.unlock() }
         lifetime.ended = true
-        try? withOwnerLock { file, owned, _ in
+        try? withOwnerLock { file, owned, _, _ in
             if owned { try files.removeItem(at: file) }
         }
     }
@@ -85,7 +91,7 @@ struct BridgeFolder: Sendable {
     func hasCurrentPulse() -> Bool {
         guard !observeOnly else { return false }
         var current = false
-        try? withOwnerLock(readOnly: true) { _, owned, fresh in current = owned && fresh }
+        try? withOwnerLock(readOnly: true) { _, owned, fresh, _ in current = owned && fresh }
         return current
     }
 

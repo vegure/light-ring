@@ -11,6 +11,7 @@ struct CodexActivity {
     private var lastHook = Date.distantPast
     private var closed: Date?
     private var result: (phase: AgentPhase, at: Date)?
+    var endedAt: Date? { result?.at }
 
     init(since: Date) {
         sampled = since
