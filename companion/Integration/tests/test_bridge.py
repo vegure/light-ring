@@ -9,6 +9,7 @@ import subprocess
 import tempfile
 import time
 import unittest
+import uuid
 from unittest import mock
 
 HELPER = Path(__file__).resolve().parents[1] / "ClaudeMod" / "bridge.py"
@@ -101,6 +102,31 @@ class HookAdapter(unittest.TestCase):
             with mock.patch.object(os, "open", wraps=os.open) as opened:
                 receive(SID, lease, SID.upper())
                 self.assertEqual([call.args[0] for call in opened.call_args_list], [pulse])
+
+    def test_turn_reference_is_local_to_one_observation(self):
+        active = self.path / "active"
+        active.write_text("observe:" + SID.upper())
+        row = dict(self.record, turn_id="private-turn", prompt="not part of status")
+        self.run_cli("hook", "codex", row=row)
+        file, = self.records()
+        first = json.loads(file.read_text())["turn"]
+        start = json.loads(file.read_text())["at"]
+        self.run_cli("hook", "codex", row=dict(row, hook_event_name="PermissionRequest",
+                                              tool_input="do not keep"))
+        row.update(hook_event_name="Stop", last_assistant_message="do not keep")
+        self.run_cli("hook", "codex", row=row)
+        saved = json.loads(file.read_text())
+        self.assertEqual(set(saved), {"id", "kind", "event", "at", "turn", "beganAt"})
+        self.assertEqual(saved["turn"], first)
+        self.assertEqual(saved["beganAt"], start)
+        self.assertNotIn("private-turn", file.read_text())
+        self.run_cli("hook", "codex", row=dict(row, turn_id="next"))
+        self.assertNotEqual(first, json.loads(file.read_text())["turn"])
+        self.assertNotIn("beganAt", json.loads(file.read_text()))
+        active.write_text("observe:" + str(uuid.uuid4()).upper())
+        self.run_cli("hook", "codex", row=row)
+        self.assertNotEqual(first, json.loads(file.read_text())["turn"])
+        self.assertNotIn("beganAt", json.loads(file.read_text()))
 
     def test_codex_compact_keeps_current_state_and_session_end_clears_it(self):
         (self.path / "active").write_text("observe:" + SID.upper())

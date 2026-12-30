@@ -108,6 +108,35 @@ def status_observation(row, limits):
     row.update(kind="status", rate_limits=limits)
 
 
+def codex_turn(row, generation, turn):
+    """Link a terminal Hook to an observed start, even between two polls."""
+    if not isinstance(turn, str) or not 0 < len(turn) <= 128:
+        return
+    # The marker cannot link turns across sessions or Companion lifetimes.
+    row["turn"] = str(uuid.uuid5(uuid.UUID(generation[-36:]), row["id"] + "/" + turn))
+    if row["event"] in ("UserPromptSubmit", "PostToolUse", "PermissionRequest"):
+        row["beganAt"] = row["at"]
+    if row["event"] in ("UserPromptSubmit", "SessionStart", "SessionEnd"):
+        return
+    path = ROOT / f"codex-hook-{row['id']}.json"
+    try:
+        fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        try:
+            meta = os.fstat(fd)
+            if not stat.S_ISREG(meta.st_mode) or meta.st_uid != os.getuid() or not 0 < meta.st_size <= 4096:
+                return
+            prior = json.loads(os.read(fd, 4096))
+        finally:
+            os.close(fd)
+    except (ValueError, OSError):
+        return
+    if not isinstance(prior, dict) or prior.get("kind") != "hook" or prior.get("id") != row["id"]:
+        return
+    began = prior.get("beganAt")
+    if prior.get("turn") == row["turn"] and type(began) in (float, int) and 0 < began <= row["at"]:
+        row["beganAt"] = began
+
+
 def observe(status, provider):
     size = 1024 * 1024
     raw = sys.stdin.buffer.read(size + 1)
@@ -142,6 +171,8 @@ def observe(status, provider):
         if provider == "codex" and event == "SessionStart" and data.get("source") == "compact":
             return
         row.update(kind="hook", event=event)
+        if provider == "codex" and generation:
+            codex_turn(row, generation, data.get("turn_id"))
         if writable(generation):
             row["folder"] = Path(data.get("cwd") or "").name[:28]
     if generation and heartbeat() == generation:

@@ -24,6 +24,7 @@ final class CodexRPC {
     private var requestID = 0
     private(set) var newLimits: Object?
     private(set) var accountRevision = 0
+    private var activity = Set<String>()
 
     /// Foundation may shorten /private/tmp to /tmp, so compare canonical
     /// POSIX paths and check permissions on the actual directories.
@@ -75,6 +76,13 @@ final class CodexRPC {
         return newLimits
     }
 
+    // A short turn can start and return to idle between metadata snapshots.
+    // A broadcast witnesses activity only. It cannot prove how the turn ended.
+    func takeActivity() -> Set<String> {
+        defer { activity.removeAll() }
+        return activity
+    }
+
     func requireCurrentThread(_ id: String, _ deadline: Deadline) throws {
         let result = try request("thread/list", [
             "includedThreadIds": [id], "limit": 1, "currentAccountOnly": true,
@@ -111,7 +119,12 @@ final class CodexRPC {
             }
             if let event = object["method"] as? String {
                 // Do not answer server requests for other clients or handle authorization.
-                if event == "account/rateLimits/updated", let params = object["params"] as? Object,
+                if event == "thread/status/changed", shared, object["id"] == nil,
+                   let params = object["params"] as? Object, activity.count < 64,
+                   let id = Snapshot.uuid(params["threadId"]),
+                   (params["status"] as? Object)?["type"] as? String == "active" {
+                    activity.insert(id)
+                } else if event == "account/rateLimits/updated", let params = object["params"] as? Object,
                    let limits = params["rateLimits"] as? Object, limits["limitId"] as? String == "codex" {
                     newLimits = params
                 } else if event == "account/updated" {
@@ -123,6 +136,7 @@ final class CodexRPC {
                     if let params = object["params"] as? Object,
                        params["reason"] as? String == "workspaceRoutingReady" { continue }
                     newLimits = nil
+                    activity.removeAll()
                     accountRevision += 1
                 }
                 continue

@@ -131,6 +131,7 @@ struct ClientConfig: Sendable {
     var observeOnly = false
     var monitoring = false
     var monitorSocket: URL?
+    var turnTargets: Set<String>?
     var desktopNetwork: (@Sendable (Deadline) -> [String: String])?
     var folder: BridgeFolder {
         BridgeFolder(url: state, generation: generation, connectedAt: connectedAt, observeOnly: observeOnly,

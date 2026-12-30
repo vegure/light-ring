@@ -190,13 +190,16 @@ final class Console: ObservableObject {
         publish(force: true)
         let local = makeSource?() ?? (monitorOnly ? AgentBridge.monitor(codexSocket: pinnedSocket) : AgentBridge())
         bridge = local
+        // The pinned, Codex-only observer keeps one local proxy open. Avoid
+        // launching a second CLI at this cadence in the general desktop mode.
+        let cadence: Duration = (local as? AgentBridge)?.codexOnly == true ? .milliseconds(250) : .seconds(2)
         poll = Task { [weak self] in
             while !Task.isCancelled {
                 let sessions = await local.sessions()
                 let notes = await local.diagnostics()
                 guard !Task.isCancelled, self?.bridge === local else { return }
                 self?.accept(sessions, notes: notes)
-                do { try await Task.sleep(for: .seconds(2)) } catch { return }
+                do { try await Task.sleep(for: cadence) } catch { return }
             }
         }
     }

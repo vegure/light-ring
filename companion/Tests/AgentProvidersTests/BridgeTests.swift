@@ -16,7 +16,7 @@ private struct Lab {
     let bridge: AgentBridge
 
     init(shared: Bool = false, noCodex: Bool = false, observeOnly: Bool = false, monitoring: Bool = false,
-         desktop: Bool = false) throws {
+         desktop: Bool = false, socket: URL? = nil, targets: Set<String>? = nil) throws {
         dir = FileManager.default.temporaryDirectory.appendingPathComponent("ring-test-" + UUID().uuidString)
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: false)
         cli = dir.appendingPathComponent("fixture")
@@ -24,7 +24,8 @@ private struct Lab {
         try FileManager.default.copyItem(at: integration.appendingPathComponent("tests/fake_cli.py"), to: cli)
         try FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: cli.path)
         var config = ClientConfig(codex: noCodex ? nil : cli, claude: cli, state: state,
-                                  observeOnly: observeOnly, monitoring: monitoring)
+                                  observeOnly: observeOnly, monitoring: monitoring, monitorSocket: socket,
+                                  turnTargets: targets)
         if desktop {
             config.desktopNetwork = { _ in ["HTTPS_PROXY": "http://localhost:44555", "INTERNAL": "omitted"] }
         }
@@ -34,6 +35,7 @@ private struct Lab {
     }
 
     func mark(_ name: String) throws { try Data().write(to: dir.appendingPathComponent(name)) }
+    func unmark(_ name: String) throws { try FileManager.default.removeItem(at: dir.appendingPathComponent(name)) }
     func read(_ name: String) -> String { (try? String(contentsOf: dir.appendingPathComponent(name), encoding: .utf8)) ?? "" }
 
     func hook(_ name: String, _ row: Object) throws {
@@ -107,20 +109,8 @@ struct AgentProvidersTests {
         try files.createDirectory(at: target, withIntermediateDirectories: false, attributes: [.posixPermissions: 0o700])
         let socketFile = target.appendingPathComponent("service.sock")
         let entry = dir.appendingPathComponent("published.sock")
-        let fd = socket(AF_UNIX, SOCK_STREAM, 0)
-        try #require(fd >= 0)
+        let fd = try bindSocket(socketFile)
         defer { Darwin.close(fd) }
-        var address = sockaddr_un()
-        address.sun_family = sa_family_t(AF_UNIX)
-        let length = MemoryLayout<sockaddr_un>.size
-        address.sun_len = UInt8(length)
-        try #require(socketFile.path.utf8.count + 1 < MemoryLayout.size(ofValue: address.sun_path))
-        withUnsafeMutableBytes(of: &address.sun_path) { $0.copyBytes(from: socketFile.path.utf8) }
-        let bound = withUnsafePointer(to: &address) { addr in
-            addr.withMemoryRebound(to: sockaddr.self, capacity: 1) { Darwin.bind(fd, $0, socklen_t(length)) }
-        }
-        try #require(bound == 0)
-        try files.setAttributes([.posixPermissions: 0o600], ofItemAtPath: socketFile.path)
         try files.createSymbolicLink(at: entry, withDestinationURL: socketFile)
         for path in [entry.path, "/tmp/" + name + "/published.sock", socketFile.path] {
             #expect(try CodexRPC.socketPath(URL(fileURLWithPath: path)) == socketFile.path)
@@ -131,6 +121,112 @@ struct AgentProvidersTests {
             try files.setAttributes([.posixPermissions: 0o700], ofItemAtPath: changed.path)
         }
         #expect(throws: RPCFailure.self) { try CodexRPC.socketPath(target) }
+    }
+
+    private func bindSocket(_ socketFile: URL) throws -> Int32 {
+        let fd = socket(AF_UNIX, SOCK_STREAM, 0)
+        try #require(fd >= 0)
+        var boundOK = false
+        defer { if !boundOK { Darwin.close(fd) } }
+        var address = sockaddr_un()
+        address.sun_family = sa_family_t(AF_UNIX)
+        let length = MemoryLayout<sockaddr_un>.size
+        address.sun_len = UInt8(length)
+        try #require(socketFile.path.utf8.count + 1 < MemoryLayout.size(ofValue: address.sun_path))
+        withUnsafeMutableBytes(of: &address.sun_path) { $0.copyBytes(from: socketFile.path.utf8) }
+        let bound = withUnsafePointer(to: &address) { addr in
+            addr.withMemoryRebound(to: sockaddr.self, capacity: 1) { Darwin.bind(fd, $0, socklen_t(length)) }
+        }
+        try #require(bound == 0)
+        try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: socketFile.path)
+        boundOK = true
+        return fd
+    }
+
+    @Test func twoTurnObserverRejectsOtherRootsBeforeReadingAndDoesNotQuery() async throws {
+        // Keep sockaddr_un short on systems with a long per-user TMPDIR.
+        let dir = URL(fileURLWithPath: "/tmp", isDirectory: true).resolvingSymlinksInPath()
+            .appendingPathComponent("lr-" + UUID().uuidString)
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: false,
+                                                attributes: [.posixPermissions: 0o700])
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let path = dir.appendingPathComponent("service.sock")
+        let fd = try bindSocket(path)
+        defer { Darwin.close(fd) }
+        for mode in ["extra-root", "more-roots", "wrong-pair", "two"] {
+            let targets: Set<String> = [first, mode == "wrong-pair" ? UUID().uuidString.lowercased() : second]
+            let lab = try Lab(shared: true, monitoring: true, socket: path, targets: targets)
+            try lab.mark("empty")
+            try lab.mark(mode)
+            #expect(await lab.bridge.beginObservation())
+            let other = UUID().uuidString.lowercased()
+            try lab.hook("codex-hook-\(other)", ["id":other, "kind":"hook", "event":"UserPromptSubmit",
+                                                 "at":Date().timeIntervalSince1970])
+            let rows = await lab.bridge.sessions()
+            if mode == "two" {
+                #expect(Set(rows.map(\.id)) == targets && rows.allSatisfy { !$0.canSend })
+                #expect(lab.read("metadata") == "11")
+                let target = try #require(rows.first)
+                #expect(try await lab.bridge.refreshQuota(for: target) == nil)
+                await #expect(throws: BridgeError.rejected) { try await lab.bridge.send("example", to: target) }
+            } else {
+                #expect(rows.isEmpty && lab.read("metadata").isEmpty)
+            }
+            for counter in ["claude", "quota", "delivery", "index-load"] {
+                #expect(lab.read(counter).isEmpty)
+            }
+            await lab.finish()
+        }
+    }
+
+    @Test func directRootHooksAndActivityBroadcastRespectPhaseAndBinding() async throws {
+        let lab = try Lab(shared: true, monitoring: true)
+        try lab.mark("empty")
+        try lab.mark("terminal")
+        func session(_ id: String) async throws -> AgentSession {
+            let rows = await lab.bridge.sessions()
+            return try #require(rows.first { $0.provider == .codex && $0.id == id })
+        }
+        let idle = try await session(second)
+        #expect(idle.phase == .idle)
+        let marker = UUID().uuidString
+        let start = Date().timeIntervalSince1970
+        func emit(_ id: String, _ event: String, _ tag: String) throws {
+            try lab.hook("codex-hook-\(id)", ["id":id, "kind":"hook", "event":event,
+                       "at":Date().timeIntervalSince1970, "turn":tag, "beganAt":start])
+        }
+        try lab.mark("active-two")
+        try emit(second, "UserPromptSubmit", marker)
+        let busy = try await session(second)
+        #expect(busy.phase == .running && busy.binding == idle.binding && busy.label == idle.label)
+        try lab.mark("approval")
+        try emit(second, "PermissionRequest", marker)
+        #expect(try await session(second).phase == .approval)
+        try emit(second, "Interrupt", marker)
+        #expect(try await session(second).phase == .approval)
+        try lab.unmark("active-two")
+        let ended = try await session(second)
+        #expect(ended.phase == .stopped && ended.binding == idle.binding && !ended.canSend)
+        try lab.unmark("empty")
+        let indexed = try await session(second)
+        #expect(indexed.binding == idle.binding && indexed.label == idle.label)
+        await lab.finish()
+    }
+
+    @Test func quickTurnNeedsActivityAndATaggedStart() async throws {
+        let lab = try Lab(shared: true, monitoring: true)
+        try lab.mark("empty")
+        _ = await lab.bridge.sessions()
+        let start = Date().timeIntervalSince1970
+        try lab.mark("broadcast")
+        for id in [first, second] {
+            try lab.hook("codex-hook-\(id)", ["id":id, "kind":"hook", "event":"Stop",
+                         "at":Date().timeIntervalSince1970, "turn":UUID().uuidString, "beganAt":start])
+        }
+        let rows = await lab.bridge.sessions().filter { $0.provider == .codex }
+        #expect(rows.first { $0.id == first }?.phase == .success)
+        #expect(rows.first { $0.id == second }?.phase == .idle)
+        await lab.finish()
     }
 
     @Test func sameOwnerRoutingIsNotASignOut() async throws {

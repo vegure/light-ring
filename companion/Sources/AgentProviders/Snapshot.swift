@@ -70,6 +70,11 @@ enum Snapshot {
         return result
     }
 
+    static func isRoot(_ row: Object, id: String) -> Bool {
+        uuid(row["sessionId"]) == id && row["parentThreadId"] as? String == nil
+            && row["forkedFromId"] as? String == nil && row["attachedToThreadId"] as? String == nil
+    }
+
     static func codex(_ row: Object, now: Date, shared: Bool) -> AgentSession? {
         guard let id = uuid(row["id"]) else { return nil }
         // A new stdio instance cannot observe arbitrary existing Desktop/IDE turns.
@@ -77,8 +82,7 @@ enum Snapshot {
         let direct = (row["canAcceptDirectInput"] as? NSNumber).map {
             CFGetTypeID($0) == CFBooleanGetTypeID() && $0.boolValue
         } ?? false
-        let root = uuid(row["sessionId"]) == id && row["parentThreadId"] as? String == nil
-            && row["forkedFromId"] as? String == nil && row["attachedToThreadId"] as? String == nil
+        let root = isRoot(row, id: id)
         var result = AgentSession(id: id, provider: .codex, label: label(row["cwd"], fallback: "Codex"),
                                   phase: phase, updatedAt: now,
                                   canSend: shared && direct && root && (phase == .running || phase == .idle))

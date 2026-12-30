@@ -162,6 +162,7 @@ def main():
         for name in files:
             need((resources / name).read_bytes() == (ROOT / "companion/Integration/ClaudeMod" / name).read_bytes(),
                  "embedded integration drift: " + name)
+        run(["/usr/bin/python3", "-I", "-B", "companion/Integration/tests/test_turn_replay.py"], 90)
         with tempfile.TemporaryDirectory(prefix="ring-screen-") as tmp:
             image = Path(tmp) / "sample.png"
             run([app / "Contents/MacOS/LightRing", "--snapshot", image], 30)

@@ -10,13 +10,13 @@ import SwiftUI
 @MainActor
 enum LiveCheck {
     enum Mode: String {
-        case codex, shared, hooks, claude, combined, project
+        case codex, shared, hooks, claude, combined, project, turns
         var needsMod: Bool { self == .claude || self == .combined || self == .project }
-        var needsSocket: Bool { self == .shared || self == .combined }
+        var needsSocket: Bool { self == .shared || self == .combined || self == .turns }
         var needsHook: Bool { self == .hooks || self == .project }
     }
 
-    private static func log(_ line: String) {
+    static func log(_ line: String) {
         print("LightRing · " + line)
         fflush(stdout)
     }
@@ -54,7 +54,7 @@ enum LiveCheck {
         return rep.pixelsWide >= 1030 && rep.pixelsHigh >= 710 && rep.bitmapData != nil
     }
 
-    private static func stage(_ m: Console, _ row: AgentSession) -> Bool {
+    static func stage(_ m: Console, _ row: AgentSession) -> Bool {
         guard m.monitorOnly && m.live, !m.onAir, !m.sending, m.draft == nil,
               m.selected?.key == row.key, m.selected?.canSend == false,
               m.selected?.phase == row.phase, m.frame.packet[2] == row.phase.rawValue,
@@ -147,8 +147,23 @@ enum LiveCheck {
         guard let raw = args.first, let mode = Mode(rawValue: raw),
               args.count == (mode.needsSocket ? 2 : 1) else { return 64 }
         let url = mode.needsSocket ? URL(fileURLWithPath: args[1]) : nil
-        let bridge = AgentBridge.monitor(codexSocket: url)
-        let model = Console(automate: false) { bridge }
+        // Keep target identifiers off the command line. The controller owns
+        // both turns. This process only reads state and renders local frames.
+        let targets: TurnCheck.Targets?
+        if mode == .turns {
+            guard let pair = TurnCheck.Targets.readFromPipe() else {
+                log("turns requires two distinct target IDs on standard input")
+                return 64
+            }
+            targets = pair
+        } else { targets = nil }
+        let bridge: AgentBridge
+        if let targets, let url {
+            bridge = AgentBridge.monitorTurns(socket: url, first: targets.a, second: targets.b)
+        } else {
+            bridge = AgentBridge.monitor(codexSocket: url)
+        }
+        let model = Console(automate: false, pinnedSocket: targets == nil ? nil : url) { bridge }
         guard await bridge.beginObservation() else {
             log("observer heartbeat unavailable")
             await bridge.shutdown()
@@ -157,7 +172,12 @@ enum LiveCheck {
         }
         model.connect(monitor: true)
         log("observer ready")
-        let completed = await exercise(model, mode: mode)
+        let completed: Bool
+        if let targets {
+            completed = await TurnCheck.run(model, targets: targets)
+        } else {
+            completed = await exercise(model, mode: mode)
+        }
         let ownsPulse = await bridge.ownsObservation()
         if !ownsPulse { log("observer heartbeat unavailable") }
         let result = completed && ownsPulse

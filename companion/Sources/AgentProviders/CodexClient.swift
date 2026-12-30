@@ -12,6 +12,8 @@ final class CodexClient: @unchecked Sendable {
     private let executable: URL?
     private let desktopNetwork: (@Sendable (Deadline) -> [String: String])?
     private let monitorSocket: URL?
+    private let turnTargets: Set<String>?
+    private var codexOnly: Bool { turnTargets != nil }
     private let folder: BridgeFolder
     private var server: CodexRPC?
     private var retryProxy = Date.distantPast
@@ -21,12 +23,15 @@ final class CodexClient: @unchecked Sendable {
     private var binding = UUID()
     private var visible = Set<String>()
     private var index = Set<String>()
+    private var newRoots = Set<String>()
+    private var activity = [String: CodexActivity]()
     private var latestRequest = UUID()
 
     init(_ config: ClientConfig) {
         executable = config.codex
         desktopNetwork = config.desktopNetwork
         monitorSocket = config.monitoring ? config.monitorSocket : nil
+        turnTargets = config.turnTargets
         folder = config.folder
     }
 
@@ -50,11 +55,14 @@ final class CodexClient: @unchecked Sendable {
         accountRevision = 0
         visible.removeAll()
         index.removeAll()
+        newRoots.removeAll()
+        activity.removeAll()
         binding = UUID()
     }
 
     private func connection(_ deadline: Deadline) throws -> CodexRPC {
         guard let executable else { throw BridgeError.unavailable }
+        guard !codexOnly || monitorSocket != nil else { throw BridgeError.unavailable }
         if server?.running == false { clear() }
         if server?.shared != true && Date() >= retryProxy {
             retryProxy = Date().addingTimeInterval(monitorSocket == nil ? 45 : 2)
@@ -87,7 +95,16 @@ final class CodexClient: @unchecked Sendable {
     }
 
     private func list(_ server: CodexRPC, deadline: Deadline) throws -> [String: AgentSession] {
+        // Reading multiple roots is not atomic. A new Hook after the first
+        // read belongs to the next sample, even if this poll still sees idle.
+        let sampledAt = Date()
         var rows = [String: AgentSession]()
+        var roots = Set<String>()
+        let revision = server.accountRevision
+        if revision != accountRevision {
+            newRoots.removeAll()
+            activity.removeAll()
+        }
         var params: Object = ["limit": 12, "sortKey": "updated_at",
                               "currentAccountOnly": true, "useStateDbOnly": true]
         var loaded = Set<String>()
@@ -95,6 +112,12 @@ final class CodexClient: @unchecked Sendable {
             let result = try server.request("thread/loaded/list", ["limit": 32], deadline)
             guard let data = result["data"] as? [String] else { throw BridgeError.invalidSnapshot }
             loaded = Set(data.prefix(32).compactMap(Snapshot.uuid))
+            if let turnTargets {
+                guard data.count == 2, loaded.count == 2, loaded == turnTargets,
+                      result["nextCursor"] == nil || result["nextCursor"] is NSNull else {
+                    throw BridgeError.invalidSnapshot
+                }
+            }
             if !loaded.isEmpty {
                 params["includedThreadIds"] = loaded.sorted()
                 params["limit"] = 32
@@ -102,11 +125,17 @@ final class CodexClient: @unchecked Sendable {
         }
         // Keep only current-account indexed metadata. This avoids N+1 requests and
         // asks the store not to repair its database by scanning chat transcripts.
-        let response = try server.request("thread/list", params, deadline)
-        guard let list = response["data"] as? [Object] else { throw BridgeError.invalidSnapshot }
-        for row in list.prefix(32) {
-            guard let id = Snapshot.uuid(row["id"]), loaded.isEmpty || loaded.contains(id) else { continue }
-            rows[id] = Snapshot.codex(row, now: Date(), shared: loaded.contains(id))
+        newRoots.formIntersection(loaded)
+        // The dedicated turn observer reads only loaded ephemeral roots on
+        // the specified socket. It never opens the account's thread directory.
+        if !codexOnly && (monitorSocket == nil || !loaded.isEmpty) {
+            let response = try server.request("thread/list", params, deadline)
+            guard let list = response["data"] as? [Object] else { throw BridgeError.invalidSnapshot }
+            for row in list.prefix(32) {
+                guard let id = Snapshot.uuid(row["id"]), loaded.isEmpty || loaded.contains(id) else { continue }
+                rows[id] = Snapshot.codex(row, now: Date(), shared: loaded.contains(id))
+                if loaded.contains(id), Snapshot.isRoot(row, id: id) { roots.insert(id) }
+            }
         }
         index = Set(rows.keys)
         // The official state DB omits new empty and ephemeral sessions.
@@ -117,20 +146,42 @@ final class CodexClient: @unchecked Sendable {
             do {
                 response = try server.request("thread/read", ["threadId": id, "includeTurns": false], deadline)
             } catch BridgeError.unavailable { continue } // unloaded during the snapshot
-            guard let raw = response["thread"] as? Object, raw["parentThreadId"] as? String == nil,
-                  raw["forkedFromId"] as? String == nil, raw["attachedToThreadId"] as? String == nil,
+            guard let raw = response["thread"] as? Object, Snapshot.isRoot(raw, id: id),
                   var live = Snapshot.codex(raw, now: Date(), shared: true), live.id == id else { continue }
             if raw["ephemeral"] as? Bool != true {
                 // An interactive CLI can allocate a non-ephemeral root before
                 // its first turn. Do not expose any unindexed history/labels.
-                guard raw["ephemeral"] as? Bool == false, raw["preview"] as? String == "",
-                      Snapshot.uuid(raw["sessionId"]) == id, live.phase == .idle,
+                guard !codexOnly, raw["ephemeral"] as? Bool == false,
+                      newRoots.contains(id) || (raw["preview"] as? String == "" && live.phase == .idle),
                       let created = Snapshot.number(raw["createdAt"]),
                       (-2...600).contains(Date().timeIntervalSince1970 - created) else { continue }
-                live.label = "Codex · 新会话"
+                newRoots.insert(id)
             }
+            roots.insert(id)
             live.canSend = false
             rows[id] = live
+        }
+        guard server.accountRevision == revision else { throw BridgeError.expired }
+        newRoots.formIntersection(roots)
+        // Keep the display label stable when a fresh CLI root enters the
+        // index. Never change the binding or relax the delivery check for it.
+        for id in newRoots { rows[id]?.label = "Codex · 新会话" }
+        activity = activity.filter { roots.contains($0.key) }
+        let starts = server.takeActivity()
+        let records = roots.isEmpty ? [] : folder.records(for: .codex, now: sampledAt, only: roots)
+        for id in roots {
+            guard var row = rows[id], row.source == .shared else {
+                activity[id] = nil
+                continue
+            }
+            let hook = records.first { $0.kind == "hook" && $0.session.id == id }
+            let phase = activity[id, default: CodexActivity(since: sampledAt)].display(
+                row.phase, sawActivity: starts.contains(id), hook: hook, now: sampledAt)
+            if phase != row.phase {
+                row.phase = phase
+                row.canSend = false
+                rows[id] = row
+            }
         }
         visible = Set(rows.keys)
         if server.accountRevision != accountRevision {
@@ -168,7 +219,9 @@ final class CodexClient: @unchecked Sendable {
                 }
                 clear()
             }
-            for record in folder.records(for: .codex, now: Date()) where record.kind == "hook" {
+            // Never supplement a pinned endpoint with another client's Hooks.
+            let fallback = monitorSocket == nil && !codexOnly ? folder.records(for: .codex, now: Date()) : []
+            for record in fallback where record.kind == "hook" {
                 let id = record.session.id
                 if let value = rows[id], value.phase != .unknown { continue }
                 var session = record.session

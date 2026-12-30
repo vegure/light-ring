@@ -144,6 +144,13 @@ while True:
             reply({"method": "account/updated", "params": {}})
         if method == "thread/loaded/list":
             result = {"data": [one, two]}
+            if mode("extra-root"):
+                result["data"].append("aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee")
+            if mode("more-roots"):
+                result["nextCursor"] = "more"
+            if mode("broadcast"):
+                reply({"method": "thread/status/changed", "params": {
+                    "threadId": one, "status": {"type": "active", "activeFlags": []}}})
         elif method == "thread/read":
             assert packet["params"]["includeTurns"] is False
             result = {"thread": row(packet["params"]["threadId"])}
@@ -157,7 +164,11 @@ while True:
                         result["thread"]["ephemeral"] = False
                     if mode("child"):
                         result["thread"]["parentThreadId"] = one
+                if mode("active-one" if packet["params"]["threadId"] == one else "active-two"):
+                    flags = ["waitingOnApproval"] if mode("approval") else []
+                    result["thread"].update(status={"type": "active", "activeFlags": flags}, preview=private)
         elif method == "thread/list":
+            count("index-load")
             assert packet["params"]["limit"] <= 32
             assert packet["params"]["currentAccountOnly"] and packet["params"]["useStateDbOnly"]
             if packet["params"]["limit"] == 1:

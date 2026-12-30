@@ -95,13 +95,17 @@ struct BridgeFolder: Sendable {
         let lease: String?
         let quotaAt: Date?
         let invalidatedAt: Date?
+        var turn: String? = nil
+        var beganAt: Date? = nil
     }
 
-    func records(for provider: Provider, now: Date) -> [Record] {
+    func records(for provider: Provider, now: Date, only sessions: Set<String>? = nil) -> [Record] {
         guard privateDirectory, observeOnly || hasCurrentPulse(),
               let names = try? files.contentsOfDirectory(atPath: url.path) else { return [] }
         var rows = [Record]()
-        for name in names.filter({ $0.hasPrefix(provider.rawValue + "-") && $0.hasSuffix(".json") }).prefix(512) {
+        let allowed = sessions.map { ids in Set(ids.map { "\(provider.rawValue)-hook-\($0).json" }) }
+        for name in names.filter({ $0.hasPrefix(provider.rawValue + "-") && $0.hasSuffix(".json")
+            && (allowed?.contains($0) ?? true) }).prefix(512) {
             if monitoring && name.hasPrefix("claude-status-") { continue }
             let file = url.appendingPathComponent(name)
             let fd = open(file.path, O_RDONLY | O_NOFOLLOW | O_NONBLOCK)
@@ -139,6 +143,11 @@ struct BridgeFolder: Sendable {
                 continue
             }
             let date = Date(timeIntervalSince1970: at)
+            let turn = provider == .codex ? Snapshot.uuid(row["turn"]) : nil
+            let began = Snapshot.number(row["beganAt"]).flatMap { start -> Date? in
+                guard turn != nil, start > 0, start <= at else { return nil }
+                return Date(timeIntervalSince1970: start)
+            }
             let lease: String?
             var phase = AgentPhase.unknown
             if kind == "mod", provider == .claude {
@@ -148,12 +157,19 @@ struct BridgeFolder: Sendable {
                 lease = nil
                 if kind == "hook" {
                     switch row["event"] as? String {
-                    case "SessionStart", "Stop": phase = .idle
+                    case "SessionStart": phase = .idle
+                    case "Stop": phase = provider == .codex ? .success : .idle
                     case "StopFailure": phase = .failed
                     case "Interrupt": phase = .stopped
                     case "UserPromptSubmit", "PreToolUse", "PostToolUse": phase = .running
                     case "PermissionRequest": phase = .approval
                     default: continue
+                    }
+                    // A turn ending is a short indication, never a permanent
+                    // state or an assertion that the user's task was correct.
+                    if provider == .codex, [.stopped, .success, .failed].contains(phase),
+                       age > 8 || began.map({ observeOnly || $0 >= connectedAt }) != true {
+                        phase = .idle
                     }
                 }
             }
@@ -173,7 +189,8 @@ struct BridgeFolder: Sendable {
                                        canSend: allowsDelivery && lease != nil && phase == .idle && permitted)
             session.source = kind == "mod" ? .mod : .hook
             rows.append(Record(session: session, kind: kind, lease: lease,
-                               quotaAt: observed, invalidatedAt: cleared))
+                               quotaAt: observed, invalidatedAt: cleared,
+                               turn: turn, beganAt: began))
         }
         return rows.sorted { $0.session.updatedAt > $1.session.updatedAt }
     }

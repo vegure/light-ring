@@ -6,6 +6,7 @@ public actor AgentBridge {
     private let codex: CodexClient
     private let claude: ClaudeClient
     private let folder: BridgeFolder
+    public nonisolated let codexOnly: Bool
     private var inFlight: Task<[SessionList], Never>?
     private var latest = [AgentSession]()
     private var notes = [String]()
@@ -30,7 +31,18 @@ public actor AgentBridge {
         return AgentBridge(config: config)
     }
 
+    /// Only these two ephemeral roots on this socket. Never fall back to the
+    /// default profile, the account index, quota requests or another CLI.
+    public static func monitorTurns(socket: URL, first: UUID, second: UUID) -> AgentBridge {
+        var config = ClientConfig.system()
+        config.monitoring = true
+        config.monitorSocket = socket
+        config.turnTargets = [first.uuidString.lowercased(), second.uuidString.lowercased()]
+        return AgentBridge(config: config)
+    }
+
     init(config: ClientConfig) {
+        codexOnly = config.turnTargets != nil
         codex = CodexClient(config)
         claude = ClaudeClient(config)
         folder = config.folder
@@ -44,7 +56,8 @@ public actor AgentBridge {
             return ordered(results)
         }
         renewPulse()
-        let task = Task { [codex, claude] in
+        let task = Task { [codex, claude, codexOnly] in
+            if codexOnly { return [await codex.sessions()] }
             async let left = codex.sessions()
             async let right = claude.sessions()
             return await [left, right]
@@ -106,6 +119,8 @@ public actor AgentBridge {
     }
 
     public func refreshQuota(for session: AgentSession) async throws -> Quota? {
+        // The live turn observer only consumes lifecycle metadata.
+        guard !codexOnly else { return nil }
         let row = try bound(session)
         let quota: Quota?
         switch row.provider {

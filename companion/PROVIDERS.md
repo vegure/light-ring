@@ -39,6 +39,10 @@ helper="$mod/bridge.py"
 
 空窗口刚启动时，官方服务已可返回 `idle`。[Codex 对首轮 Hook 的说明](https://github.com/openai/codex/issues/54353)指出，`SessionStart` 会延到第一轮任务才执行。若要在输入前看见真实状态，必须让窗口与光环连到同一服务，见[本机共享服务](INSTALL.md#本机共享服务)。
 
+**如何判断一轮结束**　共享服务的执行、等待输入和审批状态优先。光环只把 `thread/status/changed` 当作活动证据，单独收到 `idle` 时保持空闲。项目 Hook 用本次连接特有的轮次标记和起始时间关联事件，不写入原始轮次编号。根会话回到空闲且同轮出现 `Stop` 或 `Interrupt` 时，分别显示绿色完成或暖白中断，最多保留到该事件发生后 8 秒。开始下一轮或更换绑定即清除提示。短任务可能跳过执行动画，若未捕获开始或终态，界面可能直接显示空闲。
+
+只有独立 Hook 时，显示的是最近一次事件，无法确认共享服务是否已经空闲。其他 Hook 可能让一次 `Stop` 后继续执行。绿色只表示收到结束信号，具体结果以原客户端和工程测试报告为准。验收器另外由发起端核对确切轮次与 `turn/completed` 结果。参见 [Codex Hook 事件语义](https://developers.openai.com/codex/hooks/)和[双会话任务验收](INSTALL.md#双会话任务验收)。
+
 **Mac 网络与账户切换**　独立客户端仅采用已有的本机回环 HTTP 或 HTTPS 代理，排除带认证信息、路径、查询串或远端主机的地址。不会复制整个环境或修改系统设置。已运行的共享服务无法继承后设置的代理。若发现本机 HTTPS 代理，已索引会话的额度由同一官方 CLI 的短时独立进程读取。查询前后在独立进程及返回时在共享服务分别按当前账户和精确会话 ID 校验。校验失败就丢弃结果。手动指定的测试套接字全程仅连接该服务。旧版或未知的账户变化会使绑定失效。仅对本机协议明确说明为同一账户启动就绪的 `workspaceRoutingReady` 保留绑定。
 
 参考 [App Server](https://developers.openai.com/codex/app-server/)、[Hooks](https://developers.openai.com/codex/hooks/) 和 [CLI 队列](https://developers.openai.com/codex/cli/reference/#codex-queue)。
