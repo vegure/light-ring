@@ -74,6 +74,7 @@ final class Console: ObservableObject {
     private var centerTask: Task<Void, Never>?
     private var subscriptions = Set<AnyCancellable>()
 
+    lazy var displayPower = DisplayPower()
     let bluetooth = RingBluetooth()
     private let voice: any SpeechIO
     private let makeSource: (() -> any SessionSource)?

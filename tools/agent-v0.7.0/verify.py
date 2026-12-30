@@ -164,6 +164,8 @@ def main():
                  "embedded integration drift: " + name)
         run(["/usr/bin/python3", "-I", "-B", "companion/Integration/tests/test_turn_replay.py"], 90)
         with tempfile.TemporaryDirectory(prefix="ring-screen-") as tmp:
+            run(["xcrun", "clang", "-Wall", "-Wextra", "-Werror", "-O2",
+                 "companion/Scripts/MeasureDisplay.c", "-o", Path(tmp) / "measure-display"])
             image = Path(tmp) / "sample.png"
             run([app / "Contents/MacOS/LightRing", "--snapshot", image], 30)
             data = image.read_bytes()

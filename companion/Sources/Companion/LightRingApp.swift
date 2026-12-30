@@ -134,6 +134,7 @@ private struct MenuPanel: View {
     @Environment(\.openWindow) var openWindow
     var body: some View {
         Text(model.live ? (model.monitorOnly ? "本机 Agent · 只读" : "本机 Agent") : "离线示例")
+        DisplayModeLabel(power: model.displayPower)
         if let s = model.selected {
             Text("\(s.provider.title) · \(s.phase.title)")
             if let quota = s.quota?.valid(at: Date()) {

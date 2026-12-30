@@ -45,6 +45,8 @@ struct RingFace: View {
     let ms: UInt32
     let cap: UInt32
     let held: Bool
+    enum Part { case complete, housing, controls }
+    var part: Part = .complete
 
     var body: some View {
         Canvas { context, size in
@@ -60,40 +62,26 @@ struct RingFace: View {
                     Gradient(colors: [Color(white: top),Color(white: bottom)]),
                     startPoint: CGPoint(x: size.width/3, y: 0), endPoint: CGPoint(x: size.width*0.7, y: size.height)))
             }
-            context.fill(circle(45), with: .radialGradient(Gradient(colors: [.black.opacity(0.85),.clear]),
-                center: center, startRadius: 33*unit, endRadius: 45*unit))
-            face(42, 0.37, 0.085)
-            face(41.55, 0.17, 0.045)
-            face(40.4, 0.037, 0.13)
-            face(40, 0.113, 0.055)
-            for radius: CGFloat in [34,24,15] {
-                context.stroke(circle(radius), with: .color(.black.opacity(0.56)), lineWidth: 3.7*unit)
-                context.stroke(circle(radius), with: .color(Color(white: 0.13)), lineWidth: 3.2*unit)
-                context.stroke(circle(radius+1.63), with: .color(Color.white.opacity(0.11)), lineWidth: 0.16*unit)
+            if part != .controls {
+                context.fill(circle(45), with: .radialGradient(Gradient(colors: [.black.opacity(0.85),.clear]),
+                    center: center, startRadius: 33*unit, endRadius: 45*unit))
+                face(42, 0.37, 0.085)
+                face(41.55, 0.17, 0.045)
+                face(40.4, 0.037, 0.13)
+                face(40, 0.113, 0.055)
+                for radius: CGFloat in [34,24,15] {
+                    context.stroke(circle(radius), with: .color(.black.opacity(0.56)), lineWidth: 3.7*unit)
+                    context.stroke(circle(radius), with: .color(Color(white: 0.13)), lineWidth: 3.2*unit)
+                    context.stroke(circle(radius+1.63), with: .color(Color.white.opacity(0.11)), lineWidth: 0.16*unit)
+                }
             }
-            let bytes = RingRenderer.rgb(snapshot, milliseconds: ms, cap: cap)
-            for (index, xy) in RingRenderer.positions.enumerated() {
-                let p = CGPoint(x: center.x+xy.x*unit, y: center.y-xy.y*unit)
-                let base = 3 * index
-                let peak = max(bytes[base], bytes[base+1], bytes[base+2])
-                guard peak > 0 else {
-                    context.fill(circle(1.1,p), with: .color(Color.white.opacity(0.048)))
-                    continue
+            guard part != .housing else { return }
+            if part == .complete {
+                let bytes = RingRenderer.rgb(snapshot, milliseconds: ms, cap: cap)
+                for (index, xy) in RingRenderer.positions.enumerated() {
+                    let p = CGPoint(x: center.x + xy.x * unit, y: center.y - xy.y * unit)
+                    RingLight(bytes, index: index).draw(in: &context, at: p, unit: unit)
                 }
-                let intensity = min(1, 0.4 + sqrt(Double(peak)/46))
-                func gamma(_ n: Int) -> Double { pow(Double(bytes[base+n])/Double(peak), 0.68) }
-                let color = Color(red: gamma(0), green: gamma(1), blue: gamma(2))
-                context.drawLayer { glow in
-                    glow.blendMode = .plusLighter
-                    glow.fill(circle(8.5,p), with: .radialGradient(
-                        Gradient(colors: [color.opacity(0.62*intensity), color.opacity(0.18*intensity),.clear]),
-                        center: p, startRadius: 0, endRadius: unit*8.5))
-                    glow.fill(circle(3.7,p), with: .radialGradient(
-                        Gradient(colors: [color.opacity(intensity), .clear]),
-                        center: p, startRadius: unit, endRadius: 3.7*unit))
-                }
-                context.fill(circle(1.26,p), with: .color(color.opacity(intensity)))
-                context.fill(circle(0.86,p), with: .color(.white.opacity(0.48*intensity)))
             }
             face(8.75, 0.025, 0.25)
             face(8.3, held ? 0.12 : 0.24, held ? 0.07 : 0.09)
@@ -127,32 +115,70 @@ struct PushToTalk: View {
     }
 }
 
-struct VirtualRing: View {
-    @ObservedObject var model: Console
-    @Environment(\.accessibilityReduceMotion) private var reduced
-    @StateObject private var exposure = RingVisibility.Exposure()
-    var pausedAt: UInt32?
+struct DisplayModeLabel: View {
+    @ObservedObject var power: DisplayPower
     var body: some View {
-        let frame = model.frame
-        ZStack {
-            if let pausedAt {
-                RingFace(snapshot: frame, ms: pausedAt, cap: model.cap, held: model.listening != nil)
-            } else if !exposure.visible {
-                Color.clear
-            } else if let clock = RingTimeline(frame: frame, began: model.began, cap: model.cap, reduced: reduced) {
+        Text("虚拟环 · \(power.mode.title)")
+            .help("窗口可见时接电使用标准模式，电池供电或系统低电量时省电。窗口不可见时停止绘制，继续同步状态。")
+    }
+}
+
+private struct LiveRing: View {
+    @ObservedObject var power: DisplayPower
+    private final class Fallback: ObservableObject {
+        @Published var failedLoop: RingLoop?
+    }
+    @StateObject private var fallback = Fallback()
+    @Environment(\.accessibilityReduceMotion) private var reduced
+    let frame: RingSnapshot
+    let began: Date
+    let cap: UInt32
+    let held: Bool
+
+    var body: some View {
+        if power.mode == .background {
+            Color.clear
+        } else if let clock = RingTimeline(frame: frame, began: began, cap: cap,
+                                           reduced: reduced, display: power.mode) {
+            if let loop = RingLoop(clock, frame: frame, cap: cap), fallback.failedLoop != loop {
+                ZStack {
+                    RingFace(snapshot: frame, ms: 0, cap: cap, held: held, part: .housing)
+                    RingAnimation(loop: loop) { fallback.failedLoop = $0 }
+                        .allowsHitTesting(false).accessibilityHidden(true)
+                    RingFace(snapshot: frame, ms: 0, cap: cap, held: held, part: .controls)
+                }
+            } else {
                 TimelineView(clock) { tick in
-                    RingFace(snapshot: frame, ms: clock.milliseconds(at: tick.date),
-                             cap: model.cap, held: model.listening != nil)
+                    let time = clock.previewTime(clock.milliseconds(at: tick.date))
+                    RingFace(snapshot: frame, ms: time, cap: cap, held: held)
                 }
                 .id(clock)
+            }
+        } else {
+            RingFace(snapshot: frame, ms: 0, cap: cap, held: held)
+        }
+    }
+}
+
+struct VirtualRing: View {
+    @ObservedObject var model: Console
+    var pausedAt: UInt32?
+    var body: some View {
+        ZStack {
+            if let pausedAt {
+                RingFace(snapshot: model.frame, ms: pausedAt, cap: model.cap, held: model.listening != nil)
             } else {
-                RingFace(snapshot: frame, ms: 0, cap: model.cap, held: model.listening != nil)
+                LiveRing(power: model.displayPower, frame: model.frame, began: model.began,
+                         cap: model.cap, held: model.listening != nil)
+                    .background { RingVisibility(power: model.displayPower).allowsHitTesting(false) }
             }
             PushToTalk(model: model)
         }
-        .background {
-            if pausedAt == nil { RingVisibility(visible: $exposure.visible).allowsHitTesting(false) }
-        }
         .aspectRatio(1, contentMode: .fit)
+        .overlay(alignment: .topLeading) {
+            if pausedAt == nil {
+                DisplayModeLabel(power: model.displayPower).font(.caption).foregroundStyle(Ink.dim)
+            }
+        }
     }
 }
