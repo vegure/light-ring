@@ -1,0 +1,171 @@
+#!/usr/bin/python3 -I
+"""Synthetic Codex/Claude executables. Used only from per-test temporary copies."""
+import base64
+import hashlib
+import json
+from pathlib import Path
+import struct
+import sys
+import time
+
+base = Path(__file__).parent
+argv = sys.argv[1:]
+one = "11111111-2222-3333-4444-555555555555"
+two = "66666666-7777-8888-9999-aaaaaaaaaaaa"
+private = "DO_NOT_PUBLISH"
+wire_in, wire_out = sys.stdin.buffer, sys.stdout.buffer
+
+
+def mode(path):
+    return (base / path).exists()
+
+
+def count(name):
+    with (base / name).open("a") as f:
+        f.write("1")
+
+
+if mode("hang"):
+    count("blocked")
+    time.sleep(15)
+if mode("bad"):
+    print("invalid", private)
+    sys.exit(0)
+if mode("flood"):
+    print("x" * 1_100_000)
+    sys.exit(0)
+if argv[0] == "queue":
+    assert argv[:3] == ["queue", "--thread", one] and argv[3] == "--message" and len(argv) == 5
+    (base / "delivery").write_text(argv[-1])
+    sys.exit(0)
+if argv[0] == "agents":
+    assert argv == ["agents", "--json", "--all"]
+    count("claude")
+    print(json.dumps([
+        {"cwd": "/" + private + "/desk", "name": private, "sessionId": one,
+         "kind": "interactive", "status": "idle", "startedAt": 1000, "pid": 22},
+        {"cwd": "/projects/b", "name": private, "sessionId": two,
+         "kind": "background", "state": "blocked", "status": "waiting",
+         "waitingFor": "permission prompt", "startedAt": 1000, "pid": 21},
+        {"id": "inactive", "state": "done", "startedAt": 0}
+    ]))
+    sys.exit(0)
+
+assert argv[0] == "app-server"
+shared = argv[1] == "proxy"
+if shared:
+    if not mode("shared"):
+        sys.exit(1)
+    assert wire_in.readline().startswith(b"GET / HTTP/1.1")
+    fields = {}
+    while True:
+        line = wire_in.readline()
+        if not line.strip():
+            break
+        k, v = line.strip().split(b": ", 1)
+        fields[k] = v
+    challenge = fields[b"Sec-WebSocket-Key"] + b"258EAFA5-E914-47DA-95CA-C5AB0DC85B11"
+    accept = base64.b64encode(hashlib.sha1(challenge).digest())
+    if mode("invalid_upgrade"):
+        accept = b"invalid"
+    wire_out.write(b"HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n"
+                   b"Sec-WebSocket-Accept: " + accept + b"\r\n\r\n")
+    wire_out.flush()
+else:
+    assert argv[1] == "--stdio"
+count("starts")
+
+
+def read():
+    if not shared:
+        line = wire_in.readline()
+        return json.loads(line) if line else None
+    pair = wire_in.read(2)
+    if not pair:
+        return None
+    opcode, length = pair
+    assert length & 128
+    length &= 127
+    if length == 126:
+        length, = struct.unpack("!H", wire_in.read(2))
+    mask = wire_in.read(4)
+    data = bytes(c ^ mask[i % 4] for i, c in enumerate(wire_in.read(length)))
+    if opcode == 0x8A:
+        assert data == b"ping"
+        return read()
+    assert opcode == 0x81
+    return json.loads(data)
+
+
+def frame(opcode, data):
+    n = len(data)
+    length = bytes([n]) if n < 126 else b"\x7e" + struct.pack("!H", n)
+    wire_out.write(bytes([opcode]) + length + data)
+
+
+def reply(message):
+    data = json.dumps(message).encode()
+    if shared:
+        frame(0x01, data[:7])
+        frame(0x89, b"ping")
+        frame(0x80, data[7:])
+    else:
+        wire_out.write(data + b"\n")
+    wire_out.flush()
+
+
+def row(sid):
+    flags = ["waitingOnApproval"] if mode("approval") else []
+    return {"cwd": "/" + private + "/project", "id": sid, "preview": private,
+            "status": {"type": "active", "activeFlags": flags} if sid == one else
+                      {"type": "active", "activeFlags": ["waitingOnUserInput"]}}
+
+
+initialized = False
+while True:
+    packet = read()
+    if not packet:
+        break
+    method = packet["method"]
+    if method == "initialize":
+        assert packet["params"]["clientInfo"]["version"] == "0.7.0"
+        result = {"userAgent": "test"}
+    elif method == "initialized":
+        initialized = True
+        continue
+    else:
+        assert initialized
+        if mode("logout"):
+            reply({"method": "account/updated", "params": {}})
+        if method == "thread/loaded/list":
+            result = {"data": [one, two]}
+        elif method == "thread/read":
+            assert packet["params"]["includeTurns"] is False
+            result = {"thread": row(packet["params"]["threadId"])}
+        elif method == "thread/list":
+            assert packet["params"]["limit"] <= 32
+            assert packet["params"]["currentAccountOnly"] and packet["params"]["useStateDbOnly"]
+            if shared:
+                assert packet["params"]["includedThreadIds"] == [one, two]
+            result = {"data": [row(one), row(two)]}
+        elif method == "account/rateLimits/read":
+            count("quota")
+            if mode("legacy-params") and "params" in packet:
+                reply({"id": packet["id"], "error": {"code": -32602, "message": "invalid params"}})
+                continue
+            if not mode("legacy-params"):
+                assert packet["params"] == {"excludeResetCreditDetails": True}
+            if mode("switch-account"):
+                reply({"method": "account/updated", "params": {}})
+            if mode("delayed"):
+                time.sleep(9)
+            if mode("slow-quota"):
+                time.sleep(3.25)
+            result = {"rateLimitsByLimitId": {
+                "codex": {"limitId": "codex", "primary": {"usedPercent": 25, "windowDurationMins": 300},
+                          "secondary": {"usedPercent": 50, "windowDurationMins": 10080}},
+                "other": {"primary": {"usedPercent": 3, "windowDurationMins": 30}}
+            }}
+        else:
+            raise AssertionError(method)
+    reply({"id": packet["id"], "result": result})

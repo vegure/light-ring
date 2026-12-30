@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "https://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleIdentifier</key><string>io.github.vegure.LightRing</string>
+    <key>CFBundleName</key><string>Light Ring</string>
+    <key>CFBundleDisplayName</key><string>Light Ring</string>
+    <key>CFBundleExecutable</key><string>LightRing</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleShortVersionString</key><string>0.7.0</string>
+    <key>CFBundleVersion</key><string>70</string>
+    <key>CFBundleIconFile</key><string>AppIcon</string>
+    <key>NSPrincipalClass</key><string>NSApplication</string>
+    <key>LSMinimumSystemVersion</key><string>14.0</string>
+    <key>NSHighResolutionCapable</key><true/>
+    <key>NSBluetoothAlwaysUsageDescription</key><string>仅在你选择连接光环后，用蓝牙同步灯效并接收按键事件。</string>
+    <key>NSMicrophoneUsageDescription</key><string>用 Mac 麦克风收录按键说话时的短指令，松开后结束录音。</string>
+    <key>NSSpeechRecognitionUsageDescription</key><string>仅在此 Mac 上将录音识别为文字。普通任务经你确认后，才交给指定的 Agent。</string>
+</dict>
+</plist>

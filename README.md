@@ -1,4 +1,31 @@
-# Light Ring v0.6.10 · 掌上互动光环
+# Light Ring v0.7.0 · 桌面 Agent 光环
+
+电脑正在跑测试时，蓝光旋转。需要你回答时，两道琥珀色弧线亮起。单击中心键切换会话，双击查看会员额度，按住半秒通过 Mac 说话。遇到权限请求，橙灯提示你回到电脑处理。
+
+**[在 Mac 上启动虚拟光环](companion/README.md)**　·　[接入 Codex 和 Claude Code](companion/PROVIDERS.md)　·　[ESP32-S3 固件](firmware/agent/README.md)　·　[外接天线与装配图](hardware/antenna-v0.7.0/README.md)　·　[测试与待验项目](docs/agent-v0.7.0/README.md)
+
+[![Light Ring Companion 的 Mac 原生窗口，离线示例中的 Codex 正在执行任务](docs/agent-v0.7.0/companion.png)](companion/README.md)
+
+### 没有样机也可以试
+
+在装有 Swift 6 命令行工具的 Mac 上，从仓库根目录运行以下命令。首次启动使用离线示例，选择本机连接后才访问 Agent 接口。麦克风和蓝牙分别启用。
+
+```sh
+./companion/build-app.sh
+open "companion/dist/Light Ring.app"
+```
+
+| 使用方式 | 可验证的内容 |
+| --- | --- |
+| 离线示例 | 直接试九种状态、三会话切换、按键和语音，回放 12 项示例测试。选择「关联自检」还可以显示仓库单元测试的真实计数 |
+| 本机 Agent | 选择正在使用的会话，按官方接口提供的范围显示状态及额度。普通文字在电脑确认后交给指定目标，审批和受阻问答保留在原窗口 |
+| 实体光环 | 蓝牙传输 20 字节状态与按键帧，Mac 负责采集、识别和播报。需安装外接天线，主板供电和温度保护允许后才能使用无线 |
+
+**开发分支验证范围**　虚拟光环和 ESP32 共用 C 灯效核心。实物配对、射频、整机电流、温升和语音质量待测。普通电脑 USB100 冷启动保持熄灯，蓝牙关闭。不同 Agent 版本、会话类型和订阅方案的能力见[支持表](companion/PROVIDERS.md)。
+
+### v0.6.10 基础产品和制造资料
+
+v0.7.0 沿用以下 PCB、参考电池和封闭式结构，新增独立天线附件。原有报价、仿真和装配预览没有计入该附件或蓝牙常驻负载。下方影片与原始交付保留其制作时的版本。
 
 一枚直径 84 mm 的桌面光环。按中心键切换氛围、音乐律动、水平提示、转盘和指南针。三圈共 76 颗 RGB 灯，声音和倾斜都能改变灯效。
 
@@ -10,15 +37,15 @@
 
 **[播放 Agent 状态同步概念片 · 40 秒](https://vegure.github.io/light-ring/#agent)**　·　[1080p](https://vegure.github.io/light-ring/media/agent-v0.6.10.mp4)　·　[灯效说明与双语字幕](video/v0.6.10-agent/README.md)
 
-用英语发起测试，蓝光表示执行，琥珀色表示等你确认重试，紫光表示等待服务响应。查询会员额度时，外圈显示本时段剩余量，中圈显示本周剩余量。电脑端回复为模拟配音，任务和额度使用示例数据。此联动尚未接入固件或真实账号。
+用英语发起测试，蓝光表示执行，琥珀色表示等你确认重试，紫光表示等待服务响应。外圈显示本时段剩余量，中圈显示本周剩余量。此片使用模拟配音、任务和额度。新版可操作的演示见 [Companion](companion/README.md)。
 
 **[可选语音问答](https://vegure.github.io/light-ring/#voice)**　轻点一下，再按住说话，松开发送。青色表示录音，琥珀色表示等待，蓝色表示播放。影片使用合成英文对白，等待时间已压缩。实际对话需要另配扬声器、天线，并配置[语音固件](firmware/README.md)和[网关](voice-gateway/README.md)。
 
-> **v0.6.10 · 首件试制前**　主板、结构、固件和生产文件统一使用 [v0.6.10](VERSION)。原宣传片由装配模型、固件灯帧与模拟光场渲染。装配、温升和光效均待实物验证。音乐模式使用麦克风，当前装配不含扬声器。水平提示用于粗略找平，指南针需校准后在电池供电、远离磁扰、静置时观察。
+> **v0.6.10 · 首件试制前**　主板、结构、基础固件和生产文件沿用 [v0.6.10 发布版](https://github.com/vegure/light-ring/releases/tag/v0.6.10)。原宣传片由装配模型、固件灯帧与模拟光场渲染。装配、温升和光效均待实物验证。音乐模式使用麦克风，当前装配不含扬声器。水平提示用于粗略找平，指南针需校准后在电池供电、远离磁扰、静置时观察。
 
 [四层主板](#四层主板)　/　[结构与装配](#结构与装配)　/　[嘉立创打样预算](#嘉立创打样预算)　/　[热仿真](#热仿真)　/　[光学仿真](#光学仿真)　/　[算力仿真](#算力仿真)　/　[制造文件](#制造文件)
 
-**[从全新克隆重建 v0.6.10](tools/repro/README.md)**　·　[下载发布包和校验值](https://github.com/vegure/light-ring/releases/tag/v0.6.10)　·　[生产文件复现范围](tools/repro/manufacturing/README.md)
+**[从原版提交重建 v0.6.10](https://github.com/vegure/light-ring/blob/bd3d53fd410d5753ac7e1bf9133594711901cddd/tools/repro/README.md)**　·　[下载发布包和校验值](https://github.com/vegure/light-ring/releases/tag/v0.6.10)　·　[生产文件复现范围](tools/repro/manufacturing/README.md)
 
 Agent 概念片、英文语音演示和算力仿真随 `main` 与 [GitHub Pages](https://vegure.github.io/light-ring/) 提供。原 [v0.6.10 标签](https://github.com/vegure/light-ring/tree/v0.6.10)与 Release 仍保留发布时的内容。
 

@@ -1,0 +1,6 @@
+编号,物料,型号或规格,单套用量,五套净用量,单位,来源及加工,首件检查
+RF1,天线和同轴线总成,亿佰特 TX2400-FPC3-2509,1,5,套,https://www.ebyte.com/product/2189.html,2.4–2.5 GHz 50 Ω 2 dBi IPEX-3 RG0.81 100 mm 含原厂背胶时复核总厚与馈点
+RF2,绝缘斜衬,本色 PE-HD 非导电 非抗静电板厚 4 mm,1,5,件,https://www.roechling.com/industrial/materials/thermoplastics/industrial-plastics/pe/pe-hd-pe-300/polystone-g-hd-natural-718481,按 RF1.dxf 的 PE_PROFILE_XZ 剖面制成 18×5 底面 厚端 3.566 薄端 0.794
+RF3,斜衬底胶,3M 9472LE,1,5,片,https://multimedia.3m.com/mws/media/2366131O/3m-adhesive-transfer-tape-9472le.pdf,裁 18×5 名义 0.132 mm 复核底座和斜衬双侧粘接
+RF4,馈线支点,3M VHB 4941,4,20,片,https://multimedia.3m.com/mws/media/2366460O/3m-vhb-tape-4941.pdf,裁 2×5 名义 1.10 mm 2 mm 边沿线切向 固线前先试排
+RF5,馈线跨贴,3M 5413,4,20,片,https://multimedia.3m.com/mws/media/136011O/3m-polyimide-film-tape-5413-tds.pdf,名义厚 0.069 mm 从 2×6 毛坯现场修到贴合 2×5 支点 不挤压同轴线

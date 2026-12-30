@@ -1,4 +1,10 @@
-# Light Ring v0.6.10 ESP32-S3 固件
+# Light Ring ESP32-S3 固件
+
+**[v0.7.0 Agent 固件与实机验收](agent/README.md)** · [Mac 配套程序与虚拟环](../companion/) · [天线设计](../hardware/antenna-v0.7.0/)
+
+Agent 版的入口是 `firmware/agent/`，由 Mac 录音、识别和播放。直接在 `firmware/` 编译仍然生成下述 v0.6.10 基线，用于复现旧版交付和独立检查。
+
+## v0.6.10 基线
 
 面向 v0.6.10 四层一体式主板，使用 ESP32-S3-MINI-1U-N8、ICS-43434 和板载 MAX98357AETE+T。基础版保留五种离线玩法和麦克风律动，**默认关断功放**。只有选装语音功能并发起对话时才使用 Wi-Fi。
 

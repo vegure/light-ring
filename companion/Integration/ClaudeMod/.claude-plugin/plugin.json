@@ -1,0 +1,7 @@
+{
+  "name": "light-ring-bridge",
+  "version": "0.7.0",
+  "author": {"name": "Light Ring contributors"},
+  "network": {"hosts": []},
+  "description": "Share local activity and plan windows with Light Ring, accept reviewed text while idle."
+}

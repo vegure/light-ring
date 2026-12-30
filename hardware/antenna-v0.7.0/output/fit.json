@@ -1,0 +1,54 @@
+{
+  "attachment_groups": 14,
+  "capacitor_clearance_mm": {
+    "C10": 0.3772,
+    "C16": 0.5072
+  },
+  "contact_booleans": 24,
+  "exact_distances": 79,
+  "internal_pairs": 91,
+  "length_mm": 100.0009,
+  "min_sampled_radius_mm": 4.4021,
+  "near_mm": {
+    "coax/battery": 1.0809,
+    "coax/electronics": 0.3772,
+    "coax/front": 1.5676,
+    "coax/module": 0.645,
+    "coax/rear": 0.96,
+    "joint/battery": 1.0762,
+    "joint/electronics": 1.0188,
+    "joint/pads": 1.2884,
+    "joint/pcb": 1.0884,
+    "plug/electronics": 1.3518,
+    "plug/pcb": 0.8,
+    "radiator/battery": 0.87,
+    "radiator/electronics": 1.181,
+    "radiator/lead_j2": 1.6268,
+    "radiator/lead_j3": 1.099,
+    "radiator/rear": 0.3695,
+    "saddle/rear": 0.132,
+    "wrap1/rear": 1.1,
+    "wrap2/rear": 1.1,
+    "wrap3/rear": 1.1,
+    "wrap4/rear": 1.1
+  },
+  "nominal_pairs": 658,
+  "old_groups": 47,
+  "old_solids": 879,
+  "oversize_battery_min_mm": 0.37,
+  "radiator_gauge_corners": 8,
+  "radiator_gauge_min_mm": 0.2407,
+  "radius_samples": 15001,
+  "shim_path_min_mm": 0.4384,
+  "socket_axis": [
+    -4.5,
+    20.9,
+    -3.45
+  ],
+  "tape_contacts": 5,
+  "termination_mm": [
+    27.3097,
+    5.5,
+    -3.7763
+  ]
+}

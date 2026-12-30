@@ -1,0 +1,21 @@
+{
+  "bom.csv": "7d41d0d9bfd896161f98a9c1398d8f18eb5fb1e6ec002a9e5afc2cfb6e3d6922",
+  "design.py": "e0c975cad1a5bba938868a6594d2a58dca292e0f1c1f48ae336db1411046fc61",
+  "drawing.py": "8013d270a3ab3d4aace6354deb72a2972a8d4a8d403d0b13a5280203738d90af",
+  "enclosure/product/v0.6.10/output/step/light-ring-closed.step": "0b671d9d859109116bfa43eaf2183e3f543675ff99593849c03b4998d42da277",
+  "hardware/lceda/verification/independent-d/pads.csv": "26c82d971d51829464f969ec26dcc7b0b0b18dc2fe3de587df3196f65a8a9760",
+  "hardware/lceda/verification/placements.csv": "b98cf56e65bdee15753403714c112cfbb0ba65b0180a8ded4847c18af467941e",
+  "output/RF1-102.dxf": "afc367dd3ab5c0bbb7992f1bfbf6a4faf6db96fddd2892ca6f724ba33fee0f9a",
+  "output/RF1-98.dxf": "9361d3c71620e54ccf170f6440b8ae7438911de7e57e0aba7ac9b5564da2ca97",
+  "output/RF1.dxf": "bbaa18063f5f20f241fe39041fa25e5bdbe0992ff2c185f4261e4561b6c5a83a",
+  "output/RF1.step": "0fe69065bbf076018b5d7e1902ddfb26c47ffb5a403ae9dcb71e62e893397e2d",
+  "output/RF1.svg": "6aa4d5a19fefb920b7707aea616917d8a907173f9aee7fbfd4b80578a2459d90",
+  "output/fit-102.json": "90632116f4ff68ebe8282952ab1a4e461ce4efa4756901d3a41d6c1b106135ec",
+  "output/fit-98.json": "a7aea4eb98ce7c40e3595e175d6e0427dd87098518b514cac8a5bf7d31488940",
+  "output/fit.json": "762f8dc4267630f81c40adcea35b26b423e7bcc6ebf73f04c0c72e57e5f5d569",
+  "output/route-102.csv": "52e3587853cbc01fc7d419fb4a72e62d3db5985008cd6bace5e39b30e464beb8",
+  "output/route-98.csv": "1c4f199e54f4aebae63e7b37a94d7f3a17d4b33a697493a2d60d368263e6670e",
+  "output/route.csv": "b9585c13daaf42c5be50c898bb6c81dbdf7a2690da8372194cb22f834f566812",
+  "poles.csv": "99443d4478bd4f4812e345960662e07527636942b804304b6ffe051b0e565a05",
+  "scene_stl": "d1aa48a574b0f671d0ba1409560168ded3270a2b9be6eb32c00d0428549618fd"
+}
