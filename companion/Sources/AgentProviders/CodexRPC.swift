@@ -79,6 +79,8 @@ final class CodexRPC {
             guard shared else { throw RPCFailure.endpoint }
             args += ["--sock", try Self.socketPath(socket)]
         }
+        // A preceding local settings lookup may have used up this request's budget.
+        try deadline.check()
         child = try ClientProcess(executable, args, codexNetwork: network)
         if shared { try upgrade(deadline) }
         _ = try request("initialize", ["clientInfo": [

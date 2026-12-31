@@ -89,6 +89,7 @@ final class Console: ObservableObject {
     private var timeline: Task<Void, Never>?
     private var monitor: Task<Void, Never>?
     private var inquiry: Task<Void, Never>?
+    private var delivery: Task<Void, Never>?
     private var events = EventFilter()
     private var refreshID = UUID()
     private var lastPacket: RingSnapshot?
@@ -182,6 +183,7 @@ final class Console: ObservableObject {
         stale = Task { [weak self] in
             do { try await Task.sleep(for: .seconds(12)) } catch { return }
             guard let self, self.live, !Task.isCancelled else { return }
+            self.cancelDelivery()
             self.shelf.clear()
             self.invalidate()
             self.hint = "电脑端状态过期，恢复后请重新选择会话。"
@@ -235,6 +237,7 @@ final class Console: ObservableObject {
         markPresent()
         if diagnostics != notes { diagnostics = notes }
         if previous?.key != selected?.key {
+            cancelDelivery()
             let interrupted = requesting ? "额度查询过程中连接已变化。" : quotaIssue
             invalidate()
             // A timed-out Codex transport is retired. Its replacement has a
@@ -263,6 +266,7 @@ final class Console: ObservableObject {
     }
 
     private func closeBridge() {
+        cancelDelivery()
         subscription?.cancel()
         subscription = nil
         stale?.cancel()
@@ -285,6 +289,10 @@ final class Console: ObservableObject {
     }
 
     func suspend() {
+        cancelDelivery()
+        // Wake revalidates the feed. The old snapshot no longer needs an expiry.
+        stale?.cancel()
+        stale = nil
         physicalMic = false
         invalidate()
         shelf.rotate()
@@ -302,6 +310,7 @@ final class Console: ObservableObject {
     }
 
     func stop() {
+        openWindow = nil
         heartbeat?.cancel()
         closeBridge()
         invalidate()
@@ -688,6 +697,13 @@ final class Console: ObservableObject {
         }
     }
 
+    private func cancelDelivery() {
+        guard let delivery else { return }
+        delivery.cancel()
+        self.delivery = nil
+        sending = false
+    }
+
     func confirm(_ reviewed: Draft) {
         guard !monitorOnly, draft?.id == reviewed.id, !sending, let bridge,
               let target = reviewed.target(in: shelf, now: Date()) else {
@@ -699,11 +715,14 @@ final class Console: ObservableObject {
         sending = true
         publish()
         let revision = shelf.revision
-        Task { [weak self] in
+        delivery = Task { [weak self] in
+            guard !Task.isCancelled else { return }
             var message = "已交给本机会话通道，执行结果以 Agent 回报为准。"
             do { try await bridge.send(reviewed.text, to: target) }
             catch { message = (error as? BridgeError)?.errorDescription ?? "投递未确认，请查看原会话。" }
-            guard let self else { return }
+            // A transport may finish after cancellation. Never retry or clear a newer send.
+            guard !Task.isCancelled, let self, self.bridge === bridge else { return }
+            self.delivery = nil
             self.sending = false
             if self.shelf.revision == revision { self.hint = message }
             self.publish()

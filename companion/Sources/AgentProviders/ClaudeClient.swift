@@ -112,13 +112,14 @@ final class ClaudeClient: @unchecked Sendable {
         }
     }
 
-    func send(_ text: String, to session: AgentSession) async throws {
+    func send(_ text: String, to session: AgentSession, permit: BridgeFolder.DeliveryPermit) async throws {
         try await queue.perform({ [self] deadline in
+            try permit.check()
             let (list, leases) = snapshot(deadline.limited(to: 2))
             guard let lease = leases[session.id], session.binding?.uuidString.lowercased() == lease,
                   session.phase == .idle,
                   list.rows.contains(where: { $0.id == session.id && $0.canSend }) else { throw BridgeError.expired }
-            try folder.deliver(text, id: session.id, lease: lease, deadline: deadline)
+            try folder.deliver(text, id: session.id, lease: lease, deadline: deadline, permit: permit)
         }, seconds: 6)
     }
 }

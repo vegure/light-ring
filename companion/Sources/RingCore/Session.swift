@@ -136,7 +136,8 @@ public struct SessionShelf {
             return ($0.provider == .codex ? 0 : 1, $0.id) < ($1.provider == .codex ? 0 : 1, $1.id)
         }
         // Never redirect a user command to the first available session.
-        if let previous, selected == nil || previous.binding != selected?.binding || previous.label != selected?.label {
+        if let previous, selected == nil || previous.feedGeneration != selected?.feedGeneration ||
+            previous.binding != selected?.binding || previous.label != selected?.label {
             selection = nil
             rotate()
         }

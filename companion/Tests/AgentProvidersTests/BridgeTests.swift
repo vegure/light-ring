@@ -71,26 +71,105 @@ private struct Lab {
 
 @Suite("AgentProvidersTests", .serialized)
 struct AgentProvidersTests {
+    @Test(arguments: [true, false])
+    func coldStartCancelledByRepeatedWakeCanRebind(shared: Bool) async throws {
+        let lab = try Lab(shared: shared, monitoring: true)
+        let kind = shared ? "proxy" : "stdio"
+        try lab.mark("track-startup")
+        try lab.mark("delay-" + kind)
+        let stream = await lab.bridge.updates()
+        defer { withExtendedLifetime(stream) {} }
+        // Both resets land inside a startup, before it can return a binding.
+        for attempt in 1...2 {
+            for _ in 0..<200 {
+                if lab.read(kind + "-launch").count == attempt { break }
+                try await Task.sleep(for: .milliseconds(20))
+            }
+            if lab.read(kind + "-launch").count != attempt {
+                let reads = await lab.bridge.observationCounts().codexReads
+                let launches = lab.read(kind + "-launch").count
+                Issue.record("Reset failed at launch \(attempt), observed \(launches), Codex reads \(reads)")
+                await lab.finish()
+                return
+            }
+            if attempt == 2 { try lab.unmark("delay-" + kind) }
+            await lab.bridge.resetFeed()
+        }
+        let rebound = try? await lab.published { $0.id == first && $0.provider == .codex }
+        #expect(rebound?.source == (shared ? .shared : .index))
+        #expect(rebound?.canSend == false)
+        #expect(lab.read(kind + "-launch") == "111")
+        #expect(lab.read(shared ? "stdio-launch" : "proxy-launch") == (shared ? "" : "1"))
+        await lab.finish()
+    }
+
+    @Test func coldStartProxyTimeoutRecoversWithoutAnotherEvent() async throws {
+        let lab = try Lab(shared: true, monitoring: true)
+        try lab.mark("track-startup")
+        try lab.mark("delay-proxy")
+        let stream = await lab.bridge.updates()
+        defer { withExtendedLifetime(stream) {} }
+        let fallback = try? await lab.published { $0.id == first && $0.source == .index }
+        #expect(fallback?.phase == .unknown && fallback?.canSend == false)
+        try lab.unmark("delay-proxy")
+        let recovered = try? await lab.published { $0.id == first && $0.source == .shared }
+        #expect(recovered?.phase == .running && recovered?.binding != fallback?.binding)
+        #expect(lab.read("proxy-launch") == "11" && lab.read("stdio-launch") == "1")
+        #expect(lab.read("quota").isEmpty && lab.read("delivery").isEmpty)
+        await lab.finish()
+    }
+
+    @Test(arguments: [true, false])
+    func coldStartOnlyOneShortRetryForTimeouts(slow: Bool) async throws {
+        let lab = try Lab(shared: true)
+        try lab.mark("track-startup")
+        try lab.mark(slow ? "delay-proxy" : "invalid_upgrade")
+        let client = CodexClient(ClientConfig(codex: lab.cli, claude: nil, state: lab.state, monitoring: true))
+        var snapshot = await client.sessions()
+        if slow {
+            let delay = snapshot.expires?.timeIntervalSinceNow ?? .infinity
+            #expect(delay <= 2)
+            if delay <= 2 {
+                try await Task.sleep(for: .seconds(max(0, delay) + 0.05))
+                snapshot = await client.sessions()
+            }
+        }
+        #expect(snapshot.rows.count == 2 && snapshot.rows.allSatisfy { $0.source == .index })
+        #expect((snapshot.expires?.timeIntervalSinceNow ?? 0) > 30)
+        #expect(lab.read("proxy-launch") == (slow ? "11" : "1"))
+        #expect(lab.read("stdio-launch") == "1")
+        await client.shutdown()
+        await lab.finish()
+    }
+
     @Test func normalPanelDoesNotWaitForSlowOtherCLIOrRescanItPerEvent() async throws {
         let lab = try Lab(shared: true, monitoring: true)
         try lab.enablePush()
-        try lab.mark("slow-other")
+        let gate = lab.dir.appendingPathComponent("slow-other").path
+        try #require(mkfifo(gate, 0o600) == 0)
+        let release = open(gate, O_RDWR | O_NONBLOCK)
+        try #require(release >= 0)
+        defer { Darwin.close(release) }
         try lab.mark("empty")
         let stream = await lab.bridge.updates()
         defer { withExtendedLifetime(stream) {} }
         let row = try await lab.published { $0.id == first && $0.provider == .codex }
         #expect(row.phase == .idle && row.binding != nil)
+        // Count event reads independently of any cold-start proxy retry.
+        let before = await lab.bridge.observationCounts()
         try lab.mark("active-one")
         try lab.push(String(repeating: "a", count: 25))
         let running = try await lab.published { $0.id == first && $0.provider == .codex && $0.phase == .running }
         #expect(running.binding == row.binding && !running.canSend)
         #expect(lab.read("other-finished").isEmpty)
+        try #require(Darwin.write(release, Array("x".utf8), 1) == 1)
         _ = try await lab.published { $0.provider == .claude }
+        #expect(lab.read("other-finished") == "1")
         try lab.mark("approval")
         try lab.push("a")
         _ = try await lab.published { $0.provider == .codex && $0.phase == .approval }
         let stats = await lab.bridge.observationCounts()
-        #expect(stats.codexReads == 3 && stats.serviceEvents == 2 && stats.claudeLaunches == 1)
+        #expect(stats.codexReads == before.codexReads + 2 && stats.serviceEvents == 2 && stats.claudeLaunches == 1)
         #expect(lab.read("quota").isEmpty && lab.read("claude") == "1")
         await lab.finish()
     }
@@ -502,6 +581,68 @@ struct AgentProvidersTests {
         await lab.finish()
     }
 
+    @Test(arguments: ["reset", "takeover", "shutdown"])
+    func revokedCodexPreflightNeverLaunchesQueue(_ event: String) async throws {
+        let lab = try Lab(shared: true)
+        let stream = await lab.bridge.updates()
+        defer { withExtendedLifetime(stream) {} }
+        let target = try await lab.published { $0.provider == .codex && $0.id == first && $0.canSend }
+        try lab.mark("delay-preflight")
+        let send = Task { try await lab.bridge.send("fixture", to: target) }
+        for _ in 0..<200 {
+            if !lab.read("preflight-started").isEmpty { break }
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        try #require(lab.read("preflight-started") == "1")
+        try lab.unmark("delay-preflight")
+        let peer = ClientConfig(codex: nil, claude: nil, state: lab.state).folder
+        if event == "reset" {
+            await lab.bridge.resetFeed()
+        } else if event == "takeover" {
+            try FileManager.default.setAttributes([.modificationDate: Date().addingTimeInterval(-60)],
+                                                  ofItemAtPath: lab.state.appendingPathComponent("active").path)
+            try peer.pulse()
+        } else {
+            await lab.bridge.shutdown()
+        }
+        let expected: BridgeError = event == "shutdown" ? .disconnected : .expired
+        await #expect(throws: expected) { try await send.value }
+        if event == "reset" {
+            // A skipped empty snapshot must not let the same shared binding
+            // resurrect a confirmation captured before the reset.
+            let fresh = try await lab.published { $0.provider == .codex && $0.id == first && $0.canSend }
+            #expect(fresh.binding == target.binding && fresh.feedGeneration != target.feedGeneration)
+            await #expect(throws: BridgeError.expired) { try await lab.bridge.send("stale", to: target) }
+            await #expect(throws: BridgeError.expired) { try await lab.bridge.refreshQuota(for: target) }
+        }
+        #expect(lab.read("delivery").isEmpty && lab.read("quota").isEmpty)
+        await lab.bridge.shutdown()
+        if event == "takeover" { #expect(peer.hasCurrentPulse()) }
+        await lab.finish()
+    }
+
+    @Test func interruptedPreflightRequiresFreshConnectionWithoutDelivery() async throws {
+        let lab = try Lab(shared: true)
+        let rows = await lab.bridge.sessions()
+        let target = try #require(rows.first { $0.provider == .codex && $0.id == first })
+        try lab.mark("delay-preflight")
+        let send = Task { try await lab.bridge.send("fixture", to: target) }
+        for _ in 0..<100 {
+            if !lab.read("preflight-started").isEmpty { break }
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(lab.read("preflight-started") == "1")
+        send.cancel()
+        await #expect(throws: BridgeError.disconnected) { try await send.value }
+        try lab.unmark("delay-preflight")
+        let updated = await lab.bridge.sessions()
+        let next = try #require(updated.first { $0.provider == .codex && $0.id == first })
+        #expect(next.binding != target.binding)
+        #expect(lab.read("starts") == "11")
+        #expect(lab.read("delivery").isEmpty)
+        await lab.finish()
+    }
+
     @Test func queuedCallsExpireOrCancelWithoutStarting() async throws {
         let queue = SerialCLI(.codex)
         let signal = AsyncStream<Void>.makeStream()
@@ -663,6 +804,45 @@ struct AgentProvidersTests {
             try ClientProcess.run(flood.cli, ["agents"], until: Deadline(3))
         }
         await flood.finish()
+    }
+
+    @Test(arguments: [false, true])
+    func claudeTakeoverWhileWaitingForReceiverWritesNoBytes(reset: Bool) async throws {
+        let lab = try Lab(noCodex: true)
+        _ = await lab.bridge.sessions()
+        let lease = UUID().uuidString.lowercased()
+        try lab.hook("claude-mod-\(first)", ["kind": "mod", "at": Date().timeIntervalSince1970,
+                                             "id": first, "lease": lease, "status": "idle", "canSend": true])
+        let target = try #require(await lab.bridge.sessions().first { $0.id == first && $0.canSend })
+        let send = Task { try await lab.bridge.send("fixture", to: target) }
+        let path = lab.state.appendingPathComponent("send-\(first)-\(lease)").path
+        for _ in 0..<150 where !FileManager.default.fileExists(atPath: path) {
+            try await Task.sleep(for: .milliseconds(20))
+        }
+        try #require(FileManager.default.fileExists(atPath: path))
+        let peer = ClientConfig(codex: nil, claude: nil, state: lab.state).folder
+        if reset {
+            await lab.bridge.resetFeed()
+        } else {
+            try FileManager.default.setAttributes([.modificationDate: Date().addingTimeInterval(-60)],
+                                                  ofItemAtPath: lab.state.appendingPathComponent("active").path)
+            try peer.pulse()
+        }
+        // Reset may unlink the FIFO before its first reader can open it.
+        // Until then a nonblocking writer has no receiver and cannot deliver.
+        let reader = open(path, O_RDONLY | O_NONBLOCK | O_NOFOLLOW)
+        let alreadyRemoved = reader < 0 && errno == ENOENT
+        #expect(reader >= 0 || (reset && alreadyRemoved))
+        defer { if reader >= 0 { Darwin.close(reader) } }
+        await #expect(throws: BridgeError.expired) { try await send.value }
+        if reader >= 0 {
+            var byte: UInt8 = 0
+            #expect(Darwin.read(reader, &byte, 1) == 0)
+        }
+        #expect(!FileManager.default.fileExists(atPath: path))
+        await lab.bridge.shutdown()
+        #expect(peer.hasCurrentPulse() == !reset)
+        await lab.finish()
     }
 
     @Test func idleModOnlyReceivesOnceThroughPrivatePipe() async throws {

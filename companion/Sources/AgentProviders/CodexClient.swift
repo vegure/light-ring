@@ -20,6 +20,7 @@ final class CodexClient: @unchecked Sendable {
     private var server: CodexRPC?
     private var retryProxy = Date.distantPast
     private var retryCLI = Date.distantPast
+    private var usedColdRetry = false
     private var observedLimits: Quota?
     private var accountRevision = 0
     private var binding = UUID()
@@ -91,27 +92,51 @@ final class CodexClient: @unchecked Sendable {
         guard !codexOnly || monitorSocket != nil else { throw BridgeError.unavailable }
         if server?.running == false { clear() }
         if server?.shared != true && Date() >= retryProxy {
-            retryProxy = Date().addingTimeInterval(monitorSocket == nil ? 45 : 2)
+            let started = Date()
             do {
                 let shared = try CodexRPC(executable: executable, shared: true,
                                           deadline: deadline.limited(to: monitorSocket == nil ? 1 : 2),
                                           socket: monitorSocket)
+                try deadline.check()
                 try listen(shared)
                 clear()
                 server = shared
+                usedColdRetry = false
             } catch {
-                if monitorSocket != nil { throw error }
+                // A replaced read must not suppress the next generation's
+                // startup or launch a fallback on behalf of a cancelled task.
+                try deadline.check()
+                if monitorSocket != nil {
+                    retryProxy = started + 2
+                    throw error
+                }
+                if error as? BridgeError == .timeout && !usedColdRetry {
+                    // Keep the one-second handshake limit. Only a cold timeout
+                    // earns one early recheck after falling back to stdio.
+                    usedColdRetry = true
+                    retryProxy = Date() + 1
+                } else {
+                    retryProxy = started + 45
+                }
             }
         }
         if let server { return server }
         guard monitorSocket == nil else { throw BridgeError.unavailable }
         guard Date() >= retryCLI else { throw BridgeError.unavailable }
         try deadline.check()
-        retryCLI = Date().addingTimeInterval(10)
+        let started = Date()
         let network = desktopNetwork?(deadline) ?? [:]
-        let local = try CodexRPC(executable: executable, shared: false, deadline: deadline, network: network)
-        server = local
-        return local
+        do {
+            let local = try CodexRPC(executable: executable, shared: false, deadline: deadline, network: network)
+            server = local
+            return local
+        } catch {
+            // An actual startup timeout still counts as a failure. A cancelled
+            // deadline propagates instead and leaves the next read eligible.
+            do { try deadline.check() } catch BridgeError.timeout {}
+            retryCLI = started + 10
+            throw error
+        }
     }
 
     private func read(_ id: String, _ server: CodexRPC, _ deadline: Deadline) throws -> AgentSession {
@@ -271,7 +296,8 @@ final class CodexClient: @unchecked Sendable {
             }
             let hooks = values.filter { $0.source == .hook }.count
             if hooks != 0 { status = "Codex · Hooks 已连接 \(hooks) 个会话" }
-            let nextProxy = server?.shared == false && retryProxy > Date() ? retryProxy : nil
+            // Slow stdio startup may have already crossed the retry deadline.
+            let nextProxy = server?.shared == false ? retryProxy : nil
             return SessionList(rows: values, diagnostic: status, unavailable: server == nil && executable != nil,
                                expires: nextProxy)
         }) ?? unavailable
@@ -344,22 +370,41 @@ final class CodexClient: @unchecked Sendable {
         }
     }
 
-    func send(_ text: String, to session: AgentSession) async throws {
+    func send(_ text: String, to session: AgentSession, permit: BridgeFolder.DeliveryPermit) async throws {
         try await queue.perform { [self] deadline in
+            try permit.check()
             guard let executable, Snapshot.uuid(session.id) == session.id else { throw BridgeError.expired }
             let rpc = try connection(deadline)
-            let current = try read(session.id, rpc, deadline)
+            let current: AgentSession
+            do {
+                current = try read(session.id, rpc, deadline)
+            } catch {
+                // Interrupted preflight reads can leave a late reply on the pipe.
+                // No delivery has been attempted. Never retry the send here.
+                if error as? BridgeError != .unavailable || rpc.accountRevision != accountRevision {
+                    clear()
+                }
+                throw error
+            }
             guard current.canSend, session.source == .shared, session.binding == binding,
                   rpc.accountRevision == accountRevision, index.contains(session.id),
                   current.phase == session.phase, current.phase == .idle || current.phase == .running else {
                 throw BridgeError.expired
             }
-            try deadline.check()
+            var attempted = false
             do {
                 // No shell or --resume. Success only attests queue acceptance.
                 _ = try ClientProcess.run(executable, ["queue", "--thread", session.id, "--message", text],
-                                          until: deadline)
-            } catch { throw BridgeError.unknownDelivery }
+                                          until: deadline) { process in
+                    try permit.commit(until: deadline) {
+                        attempted = true
+                        try process.run()
+                    }
+                }
+            } catch {
+                if attempted { throw BridgeError.unknownDelivery }
+                throw error
+            }
         }
     }
 }

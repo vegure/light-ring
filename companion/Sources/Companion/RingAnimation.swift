@@ -1,5 +1,6 @@
 import AgentProviders
 import AppKit
+import CoreGraphics
 import QuartzCore
 import RingCore
 import SwiftUI
@@ -54,6 +55,17 @@ struct RingLoop: Equatable {
     }
 }
 
+private enum RingBitmapPass: EnvironmentKey {
+    static let defaultValue = false
+}
+
+private extension EnvironmentValues {
+    var ringBitmapPass: Bool {
+        get { self[RingBitmapPass.self] }
+        set { self[RingBitmapPass.self] = newValue }
+    }
+}
+
 /// One transparent tile per distinct RGB, shared by all 76 LEDs. The border
 /// protects the outer edge of the 8.5-unit glow from texture filtering.
 struct RingLight: Hashable {
@@ -78,17 +90,42 @@ struct RingLight: Hashable {
         let intensity = min(1, 0.4 + sqrt(Double(peak) / 46))
         func gamma(_ n: UInt8) -> Double { pow(Double(n) / Double(peak), 0.68) }
         let color = Color(red: gamma(r), green: gamma(g), blue: gamma(b))
+        // Only the CPU bitmap interpolates RGB through the transparent stop.
+        // Native snapshots and the allocation fallback retain the original Canvas.
+        let transparent = context.environment.ringBitmapPass ? color.opacity(0) : .clear
         context.drawLayer { glow in
             glow.blendMode = .plusLighter
             glow.fill(circle(8.5), with: .radialGradient(
-                Gradient(colors: [color.opacity(0.62 * intensity), color.opacity(0.18 * intensity), .clear]),
+                Gradient(colors: [color.opacity(0.62 * intensity), color.opacity(0.18 * intensity), transparent]),
                 center: p, startRadius: 0, endRadius: unit * 8.5))
             glow.fill(circle(3.7), with: .radialGradient(
-                Gradient(colors: [color.opacity(intensity), .clear]),
+                Gradient(colors: [color.opacity(intensity), transparent]),
                 center: p, startRadius: unit, endRadius: 3.7 * unit))
         }
         context.fill(circle(1.26), with: .color(color.opacity(intensity)))
         context.fill(circle(0.86), with: .color(.white.opacity(0.48 * intensity)))
+    }
+}
+
+/// Keep the original Canvas drawing commands on an explicit, transparent
+/// bitmap. The live face uses the display scale and the atlas uses pixel units.
+@MainActor
+enum RingBitmap {
+    static func render<Content: View>(_ content: Content, size: CGSize, scale: CGFloat = 1) -> CGImage? {
+        let width = ceil(size.width * scale), height = ceil(size.height * scale)
+        // Validate floating-point values before conversion. Cap each surface at 64 MiB.
+        guard scale.isFinite, scale > 0, width > 0, width <= 4096, height > 0, height <= 4096,
+              let space = CGColorSpace(name: CGColorSpace.sRGB),
+              let bitmap = CGContext(data: nil, width: Int(width), height: Int(height),
+                                     bitsPerComponent: 8, bytesPerRow: 0, space: space,
+                                     bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return nil }
+        bitmap.clear(CGRect(x: 0, y: 0, width: width, height: height))
+        bitmap.scaleBy(x: scale, y: scale)
+        let renderer = ImageRenderer(content: content.environment(\.ringBitmapPass, true)
+            .frame(width: size.width, height: size.height))
+        renderer.scale = scale
+        renderer.render(rasterizationScale: scale) { _, draw in draw(bitmap) }
+        return bitmap.makeImage()
     }
 }
 
@@ -141,13 +178,13 @@ struct RingAnimation: NSViewRepresentable {
             let columns = Int(ceil(sqrt(Double(palette.count))))
             // The dashboard caps the ring at 440 pt. 10 px/unit covers 2x.
             let edge = CGFloat(columns * 180)
-            let renderer = ImageRenderer(content: Canvas { ctx, _ in
+            let canvas = Canvas { ctx, _ in
                 for (index, light) in palette.enumerated() {
                     let center = CGPoint(x: index % columns * 180 + 90, y: index / columns * 180 + 90)
                     light.draw(in: &ctx, at: center, unit: 10)
                 }
-            }.frame(width: edge, height: edge))
-            guard let atlas = renderer.cgImage else { return false }
+            }
+            guard let atlas = RingBitmap.render(canvas, size: CGSize(width: edge, height: edge)) else { return false }
             let side = 1 / CGFloat(columns)
             let tile = Dictionary(uniqueKeysWithValues: palette.enumerated().map { i, light in
                 (light, CGRect(x: CGFloat(i % columns) * side, y: CGFloat(i / columns) * side,

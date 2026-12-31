@@ -18,8 +18,12 @@ enum RingDisplayMode: Equatable, Sendable {
 /// Mac preview policy only. Power changes never alter a device packet.
 @MainActor
 final class DisplayPower: ObservableObject {
-    @Published private(set) var visible = false
+    private enum Presentation { case hidden, visible, closed }
+    @Published private var presentation = Presentation.hidden
+    var visible: Bool { presentation == .visible }
+    var closed: Bool { presentation == .closed }
     private var windowID: UUID?
+    private var windowCheck: (() -> Void)?
     @Published private var saving = false
     private var observers = Set<AnyCancellable>()
     private let read: @MainActor () -> (source: String?, lowPower: Bool)
@@ -38,20 +42,34 @@ final class DisplayPower: ObservableObject {
 
     // The previous SwiftUI probe can be dismantled after its replacement
     // has attached. Queued callbacks may only change their own window.
-    func attachWindow() -> UUID {
+    func attachWindow(check: (() -> Void)? = nil) -> UUID {
         let id = UUID()
         windowID = id
+        windowCheck = check
         return id
     }
 
-    func setVisible(_ shown: Bool, window id: UUID) {
-        if windowID == id && visible != shown { visible = shown }
+    func ownsWindow(_ id: UUID) -> Bool { windowID == id }
+
+    // The probe samples on the next main-queue turn, after the window is ordered in.
+    func requestWindowCheck() { windowCheck?() }
+
+    func setVisible(_ shown: Bool, window id: UUID, ordered: Bool = false, closing: Bool = false) {
+        guard ownsWindow(id) else { return }
+        // Only an actual close can unload. Ordering a window back in restores
+        // its content even if occlusion still prevents animation.
+        let next: Presentation
+        if shown { next = .visible }
+        else if !ordered && (closing || closed) { next = .closed }
+        else { next = .hidden }
+        if presentation != next { presentation = next }
     }
 
     func detachWindow(_ id: UUID) {
         guard windowID == id else { return }
         windowID = nil
-        if visible { visible = false }
+        windowCheck = nil
+        if visible { presentation = .hidden }
     }
 
     func mode(visible: Bool) -> RingDisplayMode {

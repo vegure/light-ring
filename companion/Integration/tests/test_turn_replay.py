@@ -30,7 +30,7 @@ def check(home, address, regress=False):
     (cli / "codex").chmod(0o700)
     (cli / "claude").write_text('#!/bin/sh\ntouch "$(dirname "$0")/unexpected-cli"\nexit 1\n')
     (cli / "claude").chmod(0o700)
-    for flag in ("empty", "shared"):
+    for flag in ("empty", "shared", "turn-replay"):
         (cli / flag).touch()
     os.mkfifo(cli / "events", 0o600)
     # No listening socket. The isolated fake proxy speaks WS over its stdio.
@@ -62,20 +62,20 @@ def check(home, address, regress=False):
                            timeout=6, check=True)
         require(not r.stdout and not r.stderr, "Hook must be silent")
 
-    def push(sid):
+    def push(command):
         fd = os.open(cli / "events", os.O_WRONLY | os.O_NONBLOCK)
         try:
-            os.write(fd, b"a" if sid == A else b"b")
+            os.write(fd, command)
         finally:
             os.close(fd)
 
-    def settle(action):
+    def settle(action, *, need_idle=False):
         # The action itself must wake the panel, before the fallback alarm.
         counter = cli / "metadata"
         goal = counter.stat().st_size + 2
         action()
         until = time.monotonic() + 2
-        while counter.stat().st_size < goal:
+        while counter.stat().st_size < goal or (need_idle and not (cli / "idle-two-read").exists()):
             require(time.monotonic() < until, "Event did not wake observer")
             time.sleep(0.04)
 
@@ -98,33 +98,28 @@ def check(home, address, regress=False):
             before = (cli / "metadata").stat().st_size
             time.sleep(2.3)
             require((cli / "metadata").stat().st_size == before, "Idle metadata polling detected")
-            (cli / "active-one").touch()
-            push(A)
+            push(b"A")
             wait_for("turns A running")
             for event in ("SessionStart", "UserPromptSubmit", "PostToolUse"):
                 emit(A, event)
             settle(lambda: emit(A, "Stop"))
-            (cli / "active-one").unlink()
-            push(A)
+            push(b"D")
             wait_for("turns A success")
-            (cli / "active-two").touch()
-            push(B)
+            push(b"B")
             wait_for("turns B running")
             for event in ("SessionStart", "UserPromptSubmit", "PermissionRequest"):
                 emit(B, event)
-            (cli / "approval").touch()
-            push(B)
+            push(b"P")
             wait_for("turns B approval")
             if regress:
-                (cli / "approval").unlink()
-                push(B)
+                push(b"B")
                 wait_for("turns phase regressed")
                 verify_counts()
                 wait_for("INCOMPLETE · read-only virtual ring")
                 require(observer.wait(6) == 2, "Unexpected acceptance of a reversed sequence")
             else:
-                (cli / "active-two").unlink()
-                settle(lambda: push(B))  # Late Interrupt only has a directory event.
+                # Require an actual B idle reply before the late, directory-only Interrupt.
+                settle(lambda: push(b"I"), need_idle=True)
                 emit(B, "Interrupt")
                 wait_for("turns B stopped")
                 wait_for("turns switches=6 missing=none")

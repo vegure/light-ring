@@ -17,7 +17,7 @@ private extension Array where Element == UInt8 {
     func word(_ i: Int) -> UInt16 { UInt16(self[i]) | (UInt16(self[i+1]) << 8) }
 }
 
-public struct RingSnapshot: Equatable {
+public struct RingSnapshot: Equatable, Sendable {
     public let packet: [UInt8]
 
     public init(session: AgentSession?, token: UInt32, sequence: UInt16 = 0,

@@ -7,7 +7,7 @@ public actor AgentBridge {
     private let claude: ClaudeClient
     private let folder: BridgeFolder
     public nonisolated let codexOnly: Bool
-    private var inFlight: Task<[SessionList], Never>?
+    private var inFlight: (feed: UUID, task: Task<[SessionList], Never>)?
     private var latest = [AgentSession]()
     private var notes = [String]()
     private var closed = false
@@ -58,22 +58,23 @@ public actor AgentBridge {
     public func sessions() async -> [AgentSession] {
         guard !closed, !Task.isCancelled else { return [] }
         if listener != nil { return latest }
-        if let task = inFlight {
-            let results = await task.value
-            guard !closed else { return [] }
+        if let pending = inFlight {
+            let results = await pending.task.value
+            guard !closed, pending.feed == folder.feedGeneration else { return [] }
             return ordered(results)
         }
         renewPulse()
+        let feed = folder.feedGeneration
         let task = Task { [codex, claude, codexOnly] in
             if codexOnly { return [await codex.sessions()] }
             async let left = codex.sessions()
             async let right = claude.sessions()
             return await [left, right]
         }
-        inFlight = task
+        inFlight = (feed, task)
         let values = await task.value
-        inFlight = nil
-        guard !closed else { return [] }
+        if inFlight?.feed == feed { inFlight = nil }
+        guard !closed, feed == folder.feedGeneration else { return [] }
         notes = values.map(\.diagnostic)
         if !ownsPulse && !folder.observeOnly {
             notes.append("未取得本机桥接权限。请检查是否已有其他 Companion 正在运行。")
@@ -83,8 +84,10 @@ public actor AgentBridge {
     }
 
     private func ordered(_ results: [SessionList]) -> [AgentSession] {
-        results.flatMap(\.rows).map { value in
+        let feed = folder.feedGeneration
+        return results.flatMap(\.rows).map { value in
             var row = value
+            row.feedGeneration = feed
             if !folder.allowsDelivery || !ownsPulse { row.canSend = false }
             if folder.monitoring && row.provider == .claude { row.quota = nil }
             return row
@@ -145,7 +148,7 @@ public actor AgentBridge {
             directory?.cancel()
             directory = nil
             ownsPulse = false
-            resetFeed()
+            rebuildFeed()
         }
     }
 
@@ -157,13 +160,12 @@ public actor AgentBridge {
 
     private func maintainPresence() {
         guard !closed else { return }
-        let hadPulse = ownsPulse
-        renewPulse()
+        let changed = renewPulse()
         counts.pulses += 1
         let watched = directory != nil
         watchDirectory()
-        if hadPulse != ownsPulse || (!watched && directory != nil) {
-            resetFeed()
+        if changed || (!watched && directory != nil) {
+            rebuildFeed()
         } else {
             listener?.yield(.alive)
         }
@@ -172,7 +174,18 @@ public actor AgentBridge {
     /// A wake or ownership transition requires a fresh binding check. Do not
     /// replay the pre-suspend selection or any cached authorization.
     public func resetFeed() {
-        guard !closed, listener != nil else { return }
+        guard !closed else { return }
+        rebuildFeed(renew: true)
+    }
+
+    private func rebuildFeed(renew: Bool = false) {
+        folder.invalidateFeed()
+        inFlight?.task.cancel()
+        inFlight = nil
+        if renew, listener != nil {
+            renewPulse()
+            watchDirectory()
+        }
         latest.removeAll()
         notes.removeAll()
         listener?.yield(.snapshot([], []))
@@ -194,10 +207,28 @@ public actor AgentBridge {
             // Coalesce atomic writes and the matching server notification.
             // This is a leading-edge delay, not a timer extended by each event.
             if !immediate {
-                do { try await Task.sleep(for: .milliseconds(15)) } catch { return }
+                guard await Self.waitForBatch() else { return }
             }
             await self?.read(provider)
         }
+    }
+
+    private static func waitForBatch() async -> Bool {
+        guard !Task.isCancelled else { return false }
+        let deadline = DispatchTime.now() + .milliseconds(15)
+        let timer = DispatchSource.makeTimerSource(flags: .strict, queue: .global())
+        // Cancelling the worker ends the stream wait even if no event has fired.
+        let (ticks, sink) = AsyncStream<Void>.makeStream(bufferingPolicy: .bufferingNewest(1))
+        timer.setEventHandler { sink.yield(()) }
+        timer.schedule(deadline: deadline)
+        timer.activate()
+        defer { timer.cancel(); sink.finish() }
+        for await _ in ticks {
+            guard !Task.isCancelled else { return false }
+            if DispatchTime.now() >= deadline { return true }
+            timer.schedule(deadline: deadline)
+        }
+        return false
     }
 
     private func read(_ provider: Provider) async {
@@ -256,11 +287,18 @@ public actor AgentBridge {
         if changed { listener?.yield(.snapshot(rows, diagnostics)) }
     }
 
-    private func renewPulse() {
+    /// A missed lease is a change even when the same generation reacquires it.
+    @discardableResult
+    private func renewPulse() -> Bool {
+        let owned = ownsPulse
         do {
-            try folder.pulse()
+            let continued = try folder.pulse()
             ownsPulse = !folder.observeOnly
-        } catch { ownsPulse = false }
+            return ownsPulse && (!owned || !continued)
+        } catch {
+            ownsPulse = false
+            return owned
+        }
     }
 
     public func beginObservation() -> Bool {
@@ -277,8 +315,9 @@ public actor AgentBridge {
 
     private func bound(_ session: AgentSession) throws -> AgentSession {
         guard !closed, !Task.isCancelled else { throw BridgeError.disconnected }
-        guard let row = latest.first(where: { $0.id == session.id && $0.provider == session.provider }),
-              row.binding == session.binding else {
+        guard session.feedGeneration == folder.feedGeneration,
+              let row = latest.first(where: { $0.id == session.id && $0.provider == session.provider }),
+              row.feedGeneration == session.feedGeneration, row.binding == session.binding else {
             throw BridgeError.expired
         }
         return row
@@ -310,14 +349,20 @@ public actor AgentBridge {
         let prompt = try Snapshot.prompt(text)
         let current = try bound(session)
         guard ownsPulse else { throw BridgeError.rejected }
-        try folder.pulse()
-        guard !sending, current.canSend, session.canSend, current.phase == session.phase,
+        do { try folder.pulse(requireCurrent: true) }
+        catch {
+            ownsPulse = false
+            rebuildFeed()
+            throw error
+        }
+        guard let feed = current.feedGeneration, !sending, current.canSend, session.canSend, current.phase == session.phase,
               current.label == session.label else { throw BridgeError.expired }
+        let permit = BridgeFolder.DeliveryPermit(owner: folder, feed: feed)
         sending = true
         defer { sending = false }
         switch current.provider {
-        case .codex: try await codex.send(prompt, to: current)
-        case .claude: try await claude.send(prompt, to: current)
+        case .codex: try await codex.send(prompt, to: current, permit: permit)
+        case .claude: try await claude.send(prompt, to: current, permit: permit)
         }
     }
 
@@ -328,6 +373,7 @@ public actor AgentBridge {
     public func shutdown() async {
         guard !closed else { return }
         closed = true
+        revokePulse()
         listener?.finish()
         listener = nil
         directory?.cancel()
@@ -336,10 +382,10 @@ public actor AgentBridge {
         presence = nil
         for lane in lanes.values { lane.cancel() }
         lanes.removeAll()
-        inFlight?.cancel()
+        inFlight?.task.cancel()
+        inFlight = nil
         latest.removeAll()
         notes.removeAll()
-        revokePulse()
         async let left: Void = codex.shutdown()
         async let right: Void = claude.shutdown()
         _ = await (left, right)

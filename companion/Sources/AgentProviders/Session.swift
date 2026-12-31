@@ -63,6 +63,9 @@ public struct AgentSession: Sendable, Equatable {
     public var canSend: Bool
     /// Local connection/mod generation. Invalidate speech drafts when it changes.
     public var binding: UUID?
+    /// A local reset or broken lease invalidates confirmations even if the
+    /// provider's shared connection and thread identity did not change.
+    public internal(set) var feedGeneration: UUID?
 
     public init(id: String, provider: Provider, label: String, phase: AgentPhase,
                 updatedAt: Date = Date(), quota: Quota? = nil, canSend: Bool = false, binding: UUID? = nil) {

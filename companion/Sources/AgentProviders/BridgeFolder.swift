@@ -7,6 +7,8 @@ struct BridgeFolder: Sendable {
     private final class Lifetime: @unchecked Sendable {
         let lock = NSLock()
         var ended = false
+        var held = false
+        var feed = UUID()
     }
     private let lifetime = Lifetime()
     let url: URL
@@ -15,6 +17,49 @@ struct BridgeFolder: Sendable {
     let observeOnly: Bool
     let monitoring: Bool
     var allowsDelivery: Bool { !observeOnly && !monitoring }
+    var feedGeneration: UUID { lifetime.lock.withLock { lifetime.feed } }
+
+    func invalidateFeed() {
+        lifetime.lock.withLock { lifetime.feed = UUID() }
+    }
+
+    /// The bridge owns this capability, even when provider queues use separate
+    /// folder instances. Reset/stop and the irreversible operation serialize
+    /// locally. The directory lock excludes a cooperating peer's takeover.
+    final class DeliveryPermit: @unchecked Sendable {
+        private let owner: BridgeFolder
+        private let feed: UUID
+        private var used = false // guarded by owner.lifetime.lock
+
+        init(owner: BridgeFolder, feed: UUID) {
+            self.owner = owner
+            self.feed = feed
+        }
+
+        private func validateLocked() throws {
+            guard !owner.lifetime.ended else { throw BridgeError.disconnected }
+            guard owner.allowsDelivery, owner.lifetime.held, owner.lifetime.feed == feed,
+                  !used else { throw BridgeError.expired }
+        }
+
+        func check() throws {
+            try owner.lifetime.lock.withLock { try validateLocked() }
+        }
+
+        /// Never wait for a receiver, process exit or CLI response under either lock.
+        func commit(until deadline: Deadline, _ submit: () throws -> Void) throws {
+            try owner.lifetime.lock.withLock {
+                try validateLocked()
+                try owner.withOwnerLock(readOnly: true) { _, owned, fresh, _ in
+                    guard owned && fresh else { throw BridgeError.expired }
+                    try deadline.check()
+                    used = true
+                    try submit()
+                }
+            }
+        }
+    }
+
     private var pulseData: Data {
         Data(((monitoring ? "observe:" : "") + generation.uuidString).utf8)
     }
@@ -29,7 +74,7 @@ struct BridgeFolder: Sendable {
     // The heartbeat also controls the Mod's capabilities. A second instance
     // must never upgrade or downgrade an active observer in another window.
     private func withOwnerLock(readOnly: Bool = false, _ operation: (URL, Bool, Bool, Int32?) throws -> Void) throws {
-        let directory = open(url.path, O_RDONLY | O_DIRECTORY | O_NOFOLLOW)
+        let directory = open(url.path, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC)
         guard directory >= 0 else { throw BridgeError.unavailable }
         defer { Darwin.close(directory) }
         let mode = readOnly ? LOCK_SH : LOCK_EX
@@ -41,7 +86,7 @@ struct BridgeFolder: Sendable {
             usleep(1_000)
         }
         let file = url.appendingPathComponent("active")
-        let fd = open(file.path, O_RDONLY | O_NOFOLLOW | O_NONBLOCK)
+        let fd = open(file.path, O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC)
         if fd < 0 {
             guard errno == ENOENT else { throw BridgeError.unavailable }
             return try operation(file, false, false, nil)
@@ -54,19 +99,35 @@ struct BridgeFolder: Sendable {
         let n = Darwin.read(fd, &data, data.count)
         guard n >= 0 else { throw BridgeError.unavailable }
         let time = Double(info.st_mtimespec.tv_sec) + Double(info.st_mtimespec.tv_nsec) / 1e9
-        let fresh = Date().timeIntervalSince1970 - time < 12
-        try operation(file, Data(data.prefix(n)) == pulseData, fresh, fd)
+        let owned = Data(data.prefix(n)) == pulseData
+        let age = Date().timeIntervalSince1970 - time
+        // Match the Mod's -2 < age < 12 for our own lease. A peer's future
+        // timestamp is still reserved: clock skew never licenses a takeover.
+        try operation(file, owned, age < 12 && (!owned || age > -2), fd)
     }
 
-    func pulse() throws {
-        guard !observeOnly else { return }
+    /// True only for uninterrupted ownership. A confirmed send may renew a
+    /// current heartbeat, but cannot reclaim a missing or expired one.
+    @discardableResult
+    func pulse(requireCurrent: Bool = false) throws -> Bool {
+        guard !requireCurrent || allowsDelivery else { throw BridgeError.rejected }
+        guard !observeOnly else { return false }
         lifetime.lock.lock()
-        defer { lifetime.lock.unlock() }
+        var renewed = false
+        var continued = false
+        defer {
+            if lifetime.held != renewed || (renewed && !continued) { lifetime.feed = UUID() }
+            lifetime.held = renewed
+            lifetime.lock.unlock()
+        }
         guard !lifetime.ended else { throw BridgeError.disconnected }
         if !files.fileExists(atPath: url.path) {
+            guard !requireCurrent else { throw BridgeError.expired }
             try files.createDirectory(at: url, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
         }
         try withOwnerLock { file, owned, fresh, fd in
+            continued = owned && fresh
+            guard !requireCurrent || continued else { throw BridgeError.expired }
             guard owned || !fresh else { throw BridgeError.unavailable }
             if owned, let fd {
                 // Renew the locked inode in place. No rename or directory
@@ -76,6 +137,8 @@ struct BridgeFolder: Sendable {
                 try pulseData.write(to: file, options: .atomic)
             }
         }
+        renewed = true
+        return continued
     }
 
     func stop() {
@@ -83,6 +146,8 @@ struct BridgeFolder: Sendable {
         lifetime.lock.lock()
         defer { lifetime.lock.unlock() }
         lifetime.ended = true
+        lifetime.held = false
+        lifetime.feed = UUID()
         try? withOwnerLock { file, owned, _, _ in
             if owned { try files.removeItem(at: file) }
         }
@@ -201,7 +266,7 @@ struct BridgeFolder: Sendable {
         return rows.sorted { $0.session.updatedAt > $1.session.updatedAt }
     }
 
-    func deliver(_ text: String, id: String, lease: String, deadline: Deadline) throws {
+    func deliver(_ text: String, id: String, lease: String, deadline: Deadline, permit: DeliveryPermit) throws {
         guard allowsDelivery, privateDirectory, Snapshot.uuid(id) == id,
               Snapshot.uuid(lease) == lease else { throw BridgeError.expired }
         let path = url.appendingPathComponent("send-\(id)-\(lease)").path
@@ -209,6 +274,7 @@ struct BridgeFolder: Sendable {
         defer { unlink(path) }
         while true {
             try deadline.check()
+            try permit.check()
             let fd = open(path, O_WRONLY | O_NONBLOCK | O_NOFOLLOW)
             if fd == -1 {
                 if errno != ENXIO { throw BridgeError.unavailable }
@@ -224,8 +290,10 @@ struct BridgeFolder: Sendable {
                 "id": id, "lease": lease, "text": text, "expires": Date().timeIntervalSince1970 + 3
             ])
             guard payload.count <= 4096 else { throw BridgeError.rejected }
-            let count = payload.withUnsafeBytes { Darwin.write(fd, $0.baseAddress!, $0.count) }
-            if count != payload.count { throw BridgeError.unknownDelivery }
+            try permit.commit(until: deadline) {
+                let count = payload.withUnsafeBytes { Darwin.write(fd, $0.baseAddress!, $0.count) }
+                if count != payload.count { throw BridgeError.unknownDelivery }
+            }
             return
         }
     }

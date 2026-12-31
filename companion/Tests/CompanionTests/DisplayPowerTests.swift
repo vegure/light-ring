@@ -53,6 +53,48 @@ struct DisplayPowerTests {
         #expect(power.mode == .background)
     }
 
+    @Test func openRequestsCheckOnlyTheCurrentWindowWithoutAssumingVisibility() {
+        let power = DisplayPower(read: { (kIOPMACPowerKey, false) })
+        var previous = 0, current = 0
+        let old = power.attachWindow { previous += 1 }
+        let id = power.attachWindow { current += 1 }
+        power.detachWindow(old)
+        power.setVisible(false, window: id, closing: true)
+        power.requestWindowCheck()
+        #expect(previous == 0 && current == 1 && power.closed)
+        power.detachWindow(id)
+        power.requestWindowCheck()
+        #expect(previous == 0 && current == 1)
+    }
+
+    @Test func onlyCloseUnloadsAndReorderingRestoresBeforeAnimation() {
+        let power = DisplayPower(read: { (kIOPMACPowerKey, false) })
+        let id = power.attachWindow()
+        power.setVisible(true, window: id)
+        power.setVisible(false, window: id)
+        #expect(!power.closed && power.mode == .background)
+        power.setVisible(false, window: id, closing: true)
+        power.setVisible(false, window: id)
+        #expect(power.closed && power.mode == .background)
+        power.setVisible(false, window: id, ordered: true)
+        #expect(!power.closed && power.mode == .background)
+        power.setVisible(true, window: id)
+        #expect(power.mode == .standard)
+    }
+
+    @Test func delayedCloseCannotHideAReopenedOrReplacementWindow() {
+        let power = DisplayPower(read: { (kIOPMBatteryPowerKey, false) })
+        let id = power.attachWindow()
+        power.setVisible(true, window: id, ordered: true, closing: true)
+        #expect(!power.closed && power.mode == .saver)
+        power.setVisible(false, window: id, ordered: true, closing: true)
+        #expect(!power.closed && power.mode == .background)
+        let replacement = power.attachWindow()
+        power.setVisible(true, window: replacement)
+        power.setVisible(false, window: id, closing: true)
+        #expect(!power.ownsWindow(id) && !power.closed && power.mode == .saver)
+    }
+
     @Test func publishesOnlyOnEffectiveChangesAndResumesUsingCurrentPower() {
         let fixture = PowerFixture()
         let power = DisplayPower(read: fixture.read)

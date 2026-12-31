@@ -72,23 +72,27 @@ struct RingTimeline: TimelineSchedule, Hashable {
 /// Track the specific dashboard window, independent of app focus or the menu
 /// bar. AppKit also reports occlusion for hidden and miniaturized windows.
 struct RingVisibility: NSViewRepresentable {
-    let power: DisplayPower
+    let model: Console
 
     func makeNSView(context: Context) -> Probe { Probe() }
-    func updateNSView(_ view: Probe, context: Context) { view.watch(power) }
+    func updateNSView(_ view: Probe, context: Context) { view.watch(model) }
     static func dismantleNSView(_ view: Probe, coordinator: ()) { view.watch(nil) }
 
     final class Probe: NSView {
-        private weak var power: DisplayPower?
+        private weak var model: Console?
         private var windowID: UUID?
 
-        func watch(_ power: DisplayPower?) {
-            guard power !== self.power else { return }
-            if let previous = self.power, let id = windowID {
+        private func attach() -> UUID? {
+            model?.displayPower.attachWindow { [weak self] in self?.sync(nil) }
+        }
+
+        func watch(_ model: Console?) {
+            guard model !== self.model else { return }
+            if let previous = self.model?.displayPower, let id = windowID {
                 DispatchQueue.main.async { [weak previous] in previous?.detachWindow(id) }
             }
-            self.power = power
-            windowID = power?.attachWindow()
+            self.model = model
+            windowID = window == nil ? nil : attach()
             sync(nil)
         }
 
@@ -96,8 +100,10 @@ struct RingVisibility: NSViewRepresentable {
             super.viewDidMoveToWindow()
             NotificationCenter.default.removeObserver(self)
             if let window {
+                windowID = attach()
                 for event in [NSWindow.didChangeOcclusionStateNotification, NSWindow.didMiniaturizeNotification,
-                              NSWindow.didDeminiaturizeNotification, NSWindow.willCloseNotification] {
+                              NSWindow.didDeminiaturizeNotification, NSWindow.didBecomeKeyNotification,
+                              NSWindow.didBecomeMainNotification, NSWindow.willCloseNotification] {
                     NotificationCenter.default.addObserver(self, selector: #selector(sync(_:)), name: event, object: window)
                 }
             }
@@ -105,13 +111,17 @@ struct RingVisibility: NSViewRepresentable {
         }
 
         @objc private func sync(_ notification: Notification?) {
-            // Read the current window at delivery time, including close / reopen.
+            guard let model, let id = windowID, model.displayPower.ownsWindow(id) else { return }
             let closing = notification?.name == NSWindow.willCloseNotification
+            // AppKit can keep a closed view alive without calling onDisappear.
+            if closing { model.cancelCenter() }
             DispatchQueue.main.async { [weak self] in
-                guard let self, let power, let windowID else { return }
-                let shown = !closing && window?.isVisible == true && window?.isMiniaturized == false &&
+                guard let self, let model = self.model, windowID == id else { return }
+                // A same-turn reopen can already have put this window back on screen.
+                let ordered = window?.isVisible == true
+                let shown = ordered && window?.isMiniaturized == false &&
                     window?.occlusionState.contains(.visible) == true
-                power.setVisible(shown, window: windowID)
+                model.displayPower.setVisible(shown, window: id, ordered: ordered, closing: closing)
             }
         }
     }

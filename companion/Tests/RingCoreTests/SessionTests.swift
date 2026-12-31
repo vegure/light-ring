@@ -1,4 +1,4 @@
-import AgentProviders
+@testable import AgentProviders
 import Foundation
 import RingCore
 import Testing
@@ -59,6 +59,27 @@ private let examples = Examples.sessions(now: now)
     #expect(shelf.selection == nil)
     shelf.replace([b,b])
     #expect(shelf.sessions.isEmpty)
+}
+
+@Test func selectionSurvivesOrdinaryRefreshButNotFeedReplacement() throws {
+    var shelf = SessionShelf()
+    var row = examples[0]
+    row.phase = .idle
+    row.canSend = true
+    row.binding = UUID()
+    row.feedGeneration = UUID()
+    shelf.replace([row])
+    shelf.select(row.key)
+    let draft = try #require(Draft("Check the build", shelf: shelf, now: now))
+    let revision = shelf.revision
+    row.updatedAt = row.updatedAt.addingTimeInterval(1)
+    shelf.replace([row])
+    #expect(shelf.revision == revision && shelf.selection == row.key)
+    row.feedGeneration = UUID()
+    shelf.replace([row])
+    #expect(shelf.selection == nil && shelf.revision != revision)
+    shelf.select(row.key)
+    #expect(draft.target(in: shelf, now: now) == nil)
 }
 
 @Test func quotaNeverInventsOrRevivesAWindow() throws {

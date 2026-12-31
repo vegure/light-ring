@@ -50,6 +50,7 @@ final class SerialCLI: @unchecked Sendable {
     var ioQueue: DispatchQueue { queue }
     private let lock = NSLock()
     private var closed = false
+    private var active: Deadline?
 
     init(_ provider: Provider) {
         queue = DispatchQueue(label: "LightRing.\(provider.rawValue)", qos: .userInitiated)
@@ -72,9 +73,13 @@ final class SerialCLI: @unchecked Sendable {
                 queue.async { [weak self] in
                     alarm.cancel()
                     if DispatchTime.now() >= latestStart { ticket.reject(.timeout); return }
-                    let deadline = Deadline(seconds, closed: { [weak self] in self?.isClosed ?? true })
+                    guard let self else { ticket.reject(.disconnected); return }
+                    let deadline = Deadline(seconds)
                     guard let continuation = ticket.begin(deadline) else { return }
+                    let stopped = self.lock.withLock { self.active = deadline; return self.closed }
+                    defer { self.lock.withLock { self.active = nil } }
                     do {
+                        guard !stopped else { throw BridgeError.disconnected }
                         try deadline.check()
                         continuation.resume(returning: try job(deadline))
                     } catch { continuation.resume(throwing: error) }
@@ -86,7 +91,8 @@ final class SerialCLI: @unchecked Sendable {
     private var isClosed: Bool { lock.withLock { closed } }
 
     func close(_ cleanup: @escaping @Sendable () -> Void = {}) async {
-        lock.withLock { closed = true }
+        let running = lock.withLock { closed = true; return active }
+        running?.cancel()
         await withCheckedContinuation { continuation in
             queue.async {
                 cleanup()
@@ -96,33 +102,96 @@ final class SerialCLI: @unchecked Sendable {
     }
 }
 
+/// A single serial reader may block on readiness or exit, never both. A child
+/// inherits cancellation and the outer time bound, but never cancels its parent.
 final class Deadline: @unchecked Sendable {
     private let lock = NSLock()
-    private let end: TimeInterval
+    private let end: DispatchTime
+    private let parent: Deadline?
     private var cancelled = false
-    private let closed: () -> Bool
+    private var wake: (() -> Void)?
 
-    init(_ seconds: Double, closed: @escaping () -> Bool = { false }) {
-        end = ProcessInfo.processInfo.systemUptime + seconds
-        self.closed = closed
+    init(_ seconds: Double, parent: Deadline? = nil) {
+        end = min(DispatchTime.now() + seconds, parent?.end ?? .distantFuture)
+        self.parent = parent
     }
-    func cancel() { lock.withLock { cancelled = true } }
-    func check() throws {
-        if closed() || lock.withLock({ cancelled }) { throw BridgeError.disconnected }
-        if ProcessInfo.processInfo.systemUptime >= end { throw BridgeError.timeout }
-    }
-    func limited(to seconds: Double) -> Deadline {
-        Deadline(min(seconds, end - ProcessInfo.processInfo.systemUptime)) {
-            self.closed() || self.lock.withLock { self.cancelled }
+    func cancel() {
+        lock.withLock {
+            guard !cancelled else { return }
+            cancelled = true
+            // Only a nonblocking kernel notification or semaphore signal.
+            // The owner cannot disarm and close its kqueue during this call.
+            wake?()
         }
     }
-    func wait(_ fd: Int32, _ events: Int32) throws {
-        var descriptor = pollfd(fd: fd, events: Int16(events), revents: 0)
-        while true {
+    func check() throws {
+        try parent?.check()
+        if lock.withLock({ cancelled }) { throw BridgeError.disconnected }
+        if DispatchTime.now() >= end { throw BridgeError.timeout }
+    }
+    func limited(to seconds: Double) -> Deadline { Deadline(seconds, parent: self) }
+
+    private func interruptible(_ notify: @escaping () -> Void, _ body: () throws -> Void) throws {
+        try lock.withLock {
+            guard !cancelled, wake == nil else { throw BridgeError.disconnected }
+            wake = notify
+        }
+        defer { lock.withLock { wake = nil } }
+        if let parent { try parent.interruptible(notify, body) }
+        else { try body() }
+        try check()
+    }
+
+    fileprivate func waitForExit(_ done: DispatchSemaphore) throws {
+        try interruptible({ done.signal() }) {
             try check()
-            let count = poll(&descriptor, 1, 40)
-            if count > 0 { return }
-            if count < 0 && errno != EINTR { throw BridgeError.disconnected }
+            guard done.wait(timeout: end) == .success else { throw BridgeError.timeout }
+        }
+    }
+
+    func wait(_ fd: Int32, _ events: Int32) throws {
+        try check()
+        guard fd >= 0, events == POLLIN || events == POLLOUT else { throw BridgeError.disconnected }
+        // The single owner first attempts nonblocking I/O. Only EAGAIN
+        // requires a wait. A zero-time poll on an empty pipe can itself
+        // cost an interrupt wakeup. Never run a periodic timeout here.
+        let queue = kqueue()
+        // A request may already be in flight. Retire the connection on local
+        // I/O failure so a late response cannot be mistaken for a new one.
+        guard queue >= 0 else { throw BridgeError.disconnected }
+        defer { Darwin.close(queue) }
+        func change(_ filter: Int32, id: UInt64 = 0, trigger: Bool = false) -> Bool {
+            var event = kevent64_s()
+            event.filter = Int16(filter)
+            event.ident = id
+            event.flags = trigger ? 0 : UInt16(EV_ADD)
+            event.fflags = trigger ? UInt32(NOTE_TRIGGER) : 0
+            while kevent64(queue, &event, 1, nil, 0, 0, nil) < 0 {
+                if errno != EINTR { return false }
+            }
+            return true
+        }
+        let filter = events == POLLIN ? EVFILT_READ : EVFILT_WRITE
+        guard fcntl(queue, F_SETFD, FD_CLOEXEC) != -1,
+              change(EVFILT_USER), change(filter, id: UInt64(fd)) else {
+            throw BridgeError.disconnected
+        }
+        try interruptible({ _ = change(EVFILT_USER, trigger: true) }) {
+            while true {
+                try check()
+                let now = DispatchTime.now()
+                guard now < end else { throw BridgeError.timeout }
+                let ns = end.uptimeNanoseconds - now.uptimeNanoseconds
+                var timeout = timespec(tv_sec: Int(ns / 1_000_000_000), tv_nsec: Int(ns % 1_000_000_000))
+                var event = kevent64_s()
+                let n = kevent64(queue, nil, 0, &event, 1, 0, &timeout)
+                if n < 0 && errno == EINTR { continue }
+                if n == 0 { throw BridgeError.timeout }
+                guard n == 1, event.flags & UInt16(EV_ERROR) == 0, event.filter == Int16(filter) else {
+                    throw BridgeError.disconnected
+                }
+                return // EV_EOF may still have unread bytes.
+            }
         }
     }
 }
@@ -165,14 +234,17 @@ struct ClientConfig: Sendable {
 /// the app's terminal. The CLI handles its own existing login.
 final class ClientProcess {
     private let process = Process()
+    private let exited = DispatchSemaphore(value: 0)
     private let output = Pipe()
     private let input = Pipe()
     private var buffer = Data()
     private var eof = false
     private var retired = false
+    private static let readChunkBytes = 16_384
     private let maxBytes = 1 << 20
 
-    init(_ executable: URL, _ arguments: [String], codexNetwork: [String: String] = [:]) throws {
+    init(_ executable: URL, _ arguments: [String], codexNetwork: [String: String] = [:],
+         launch: ((Process) throws -> Void)? = nil) throws {
         process.executableURL = executable
         process.arguments = arguments
         process.currentDirectoryURL = URL(fileURLWithPath: "/")
@@ -190,10 +262,19 @@ final class ClientProcess {
         process.standardInput = input
         process.standardOutput = output
         process.standardError = FileHandle.nullDevice
-        do { try process.run() } catch { throw BridgeError.unavailable }
+        process.terminationHandler = { [exited] _ in exited.signal() }
+        if let launch {
+            try launch(process)
+        } else {
+            do { try process.run() } catch { throw BridgeError.unavailable }
+        }
         let fd = input.fileHandleForWriting.fileDescriptor
-        guard fcntl(fd, F_SETNOSIGPIPE, 1) != -1,
-              fcntl(fd, F_SETFL, O_NONBLOCK) != -1 else {
+        let reader = output.fileHandleForReading.fileDescriptor
+        let readFlags = fcntl(reader, F_GETFL)
+        let writeFlags = fcntl(fd, F_GETFL)
+        guard readFlags >= 0, writeFlags >= 0, fcntl(fd, F_SETNOSIGPIPE, 1) != -1,
+              fcntl(fd, F_SETFL, writeFlags | O_NONBLOCK) != -1,
+              fcntl(reader, F_SETFL, readFlags | O_NONBLOCK) != -1 else {
             close()
             throw BridgeError.unavailable
         }
@@ -208,10 +289,6 @@ final class ClientProcess {
     func duplicateForReadSource() throws -> Int32 {
         guard !retired else { throw BridgeError.disconnected }
         let fd = output.fileHandleForReading.fileDescriptor
-        let flags = fcntl(fd, F_GETFL)
-        guard flags >= 0, fcntl(fd, F_SETFL, flags | O_NONBLOCK) != -1 else {
-            throw BridgeError.unavailable
-        }
         let copy = fcntl(fd, F_DUPFD_CLOEXEC, 0)
         guard copy >= 0 else { throw BridgeError.unavailable }
         return copy
@@ -224,7 +301,9 @@ final class ClientProcess {
         try? output.fileHandleForReading.close()
         if process.isRunning {
             process.terminate()
-            for _ in 0..<10 where process.isRunning { usleep(5_000) }
+            let grace = DispatchTime.now() + .milliseconds(50)
+            // Cancellation can leave one signal pending. Never extend the grace period.
+            while process.isRunning && exited.wait(timeout: grace) == .success {}
             if process.isRunning { _ = kill(process.processIdentifier, SIGKILL) }
         }
     }
@@ -234,10 +313,12 @@ final class ClientProcess {
         try data.withUnsafeBytes { bytes in
             var sent = 0
             while sent < bytes.count {
-                try deadline.wait(fd, POLLOUT)
+                try deadline.check()
                 let n = Darwin.write(fd, bytes.baseAddress!.advanced(by: sent), bytes.count - sent)
-                if n > 0 { sent += n }
-                else if errno != EINTR && errno != EAGAIN { throw BridgeError.disconnected }
+                if n > 0 { sent += n; continue }
+                if n < 0 && errno == EINTR { continue }
+                guard n < 0 && errno == EAGAIN else { throw BridgeError.disconnected }
+                try deadline.wait(fd, POLLOUT)
             }
         }
     }
@@ -246,19 +327,24 @@ final class ClientProcess {
     private func fill(until deadline: Deadline, wait: Bool = true) throws -> Bool {
         guard !eof else { throw BridgeError.disconnected }
         let fd = output.fileHandleForReading.fileDescriptor
-        if wait { try deadline.wait(fd, POLLIN) }
-        else { try deadline.check() }
-        var data = [UInt8](repeating: 0, count: 16384)
-        let count = Darwin.read(fd, &data, data.count)
-        if count == 0 { eof = true; return true }
-        if count < 0 {
-            if errno == EINTR { return true }
-            if errno == EAGAIN { return false }
-            throw BridgeError.disconnected
+        // Leave the next frame in the pipe at the buffer limit. A full
+        // one-shot response still needs one byte of space to probe for EOF.
+        let remaining = maxBytes - buffer.count
+        var data = [UInt8](repeating: 0, count: min(Self.readChunkBytes, max(1, remaining)))
+        while true {
+            try deadline.check()
+            let count = Darwin.read(fd, &data, data.count)
+            if count == 0 { eof = true; return true }
+            if count > 0 {
+                guard buffer.count + count <= maxBytes else { throw BridgeError.invalidSnapshot }
+                buffer.append(data, count: count)
+                return true
+            }
+            if errno == EINTR { continue }
+            guard errno == EAGAIN else { throw BridgeError.disconnected }
+            guard wait else { return false }
+            try deadline.wait(fd, POLLIN)
         }
-        guard buffer.count + count <= maxBytes else { throw BridgeError.invalidSnapshot }
-        buffer.append(data, count: count)
-        return true
     }
 
     func next(through separator: Data, until deadline: Deadline) throws -> Data {
@@ -279,22 +365,37 @@ final class ClientProcess {
         while buffer.count < count {
             if try !fill(until: deadline, wait: wait), !wait { return nil }
         }
-        defer { buffer.removeFirst(count) }
-        return Data(buffer.prefix(count))
+        return Self.takePrefix(count, from: &buffer)
+    }
+
+    /// Data.removeFirst advances a slice. Appending to it can retain every
+    /// consumed frame, even after the slice becomes empty. Release a drained
+    /// buffer or copy a partial tail only after consuming at least as much.
+    static func takePrefix(_ count: Int, from buffer: inout Data) -> Data {
+        let field = Data(buffer.prefix(count))
+        if count == buffer.count {
+            buffer = Data()
+        } else {
+            buffer.removeFirst(count)
+            if buffer.startIndex >= readChunkBytes && buffer.startIndex >= buffer.count {
+                buffer = buffer.withUnsafeBytes { (bytes: UnsafeRawBufferPointer) in Data(bytes) }
+            }
+        }
+        return field
     }
 
     /// Used for the documented one-shot commands only. Bounded stdout is decoded
     /// locally. Never return provider diagnostics, the command line or its input.
-    static func run(_ executable: URL, _ args: [String], until deadline: Deadline) throws -> Data {
+    static func run(_ executable: URL, _ args: [String], until deadline: Deadline,
+                    launch: ((Process) throws -> Void)? = nil) throws -> Data {
         try deadline.check()
-        let child = try ClientProcess(executable, args)
+        let child = try ClientProcess(executable, args, launch: launch)
         defer { child.close() }
         try child.input.fileHandleForWriting.close()
         while !child.eof { try child.fill(until: deadline) }
-        while child.isRunning {
-            try deadline.check()
-            usleep(5_000)
-        }
+        if child.isRunning { try deadline.waitForExit(child.exited) }
+        try deadline.check()
+        guard !child.isRunning else { throw BridgeError.disconnected }
         guard child.process.terminationStatus == 0 else { throw BridgeError.unavailable }
         return child.buffer
     }

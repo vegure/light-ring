@@ -123,6 +123,36 @@ struct DisplayModeLabel: View {
     }
 }
 
+/// Only live display surfaces are rasterized. Paused renders continue to use
+/// the vector RingFace directly, as does the fallback on allocation failure.
+private struct BitmapFace: View, Equatable {
+    let face: RingFace
+    let size: CGSize
+    let scale: CGFloat
+
+    nonisolated static func == (lhs: Self, rhs: Self) -> Bool {
+        guard lhs.size == rhs.size, lhs.scale == rhs.scale else { return false }
+        let a = lhs.face, b = rhs.face
+        switch (a.part, b.part) {
+        case (.housing, .housing): return true
+        case (.controls, .controls): return a.held == b.held
+        case (.complete, .complete):
+            return a.held == b.held && a.snapshot == b.snapshot && a.ms == b.ms && a.cap == b.cap
+        default: return false
+        }
+    }
+
+    var body: some View {
+        if size.width <= 0 || size.height <= 0 {
+            Color.clear
+        } else if let image = RingBitmap.render(face, size: size, scale: scale) {
+            Image(decorative: image, scale: scale).resizable()
+        } else {
+            face
+        }
+    }
+}
+
 private struct LiveRing: View {
     @ObservedObject var power: DisplayPower
     private final class Fallback: ObservableObject {
@@ -130,10 +160,18 @@ private struct LiveRing: View {
     }
     @StateObject private var fallback = Fallback()
     @Environment(\.accessibilityReduceMotion) private var reduced
+    @Environment(\.displayScale) private var scale
     let frame: RingSnapshot
     let began: Date
     let cap: UInt32
     let held: Bool
+
+    private func bitmap(_ part: RingFace.Part = .complete, ms: UInt32 = 0) -> some View {
+        let face = RingFace(snapshot: frame, ms: ms, cap: cap, held: held, part: part)
+        return GeometryReader { proxy in
+            BitmapFace(face: face, size: proxy.size, scale: scale).equatable()
+        }
+    }
 
     var body: some View {
         if power.mode == .background {
@@ -142,20 +180,20 @@ private struct LiveRing: View {
                                            reduced: reduced, display: power.mode) {
             if let loop = RingLoop(clock, frame: frame, cap: cap), fallback.failedLoop != loop {
                 ZStack {
-                    RingFace(snapshot: frame, ms: 0, cap: cap, held: held, part: .housing)
+                    bitmap(.housing)
                     RingAnimation(loop: loop) { fallback.failedLoop = $0 }
                         .allowsHitTesting(false).accessibilityHidden(true)
-                    RingFace(snapshot: frame, ms: 0, cap: cap, held: held, part: .controls)
+                    bitmap(.controls)
                 }
             } else {
                 TimelineView(clock) { tick in
                     let time = clock.previewTime(clock.milliseconds(at: tick.date))
-                    RingFace(snapshot: frame, ms: time, cap: cap, held: held)
+                    bitmap(ms: time)
                 }
                 .id(clock)
             }
         } else {
-            RingFace(snapshot: frame, ms: 0, cap: cap, held: held)
+            bitmap()
         }
     }
 }
@@ -170,7 +208,6 @@ struct VirtualRing: View {
             } else {
                 LiveRing(power: model.displayPower, frame: model.frame, began: model.began,
                          cap: model.cap, held: model.listening != nil)
-                    .background { RingVisibility(power: model.displayPower).allowsHitTesting(false) }
             }
             PushToTalk(model: model)
         }

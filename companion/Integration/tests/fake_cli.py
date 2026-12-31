@@ -44,7 +44,15 @@ if argv[0] == "agents":
     assert argv == ["agents", "--json", "--all"]
     count("claude")
     if mode("slow-other"):
-        time.sleep(1.6)
+        # The panel must process the injected event before the test releases
+        # this client. Leave a bounded escape path if the assertion fails.
+        import select
+        gate = os.open(base / "slow-other", os.O_RDWR)
+        try:
+            if not select.select([gate], [], [], 2.9)[0] or os.read(gate, 1) != b"x":
+                sys.exit(1)
+        finally:
+            os.close(gate)
         count("other-finished")
     print(json.dumps([
         {"cwd": "/" + private + "/desk", "name": private, "sessionId": one,
@@ -58,6 +66,13 @@ if argv[0] == "agents":
 
 assert argv[0] == "app-server"
 shared = argv[1] == "proxy"
+if mode("track-startup"):
+    transport = "proxy" if shared else "stdio"
+    # Latch before publishing the marker so a test can release the next launch.
+    delayed = mode("delay-" + transport)
+    count(transport + "-launch")
+    if delayed:
+        time.sleep(5)
 if shared:
     if not mode("shared"):
         sys.exit(1)
@@ -111,7 +126,16 @@ def frame(opcode, data):
     wire_out.write(bytes([opcode]) + length + data)
 
 
-write_lock = threading.Lock()
+write_lock = threading.RLock()
+replaying = mode("turn-replay")
+idle = {"type": "idle"}
+running = {"type": "active", "activeFlags": []}
+transitions = {
+    b"A": (one, running), b"D": (one, idle), b"B": (two, running),
+    b"P": (two, {"type": "active", "activeFlags": ["waitingOnApproval"]}),
+    b"I": (two, idle),
+}
+replay_status = {}
 
 
 def reply(message):
@@ -137,6 +161,14 @@ def push_changes(fd):
             return os._exit(0)
         if code == b"u":
             reply({"method": "account/updated", "params": {}})
+            continue
+        if replaying:
+            sid, state = transitions[code]
+            # A previous Hook can trigger thread/read while this command is
+            # in flight. Never let that reply expose the new phase first.
+            with write_lock:
+                reply({"method": "thread/status/changed", "params": {"threadId": sid, "status": state}})
+                replay_status[sid] = state
             continue
         sid = one if code == b"a" else two
         current = mode("active-one" if sid == one else "active-two")
@@ -185,7 +217,19 @@ while True:
                     "threadId": one, "status": {"type": "active", "activeFlags": []}}})
         elif method == "thread/read":
             assert packet["params"]["includeTurns"] is False
+            if mode("delay-preflight"):
+                count("preflight-started")
+                time.sleep(2)
             result = {"thread": row(packet["params"]["threadId"])}
+            if replaying:
+                sid = packet["params"]["threadId"]
+                with write_lock:
+                    result["thread"].update(status=replay_status.get(sid, idle), ephemeral=True)
+                    count("metadata")
+                    reply({"id": packet["id"], "result": result})
+                    if sid == two and replay_status.get(two) == idle:
+                        (base / "idle-two-read").touch()
+                continue
             if mode("empty"):
                 count("metadata")
                 result["thread"].update(status={"type": "idle"}, ephemeral=True)

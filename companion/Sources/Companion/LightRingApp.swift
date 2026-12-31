@@ -1,5 +1,6 @@
 import SwiftUI
 import AppKit
+import Combine
 import AgentProviders
 import RingCore
 
@@ -102,9 +103,44 @@ struct TaskSheet: View {
     }
 }
 
+@MainActor
+private func openConsole(_ openWindow: OpenWindowAction, power: DisplayPower) {
+    openWindow(id: "console")
+    NSApplication.shared.activate(ignoringOtherApps: true)
+    // Reordering a recently closed window may produce no AppKit notification.
+    power.requestWindowCheck()
+}
+
 struct RootView: View {
-    @ObservedObject var model: Console
+    let model: Console
     @Environment(\.openWindow) var openWindow
+    @ObservedObject private var power: DisplayPower
+
+    init(model: Console) {
+        self.model = model
+        power = model.displayPower
+    }
+
+    var body: some View {
+        ZStack {
+            if power.closed {
+                Ink.ground.frame(minWidth: 955, minHeight: 662).preferredColorScheme(.dark)
+            } else {
+                DashboardContent(model: model)
+            }
+        }
+        .background { RingVisibility(model: model).allowsHitTesting(false) }
+        .onAppear {
+            model.openWindow = { [openWindow, weak power = power] in
+                if let power { openConsole(openWindow, power: power) }
+            }
+        }
+    }
+}
+
+private struct DashboardContent: View {
+    @ObservedObject var model: Console
+
     var body: some View {
         Dashboard(model: model)
             .sheet(isPresented: $model.showDevices) { DeviceSheet(model: model, radio: model.bluetooth) }
@@ -121,9 +157,6 @@ struct RootView: View {
                 Text(model.pinnedSocket == nil
                     ? "只读联调可查看两种客户端的状态，并按需查询 Codex 额度。Claude Code 在此模式下仅同步状态。启用投递后，普通文字仍需逐条预览和确认。"
                     : "此窗口已绑定本机指定的 Codex 共享服务。仅允许查看状态和 Codex 额度。")
-            }
-            .onAppear {
-                model.openWindow = { openWindow(id: "console"); NSApplication.shared.activate(ignoringOtherApps: true) }
             }
             .onDisappear { if model.listening == .screen { model.cancelSpeech() } }
     }
@@ -151,14 +184,27 @@ private struct MenuPanel: View {
         let statusOnly = model.monitorOnly && model.selected?.provider == .claude
         Button(statusOnly ? "Claude Code 仅同步状态" : "查询额度") { model.query(announce: true) }
             .disabled(model.selected == nil || statusOnly || model.requesting)
-        Button("打开 Light Ring") { openWindow(id: "console"); NSApplication.shared.activate(ignoringOtherApps: true) }
+        Button("打开 Light Ring") { openConsole(openWindow, power: model.displayPower) }
         Button("退出 Light Ring") { model.stop(); NSApp.terminate(nil) }.keyboardShortcut("q")
+    }
+}
+
+/// Keep the shared console alive without forwarding all of its changes to
+/// both scenes. The menu and dashboard observe the console independently.
+@MainActor
+final class AppOwner: ObservableObject {
+    let model: Console
+    @Published private(set) var listening = false
+
+    init(model: Console) {
+        self.model = model
+        model.$listening.map { $0 != nil }.removeDuplicates().assign(to: &$listening)
     }
 }
 
 @main
 struct LightRingApp: App {
-    @StateObject private var model: Console
+    @StateObject private var owner: AppOwner
     init() {
         let args = CommandLine.arguments
         let pinned: URL?
@@ -166,7 +212,7 @@ struct LightRingApp: App {
             guard args.count == 3, args[2].hasPrefix("/") else { exit(64) }
             pinned = URL(fileURLWithPath: args[2])
         } else { pinned = nil }
-        _model = StateObject(wrappedValue: Console(pinnedSocket: pinned))
+        _owner = StateObject(wrappedValue: AppOwner(model: Console(pinnedSocket: pinned)))
         if args.dropFirst().first == "--verify-live" {
             let _ = NSApplication.shared
             NSApp.setActivationPolicy(.prohibited)
@@ -201,13 +247,13 @@ struct LightRingApp: App {
     }
     var body: some Scene {
         Window(AppInfo.windowTitle, id: "console") {
-            RootView(model: model)
+            RootView(model: owner.model)
         }
         .defaultSize(width: 1030, height: 710).windowResizability(.contentMinSize)
         MenuBarExtra {
-            MenuPanel(model: model)
+            MenuPanel(model: owner.model)
         } label: {
-            Image(systemName: model.listening != nil ? "mic.fill" : "circle.circle")
+            Image(systemName: owner.listening ? "mic.fill" : "circle.circle")
         }
     }
 }

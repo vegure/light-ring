@@ -1,5 +1,7 @@
 import AgentProviders
+import AppKit
 import Foundation
+import QuartzCore
 import RingCore
 import SwiftUI
 import Testing
@@ -56,6 +58,93 @@ struct RingAnimationTests {
                 }
             }
         }
+    }
+
+    @Test @MainActor func bitmapHonorsDisplayScaleAndRejectsInvalidSizes() throws {
+        for value in [CGFloat.zero, -1, .infinity, .nan, 4097] {
+            #expect(RingBitmap.render(Color.white, size: CGSize(width: value, height: 10)) == nil)
+            #expect(RingBitmap.render(Color.white, size: CGSize(width: 10, height: value)) == nil)
+        }
+        let size = CGSize(width: 220.25, height: 220.5)
+        for scale in [CGFloat.zero, -1, .infinity, .nan, 20] {
+            #expect(RingBitmap.render(Color.white, size: size, scale: scale) == nil)
+        }
+        let bitmap = try #require(RingBitmap.render(Color.white, size: size, scale: 2))
+        #expect(bitmap.width == 441 && bitmap.height == 441 && bitmap.bitsPerComponent == 8)
+    }
+
+    @Test @MainActor func bitmapPreservesTileOrderAndSaturatedHalo() throws {
+        // Asymmetric layout catches flipped images. The lower tile is empty.
+        let sheet = Canvas { ctx, _ in
+            let light = RingLight([80, 160, 255], index: 0)
+            light.draw(in: &ctx, at: CGPoint(x: 90, y: 90), unit: 10)
+        }
+        let image = try #require(RingBitmap.render(sheet, size: CGSize(width: 180, height: 360)))
+        #expect(image.alphaInfo == .premultipliedLast && image.bitsPerPixel == 32)
+        let data = try #require(image.dataProvider?.data)
+        let bytes = try #require(CFDataGetBytePtr(data))
+        defer { withExtendedLifetime(data) {} }
+        try #require(CFDataGetLength(data) >= 360 * image.bytesPerRow)
+        let center = 90 * image.bytesPerRow + 90 * 4
+        let halo = center + 25 * 4
+        #expect(bytes[center + 3] == 255 && bytes[center] < bytes[center + 1])
+        #expect(bytes[center + 180 * image.bytesPerRow + 3] == 0)
+        #expect(bytes[3] == 0)
+        // In premultiplied sRGB the strongest channel tracks alpha. Fading
+        // toward black would darken that channel a second time.
+        #expect((180...215).contains(bytes[halo + 3]))
+        #expect(abs(Int(bytes[halo + 2]) - Int(bytes[halo + 3])) <= 3)
+
+        // Replay the unmodified Canvas on the same CPU backend. Without the
+        // bitmap override its original .clear stops attenuate blue at both
+        // radii, with the same alpha. This isolates the choice of stops.
+        let space = try #require(image.colorSpace)
+        let plain = try #require(CGContext(data: nil, width: 180, height: 360, bitsPerComponent: 8,
+                                          bytesPerRow: image.bytesPerRow, space: space,
+                                          bitmapInfo: image.bitmapInfo.rawValue))
+        plain.clear(CGRect(x: 0, y: 0, width: 180, height: 360))
+        ImageRenderer(content: sheet.frame(width: 180, height: 360)).render { _, draw in draw(plain) }
+        let pixels = try #require(plain.data).assumingMemoryBound(to: UInt8.self)
+        defer { withExtendedLifetime(plain) {} }
+        for sample in [halo, center + 64 * 4] {
+            #expect(abs(Int(pixels[sample + 3]) - Int(bytes[sample + 3])) <= 2)
+            #expect(Int(pixels[sample + 2]) + 4 < Int(bytes[sample + 2]))
+        }
+    }
+
+    @Test @MainActor func clearingPlaybackReleasesLayersAndTheirSharedImage() async throws {
+        let views = NSHashTable<NSView>.weakObjects()
+        let layers = NSHashTable<CALayer>.weakObjects()
+        let images = NSHashTable<AnyObject>.weakObjects()
+        for phase in [AgentPhase.running, .idle, .waitingUser, .waitingService] {
+            try autoreleasepool {
+                let state = frame(phase)
+                let clock = try #require(timeline(state, .standard))
+                let loop = try #require(RingLoop(clock, frame: state, cap: 30))
+                let view = RingAnimation.Lights(frame: NSRect(x: 0, y: 0, width: 440, height: 440))
+                views.add(view)
+                try #require(view.install(loop))
+                let root = try #require(view.layer)
+                let lamps = try #require(root.sublayers)
+                #expect(lamps.count == RingRenderer.positions.count)
+                for lamp in lamps {
+                    layers.add(lamp)
+                    images.add(try #require(lamp.contents) as AnyObject)
+                }
+                view.clear()
+                #expect(root.sublayers?.isEmpty != false)
+                #expect(lamps.allSatisfy { $0.superlayer == nil && $0.animationKeys()?.isEmpty != false })
+            }
+        }
+        CATransaction.flush()
+        // Allow AppKit to drain deferred releases without retaining a layer across the wait.
+        for _ in 0..<100 {
+            if views.allObjects.isEmpty && layers.allObjects.isEmpty && images.allObjects.isEmpty { return }
+            try await Task.sleep(for: .milliseconds(20))
+        }
+        #expect(views.allObjects.isEmpty)
+        #expect(layers.allObjects.isEmpty)
+        #expect(images.allObjects.isEmpty)
     }
 
     @Test func compressedTracksMatchEveryFirmwareSampleIncludingTheSeam() throws {

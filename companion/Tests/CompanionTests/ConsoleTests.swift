@@ -1,4 +1,5 @@
 import AgentProviders
+import Combine
 import Foundation
 import RingCore
 import RingEngine
@@ -6,8 +7,12 @@ import Testing
 @testable import Companion
 
 private actor LocalSessions: SessionSource {
+    private let delivery: DeliveryGate?
+    init(delivery: DeliveryGate? = nil) { self.delivery = delivery }
+
     var commands: [String] = []
     var queries: [Provider] = []
+    var resets = 0
     var timeout = false
     func forceTimeout() { timeout = true }
     func sessions() -> [AgentSession] {
@@ -23,14 +28,17 @@ private actor LocalSessions: SessionSource {
         let rows = sessions()
         return AsyncStream { $0.yield(.snapshot(rows, ["Test"])) }
     }
-    func resetFeed() {}
+    func resetFeed() { resets += 1 }
     func refreshQuota(for session: AgentSession) async throws -> Quota? {
         queries.append(session.provider)
         if timeout { throw BridgeError.timeout }
         try await Task.sleep(for: .milliseconds(30))
         return Quota(short: QuotaWindow(remaining: 23))
     }
-    func send(_ text: String, to session: AgentSession) { commands.append(session.id + " " + text) }
+    func send(_ text: String, to session: AgentSession) async throws {
+        try await delivery?.wait()
+        commands.append(session.id + " " + text)
+    }
     nonisolated func revokePulse() {}
     func shutdown() {}
 }
@@ -59,6 +67,22 @@ private func waitUntil(_ condition: () -> Bool) async throws {
     throw BridgeError.timeout
 }
 
+@MainActor private final class DeliveryGate {
+    var started = 0, released = 0, cancelled = 0
+
+    func wait() async throws {
+        started += 1
+        let attempt = started
+        // Model a late preflight callback. This independent wait is bounded
+        // even when the caller cancels or a test fails before releasing it.
+        try await Task { try await waitUntil { self.released >= attempt } }.value
+        if Task.isCancelled {
+            cancelled += 1
+            throw CancellationError()
+        }
+    }
+}
+
 @MainActor
 private func event(_ m: Console, _ code: UInt8, _ seq: UInt16, _ gesture: UInt16 = 0) {
     var b = [UInt8](repeating: 0, count: 20)
@@ -68,6 +92,142 @@ private func event(_ m: Console, _ code: UInt8, _ seq: UInt16, _ gesture: UInt16
 
 @Suite("Companion offline integration", .serialized) @MainActor
 struct ConsoleTests {
+    @Test func appOwnerPublishesOnlyRecordingTransitions() async throws {
+        let mic = Microphone()
+        let model = Console(automate: false, speech: mic) { fatalError("Unexpected provider") }
+        defer { model.stop() }
+        let owner = AppOwner(model: model)
+        var changes = 0
+        let subscription = owner.objectWillChange.sink { changes += 1 }
+        defer { subscription.cancel() }
+
+        #expect(owner.model === model)
+        model.setExample(.idle)
+        model.setExample(.running)
+        model.toggleVoice()
+        try await waitUntil { model.ready }
+        #expect(!owner.listening && mic.handler == nil && changes == 0)
+
+        model.startSpeech(.screen) // Microphone also delivers a meter update.
+        #expect(owner.listening && model.level == 45 && changes == 1)
+        model.release(.screen)
+        #expect(!owner.listening && model.transcribing && mic.ends == 1 && changes == 2)
+        mic.handler?(.problem("No speech"))
+        #expect(!model.onAir && changes == 2)
+
+        model.startSpeech(.screen)
+        #expect(owner.listening && changes == 3)
+        model.cancelCenter()
+        #expect(!owner.listening && mic.handler == nil && changes == 4)
+    }
+
+    @Test func appOwnerReleasesConsoleAndSubscription() {
+        weak var observedOwner: AppOwner?
+        weak var observedModel: Console?
+        do {
+            let owner = AppOwner(model: Console(automate: false, speech: Microphone()))
+            observedOwner = owner
+            observedModel = owner.model
+        }
+        #expect(observedOwner == nil)
+        #expect(observedModel == nil)
+    }
+
+    @Test func suspendedDeliveryCannotClearANewerConfirmation() async throws {
+        let gate = DeliveryGate()
+        let bridge = LocalSessions(delivery: gate)
+        let model = Console(automate: false, speech: Microphone()) { bridge }
+        defer { model.stop() }
+        model.connect()
+        try await waitUntil { !model.shelf.sessions.isEmpty }
+        model.next()
+        model.text = "Review before sleep"
+        model.process()
+        model.confirm(try #require(model.draft))
+        try await waitUntil { gate.started == 1 }
+        model.suspend()
+        try #require(!model.sending && model.selected == nil)
+
+        model.accept(await bridge.sessions(), notes: [])
+        model.next()
+        let target = try #require(model.selected)
+        model.text = "Review after wake"
+        model.process()
+        model.confirm(try #require(model.draft))
+        try await waitUntil { gate.started == 2 }
+        model.screenSleeping()
+        let hint = model.hint
+        gate.released = 1
+        try await waitUntil { gate.cancelled == 1 }
+        #expect(model.sending && model.hint == hint)
+        gate.released = 2
+        try await waitUntil { !model.sending }
+        let sent = await bridge.commands
+        #expect(sent == [target.id + " Review after wake"])
+    }
+
+    @Test(arguments: [false, true])
+    func closingBridgeCancelsPendingDelivery(stop: Bool) async throws {
+        let gate = DeliveryGate()
+        let bridge = LocalSessions(delivery: gate)
+        let model = Console(automate: false, speech: Microphone()) { bridge }
+        defer { model.stop() }
+        model.connect()
+        try await waitUntil { !model.shelf.sessions.isEmpty }
+        model.next()
+        model.text = "Review pending change"
+        model.process()
+        model.confirm(try #require(model.draft))
+        try await waitUntil { gate.started == 1 }
+        if stop { model.stop() } else { model.disconnect() }
+        #expect(!model.sending && model.draft == nil)
+        let hint = model.hint
+        gate.released = 1
+        try await waitUntil { gate.cancelled == 1 }
+        #expect(model.hint == hint)
+        #expect(await bridge.commands.isEmpty)
+    }
+
+    @Test func suspendCancelsStaleResetButScreenSleepKeepsExpiry() async throws {
+        let awake = LocalSessions(), sleeping = LocalSessions()
+        let dark = Console(automate: false, speech: Microphone()) { awake }
+        let suspended = Console(automate: false, speech: Microphone()) { sleeping }
+        defer { dark.stop(); suspended.stop() }
+        for model in [suspended, dark] {
+            model.connect(monitor: true)
+            try await waitUntil { !model.shelf.sessions.isEmpty }
+            model.next()
+            try #require(model.selected != nil)
+        }
+        let selected = dark.shelf.selection
+        dark.screenSleeping()
+        suspended.suspend()
+        let revision = suspended.shelf.revision
+        #expect(dark.shelf.selection == selected)
+        #expect(suspended.selected == nil && suspended.shelf.sessions.isEmpty)
+
+        // These sources send no heartbeats. Only the dark display still has
+        // live state to expire at the real twelve-second deadline.
+        try await Task.sleep(for: .seconds(12))
+        // The test and both deadlines can resume together. Wait for the
+        // control's actor callback before sampling either counter.
+        for _ in 0..<200 {
+            if await awake.resets > 0 { break }
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        let screenResets = await awake.resets
+        let suspendResets = await sleeping.resets
+        #expect(screenResets == 1)
+        #expect(suspendResets == 0)
+        #expect(suspended.shelf.revision == revision)
+        #expect(dark.selected == nil && dark.shelf.sessions.isEmpty)
+        let restored = await awake.sessions()
+        for model in [dark, suspended] {
+            model.accept(restored, notes: [])
+            #expect(!model.shelf.sessions.isEmpty && model.selected == nil)
+        }
+    }
+
     @Test func pinnedSocketForcesObservationEvenAfterAReconnect() async throws {
         let bridge = LocalSessions()
         let m = Console(automate: false, speech: Microphone(), pinnedSocket: URL(fileURLWithPath: "/example.sock")) { bridge }
@@ -242,6 +402,8 @@ struct ConsoleTests {
         m.physicalMic = true
         event(m, 3, 2, 9)
         #expect(m.level == 45 && m.frame.packet[3] & 6 == 6)
+        m.cancelCenter() // Closing the Mac window releases only the screen key.
+        #expect(m.listening == .device(9) && mic.handler != nil)
         event(m, 4, 3, 99)
         #expect(m.listening != nil && mic.ends == 0)
         event(m, 4, 4, 9)

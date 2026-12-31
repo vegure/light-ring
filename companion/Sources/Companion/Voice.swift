@@ -25,7 +25,8 @@ final class MacVoice: SpeechIO {
         case problem(String)
     }
 
-    private let speaker = AVSpeechSynthesizer()
+    private var speaker: AVSpeechSynthesizer?
+    private let makeSpeaker: @MainActor () -> AVSpeechSynthesizer
     private var engine: AVAudioEngine?
     private var task: SFSpeechRecognitionTask?
     private var request: SFSpeechAudioBufferRecognitionRequest?
@@ -35,6 +36,10 @@ final class MacVoice: SpeechIO {
     private var completion: ((Outcome) -> Void)?
     private var released = false
     private var tapInstalled = false
+
+    init(makeSpeaker: @escaping @MainActor () -> AVSpeechSynthesizer = { AVSpeechSynthesizer() }) {
+        self.makeSpeaker = makeSpeaker
+    }
 
     func authorize(for language: SpeechLanguage) async -> String? {
         // CLI tests and snapshots must not trigger permission dialogs.
@@ -55,16 +60,17 @@ final class MacVoice: SpeechIO {
 
     func speak(_ text: String, language: SpeechLanguage) {
         guard capture == nil else { return }
-        speaker.stopSpeaking(at: .immediate)
+        if speaker == nil { speaker = makeSpeaker() }
+        speaker?.stopSpeaking(at: .immediate)
         let utterance = AVSpeechUtterance(string: text)
         utterance.voice = AVSpeechSynthesisVoice(language: language.rawValue)
-        speaker.speak(utterance)
+        speaker?.speak(utterance)
     }
 
     func begin(language: SpeechLanguage, meter: @escaping (Int) -> Void,
                result: @escaping (Outcome) -> Void) {
         guard capture == nil else { result(.problem("已有语音正在处理。")); return }
-        speaker.stopSpeaking(at: .immediate)
+        speaker?.stopSpeaking(at: .immediate)
         guard AVCaptureDevice.authorizationStatus(for: .audio) == .authorized,
               SFSpeechRecognizer.authorizationStatus() == .authorized,
               let recognizer = SFSpeechRecognizer(locale: Locale(identifier: language.rawValue)),
@@ -168,6 +174,6 @@ final class MacVoice: SpeechIO {
         request = nil
         engine = nil
         finalResult = nil
-        speaker.stopSpeaking(at: .immediate)
+        speaker?.stopSpeaking(at: .immediate)
     }
 }

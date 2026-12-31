@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Offline, read-only with respect to accounts and devices. From any checkout directory."""
 import argparse
+import csv
 import hashlib
 import json
 import os
@@ -128,6 +129,39 @@ def actual_tests():
     print("PASS · local progress report, 12 contracts and one-shot claim", flush=True)
 
 
+def check_display_meter(tmp):
+    """Exercise both CSV formats on an isolated, short-lived test process."""
+    meter = tmp / "measure-display"
+    run(["xcrun", "clang", "-Wall", "-Wextra", "-Werror", "-O2",
+         "companion/Scripts/MeasureDisplay.c", "-framework", "IOKit", "-framework", "CoreFoundation",
+         "-o", meter])
+    # No running user app, account, window or connected accessory is needed.
+    sleeper = tmp / "LightRing"
+    fixture = tmp / "idle.c"
+    fixture.write_text("#include <unistd.h>\nint main(void) { sleep(20); return 0; }\n")
+    run(["xcrun", "clang", fixture, "-o", sleeper])
+    with subprocess.Popen([sleeper]) as target:
+        try:
+            def measure(seconds, *flags):
+                result = subprocess.check_output([meter, str(target.pid), str(seconds), *flags],
+                                                 text=True, timeout=seconds + 5)
+                return list(csv.DictReader(result.splitlines()))
+
+            summary = measure(1)
+            need(len(summary) == 1 and float(summary[0]["footprint_median_MiB"]) > 0, "meter summary")
+            rows = measure(6, "--trace")
+            need(len(rows) == 2 and abs(float(rows[0]["seconds"]) - 5) < 0.5 and
+                 abs(float(rows[-1]["elapsed_s"]) - 6) < 0.5, "meter interval and tail")
+            need(all(int(row["fds_end"]) > 0 and int(row["threads_end"]) > 0 and
+                     row["source_start"] in ("AC", "Battery", "Unknown") and
+                     row["source_end"] in ("AC", "Battery", "Unknown") and
+                     row["source_changed"] in ("0", "1", "NA") for row in rows), "meter counters")
+        finally:
+            if target.poll() is None:
+                target.terminate()
+    print("PASS · display meter summary and trace", flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--host", action="store_true", help="C11 / CMake host tests including sanitizers")
@@ -164,8 +198,7 @@ def main():
                  "embedded integration drift: " + name)
         run(["/usr/bin/python3", "-I", "-B", "companion/Integration/tests/test_turn_replay.py"], 90)
         with tempfile.TemporaryDirectory(prefix="ring-screen-") as tmp:
-            run(["xcrun", "clang", "-Wall", "-Wextra", "-Werror", "-O2",
-                 "companion/Scripts/MeasureDisplay.c", "-o", Path(tmp) / "measure-display"])
+            check_display_meter(Path(tmp))
             image = Path(tmp) / "sample.png"
             run([app / "Contents/MacOS/LightRing", "--snapshot", image], 30)
             data = image.read_bytes()
