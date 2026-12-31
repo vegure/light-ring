@@ -4,31 +4,75 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#081622">
-<title>Light Ring · 三圈光，五种玩法 | v0.6.10</title>
-<meta name="description" content="一枚直径 84 mm 的互动光环。看英语语音示例与 Agent 状态同步概念动画，查看四层 PCB、三维装配、温升、光效与算力仿真，核对嘉立创五套打样预算和制造文件。">
-<meta property="og:title" content="Light Ring v0.6.10 · 76 颗灯，一枚掌上光环">
-<meta property="og:image" content="https://vegure.github.io/light-ring/media/cover-v0.6.10.jpg">
+<title>Light Ring v0.7.0 · Codex 桌面光环</title>
+<meta name="description" content="用 Mac 虚拟光环跟踪 Codex 会话、审批和额度。下载 Companion 和 ESP32-S3 固件，查看四层 PCB、三维装配、温升、光效与算力仿真，核对嘉立创五套打样预算和制造文件。">
+<meta property="og:title" content="Light Ring v0.7.0 · Codex 桌面光环">
+<meta property="og:image" content="https://vegure.github.io/light-ring/companion/v0.7.0/companion.png">
 <meta property="og:type" content="website">
 <link rel="icon" href="mark610.svg" type="image/svg+xml">
 <link rel="stylesheet" href="ring610.css?rev=agent1">
 <script defer src="ringData610.js?rev=voice1"></script>
 <script defer src="temperatures610.js"></script>
 <script defer src="ring610.js?rev=agent1"></script>
+<link rel="stylesheet" href="companion/v0.7.0/companion.css">
+<script defer src="companion/v0.7.0/companion.js"></script>
 </head>
 <body>
-<a class="skip" href="#product">跳到影片</a>
+<a class="skip" href="#companion">跳到桌面光环</a>
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#product" aria-label="Light Ring 首页"><img width="32" height="32" alt="" src="mark610.svg">Light Ring <small>v0.6.10</small></a>
-    <nav aria-label="章节"><a href="#product">影片</a><a href="#pcb">主板</a><a href="#structure">结构</a><a href="#quote">报价</a><a href="#thermal">温升</a><a href="#optics">光效</a><a href="#compute">算力</a><a href="#downloads">文件</a></nav>
+    <a class="brand" href="#companion" aria-label="Light Ring 首页"><img width="32" height="32" alt="" src="mark610.svg">Light Ring <small>v0.7.0</small></a>
+    <nav aria-label="章节"><a href="#companion">桌面</a><a href="#product">影片</a><a href="#pcb">主板</a><a href="#structure">结构</a><a href="#quote">报价</a><a href="#thermal">温升</a><a href="#optics">光效</a><a href="#compute">算力</a><a href="#downloads">文件</a></nav>
     <a class="top-cta" href="v0.6.10/">三维装配 <span aria-hidden="true">↗</span></a>
   </div>
 </header>
 <main>
-<section id="product" class="night hero" aria-labelledby="film-label">
-  <h1 id="film-label" class="sr">Light Ring 掌上互动光环，三圈光，五种玩法</h1>
+<section id="companion" class="night" aria-labelledby="companion-title">
   <div class="wrap">
-    <div class="film-index"><span>产品宣传片</span><a id="agent-entry" href="#agent">Agent 状态同步 · 40 秒概念片 <span aria-hidden="true">↓</span></a></div>
+    <div class="companion-copy">
+      <a class="companion-release" href="https://github.com/vegure/light-ring/releases/tag/v0.7.0" aria-label="查看 Mac Companion v0.7.0 发布说明与校验文件">
+        Mac Companion <span>v0.7.0 ↗</span>
+      </a>
+      <h1 id="companion-title">一眼看懂<br><span>Codex</span> 的状态</h1>
+      <p class="companion-lead">蓝光旋转，任务正在执行。橙灯双闪，等待你审批。打开 Mac 虚拟光环，单击切换会话，双击查额度，按住说话。</p>
+      <div class="companion-downloads">
+        <a class="fill" href="https://github.com/vegure/light-ring/releases/download/v0.7.0/LightRing-v0.7.0-macOS-arm64-codex.zip">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 2v11m-4-4 4 4 4-4M2.5 13v3a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-3"/>
+          </svg>
+          下载 Mac 版
+        </a>
+        <a class="fill" href="https://github.com/vegure/light-ring/releases/download/v0.7.0/LightRing-v0.7.0-firmware-agent.zip">下载 ESP32-S3 固件</a>
+      </div>
+      <div class="companion-notes">
+        <p>Apple Silicon · macOS 14+<br>应用为本地临时签名，未经苹果公证。<a href="https://github.com/vegure/light-ring/tree/v0.7.0/companion#先用虚拟环">从源码构建</a></p>
+        <p>v0.6.10 主板需配 <a href="https://github.com/vegure/light-ring/tree/v0.7.0/hardware/antenna-v0.7.0">RF1 外接天线</a>。<a href="https://github.com/vegure/light-ring/tree/v0.7.0/firmware/agent">固件</a>待上板验证。</p>
+      </div>
+    </div>
+    <figure aria-label="Mac 应用离线示例">
+      <div id="companion-preview">
+        <a id="companion-task" href="companion/v0.7.0/companion.png">
+          <img width="2060" height="1420" src="companion/v0.7.0/companion.png" fetchpriority="high" alt="放大离线示例。Codex 正在执行任务，外圈亮起三分之二的蓝灯，中圈显示进度动画。">
+        </a>
+        <a id="companion-quota" href="companion/v0.7.0/quota.png" hidden>
+          <img width="2060" height="1420" src="companion/v0.7.0/quota.png" fetchpriority="low" alt="放大离线示例。外圈青灯显示 5 小时额度剩余 75%，中圈紫灯显示 7 天额度剩余 50%。">
+        </a>
+      </div>
+      <figcaption>
+        <div class="companion-views" role="group" aria-label="切换离线示例" hidden>
+          <button type="button" aria-pressed="true" aria-controls="companion-task">任务执行</button>
+          <button type="button" aria-pressed="false" aria-controls="companion-quota">会员额度</button>
+        </div>
+        <noscript><a href="companion/v0.7.0/quota.png">查看会员额度示例</a></noscript>
+        <span role="status">离线示例 · 已通过 8 / 12 项测试</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+<section id="product" class="night hero" aria-labelledby="film-label">
+  <h2 id="film-label" class="sr">Light Ring 掌上互动光环，三圈光，五种玩法</h2>
+  <div class="wrap">
+    <div class="film-index"><span>v0.6.10 宣传片</span><a id="agent-entry" href="#agent">Agent 状态同步 · 40 秒概念片 <span aria-hidden="true">↓</span></a></div>
     <div class="stage" id="voice">
       <video id="film" aria-label="Light Ring v0.6.10 横版宣传片" aria-describedby="voice-note" controls playsinline preload="none" poster="media/cover-v0.6.10.jpg" width="1920" height="1080">
         <source src="media/promo-v0.6.10-voice.mp4" type="video/mp4">
@@ -49,23 +93,23 @@
     </div>
     <p id="film-status" role="status"></p>
     <p id="voice-note"><a href="media/voice-v0.6.10.mp4">英语问答短片 · 10 秒</a>　约 363 KB · 中英对照<br>
-      <strong>可选语音演示</strong>　录音、等待和播放的灯效由真实固件逻辑模拟。英语对话使用合成语音，等待时间已压缩，未进行实机联网录制。</p>
+      <strong>v0.6.10 独立语音演示</strong>　录音、等待和播放的灯效由真实固件逻辑模拟。英语对话使用合成语音，等待时间已压缩，未进行实机联网录制。</p>
     <noscript><a href="media/promo-v0.6.10-voice.mp4#t=44">从第 44 秒观看英语示例 ↗</a></noscript>
   </div>
 </section>
 <section class="wrap intro">
   <div><p class="eyebrow">Light Ring　/　设计样机</p><h2>把声音与姿态，<br>变成三圈流动的光。</h2></div>
   <div><p class="lead">在桌上铺开彩虹，让节拍推着光点绕圈。拿起它，看光环随倾斜移动，或让转盘帮你做个选择。</p>
-  <p>中心键切换默认五种玩法。音乐律动只需麦克风。水平模式用于粗略找平。指南针需远离磁扰、校准后用电池供电并静置观察。</p>
-  <p>想让光环开口回答，还需语音固件、外接天线和扬声器，并配置 Wi-Fi 与语音网关。演示画面为三维渲染，使用扩散参考参数。</p>
+  <p>以下硬件和仿真沿用 v0.6.10，未计入 RF1 或蓝牙常驻负载。中心键切换默认五种玩法。音乐律动只需麦克风。水平模式用于粗略找平。指南针需远离磁扰、校准后用电池供电并静置观察。</p>
+  <p>影片中的独立联网语音方案还需语音固件、外接天线和扬声器，并配置 Wi-Fi 与语音网关。演示画面为三维渲染，使用扩散参考参数。</p>
   <div class="links"><a href="#voice">看英语问答</a><a href="https://github.com/vegure/light-ring/tree/main/firmware">固件与操作</a><a href="https://github.com/vegure/light-ring/tree/main/video/v0.6.10-voice">影片与制作说明</a></div></div>
 </section>
 <section id="agent" class="night" aria-labelledby="agent-title">
   <div class="wrap agent-layout">
     <div class="agent-heading">
-      <p class="eyebrow">概念动画　/　40 秒</p>
+      <p class="eyebrow">v0.6.10 概念动画　/　40 秒</p>
       <h2 id="agent-title">Agent 状态同步</h2>
-      <p id="agent-note">轻点，再按住中心键发出指令。看灯光就能分清 Agent 正在执行、等你确认，还是在等服务响应。片中英文回复模拟电脑端播报，任务和额度均为示例，未接入实机或真实账号。</p>
+      <p id="agent-note">片中手势为早期方案。v0.7.0 启用 Mac 听写后，直接按住约 0.5 秒，内圈变青再说话。在实体环上轻点再长按用于切换模式。片中英文回复模拟电脑端播报，任务和额度均为示例，未接入实机或真实账号。</p>
     </div>
     <div class="agent-view">
       <div class="stage">
@@ -277,15 +321,23 @@
 <section class="band" id="downloads">
  <div class="wrap">
   <div class="kicker"><span>07</span> 交付文件</div>
-  <div class="split"><h2>从源文件到首件</h2><p>主板、结构、固件与制造资料统一为 v0.6.10。核对背面丝印、BOM 与贴片坐标后成套使用。打样前应先核实材料、缺料与特殊工艺，再用无电假包试装。</p></div>
+  <div class="split"><h2>从源文件到首件</h2><p>Mac Companion 与蓝牙固件为 v0.7.0。主板、结构与制造资料沿用 v0.6.10。核对背面丝印、BOM 与贴片坐标后成套使用。打样前应先核实材料、缺料与特殊工艺，再用无电假包试装。</p></div>
+  <div class="links release-links">
+   <a href="https://github.com/vegure/light-ring/releases/tag/v0.7.0">v0.7.0 发行说明</a>
+   <a href="https://github.com/vegure/light-ring/releases/download/v0.7.0/LightRing-v0.7.0-macOS-arm64-codex.zip">Mac Companion</a>
+   <a href="https://github.com/vegure/light-ring/releases/download/v0.7.0/LightRing-v0.7.0-firmware-agent.zip">ESP32-S3 固件</a>
+   <a href="https://github.com/vegure/light-ring/releases/download/v0.7.0/SHA256SUMS">下载包 SHA-256</a>
+   <a href="https://github.com/vegure/light-ring/tree/v0.7.0/docs/agent-v0.7.0">测试记录</a>
+   <a href="https://github.com/vegure/light-ring/blob/v0.7.0/companion/INSTALL.md">接入 Codex</a>
+  </div>
   <div class="downloads">
    <div><h3>主板及贴片</h3><a href="files/LightRing-v0.6.10-EDA.zip">嘉立创 EDA 完整工程</a><a href="files/LightRing-v0.6.10-production.zip">全套主板生产文件</a><a href="electronics/LightRing-v0.6.10-Schematic.pdf">10 页原理图</a><a href="electronics/changes-D.csv">32 个变更位号</a><a href="electronics/release/LightRing-v0.6.10-Gerber.zip">Gerber 与钻孔</a><a href="electronics/release/LightRing-v0.6.10-Stencil.zip">钢网</a><a href="electronics/release/LightRing-v0.6.10-BOM.xlsx">嘉立创 BOM</a><a href="electronics/release/LightRing-v0.6.10-CPL.xlsx">贴片坐标</a><a href="electronics/release/LightRing-v0.6.10-Manual_NTC.csv">后焊 NTC</a><a href="electronics/release/LightRing-v0.6.10-process.txt">工程确认单</a><a href="https://github.com/vegure/light-ring/tree/main/hardware/lceda/LightRing-v0.6.10">EDA 工程 ↗</a></div>
    <div><h3>结构与打印</h3><a href="files/LightRing-v0.6.10-STEP.zip">总装、主板与零件 STEP</a><a href="files/LightRing-v0.6.10-SLA.zip">五种正式件 STL 与工艺卡</a><a href="files/LightRing-v0.6.10-Fitting.zip">工装、试片与选配件</a><a href="v0.6.10/BOM.csv">五金、绝缘及辅料 BOM</a><a href="v0.6.10/production/five.csv">5 套打印件含价清单</a><a href="v0.6.10/output/edge-layout.svg">四段侧壁导热件定位</a><a href="https://github.com/vegure/light-ring/tree/main/enclosure/product/v0.6.10">结构工程 ↗</a></div>
-   <div><h3>数据与媒体</h3><a href="https://github.com/vegure/light-ring/blob/main/docs/industrial-design/release.md">版本与核验说明</a><a href="thermal/v0.6.10/reference/histories.zip">温度曲线及截面场 · 75 MiB</a><a href="files/LightRing-v0.6.10-Optics.zip">光学模型、数据及试验台</a><a href="compute/v0.6.10/">五种玩法与三段语音的算力仿真</a><a href="media/promo-v0.6.10-voice.mp4">横版 1080p · 58 秒</a><a href="media/lite-v0.6.10-voice.mp4">轻量横版 720p · 58 秒</a><a href="media/short-v0.6.10-voice.mp4">竖版宣传片 · 38 秒</a><a href="https://github.com/vegure/light-ring/tree/main/video/v0.6.10-voice">语音版影片与字幕 ↗</a><a href="https://github.com/vegure/light-ring/tree/main/video/v0.6.10">4K 分解图及原片源码 ↗</a><details class="archive"><summary>原版影片 · 不含语音示例</summary><a href="media/promo-v0.6.10.mp4">原版横屏 · 48 秒</a><a href="media/lite-v0.6.10.mp4">原版轻量横屏 · 48 秒</a><a href="media/short-v0.6.10.mp4">原版竖屏 · 28 秒</a></details><a href="https://github.com/vegure/light-ring/tree/main/firmware">固件与测试 ↗</a><a href="checksums-v0.6.10.txt">在线文件 SHA-256</a></div>
+   <div><h3>数据与媒体</h3><a href="https://github.com/vegure/light-ring/blob/main/docs/industrial-design/release.md">版本与核验说明</a><a href="thermal/v0.6.10/reference/histories.zip">温度曲线及截面场 · 75 MiB</a><a href="files/LightRing-v0.6.10-Optics.zip">光学模型、数据及试验台</a><a href="compute/v0.6.10/">五种玩法与三段语音的算力仿真</a><a href="media/promo-v0.6.10-voice.mp4">横版 1080p · 58 秒</a><a href="media/lite-v0.6.10-voice.mp4">轻量横版 720p · 58 秒</a><a href="media/short-v0.6.10-voice.mp4">竖版宣传片 · 38 秒</a><a href="https://github.com/vegure/light-ring/tree/main/video/v0.6.10-voice">语音版影片与字幕 ↗</a><a href="https://github.com/vegure/light-ring/tree/main/video/v0.6.10">4K 分解图及原片源码 ↗</a><details class="archive"><summary>原版影片 · 不含语音示例</summary><a href="media/promo-v0.6.10.mp4">原版横屏 · 48 秒</a><a href="media/lite-v0.6.10.mp4">原版轻量横屏 · 48 秒</a><a href="media/short-v0.6.10.mp4">原版竖屏 · 28 秒</a></details><a href="https://github.com/vegure/light-ring/tree/main/firmware">固件与测试 ↗</a><a href="checksums-v0.7.0.txt">在线文件 SHA-256</a><a href="index-v0.6.10.html">v0.6.10 原首页</a></div>
   </div>
  </div>
 </section>
 </main>
-<footer class="night"><div class="wrap"><a href="#product">Light Ring　↑</a><div><a href="https://github.com/vegure/light-ring">GitHub 工程 ↗</a><a href="https://github.com/vegure/light-ring/tree/main/video/history">历史版本 ↗</a></div></div></footer>
+<footer class="night"><div class="wrap"><a href="#companion">Light Ring　↑</a><div><a href="https://github.com/vegure/light-ring">GitHub 工程 ↗</a><a href="https://github.com/vegure/light-ring/tree/main/video/history">历史版本 ↗</a></div></div></footer>
 </body>
 </html>

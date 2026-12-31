@@ -1,0 +1,146 @@
+#companion {
+  background: radial-gradient(ellipse at 78% 32%, #13424b 0%, transparent 53%), var(--night);
+}
+#companion > .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 37fr) minmax(0, 58fr);
+  gap: 5%;
+  align-items: center;
+  padding-block: clamp(3rem, 6.5vw, 6.25rem);
+  border-bottom: 1px solid var(--rule);
+}
+#companion .companion-release {
+  display: inline-flex;
+  gap: 1.1em;
+  align-items: center;
+  font: 600 .82rem/1.7 ui-monospace, monospace;
+  letter-spacing: .095em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+#companion .companion-release span {
+  color: var(--soft);
+  letter-spacing: 0;
+  text-transform: none;
+}
+#companion .companion-release:hover span { color: inherit }
+#companion h1 {
+  margin-block: .35em;
+  font-size: clamp(2.8rem, 4.65vw, 3.9rem);
+  line-height: 1.13;
+  font-weight: 730;
+  letter-spacing: -.045em;
+}
+#companion h1 span { color: var(--mint) }
+#companion .companion-lead {
+  font-size: clamp(1rem, 1.36vw, 1.125rem);
+  line-height: 1.8;
+  max-width: 25em;
+}
+#companion .companion-downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .7rem;
+  margin-block: 1.7rem 1.2rem;
+}
+#companion .fill {
+  gap: .5em;
+  padding: .85em clamp(.95rem, 1.45vw, 1.5rem);
+  font-size: clamp(.875rem, 1.25vw, 1rem);
+  min-height: 0;
+  border: 1px solid transparent;
+}
+#companion .fill + .fill {
+  color: var(--ink);
+  background: transparent;
+  border-color: #688492;
+}
+#companion .fill + .fill:hover {
+  border-color: var(--mint);
+  color: var(--mint);
+}
+#companion .companion-notes p {
+  font-size: .84rem;
+  line-height: 1.8;
+  color: var(--soft);
+  margin: 0;
+}
+#companion #companion-preview {
+  border-radius: 1rem;
+  background: #0d1014;
+  box-shadow: 0 1.25rem 3.6rem #020d1a55, 0 0 0 1px #bee7ff3b;
+}
+#companion #companion-preview a {
+  display: block;
+  border-radius: inherit;
+  cursor: zoom-in;
+}
+#companion #companion-preview img {
+  width: 100%;
+  border-radius: inherit;
+}
+#companion figcaption {
+  gap: .6rem 1rem;
+  margin-top: 1.2rem;
+  font-size: .875rem;
+}
+#companion .companion-views {
+  display: inline-flex;
+  padding: .18rem;
+  border-radius: 2rem;
+  border: 1px solid #385465;
+}
+#companion .companion-views button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5em;
+  padding: .63em 1.1em;
+  font-weight: 600;
+  line-height: 1.5;
+  border-radius: 2rem;
+}
+#companion .companion-views button:hover { color: white }
+#companion .companion-views button[aria-pressed="true"] {
+  background: #244455;
+  color: white;
+}
+#companion .companion-views button::before {
+  content: "";
+  width: .7em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #54afff;
+}
+#companion .companion-views button + button::before {
+  background: linear-gradient(90deg, #60f0d6 50%, #e5a6ff 50%);
+}
+@media (max-width: 960px) {
+  #companion > .wrap {
+    grid-template-columns: minmax(0, 42fr) minmax(0, 54fr);
+    gap: 4%;
+  }
+  #companion .fill { padding-inline: .85rem }
+  #companion figcaption { justify-content: center }
+}
+@media (max-width: 800px) {
+  #companion > .wrap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    padding-block: 2.2rem;
+    max-width: 38rem;
+  }
+  #companion .companion-lead { max-width: none }
+  #companion h1 { font-size: clamp(2.45rem, 8vw, 3.5rem) }
+  #companion .companion-downloads { margin-block: 1.3rem 1rem }
+  #companion .companion-views button { padding-block: .8em }
+  #companion .companion-notes p { font-size: .8rem }
+}
+@media (max-width: 360px) {
+  #companion .companion-downloads { gap: .45rem }
+  #companion .fill { padding-inline: .6rem }
+}
+@media print {
+  #companion { background: white }
+  #companion .companion-views, #companion .companion-downloads { display: none }
+}
