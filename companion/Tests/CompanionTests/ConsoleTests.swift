@@ -46,6 +46,8 @@ private actor LocalSessions: SessionSource {
 
 @MainActor private final class Microphone: SpeechIO {
     var handler: ((MacVoice.Outcome) -> Void)?
+    var firstLevel: Int? = 45
+    var meterCallback: ((Int) -> Void)?
     var ends = 0
     var permission: String?
     var replies: [String] = []
@@ -53,10 +55,11 @@ private actor LocalSessions: SessionSource {
     func speak(_ text: String, language: SpeechLanguage) { replies.append(text) }
     func begin(language: SpeechLanguage, meter: @escaping (Int) -> Void, result: @escaping (MacVoice.Outcome) -> Void) {
         handler = result
-        meter(45)
+        meterCallback = meter
+        if let firstLevel { meter(firstLevel) }
     }
     func end() { ends += 1 }
-    func cancel() { handler = nil }
+    func cancel() { handler = nil; meterCallback = nil }
 }
 
 @MainActor
@@ -120,6 +123,154 @@ struct ConsoleTests {
         #expect(owner.listening && changes == 3)
         model.cancelCenter()
         #expect(!owner.listening && mic.handler == nil && changes == 4)
+        #expect(model.hint == "已取消语音输入。")
+    }
+
+    @Test func cancelledDragRequiresANewPressBeforeRecordingOrSwitching() async throws {
+        let mic = Microphone()
+        let model = Console(automate: false, speech: mic) { fatalError("Unexpected provider") }
+        defer { model.stop() }
+        model.toggleVoice()
+        try await waitUntil { model.ready }
+
+        var drag = false
+        // Simulate a delayed first tick. Only 0.8 s of this press remains.
+        model.buttonDown(dragStarted: &drag, at: ProcessInfo.processInfo.systemUptime - 7.2)
+        try await waitUntil { model.listening == .screen }
+        let late = mic.handler
+        try await waitUntil { !model.onAir }
+        model.buttonDown(dragStarted: &drag) // Pointer moved without releasing.
+        try await Task.sleep(for: .milliseconds(600))
+        late?(.recognized("Status"))
+        #expect(!model.onAir && mic.handler == nil && mic.replies.isEmpty)
+        #expect(model.hint.contains("8 秒") && model.hint.contains("已取消"))
+        model.buttonUp()
+
+        drag = false // New SwiftUI gesture.
+        model.buttonDown(dragStarted: &drag)
+        try await waitUntil { model.listening == .screen }
+        model.next()
+        let chosen = try #require(model.selected?.key)
+        model.buttonDown(dragStarted: &drag)
+        model.buttonUp()
+        try await Task.sleep(for: .milliseconds(400))
+        #expect(model.selected?.key == chosen && !model.onAir)
+        #expect(mic.ends == 0 && mic.handler == nil)
+    }
+
+    @Test func dragResetCancelsOnlyAnUnreleasedPress() async throws {
+        let mic = Microphone()
+        let model = Console(automate: false, speech: mic) { fatalError("Unexpected provider") }
+        defer { model.stop() }
+        model.toggleVoice()
+        try await waitUntil { model.ready }
+
+        var drag = false
+        model.buttonDown(dragStarted: &drag, at: ProcessInfo.processInfo.systemUptime - 0.6)
+        try await waitUntil { model.receivingAudio }
+        model.dragReset() // System cancelled the gesture, no onEnded.
+        #expect(!model.onAir && mic.handler == nil && mic.ends == 0)
+        let selected = model.selected?.key
+        drag = false
+        model.buttonDown(dragStarted: &drag)
+        model.buttonUp()
+        model.dragReset()
+        try await waitUntil { model.selected?.key != selected }
+        for _ in 0..<2 {
+            drag = false
+            model.buttonDown(dragStarted: &drag)
+            model.buttonUp()
+            model.dragReset()
+        }
+        #expect(model.showingQuota)
+
+        drag = false
+        model.buttonDown(dragStarted: &drag, at: ProcessInfo.processInfo.systemUptime - 0.6)
+        try await waitUntil { model.receivingAudio }
+        model.buttonUp()
+        model.dragReset()
+        #expect(model.transcribing && !model.receivingAudio && mic.ends == 1)
+        mic.handler?(.recognized("Status"))
+        #expect(!model.onAir && mic.replies.count == 1)
+    }
+
+    @Test func cancellingLocalTranscriptionClearsTheBusyPrompt() async throws {
+        let mic = Microphone()
+        let model = Console(automate: false, speech: mic) { fatalError("Unexpected provider") }
+        defer { model.stop() }
+        model.toggleVoice()
+        try await waitUntil { model.ready }
+        model.startSpeech(.screen)
+        let late = mic.handler
+        model.release(.screen)
+        #expect(model.transcribing)
+        model.cancelSpeech()
+        late?(.recognized("Next session"))
+        #expect(!model.onAir && model.hint == "已取消语音输入。")
+        #expect(model.selected?.key == model.shelf.sessions.first?.key)
+    }
+
+    @Test func delayedAudioRouteDoesNotSignalReadyOrReuseAnEarlierCapture() async throws {
+        let mic = Microphone()
+        mic.firstLevel = nil
+        let model = Console(automate: false, speech: mic)
+        defer { model.stop() }
+        model.toggleVoice()
+        try await waitUntil { model.ready }
+        model.startSpeech(.screen)
+        let oldMeter = try #require(mic.meterCallback)
+        let oldResult = try #require(mic.handler)
+        #expect(model.level == nil && !model.receivingAudio && model.hint.contains("启动中"))
+        #expect(model.frame.packet[3] & 2 == 0)
+        model.release(.screen)
+        #expect(!model.onAir && model.hint.contains("尚未就绪") && mic.ends == 0)
+        model.startSpeech(.screen)
+        oldMeter(30)
+        oldResult(.recognized("Next session"))
+        #expect(model.level == nil && model.selected?.key == model.shelf.sessions.first?.key)
+        mic.meterCallback?(0)
+        #expect(model.level == 0 && model.receivingAudio && model.frame.packet[3] & 2 != 0)
+        model.release(.screen)
+        mic.handler?(.recognized("Next session."))
+        #expect(model.selected?.key == model.shelf.sessions[1].key && model.hint.contains("语音已切换"))
+        #expect(!model.onAir && mic.ends == 1)
+    }
+
+    @Test func shortSpeechHintsOnlyUseLocalCommands() {
+        for language in SpeechLanguage.allCases {
+            let request = language.localRequest()
+            #expect(request.requiresOnDeviceRecognition)
+            #expect(!request.shouldReportPartialResults)
+            #expect(request.contextualStrings == language.commandPhrases)
+            #expect(request.taskHint == .dictation)
+            let intents = language.commandPhrases.map(Intent.init)
+            #expect(intents.contains(.next) && intents.contains(.quota) && intents.contains(.status))
+            #expect(intents.allSatisfy { [.status, .quota, .next].contains($0) })
+        }
+    }
+
+    @Test func spokenMandarinSwitchIsExactAndVoiceOnly() {
+        for raw in ["下 一 个 会 话。", "下 1 个会话", "下１个会话", "下个会话", "下一个对话",
+                    "下个对话", "切换　会话", "下\u{00a0}1个对话！"] {
+            #expect(Intent(SpeechLanguage.chinese.spokenText(raw)) == .next)
+            #expect(SpeechLanguage.english.spokenText(raw) == raw)
+            #expect(Intent(raw) == .draft(raw))
+        }
+        for raw in ["下一个绘画", "下一个回话", "下一个会画", "下一个", "下1个会议", "下11个会话",
+                    "不要切换会话", "请解释下一个会话", "下一个会话的名字", "  请保留 空格和１。 ",
+                    "下1个\n会话", "/下一个对话", "下一个对话？", "Next session", "查询额度"] {
+            #expect(SpeechLanguage.chinese.spokenText(raw) == raw)
+        }
+    }
+
+    @Test func silentSpeechCheckNeverPromotesAlternativesOrLogsText() {
+        func outcome(_ top: String, _ others: [String] = []) -> String {
+            SpeechCheck.outcome(best: top, alternatives: others, language: .chinese, expected: .next)
+        }
+        #expect(outcome("下 １ 个会话。") == "PASS")
+        #expect(outcome("下一个绘画", ["下一个会话"]) == "FAIL · intent mismatch · homophone · matching alternative=true")
+        #expect(outcome("下2个会话") == "FAIL · intent mismatch · number · matching alternative=false")
+        #expect(outcome("private text", ["another draft"]) == "FAIL · intent mismatch · other · matching alternative=false")
     }
 
     @Test func appOwnerReleasesConsoleAndSubscription() {
@@ -277,6 +428,64 @@ struct ConsoleTests {
         #expect(await bridge.commands.isEmpty)
         m.disconnect()
         #expect(!m.monitorOnly && !m.live)
+    }
+
+    @Test func unlinkedQuotaKeepsCurrentTaskAndNeverBorrowsAnotherSession() async throws {
+        let mic = Microphone(), bridge = LocalSessions()
+        let m = Console(automate: false, speech: mic) { bridge }
+        defer { m.stop() }
+        m.connect(monitor: true)
+        try await waitUntil { m.shelf.sessions.count >= 2 }
+        var rows = m.shelf.sessions
+        rows[1].source = .index
+        rows[1].binding = UUID()
+        rows[1].quota = Quota(short: QuotaWindow(remaining: 75))
+        m.toggleVoice()
+        try await waitUntil { m.ready }
+        for source in [PhaseSource.index, .hook] {
+            rows[0].source = source
+            rows[0].binding = nil
+            rows[0].phase = .running
+            m.accept(rows, notes: [])
+            m.select(rows[0].key)
+            let token = m.shelf.token
+            #expect(m.quotaUnlinked(rows[0]))
+            m.query()
+            #expect(m.hint.contains("额度未关联") && !m.requesting)
+            m.startSpeech(.screen)
+            m.release(.screen)
+            mic.handler?(.recognized("Quota"))
+            #expect(m.selected?.key == rows[0].key && m.shelf.token == token)
+            #expect(!m.requesting && !m.showingQuota && m.selected?.quota == nil)
+            #expect(m.frame.packet[2] == AgentPhase.running.rawValue && m.frame.packet[3] == 0)
+        }
+        #expect(mic.replies.count == 2)
+        rows[0].phase = .approval
+        m.accept(rows, notes: [])
+        m.query()
+        #expect(m.hint.contains("授权") && m.frame.packet[2] == AgentPhase.approval.rawValue)
+        #expect(await bridge.queries.isEmpty)
+    }
+
+    @Test func linkedIndexAndHookCanStillQueryQuota() async throws {
+        let bridge = LocalSessions()
+        let m = Console(automate: false, speech: Microphone()) { bridge }
+        defer { m.stop() }
+        m.connect(monitor: true)
+        try await waitUntil { !m.shelf.sessions.isEmpty }
+        var row = try #require(m.shelf.sessions.first)
+        row.binding = UUID()
+        for source in [PhaseSource.index, .hook] {
+            row.source = source
+            m.accept([row], notes: [])
+            m.select(row.key)
+            #expect(!m.quotaUnlinked(row))
+            m.query()
+            try await waitUntil { m.showingQuota }
+            #expect(m.frame.packet[14] == 23)
+            m.restore()
+        }
+        #expect(await bridge.queries == [.codex, .codex])
     }
 
     @Test func quotaRendererChecksBothMarkersIncludingMissingShortWindow() {

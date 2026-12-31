@@ -183,7 +183,7 @@ while True:
         if mode("logout"):
             reply({"method": "account/updated", "params": {}})
         if method == "thread/loaded/list":
-            result = {"data": [one, two]}
+            result = {"data": [] if mode("no-loaded") else [one, two]}
             if mode("extra-root"):
                 result["data"].append("aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee")
             if mode("more-roots"):
@@ -228,6 +228,20 @@ while True:
                 count("shared-check" if shared else "local-check")
                 mismatch = mode("unmatched") or (mode("changed") and mode("quota"))
                 result = {"data": [row(two if mismatch else one)]}
+            elif mode("no-loaded") and mode("desktop"):
+                ids = [one] if mode("index-shrank") else [one, two]
+                if shared:
+                    assert "includedThreadIds" not in packet["params"]
+                    result = {"data": [row(sid) for sid in ids]}
+                else:
+                    count("index-match")
+                    while mode("hold-index"):
+                        time.sleep(0.02)
+                    assert packet["params"]["includedThreadIds"] == ids
+                    assert packet["params"]["limit"] >= len(ids)
+                    if mode("match-logout"):
+                        reply({"method": "account/updated", "params": {}})
+                    result = {"data": [] if mode("no-match") else [row(one)]}
             else:
                 if shared:
                     assert packet["params"]["includedThreadIds"] == [one, two]

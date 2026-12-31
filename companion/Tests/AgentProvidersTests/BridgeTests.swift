@@ -27,7 +27,11 @@ struct Lab {
                                   observeOnly: observeOnly, monitoring: monitoring, monitorSocket: socket,
                                   turnTargets: targets)
         if desktop {
-            config.desktopNetwork = { _ in ["HTTPS_PROXY": "http://localhost:44555", "INTERNAL": "omitted"] }
+            let off = dir.appendingPathComponent("proxy-off")
+            config.desktopNetwork = { _ in
+                FileManager.default.fileExists(atPath: off.path) ? [:] :
+                    ["HTTPS_PROXY": "http://localhost:44555", "INTERNAL": "omitted"]
+            }
         }
         bridge = AgentBridge(config: config)
         if shared { try mark("shared") }
@@ -309,6 +313,198 @@ struct AgentProvidersTests {
             #expect(await lab.bridge.sessions().allSatisfy { $0.quota == nil })
             await lab.finish()
         }
+    }
+
+    @Test func idleDaemonBindsOnlyConfirmedRowsAndKeepsHooksReadOnly() async throws {
+        let lab = try Lab(shared: true, desktop: true)
+        try lab.mark("no-loaded")
+        let rows = await lab.bridge.sessions()
+        let target = try #require(rows.first { $0.id == first })
+        let other = try #require(rows.first { $0.id == second })
+        #expect(target.source == .index && target.binding != nil && !target.canSend)
+        #expect(other.source == .index && other.binding == nil && !other.canSend)
+        #expect(try await lab.bridge.refreshQuota(for: other) == nil)
+        #expect(lab.read("quota").isEmpty)
+        let q = try await lab.bridge.refreshQuota(for: target)
+        #expect(q?.weekly?.remaining == 50)
+        #expect(lab.read("local-check") == "11" && lab.read("shared-check") == "1")
+        try lab.hook("codex-hook-\(second)", ["kind":"hook", "event":"UserPromptSubmit",
+                                              "at":Date().timeIntervalSince1970, "id":second])
+        let updated = await lab.bridge.sessions()
+        let hook = try #require(updated.first { $0.id == second })
+        #expect(hook.source == .hook && hook.phase == .running && !hook.canSend)
+        #expect(hook.binding == nil && hook.quota == nil)
+        #expect(updated.first { $0.id == first }?.quota == q)
+        await #expect(throws: BridgeError.expired) { try await lab.bridge.send("No", to: hook) }
+        #expect(lab.read("index-match") == "1" && lab.read("delivery").isEmpty)
+        try lab.mark("index-shrank")
+        _ = await lab.bridge.sessions()
+        #expect(lab.read("index-match") == "11")
+        try lab.unmark("no-loaded")
+        let loaded = try #require(await lab.bridge.sessions().first { $0.id == first })
+        #expect(loaded.source == .shared && loaded.canSend && loaded.quota == nil)
+        #expect(loaded.binding != target.binding && lab.read("index-match") == "11")
+        await #expect(throws: BridgeError.expired) { _ = try await lab.bridge.refreshQuota(for: target) }
+        await lab.finish()
+    }
+
+    @Test(arguments: ["no-match", "match-logout"])
+    func idleDaemonNeverGuessesAQuotaOwner(reason: String) async throws {
+        let lab = try Lab(shared: true, monitoring: true, desktop: true)
+        try lab.mark("no-loaded")
+        try lab.mark(reason)
+        let rows = await lab.bridge.sessions()
+        #expect(rows.count == 2 && rows.allSatisfy { $0.binding == nil && $0.quota == nil && !$0.canSend })
+        let note = reason == "no-match" ? "未匹配" : "核对失败"
+        #expect(await lab.bridge.diagnostics().first?.contains(note) == true)
+        _ = await lab.bridge.sessions()
+        #expect(lab.read("index-match") == "1" && lab.read("quota").isEmpty)
+        await lab.finish()
+    }
+
+    @Test(arguments: ["proxy-off", "unmatched", "changed"])
+    func idleDaemonRechecksAStaleMatch(reason: String) async throws {
+        let lab = try Lab(shared: true, monitoring: true, desktop: true)
+        try lab.mark("no-loaded")
+        let target = try #require(await lab.bridge.sessions().first { $0.id == first })
+        #expect(target.binding != nil)
+        try lab.mark(reason)
+        await #expect(throws: BridgeError.expired) { _ = try await lab.bridge.refreshQuota(for: target) }
+        #expect(lab.read("local-query") == (reason == "changed" ? "1" : ""))
+        #expect(lab.read("shared-query").isEmpty && lab.read("delivery").isEmpty)
+        try lab.unmark(reason)
+        let rebound = try #require(await lab.bridge.sessions().first { $0.id == first })
+        #expect(rebound.binding != nil && rebound.binding != target.binding && rebound.quota == nil)
+        #expect(lab.read("index-match") == "11")
+        await lab.finish()
+    }
+
+    @Test func idleDaemonRechecksTheIndexAfterAnAccountNotification() async throws {
+        let lab = try Lab(shared: true, monitoring: true, desktop: true)
+        try lab.mark("no-loaded")
+        try lab.enablePush()
+        let stream = await lab.bridge.updates()
+        defer { withExtendedLifetime(stream) {} }
+        let firstRow = try await lab.published { $0.id == first && $0.binding != nil }
+        #expect(firstRow.binding != nil)
+        try lab.mark("no-match")
+        try lab.push("u")
+        let changed = try await lab.published { $0.id == first && $0.binding == nil }
+        #expect(changed.quota == nil && !changed.canSend)
+        for _ in 0..<100 {
+            if await lab.bridge.diagnostics().first?.contains("未匹配") == true { break }
+            try await Task.sleep(for: .milliseconds(20))
+        }
+        #expect(lab.read("index-match") == "11" && lab.read("quota").isEmpty)
+        await lab.finish()
+    }
+
+    @Test func slowIndexMatchDoesNotDelayHooksOrWaitForMaintenance() async throws {
+        let lab = try Lab(shared: true, monitoring: true, desktop: true)
+        try lab.mark("no-loaded")
+        try lab.mark("hold-index")
+        let stream = await lab.bridge.updates()
+        defer { withExtendedLifetime(stream) {} }
+        _ = try await lab.published { $0.id == first }
+        try lab.hook("codex-hook-\(second)", ["kind":"hook", "event":"UserPromptSubmit",
+                                              "at":Date().timeIntervalSince1970, "id":second])
+        let hook = try await lab.published { $0.id == second && $0.source == .hook }
+        #expect(hook.phase == .running && hook.binding == nil)
+        #expect(await lab.bridge.diagnostics().first?.contains("正在核对") == true)
+        try lab.unmark("hold-index")
+        _ = try await lab.published { $0.id == first && $0.binding != nil }
+        #expect(lab.read("index-match") == "1" && lab.read("quota").isEmpty)
+        #expect(await lab.bridge.observationCounts().maintenanceReads == 0)
+        await lab.finish()
+    }
+
+    @Test(arguments: ["no-match", "match-logout"])
+    func idleDaemonCachesEmptyMatchesAndBacksOffErrors(reason: String) async throws {
+        final class Clock: @unchecked Sendable {
+            let start = Date()
+            let lock = NSLock()
+            var seconds = 0
+            func now() -> Date { lock.withLock { start + Double(seconds) } }
+        }
+        let clock = Clock()
+        let lab = try Lab(shared: true, monitoring: true, desktop: true)
+        try lab.mark("no-loaded")
+        try lab.mark(reason)
+        var config = ClientConfig(codex: lab.cli, state: lab.state, monitoring: true)
+        config.desktopNetwork = { _ in ["HTTPS_PROXY": "http://localhost:44555"] }
+        let client = CodexClient(config, indexClock: { clock.now() })
+        let schedule = reason == "no-match" ? [0, 600, 1200] : [0, 30, 90, 210, 450, 930, 1530]
+        for t in [0, 15, 30, 89, 90, 120, 209, 210, 449, 450, 599, 600, 929, 930, 1200, 1529, 1530] {
+            clock.lock.withLock { clock.seconds = t }
+            let snapshot = await client.sessions()
+            #expect(snapshot.expires == nil && snapshot.rows.count == 2)
+            #expect(snapshot.rows.allSatisfy { $0.binding == nil && $0.quota == nil })
+            #expect(lab.read("index-match").count == schedule.filter { $0 <= t }.count)
+        }
+        #expect(lab.read("quota").isEmpty)
+        await client.shutdown()
+        await lab.finish()
+    }
+
+    @Test func idleDaemonWithoutProxyDoesNotLaunchAnIndexHelper() async throws {
+        let lab = try Lab(shared: true, monitoring: true, desktop: true)
+        try lab.mark("no-loaded")
+        try lab.mark("proxy-off")
+        let stream = await lab.bridge.updates()
+        defer { withExtendedLifetime(stream) {} }
+        let target = try await lab.published { $0.id == first && $0.binding != nil }
+        #expect(try await lab.bridge.refreshQuota(for: target)?.weekly?.remaining == 50)
+        #expect(lab.read("starts") == "1" && lab.read("shared-query") == "1")
+        #expect(lab.read("index-match").isEmpty && lab.read("local-query").isEmpty)
+        await lab.finish()
+    }
+
+    @Test func expiredQueuedMatchCanRetryWithoutPublishingCancelledWork() async throws {
+        final class Gate: @unchecked Sendable {
+            let release = DispatchSemaphore(value: 0)
+            let lock = NSLock()
+            var probes = 0
+            var signals = 0
+            func settings() -> [String: String] {
+                // Hold the first lookup even after cancellation so that its
+                // replacement expires before reaching the serial probe queue.
+                if lock.withLock({ probes += 1; return probes == 1 }) {
+                    _ = release.wait(timeout: .now() + 8)
+                }
+                return ["HTTPS_PROXY": "http://localhost:44555"]
+            }
+            func waitFor(_ condition: () -> Bool) async throws {
+                for _ in 0..<200 {
+                    if lock.withLock(condition) { return }
+                    try await Task.sleep(for: .milliseconds(15))
+                }
+                throw BridgeError.timeout
+            }
+        }
+        let lab = try Lab(shared: true, monitoring: true, desktop: true)
+        try lab.mark("no-loaded")
+        let gate = Gate()
+        var config = ClientConfig(codex: lab.cli, state: lab.state, monitoring: true)
+        config.desktopNetwork = { _ in gate.settings() }
+        let client = CodexClient(config)
+        await client.observe { gate.lock.withLock { gate.signals += 1 } }
+        _ = await client.sessions()
+        try await gate.waitFor { gate.probes == 1 }
+        try lab.mark("index-shrank")
+        let changed = await client.sessions()
+        #expect(changed.rows.count == 1 && changed.rows.first?.binding == nil)
+        try await Task.sleep(for: .milliseconds(2150))
+        gate.release.signal()
+        try await gate.waitFor { gate.signals >= 1 }
+        #expect(lab.read("index-match").isEmpty)
+        _ = await client.sessions()
+        try await gate.waitFor { gate.signals >= 2 }
+        let rebound = await client.sessions()
+        #expect(rebound.rows.first?.id == first && rebound.rows.first?.binding != nil)
+        #expect(gate.lock.withLock { gate.signals == 2 && gate.probes == 2 })
+        #expect(lab.read("index-match") == "1" && lab.read("quota").isEmpty)
+        await client.shutdown()
+        await lab.finish()
     }
 
     @Test func macSocketAliasesCheckTheEndpointAndBothParents() throws {

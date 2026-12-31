@@ -95,7 +95,8 @@ enum LiveCheck {
                 return row.binding != nil
             }
             let required = mode == .shared ? 2 : 1
-            if codex.count >= required {
+            if codex.count >= required,
+               mode != .hooks || rows.contains(where: { $0.binding != nil && $0.phase != .approval }) {
                 targets = Array(codex.prefix(required))
                 break
             }
@@ -123,7 +124,7 @@ enum LiveCheck {
         log("live views=" + targets.map { $0.source.rawValue }.joined(separator: ",") + " switches=\(transitions)")
         if mode == .hooks && m.selected?.binding == nil {
             // A fresh session without an account index is for status only.
-            guard let verified = m.shelf.sessions.first(where: { $0.binding != nil }) else {
+            guard let verified = m.shelf.sessions.first(where: { $0.binding != nil && $0.phase != .approval }) else {
                 log("no verified Codex quota binding")
                 return false
             }

@@ -16,6 +16,34 @@ enum SpeechLanguage: String, CaseIterable {
     case english = "en-US"
     case chinese = "zh-CN"
     var label: String { self == .english ? "English" : "普通话" }
+    // Fixed commands only. Never send account or project data to the recognizer.
+    var commandPhrases: [String] {
+        switch self {
+        case .english: return ["Status", "Agent status", "Next session", "Switch session", "Check quota", "Quota"]
+        case .chinese: return ["当前状态", "查看状态", "下一个会话", "切换会话", "查询额度", "会员额度"]
+        }
+    }
+
+    func localRequest() -> SFSpeechAudioBufferRecognitionRequest {
+        let request = SFSpeechAudioBufferRecognitionRequest()
+        request.requiresOnDeviceRecognition = true
+        request.shouldReportPartialResults = false
+        request.contextualStrings = commandPhrases
+        request.taskHint = .dictation
+        return request
+    }
+
+    // The recognizer may render 一 as a digit and insert spaces between words.
+    // Only canonicalize a whole, unambiguous spoken command. Keep drafts verbatim.
+    func spokenText(_ raw: String) -> String {
+        guard self == .chinese, raw.utf8.count <= 1024 else { return raw }
+        var phrase = raw.filter { $0 != " " && $0 != "　" && $0 != "\u{00a0}" }
+        if let last = phrase.last, "。.!！".contains(last) { phrase.removeLast() }
+        switch phrase.replacingOccurrences(of: "１", with: "一").replacingOccurrences(of: "1", with: "一") {
+        case "下一个会话", "下个会话", "下一个对话", "下个对话", "切换会话": return "下一个会话"
+        default: return raw
+        }
+    }
 }
 
 @MainActor
@@ -86,10 +114,7 @@ final class MacVoice: SpeechIO {
             return
         }
         let id = UUID()
-        let req = SFSpeechAudioBufferRecognitionRequest()
-        req.requiresOnDeviceRecognition = true
-        req.shouldReportPartialResults = false
-        req.taskHint = .dictation
+        let req = language.localRequest()
         self.engine = engine
         request = req
         completion = result
@@ -100,12 +125,13 @@ final class MacVoice: SpeechIO {
             let failed = error != nil
             Task { @MainActor [weak self] in
                 guard let self, self.capture == id else { return }
-                if let text, !text.isEmpty {
+                if let raw = text, !raw.isEmpty {
+                    let text = language.spokenText(raw)
                     self.finalResult = text
                     if self.released { self.complete(.recognized(text)) }
                     else { self.stopAudio() }  // still require an explicit release
                 } else if failed {
-                    self.complete(.problem("没有识别到清晰的语音，已取消。"))
+                    self.complete(.problem("未识别出指令。请检查输入设备与语言，看到青色灯后再说话。"))
                 }
             }
         }
@@ -129,7 +155,8 @@ final class MacVoice: SpeechIO {
             complete(.problem("麦克风启动失败，请检查声音输入设备。"))
             return
         }
-        meter(0)
+        // Bluetooth input may still be switching profiles when the engine starts.
+        // Only a real input buffer can mark the ring ready for speech.
         expire(after: 8, id: id, message: "按住超过 8 秒，录音已取消。")
     }
 

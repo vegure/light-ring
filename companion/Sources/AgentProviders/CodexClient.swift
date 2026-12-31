@@ -25,12 +25,29 @@ final class CodexClient: @unchecked Sendable {
     private var binding = UUID()
     private var visible = Set<String>()
     private var index = Set<String>()
+    // Used only when the default daemon has no loaded threads. The desktop
+    // helper can see a different account-scoped index. Never give an
+    // unconfirmed history row the binding or a copy of another row's quota.
+    private struct IndexMatch: Sendable {
+        let ids: Set<String>
+        let revision: Int
+        let network: [String: String]
+        let confirmed: Set<String>
+        let expires: Date
+        var checkNetwork: Date
+        let retry: TimeInterval
+    }
+    private var indexMatch: IndexMatch?
+    private let indexClock: @Sendable () -> Date
+    private let indexQueue = DispatchQueue(label: "LightRing.index", qos: .utility)
+    private var indexCheck: Deadline?
     private var newRoots = Set<String>()
     private var activity = [String: CodexActivity]()
     private var latestRequest = UUID()
     private var notifications: (@Sendable () -> Void)?
 
-    init(_ config: ClientConfig) {
+    init(_ config: ClientConfig, indexClock: @escaping @Sendable () -> Date = { Date() }) {
+        self.indexClock = indexClock
         executable = config.codex
         desktopNetwork = config.desktopNetwork
         monitorSocket = config.monitoring ? config.monitorSocket : nil
@@ -41,6 +58,7 @@ final class CodexClient: @unchecked Sendable {
     func shutdown() async {
         async let stopLimits: Void = limitQueue.close()
         await queue.close { self.notifications = nil; self.clear() }
+        await withCheckedContinuation { done in indexQueue.async { done.resume() } }
         await stopLimits
     }
 
@@ -81,6 +99,7 @@ final class CodexClient: @unchecked Sendable {
         accountRevision = 0
         visible.removeAll()
         index.removeAll()
+        replaceIndexMatch(nil)
         newRoots.removeAll()
         activity.removeAll()
         binding = UUID()
@@ -145,6 +164,98 @@ final class CodexClient: @unchecked Sendable {
         return session
     }
 
+    private func replaceIndexMatch(_ next: IndexMatch?) {
+        if next == nil {
+            indexCheck?.cancel()
+            indexCheck = nil
+        }
+        if indexMatch?.network != next?.network &&
+            (indexMatch?.network["HTTPS_PROXY"] != nil || next?.network["HTTPS_PROXY"] != nil) {
+            binding = UUID()
+            observedLimits = nil
+        } else if indexMatch?.confirmed != next?.confirmed {
+            observedLimits = nil
+        }
+        indexMatch = next
+    }
+
+    // One bounded metadata-only request. Empty is a valid intersection and
+    // is cached like any successful result. Only errors enter the backoff.
+    private static func checkIndex(_ ids: Set<String>, revision: Int, previous: IndexMatch?,
+                                   executable: URL, desktopNetwork: @Sendable (Deadline) -> [String: String],
+                                   now: Date, deadline: Deadline) -> IndexMatch {
+        let network = DesktopProxy.settings(env: desktopNetwork(deadline)) { _ in nil }
+        let sameRoute = previous?.network == network
+        if var cached = previous, sameRoute, cached.expires > now {
+            cached.checkNetwork = now + 120
+            return cached
+        }
+        var confirmed = ids
+        var retry: TimeInterval = 0
+        if network["HTTPS_PROXY"] != nil {
+            do {
+                let local = try CodexRPC(executable: executable, shared: false, deadline: deadline, network: network)
+                defer { local.close() }
+                let generation = local.accountRevision
+                let response = try local.request("thread/list", [
+                    "includedThreadIds": ids.sorted(), "limit": 32, "sortKey": "updated_at",
+                    "currentAccountOnly": true, "useStateDbOnly": true
+                ], deadline)
+                guard generation == local.accountRevision, let rows = response["data"] as? [Object],
+                      rows.count <= 32 else { throw BridgeError.invalidSnapshot }
+                let matches = rows.compactMap { Snapshot.uuid($0["id"]) }
+                guard matches.count == rows.count else { throw BridgeError.invalidSnapshot }
+                confirmed = ids.intersection(matches)
+            } catch {
+                confirmed = []
+                retry = sameRoute ? min(600, max(30, (previous?.retry ?? 0) * 2)) : 30
+            }
+        }
+        return IndexMatch(ids: ids, revision: revision, network: network, confirmed: confirmed,
+                          expires: now + (retry > 0 ? retry : 600), checkNetwork: now + 120, retry: retry)
+    }
+
+    private func matchIndex(_ ids: Set<String>, revision: Int, deadline: Deadline) {
+        guard !ids.isEmpty, let executable, let desktopNetwork else { replaceIndexMatch(nil); return }
+        let now = indexClock()
+        let prior = indexMatch.flatMap { $0.ids == ids && $0.revision == revision ? $0 : nil }
+        if let prior, indexCheck != nil || (prior.expires > now && prior.checkNetwork > now) { return }
+        let run: @Sendable (Deadline) -> IndexMatch = { check in
+            Self.checkIndex(ids, revision: revision, previous: prior, executable: executable,
+                            desktopNetwork: desktopNetwork, now: now, deadline: check)
+        }
+        // A one-shot probe has no listener to consume a later result.
+        guard notifications != nil else { replaceIndexMatch(run(deadline.limited(to: 2))); return }
+        indexCheck?.cancel()
+        let check = Deadline(2)
+        indexCheck = check
+        if prior == nil {
+            // Publish Hooks immediately. Never lend new IDs an old binding.
+            let retained = indexMatch.flatMap { $0.revision == revision && $0.expires > now ? $0 : nil }
+            replaceIndexMatch(IndexMatch(ids: ids, revision: revision, network: retained?.network ?? [:],
+                                         confirmed: retained?.confirmed.intersection(ids) ?? [],
+                                         expires: .distantPast, checkNetwork: .distantPast, retry: 0))
+        }
+        // Service notifications and Hooks must stay responsive even if the
+        // auxiliary process hangs. Only the current ticket can publish.
+        indexQueue.async { [weak self] in
+            // Even a ticket that expired before it reached this queue must
+            // relinquish its slot. A superseded ticket must not touch it.
+            let result = (try? check.check()) != nil ? run(check) : nil
+            self?.queue.ioQueue.async { [weak self] in
+                guard let self, indexCheck === check else { return }
+                indexCheck = nil
+                guard let result, server?.accountRevision == revision else { notifications?(); return }
+                replaceIndexMatch(result)
+                visible = result.confirmed
+                if prior?.confirmed != result.confirmed || prior?.network != result.network ||
+                    prior?.retry != result.retry {
+                    notifications?()
+                }
+            }
+        }
+    }
+
     private func list(_ server: CodexRPC, deadline: Deadline) throws -> [String: AgentSession] {
         // Reading multiple roots is not atomic. A new Hook after the first
         // read belongs to the next sample, even if this poll still sees idle.
@@ -160,9 +271,12 @@ final class CodexClient: @unchecked Sendable {
         var params: Object = ["limit": 12, "sortKey": "updated_at",
                               "currentAccountOnly": true, "useStateDbOnly": true]
         var loaded = Set<String>()
+        var indexOnly = false
         if server.shared {
             let result = try server.request("thread/loaded/list", ["limit": 32], deadline)
             guard let data = result["data"] as? [String] else { throw BridgeError.invalidSnapshot }
+            indexOnly = monitorSocket == nil && data.isEmpty &&
+                (result["nextCursor"] == nil || result["nextCursor"] is NSNull)
             loaded = Set(data.prefix(32).compactMap(Snapshot.uuid))
             if let turnTargets {
                 guard data.count == 2, loaded.count == 2, loaded == turnTargets,
@@ -190,6 +304,8 @@ final class CodexClient: @unchecked Sendable {
             }
         }
         index = Set(rows.keys)
+        if indexOnly { matchIndex(index, revision: revision, deadline: deadline) }
+        else { replaceIndexMatch(nil) }
         // The official state DB omits new empty and ephemeral sessions.
         // Only ask the same live server about IDs it has just advertised.
         // Never fetch turns, resume a thread or grant delivery based on this.
@@ -237,7 +353,7 @@ final class CodexClient: @unchecked Sendable {
                 rows[id] = row
             }
         }
-        visible = Set(rows.keys)
+        visible = indexMatch?.confirmed ?? Set(rows.keys)
         if server.accountRevision != accountRevision {
             accountRevision = server.accountRevision
             binding = UUID()
@@ -295,7 +411,15 @@ final class CodexClient: @unchecked Sendable {
             }
             let hooks = values.filter { $0.source == .hook }.count
             if hooks != 0 { status = "Codex · Hooks 已连接 \(hooks) 个会话" }
-            // Slow stdio startup may have already crossed the retry deadline.
+            if let match = indexMatch, match.confirmed != match.ids {
+                if match.expires == .distantPast { status += " · 正在核对额度归属" }
+                else if match.retry > 0 { status += " · 额度服务核对失败，稍后重试" }
+                else {
+                    status += match.confirmed.isEmpty ? " · 额度服务未匹配到当前会话"
+                        : " · 额度可查 \(match.confirmed.count)/\(match.ids.count)"
+                }
+            }
+            // Reuse normal reconciliation for the index. No extra idle alarms.
             let nextProxy = server?.shared == false ? retryProxy : nil
             return SessionList(rows: values, diagnostic: status, unavailable: server == nil && executable != nil,
                                expires: nextProxy)
@@ -310,18 +434,25 @@ final class CodexClient: @unchecked Sendable {
     func quota(for session: AgentSession) async throws -> Quota? {
         let request = UUID()
         let read: LimitRead = try await queue.perform({ [self] deadline in
-            latestRequest = request
-            observedLimits = nil
             guard let expected = session.binding, visible.contains(session.id),
                   expected == binding else { return .result(nil) }
+            latestRequest = request
+            observedLimits = nil
             let rpc = try connection(deadline)
             guard expected == binding else { throw BridgeError.expired }
             // An existing daemon cannot inherit the GUI's loopback proxy. For
             // an indexed session use a dedicated, official read-only client.
             // Never switch servers for a pinned socket or an ephemeral thread.
-            if rpc.shared, monitorSocket == nil, index.contains(session.id), let executable,
-               let network = desktopNetwork?(deadline), network["HTTPS_PROXY"] != nil {
-                return .local(executable, network)
+            if rpc.shared, monitorSocket == nil, index.contains(session.id), let executable, let desktopNetwork {
+                let network = DesktopProxy.settings(env: desktopNetwork(deadline)) { _ in nil }
+                if let match = indexMatch, match.network != network {
+                    replaceIndexMatch(nil)
+                    visible.removeAll()
+                    throw BridgeError.expired
+                }
+                if network["HTTPS_PROXY"] != nil {
+                    return .local(executable, network)
+                }
             }
             do {
                 let quota = try rpc.limits(deadline)
@@ -341,20 +472,33 @@ final class CodexClient: @unchecked Sendable {
         case let .result(quota): return quota
         case let .local(executable, network):
             // Keep session polling and Hooks responsive while waiting for the network.
-            let quota = try await limitQueue.perform({ deadline in
-                let local = try CodexRPC(executable: executable, shared: false, deadline: deadline, network: network)
-                defer { local.close() }
-                let revision = local.accountRevision
-                try local.requireCurrentThread(session.id, deadline)
-                guard revision == local.accountRevision else { throw BridgeError.expired }
-                let value = try local.limits(deadline)
-                try local.requireCurrentThread(session.id, deadline)
-                guard revision == local.accountRevision else { throw BridgeError.expired }
-                return value
-            }, seconds: 8)
+            let quota: Quota?
+            do {
+                quota = try await limitQueue.perform({ deadline in
+                    let local = try CodexRPC(executable: executable, shared: false, deadline: deadline, network: network)
+                    defer { local.close() }
+                    let revision = local.accountRevision
+                    try local.requireCurrentThread(session.id, deadline)
+                    guard revision == local.accountRevision else { throw BridgeError.expired }
+                    let value = try local.limits(deadline)
+                    try local.requireCurrentThread(session.id, deadline)
+                    guard revision == local.accountRevision else { throw BridgeError.expired }
+                    return value
+                }, seconds: 8)
+            } catch BridgeError.expired {
+                // The exact check supersedes the cached intersection. Do not
+                // invalidate a newer selection or repeat the quota request.
+                try? await queue.perform { [self] _ in
+                    guard request == latestRequest, session.binding == binding, indexMatch != nil else { return }
+                    replaceIndexMatch(nil)
+                    visible.removeAll()
+                }
+                throw BridgeError.expired
+            }
             return try await queue.perform { [self] deadline in
                 guard latestRequest == request, let rpc = server, rpc.shared, rpc.running,
-                      session.binding == binding, index.contains(session.id) else { throw BridgeError.expired }
+                      session.binding == binding, index.contains(session.id),
+                      visible.contains(session.id) else { throw BridgeError.expired }
                 do {
                     try rpc.requireCurrentThread(session.id, deadline)
                     guard rpc.accountRevision == accountRevision else { throw BridgeError.expired }

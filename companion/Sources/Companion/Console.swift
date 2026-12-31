@@ -142,9 +142,14 @@ final class Console: ObservableObject {
     }
 
     var selected: AgentSession? { shelf.selected }
+
+    func quotaUnlinked(_ session: AgentSession) -> Bool {
+        live && session.binding == nil && (session.source == .index || session.source == .hook)
+    }
     var canListen: Bool { ready && selected != nil && selected?.phase != .approval && !sending && draft == nil }
     var isArmed: Bool { physicalMic && canListen && !transcribing }
     var onAir: Bool { listening != nil || transcribing }
+    var receivingAudio: Bool { listening != nil && level != nil }
     var frame: RingSnapshot {
         var target = selected
         if let job = taskReading, target?.phase != .approval && target?.phase != .waitingUser {
@@ -393,17 +398,33 @@ final class Console: ObservableObject {
     }
 
     private var uptime: TimeInterval { ProcessInfo.processInfo.systemUptime }
-    func buttonDown() {
+    func buttonDown(dragStarted: inout Bool, at pressed: TimeInterval = ProcessInfo.processInfo.systemUptime) {
+        // Only SwiftUI ending this drag can rearm it. A timeout, cancellation or
+        // session change must not turn further pointer motion into another press.
+        guard !dragStarted else { return }
+        dragStarted = true
         guard !screenDown, !onAir, draft == nil else { return }
         screenDown = true
         centerTask?.cancel()
-        center.down(uptime)
+        center.down(pressed)
         centerTask = Task { [weak self] in
-            do { try await Task.sleep(for: .milliseconds(501)) } catch { return }
-            self?.keyTick()
-            do { try await Task.sleep(for: .milliseconds(7500)) } catch { return }
-            self?.keyTick()
+            // Opening an audio route can block the first tick. Count that time
+            // against the same eight-second limit enforced on pointer release.
+            for deadline in [pressed + 0.501, pressed + 8] {
+                while let now = self?.uptime, now < deadline {
+                    do { try await Task.sleep(for: .seconds(deadline - now)) } catch { return }
+                }
+                guard !Task.isCancelled, let self else { return }
+                self.keyTick()
+            }
         }
+    }
+
+    func dragReset() {
+        // A cancelled SwiftUI drag can reset GestureState without onEnded.
+        // Normal releases have already cleared screenDown and may be waiting
+        // for a second tap or a final transcription.
+        if screenDown { cancelCenter() }
     }
 
     func buttonUp() {
@@ -427,15 +448,18 @@ final class Console: ObservableObject {
         case .quota: query()
         case .begin: startSpeech(.screen)
         case .end: release(.screen)
-        case .cancel: cancelCenter()
+        case .cancel: cancelCenter(timedOut: true)
         }
     }
 
-    func cancelCenter() {
+    func cancelCenter(timedOut: Bool = false) {
         centerTask?.cancel()
         center = CenterKey()
         screenDown = false
-        if listening == .screen { cancelSpeech(); publish() }
+        if listening == .screen {
+            cancelSpeech()
+            if timedOut { hint = "按住超过 8 秒，录音已取消。" }
+        }
     }
 
     private func receive(_ data: Data) {
@@ -523,6 +547,11 @@ final class Console: ObservableObject {
         let revision = shelf.revision
         let request = refreshID
         if session.phase == .approval { hint = "授权提示优先，请先在电脑上处理。"; return }
+        if quotaUnlinked(session) {
+            hint = "额度未关联，请选择已关联额度的会话。"
+            if announce { say(hint, "Please select a session linked to your plan.") }
+            return
+        }
         quotaIssue = nil
         if let bridge {
             requesting = true
@@ -608,11 +637,12 @@ final class Console: ObservableObject {
         listening = origin
         let id = UUID(), revision = shelf.revision
         captureID = id
-        hint = "正在使用 Mac 麦克风 · 松开结束 · 8 秒超时"
+        hint = "麦克风启动中，请按住，等青色灯亮起再说话。"
         voice.begin(language: language) { [weak self] value in
             guard let self, self.captureID == id, self.listening != nil else { return }
             let stamp = ProcessInfo.processInfo.systemUptime
             guard self.level == nil || stamp - self.lastMeter >= 0.09 else { return }
+            if self.level == nil { self.hint = "正在使用 Mac 麦克风 · 松开结束 · 8 秒超时" }
             self.lastMeter = stamp
             self.level = value
             self.publish()
@@ -624,7 +654,14 @@ final class Console: ObservableObject {
             self.transcribing = false
             self.events.cancelPress()
             switch result {
-            case .recognized(let message): self.text = message; self.process()
+            case .recognized(let message):
+                let isNext = Intent(message) == .next
+                let original = self.shelf.selection
+                self.text = message
+                self.process()
+                if isNext, self.selected?.phase != .approval {
+                    self.hint = original == self.shelf.selection ? "没有其他会话可切换。" : "语音已切换会话。"
+                }
             case .problem(let problem): self.hint = problem
             }
             self.publish()
@@ -633,6 +670,11 @@ final class Console: ObservableObject {
 
     func release(_ origin: Origin) {
         guard listening == origin else { return }
+        guard level != nil else {
+            cancelSpeech()
+            hint = "麦克风尚未就绪。请重新按住，等青色灯亮起再说话。"
+            return
+        }
         listening = nil
         level = nil
         transcribing = true
@@ -642,6 +684,7 @@ final class Console: ObservableObject {
     }
 
     func cancelSpeech() {
+        if onAir { hint = "已取消语音输入。" }
         captureID = nil
         listening = nil
         transcribing = false

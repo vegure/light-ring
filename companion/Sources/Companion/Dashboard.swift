@@ -89,8 +89,13 @@ private struct Sidebar: View {
                                     Text(session.phase.title)
                                 }.font(.system(size: 11)).foregroundStyle(Ink.dim).lineLimit(1)
                                 if model.live {
-                                    Text("\(session.key.suffix)  ·  \(session.source.label)")
-                                        .font(.system(size: 10, design: .monospaced)).foregroundStyle(Ink.dim)
+                                    HStack(spacing: 4) {
+                                        Text("\(session.key.suffix) · \(session.source.label)")
+                                        if model.quotaUnlinked(session) {
+                                            Spacer(minLength: 0)
+                                            Text("额度未关联").fixedSize()
+                                        }
+                                    }.font(.system(size: 10, design: .monospaced)).foregroundStyle(Ink.dim).lineLimit(1)
                                 }
                             }.padding(12)
                                 .background(RoundedRectangle(cornerRadius: 11).fill(chosen ? Ink.mint.opacity(0.09) : .clear))
@@ -228,8 +233,8 @@ private struct VoiceDock: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 11) {
             HStack(spacing: 12) {
-                Image(systemName: model.listening != nil ? "waveform" : "keyboard")
-                    .font(.system(size: 15)).foregroundStyle(model.onAir ? Ink.mint : Ink.dim)
+                Image(systemName: model.receivingAudio ? "waveform" : model.onAir ? "mic" : "keyboard")
+                    .font(.system(size: 15)).foregroundStyle(model.receivingAudio ? Ink.mint : Ink.dim)
                 TextField(model.live ? "输入指令，投递前会显示目标和全文" : "输入 Run the tests、Quota 或 Status",
                           text: $model.text)
                     .textFieldStyle(.plain).font(.system(size: 14)).onSubmit { model.process() }
@@ -294,7 +299,8 @@ struct Dashboard: View {
                     }.frame(width: 267)
                 }.frame(maxHeight: .infinity)
                 HStack(spacing: 9) {
-                    Image(systemName: model.onAir ? "waveform" : "info.circle").foregroundStyle(Ink.mint)
+                    Image(systemName: model.receivingAudio ? "waveform" : "info.circle")
+                        .foregroundStyle(model.onAir && !model.receivingAudio ? Ink.dim : Ink.mint)
                     Text(model.hint).font(.system(size: 12)).foregroundStyle(Ink.dim).lineLimit(2)
                 }.frame(height: 27)
                 VoiceDock(model: model)

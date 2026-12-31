@@ -94,15 +94,22 @@ struct RingFace: View {
 
 struct PushToTalk: View {
     @ObservedObject var model: Console
+    @GestureState private var dragStarted = false
+
     var body: some View {
-        Image(systemName: model.listening != nil ? "waveform" : "mic.fill")
+        Image(systemName: model.receivingAudio ? "waveform" : "mic.fill")
             .font(.system(size: 21, weight: .medium))
-            .foregroundStyle(model.listening != nil ? Ink.mint : Color.white.opacity(model.ready ? 0.95 : 0.52))
+            .foregroundStyle(model.receivingAudio ? Ink.mint : model.onAir ? Ink.dim : Color.white.opacity(model.ready ? 0.95 : 0.52))
             .frame(width: 58, height: 58)
             .contentShape(Circle())
             .gesture(DragGesture(minimumDistance: 0)
-                .onChanged { _ in model.buttonDown() }
+                .updating($dragStarted) { _, started, _ in
+                    model.buttonDown(dragStarted: &started)
+                }
                 .onEnded { _ in model.buttonUp() })
+            .onChange(of: dragStarted) { _, active in
+                if !active { model.dragReset() }
+            }
             .onDisappear { model.cancelCenter() }
             .help("单击切会话，双击查额度，按住半秒说话。")
             .accessibilityLabel("按键说话")
@@ -204,10 +211,10 @@ struct VirtualRing: View {
     var body: some View {
         ZStack {
             if let pausedAt {
-                RingFace(snapshot: model.frame, ms: pausedAt, cap: model.cap, held: model.listening != nil)
+                RingFace(snapshot: model.frame, ms: pausedAt, cap: model.cap, held: model.receivingAudio)
             } else {
                 LiveRing(power: model.displayPower, frame: model.frame, began: model.began,
-                         cap: model.cap, held: model.listening != nil)
+                         cap: model.cap, held: model.receivingAudio)
             }
             PushToTalk(model: model)
         }

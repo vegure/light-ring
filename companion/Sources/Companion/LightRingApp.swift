@@ -206,6 +206,14 @@ struct LightRingApp: App {
     @StateObject private var owner: AppOwner
     init() {
         let args = CommandLine.arguments
+        if args.dropFirst().first == "--verify-speech" {
+            guard args.count == 2 else { exit(64) }
+            let _ = NSApplication.shared
+            NSApp.setActivationPolicy(.prohibited)
+            Task { @MainActor in exit(await SpeechCheck.run()) }
+            RunLoop.main.run()
+            exit(2)
+        }
         let pinned: URL?
         if args.dropFirst().first == "--observe-codex" {
             guard args.count == 3, args[2].hasPrefix("/") else { exit(64) }
