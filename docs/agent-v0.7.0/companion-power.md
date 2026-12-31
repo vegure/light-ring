@@ -1,5 +1,7 @@
 # Companion 自动显示模式与功耗实测
 
+这里记录三种模式首次引入时的短测。另见[菜单栏长测、泄漏检查和拔电复测](companion-residency.md)。
+
 [使用说明](../../companion/README.md#虚拟环如何自动省电) · [电源策略](../../companion/Sources/Companion/DisplayPower.swift) · [灯效合成](../../companion/Sources/Companion/RingAnimation.swift) · [同机测量工具](../../companion/Scripts/MeasureDisplay.c)
 
 ## 测了什么
@@ -63,10 +65,27 @@
 
 ```sh
 output_dir="$(mktemp -d)"
-xcrun clang -O2 -Wall -Wextra -Werror companion/Scripts/MeasureDisplay.c -o "$output_dir/measure-display"
+xcrun clang -O2 -Wall -Wextra -Werror companion/Scripts/MeasureDisplay.c \
+    -framework IOKit -framework CoreFoundation -o "$output_dir/measure-display"
 "$output_dir/measure-display" "$(pgrep -x -u "$(id -u)" LightRing)" 60
 ```
 
 每次只测一种窗口状态。保持窗口大小、供电、显示缩放和后台负载相近，交替测量两版。接电后关闭系统低电量模式可测标准模式，使用电池或低电量模式可测省电，关窗后可测菜单栏。若有多份副本，请从活动监视器确认目标 PID 并作为第一个参数传入。
 
 [测量工具](../../companion/Scripts/MeasureDisplay.c)使用同样的计数器口径，输出主进程汇总 CSV，不收集应用内容。若 PID 发生变化、系统休眠或调度间隔异常，测量会报告失败。能量计数器不可用时该列显示 `NA`。复测在线状态需先按[本机接入文档](../../companion/INSTALL.md)连接到自己的测试会话。工具不会管理窗口、改变供电、注入信号或发送任务。
+
+## 追踪长时间常驻
+
+沿用上面的编译命令。只保留一个待测的 LightRing 进程，选定会话后关闭主窗口并收起菜单。在同一终端执行以下命令，按需修改秒数。一次可测 1 至 86,400 秒。
+
+```sh
+pid="$(pgrep -x -u "$(id -u)" LightRing)"
+"$output_dir/measure-display" "$pid" 14400 --trace > "$output_dir/menu.csv"
+```
+
+工具每秒从进程外读取累计计数器，每约 5 秒输出并刷新一行，正常到期时也输出最后不足 5 秒的片段。中途停止可保留已写完的行。若进程退出、身份变化、整机睡眠或采样时钟偏差过大，本轮报错退出。恢复后应新建测量文件，分段统计。
+
+- `seconds` 是本段的实际秒数，`elapsed_s` 是自开始以来的累计秒数。汇总功率和 CPU 按时长加权，总唤醒率为各段次数之和除以总时间。平台空闲退出已经包含在中断唤醒里。
+- `footprint_end_MiB`、`rss_end_MiB`、`fds_end`、`threads_end` 是段末的物理占用、常驻集、打开的文件描述符数量和线程数。默认汇总模式会使用每秒记录的内存中位数，结果可能略有区别。
+- `source_start` 和 `source_end` 表示供电来源。仅使用首尾均为 `Battery` 或均为 `AC` 且 `source_changed` 为 `0` 的段做供电对照。`1` 表示检测到变化或收到供电变更通知。`NA` 表示无法确认连续性。外接电源且电池已充满时仍属于接电。系统低电量模式、可见窗口和显示器状态需单独确认。
+- 工具只统计这个主进程。它不读取消息、内存内容或文件描述符指向的路径，不测整机放电量。建议先预热，在相同的窗口历史、供电和会话阶段下比较多个时间段。单个峰值无法证明泄漏。
