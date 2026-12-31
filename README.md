@@ -1,14 +1,20 @@
 # Light Ring v0.7.0 · Codex 桌面光环
 
-电脑正在跑测试时，蓝光旋转。需要你回答时，两道琥珀色弧线亮起。单击中心键切换会话，双击查看会员额度，按住半秒通过 Mac 说话。遇到权限请求，橙灯提示你回到电脑处理。
+在 Mac 上打开虚拟灯环，就能跟踪多个 Codex 会话。蓝光旋转表示执行中，琥珀色双弧表示等待回复，橙灯双闪提醒你回到电脑审批。单击中心键切换会话，双击查看会员额度，按住半秒通过 Mac 说话。
+
+**[下载 Mac Companion](https://github.com/vegure/light-ring/releases/download/v0.7.0/LightRing-v0.7.0-macOS-arm64-codex.zip)**　·　**[下载 ESP32-S3 固件](https://github.com/vegure/light-ring/releases/download/v0.7.0/LightRing-v0.7.0-firmware-agent.zip)**　·　[发布说明与校验文件](https://github.com/vegure/light-ring/releases/tag/v0.7.0)　·　[在线查看灯效与整机设计](https://vegure.github.io/light-ring/)
+
+Mac 版适用于 Apple Silicon、macOS 14 及以上，使用本地临时签名，未经 Apple 公证。固件供 v0.6.10 装配 D 台架验证，无线功能需要 RF1 外接天线，尚未在样机上验证。
 
 **[在 Mac 上启动虚拟光环](companion/README.md)**　·　[接入 Codex](companion/PROVIDERS.md)　·　[ESP32-S3 固件](firmware/agent/README.md)　·　[外接天线与装配图](hardware/antenna-v0.7.0/README.md)　·　[测试与待验项目](docs/agent-v0.7.0/README.md)
 
 [![Light Ring Companion 的 Mac 原生窗口，离线示例中的 Codex 正在执行任务](docs/agent-v0.7.0/companion.png)](companion/README.md)
 
-### 没有样机也可以试
+### 从虚拟光环开始
 
-在装有 Swift 6 命令行工具的 Mac 上，从仓库根目录运行以下命令。首次启动使用离线示例，选择本机连接后才访问 Codex 接口。麦克风和蓝牙分别启用。
+解压 Mac 版，打开 Light Ring，先试三个离线示例。选择「本机 Codex」后才连接现有客户端。建议首次使用「只读联调」，麦克风和蓝牙可分别启用。
+
+如需从源码构建，请在装有 Swift 6 命令行工具的 Mac 上从仓库根目录运行以下命令。
 
 ```sh
 ./companion/build-app.sh
@@ -22,7 +28,7 @@ open "companion/dist/Light Ring.app"
 | 完整连接 | 用户另行选择后，支持向指定会话确认投递普通文字。审批和受阻问答保留在原窗口 |
 | 实体光环 | 蓝牙传输 20 字节状态与按键帧，Mac 负责采集、识别和播报。需安装外接天线，主板供电和温度保护允许后才能使用无线 |
 
-**当前开发版只接入 Codex。** 已安装双客户端版本时，请按[升级说明](companion/INSTALL.md#安装与升级)保留原有 Codex Hook 命令。新版打包应用在离线回放中通过 5 次状态变化和 6 次会话切换。两个模拟空闲会话累计观察 60 秒，读取索引 2 次，读取会话元数据 4 次，未重启代理。此前的[真实双会话时延实测](docs/agent-v0.7.0/README.md#codex-双会话实测)单独记录。
+**v0.7.0 只接入 Codex。** 已安装双客户端版本时，请按[升级说明](companion/INSTALL.md#安装与升级)保留原有 Codex Hook 命令。新版打包应用在离线回放中通过 5 次状态变化和 6 次会话切换。两个模拟空闲会话累计观察 60 秒，读取索引 2 次，读取会话元数据 4 次，未重启代理。此前的[真实双会话时延实测](docs/agent-v0.7.0/README.md#codex-双会话实测)单独记录。
 
 虚拟环与 ESP32 共用 C 灯效核心，实物配对、射频、电流、温升和语音质量仍待测。普通电脑 USB100 冷启动保持熄灯，蓝牙关闭。
 
@@ -40,9 +46,9 @@ v0.7.0 沿用以下 PCB、参考电池和封闭式结构，新增独立天线附
 
 **[播放 Agent 状态同步概念片 · 40 秒](https://vegure.github.io/light-ring/#agent)**　·　[1080p](https://vegure.github.io/light-ring/media/agent-v0.6.10.mp4)　·　[灯效说明与双语字幕](video/v0.6.10-agent/README.md)
 
-用英语发起测试，蓝光表示执行，琥珀色表示等你确认重试，紫光表示等待服务响应。外圈显示本时段剩余量，中圈显示本周剩余量。此片使用模拟配音、任务和额度。新版可操作的演示见 [Companion](companion/README.md)。
+这部 v0.6.10 概念片用模拟配音、任务和额度展示灯效。**v0.7.0 的语音手势已更新**。启用 Mac 听写后直接按住约 0.5 秒，看到内圈变青再说话。实体环轻点再长按用于[切换模式](firmware/agent/README.md#启动和按键)。可操作的演示见 [Companion](companion/README.md)。
 
-**[可选语音问答](https://vegure.github.io/light-ring/#voice)**　轻点一下，再按住说话，松开发送。青色表示录音，琥珀色表示等待，蓝色表示播放。影片使用合成英文对白，等待时间已压缩。实际对话需要另配扬声器、天线，并配置[语音固件](firmware/README.md)和[网关](voice-gateway/README.md)。
+**[v0.6.10 独立语音问答](https://vegure.github.io/light-ring/#voice)**　影片用合成英文对白展示录音、等待和播放，等待时间已压缩。这套独立方案需要另配扬声器、天线，并配置[语音固件](firmware/README.md)和[网关](voice-gateway/README.md)。v0.7.0 的 Codex 语音交互由 Mac 负责。
 
 > **v0.6.10 · 首件试制前**　主板、结构、基础固件和生产文件沿用 [v0.6.10 发布版](https://github.com/vegure/light-ring/releases/tag/v0.6.10)。原宣传片由装配模型、固件灯帧与模拟光场渲染。装配、温升和光效均待实物验证。音乐模式使用麦克风，当前装配不含扬声器。水平提示用于粗略找平，指南针需校准后在电池供电、远离磁扰、静置时观察。
 
@@ -181,6 +187,6 @@ Agent 概念片、英文语音演示和算力仿真随 `main` 与 [GitHub Pages]
 | 贴片 | [嘉立创 BOM](hardware/lceda/release/LightRing-v0.6.10-BOM.xlsx) · [CPL 坐标](hardware/lceda/release/LightRing-v0.6.10-CPL.xlsx) · [后焊 NTC](hardware/lceda/release/LightRing-v0.6.10-Manual_NTC.csv) · [备料与报价](docs/industrial-design/electronics/pricing/five.csv) |
 | 结构打样 | [总装与零件 STEP](https://vegure.github.io/light-ring/files/LightRing-v0.6.10-STEP.zip) · [正式件 STL](https://vegure.github.io/light-ring/files/LightRing-v0.6.10-SLA.zip) · [工装、试片与选配件](https://vegure.github.io/light-ring/files/LightRing-v0.6.10-Fitting.zip) · [打印工艺卡](enclosure/product/v0.6.10/print.txt) |
 | 整机装配 | [结构与外购件 BOM](enclosure/product/v0.6.10/BOM.csv) · [打印件报价](enclosure/product/v0.6.10/production/quote.csv) · [侧壁实测表](enclosure/product/v0.6.10/output/edge-measure.csv) · [裁片图](enclosure/product/v0.6.10/output/drawings/) |
-| 仿真与复核 | [热仿真原始曲线与热点场](https://vegure.github.io/light-ring/thermal/v0.6.10/reference/histories.zip) · [光学试验台与数据](https://vegure.github.io/light-ring/files/LightRing-v0.6.10-Optics.zip) · [算力数据与方法](docs/compute-v0.6.10/README.md) · [文件 SHA-256](https://vegure.github.io/light-ring/checksums-v0.6.10.txt) · [工程索引](docs/industrial-design/README.md) |
+| 仿真与复核 | [热仿真原始曲线与热点场](https://vegure.github.io/light-ring/thermal/v0.6.10/reference/histories.zip) · [光学试验台与数据](https://vegure.github.io/light-ring/files/LightRing-v0.6.10-Optics.zip) · [算力数据与方法](docs/compute-v0.6.10/README.md) · [网页文件 SHA-256](https://vegure.github.io/light-ring/checksums-v0.7.0.txt) · [工程索引](docs/industrial-design/README.md) |
 
 [返回在线工业设计首页](https://vegure.github.io/light-ring/) · [查看历史演示](video/history/README.md)

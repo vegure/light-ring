@@ -21,6 +21,9 @@ mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources" .build/AppIcon.iconset
 plutil -lint Info.plist
 install -m 644 Info.plist "$app/Contents/Info.plist"
 install -m 755 "$bin/LightRing" "$app/Contents/MacOS/LightRing"
+# SwiftPM's Release link can retain absolute paths to the builder's source
+# and object files in the Mach-O debug map. Strip the copy before signing it.
+xcrun strip -S "$app/Contents/MacOS/LightRing"
 # Shipping the observer does not install it or modify any client settings.
 mkdir -p "$app/Contents/Resources/Codex"
 install -m 644 Integration/Codex/bridge.py "$app/Contents/Resources/Codex/bridge.py"

@@ -1,0 +1,42 @@
+<section id="companion" class="night" aria-labelledby="companion-title">
+  <div class="wrap">
+    <div class="companion-copy">
+      <a class="companion-release" href="https://github.com/vegure/light-ring/releases/tag/v0.7.0" aria-label="查看 Mac Companion v0.7.0 发布说明与校验文件">
+        Mac Companion <span>v0.7.0 ↗</span>
+      </a>
+      <h1 id="companion-title">一眼看懂<br><span>Codex</span> 的状态</h1>
+      <p class="companion-lead">蓝光旋转，任务正在执行。橙灯双闪，等待你审批。打开 Mac 虚拟光环，单击切换会话，双击查额度，按住说话。</p>
+      <div class="companion-downloads">
+        <a class="fill" href="https://github.com/vegure/light-ring/releases/download/v0.7.0/LightRing-v0.7.0-macOS-arm64-codex.zip">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 2v11m-4-4 4 4 4-4M2.5 13v3a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-3"/>
+          </svg>
+          下载 Mac 版
+        </a>
+        <a class="fill" href="https://github.com/vegure/light-ring/releases/download/v0.7.0/LightRing-v0.7.0-firmware-agent.zip">下载 ESP32-S3 固件</a>
+      </div>
+      <div class="companion-notes">
+        <p>Apple Silicon · macOS 14+<br>应用为本地临时签名，未经苹果公证。<a href="https://github.com/vegure/light-ring/tree/v0.7.0/companion#先用虚拟环">从源码构建</a></p>
+        <p>v0.6.10 主板需配 <a href="https://github.com/vegure/light-ring/tree/v0.7.0/hardware/antenna-v0.7.0">RF1 外接天线</a>。<a href="https://github.com/vegure/light-ring/tree/v0.7.0/firmware/agent">固件</a>待上板验证。</p>
+      </div>
+    </div>
+    <figure aria-label="Mac 应用离线示例">
+      <div id="companion-preview">
+        <a id="companion-task" href="companion/v0.7.0/companion.png">
+          <img width="2060" height="1420" src="companion/v0.7.0/companion.png" fetchpriority="high" alt="放大离线示例。Codex 正在执行任务，外圈亮起三分之二的蓝灯，中圈显示进度动画。">
+        </a>
+        <a id="companion-quota" href="companion/v0.7.0/quota.png" hidden>
+          <img width="2060" height="1420" src="companion/v0.7.0/quota.png" fetchpriority="low" alt="放大离线示例。外圈青灯显示 5 小时额度剩余 75%，中圈紫灯显示 7 天额度剩余 50%。">
+        </a>
+      </div>
+      <figcaption>
+        <div class="companion-views" role="group" aria-label="切换离线示例" hidden>
+          <button type="button" aria-pressed="true" aria-controls="companion-task">任务执行</button>
+          <button type="button" aria-pressed="false" aria-controls="companion-quota">会员额度</button>
+        </div>
+        <noscript><a href="companion/v0.7.0/quota.png">查看会员额度示例</a></noscript>
+        <span role="status">离线示例 · 已通过 8 / 12 项测试</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>

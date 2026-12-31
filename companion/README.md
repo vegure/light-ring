@@ -8,7 +8,9 @@ Mac 上的会话面板、菜单栏和虚拟光环。灯环接收状态，录音�
 
 ## 先用虚拟环
 
-需要 macOS 14 或以上、Swift 6 命令行工具，验证平台为 Apple Silicon。完整克隆仓库，保留同级的 `firmware/`。在仓库根目录执行。
+Apple Silicon、macOS 14 及以上可[下载 Mac 版](https://github.com/vegure/light-ring/releases/download/v0.7.0/LightRing-v0.7.0-macOS-arm64-codex.zip)和[校验清单](https://github.com/vegure/light-ring/releases/download/v0.7.0/SHA256SUMS)。解压后打开 Light Ring。使用本地临时签名，未做 Developer ID 签名和 Apple 公证。若系统阻止运行，可以使用下方源码构建流程。
+
+从源码构建需要 macOS 14 或以上、Swift 6 命令行工具，验证平台为 Apple Silicon。完整克隆仓库，保留同级的 `firmware/`。在仓库根目录执行。
 
 ```sh
 ./companion/build-app.sh

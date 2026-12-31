@@ -189,6 +189,10 @@ def main():
         run(["companion/build-app.sh"], 900)
         app = ROOT / "companion/dist/Light Ring.app"
         run(["codesign", "--verify", "--strict", app])
+        executable = (app / "Contents/MacOS/LightRing").read_bytes()
+        need(not any(path in executable for path in (os.fsencode(ROOT), b"/Users/",
+                                                      b"/private/var/", b"/private/tmp/")),
+             "local build path in signed executable")
         resources = app / "Contents/Resources"
         files = {"AppIcon.icns", "Codex/bridge.py"}
         need(not any(p.is_symlink() for p in resources.rglob("*")) and

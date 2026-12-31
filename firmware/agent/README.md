@@ -4,7 +4,9 @@
 
 本目录是独立 ESP-IDF 工程，应用名为 `light_ring_agent`。主板、电池规格、塑料外壳和生产基线保持 v0.6.10。新固件复用原板级驱动、温控、输入限流、NVS 设置和五种离线玩法。无线功能须使用 ESP32-S3-MINI-1U-N8 的外接天线。
 
-**开发版，未上板。** 没有样机时先用 Companion 的虚拟环。虚拟环直接编译[固件的 C 渲染器](../components/agent/src/agent.c)，可验证灯数、颜色和状态转换。屏幕亮度与实际扩散罩、供电、无线链路仍需分别实测。
+**[下载 ESP32-S3 固件](https://github.com/vegure/light-ring/releases/download/v0.7.0/LightRing-v0.7.0-firmware-agent.zip) · [校验清单](https://github.com/vegure/light-ring/releases/download/v0.7.0/SHA256SUMS)**
+
+**开发固件，未上板。** 没有样机时先用 Companion 的虚拟环。虚拟环直接编译[固件的 C 渲染器](../components/agent/src/agent.c)，可验证灯数、颜色和状态转换。屏幕亮度与实际扩散罩、供电、无线链路仍需分别实测。
 
 ## 启动和按键
 
