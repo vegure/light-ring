@@ -21,7 +21,7 @@ BASE = "bd3d53fd410d5753ac7e1bf9133594711901cddd"
 VERSION = "v0.7.0"
 NEW = ("companion/", "firmware/agent/", "firmware/components/agent/", "hardware/antenna-v0.7.0/",
        "docs/agent-v0.7.0/", "tools/agent-v0.7.0/")
-META = {"README.md", "VERSION", "firmware/README.md", ".gitignore"}
+META = {"README.md", "VERSION", "firmware/README.md", "firmware/DIY.md", ".gitignore"}
 PY = [sys.executable, "-B"]
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(ROOT / "tools/repro"))
