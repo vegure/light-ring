@@ -15,7 +15,7 @@ import time
 
 TESTS = Path(__file__).resolve().parent
 CURRENT = TESTS.parents[1] / "dist/Light Ring.app"
-COUNTERS = ("index-load", "metadata", "other", "starts")
+COUNTERS = ("index-load", "metadata", "starts")
 
 
 def executable(app):
@@ -33,11 +33,10 @@ def measure(binary):
         cli = home / ".local/bin"
         cli.mkdir(parents=True)
         shutil.copyfile(TESTS / "fake_cli.py", cli / "codex")
-        (cli / "claude").write_text(
-            '#!/bin/sh\n[ "$*" = "agents --json --all" ] || exit 1\n'
-            'printf 1 >> "${0%/*}/other"\nprintf "[]\\n"\n')
-        for name in ("codex", "claude"):
-            (cli / name).chmod(0o700)
+        (cli / "codex").chmod(0o700)
+        # Trap accidental discovery of the retired executable, even if one is installed.
+        (cli / "claude").write_text('#!/bin/sh\ntouch "$(dirname "$0")/unexpected-cli"\nexit 1\n')
+        (cli / "claude").chmod(0o700)
         for flag in ("empty", "shared"):
             (cli / flag).touch()
         endpoint = home / "idle.sock"
@@ -50,13 +49,12 @@ def measure(binary):
         def sample():
             if not pulse.read_bytes().startswith(b"observe:") or time.time() - pulse.stat().st_mtime >= 12:
                 raise RuntimeError("Missing fresh read-only observer pulse")
-            if any((cli / name).exists() for name in ("quota", "delivery", "shared-query", "local-query")):
-                raise RuntimeError("Unexpected quota or delivery attempt")
+            if any((cli / name).exists() for name in ("quota", "delivery", "shared-query", "local-query", "unexpected-cli")):
+                raise RuntimeError("Unexpected quota request, delivery or CLI invocation")
             return {name: (cli / name).stat().st_size for name in COUNTERS}
 
-        # combined waits for a Mod session. The fixture never provides one,
-        # so the ordinary two-provider connection remains idle throughout.
-        with subprocess.Popen([binary, "--verify-live", "combined", endpoint], cwd=home, env=env,
+        # Observe the ordinary Codex connection without asking for quota or injecting turns.
+        with subprocess.Popen([binary, "--verify-live", "idle", endpoint], cwd=home, env=env,
                               stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
                               stderr=subprocess.DEVNULL, start_new_session=True) as observer:
             try:
@@ -88,7 +86,7 @@ def measure(binary):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--baseline", type=Path, help="Optional trusted local Light Ring .app to run alongside")
+    parser.add_argument("--baseline", type=Path, help="Optional trusted local Light Ring .app supporting --verify-live idle")
     args = parser.parse_args()
     variants = {"current": executable(CURRENT)}
     if args.baseline:
@@ -103,7 +101,7 @@ def main():
     print(json.dumps({"seconds": 60, "totals": totals}), flush=True)
     n = totals["current"]
     if not (1 <= n["index-load"] <= 3 and 2 <= n["metadata"] <= 6
-            and 1 <= n["other"] <= 3 and n["starts"] == 0):
+            and n["starts"] == 0):
         raise SystemExit("Unexpected idle refresh or proxy restart count")
 
 

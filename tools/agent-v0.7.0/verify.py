@@ -189,20 +189,21 @@ def main():
         run(["companion/build-app.sh"], 900)
         app = ROOT / "companion/dist/Light Ring.app"
         run(["codesign", "--verify", "--strict", app])
-        resources = app / "Contents/Resources/ClaudeMod"
-        files = {".claude-plugin/plugin.json", "hooks/hooks.json", "hooks/register.js", "bridge.py"}
-        need({p.relative_to(resources).as_posix() for p in resources.rglob("*") if p.is_file()} == files,
+        resources = app / "Contents/Resources"
+        files = {"AppIcon.icns", "Codex/bridge.py"}
+        need(not any(p.is_symlink() for p in resources.rglob("*")) and
+             {p.relative_to(resources).as_posix() for p in resources.rglob("*") if p.is_file()} == files,
              "unexpected or missing integration resources")
-        for name in files:
-            need((resources / name).read_bytes() == (ROOT / "companion/Integration/ClaudeMod" / name).read_bytes(),
-                 "embedded integration drift: " + name)
+        need((resources / "Codex/bridge.py").read_bytes() ==
+             (ROOT / "companion/Integration/Codex/bridge.py").read_bytes(), "embedded Codex observer drift")
         run(["/usr/bin/python3", "-I", "-B", "companion/Integration/tests/test_turn_replay.py"], 90)
         with tempfile.TemporaryDirectory(prefix="ring-screen-") as tmp:
             check_display_meter(Path(tmp))
-            image = Path(tmp) / "sample.png"
-            run([app / "Contents/MacOS/LightRing", "--snapshot", image], 30)
-            data = image.read_bytes()
-            need(len(data) > 50_000 and data.startswith(b"\x89PNG\r\n\x1a\n"), "UI preview")
+            for flag in ("--snapshot", "--snapshot-quota"):
+                image = Path(tmp) / (flag[2:] + ".png")
+                run([app / "Contents/MacOS/LightRing", flag, image], 30)
+                data = image.read_bytes()
+                need(len(data) > 50_000 and data.startswith(b"\x89PNG\r\n\x1a\n"), "UI preview " + flag)
     if args.idf:
         with tempfile.TemporaryDirectory(prefix="ring-idf-") as tmp:
             out = Path(tmp) / "build"

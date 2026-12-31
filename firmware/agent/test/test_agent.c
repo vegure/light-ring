@@ -23,7 +23,7 @@ static void wire(void)
     assert(f.token == 0x12345678 && f.seq == 65535 && f.done == 11 && f.total == 12);
     assert(f.provider == 1 && f.state == 2 && f.flags == 4 && f.volume == 42);
     static const uint8_t bad[][2] = {
-        {0, 0}, {0, 2}, {1, 3}, {2, 9}, {3, 16}, {10, 13}, {12, 0},
+        {0, 0}, {0, 2}, {1, 2}, {1, 3}, {2, 9}, {3, 16}, {10, 13}, {12, 0},
         {14, 101}, {15, 254}, {16, 101}, {17, 1}, {18, 1}, {19, 1}
     };
     for (size_t i = 0; i < sizeof(bad) / sizeof(bad[0]); ++i) {
@@ -32,6 +32,8 @@ static void wire(void)
         assert(!lr_agent_receive(&stream, b, sizeof(b), 0) && !stream.seen);
     }
     memcpy(b, sample, sizeof(b));
+    b[1] = 0;
+    assert(lr_agent_decode(b, sizeof(b), &f) && f.provider == 0);
     memset(b + 4, 0, 4);
     assert(!lr_agent_decode(b, sizeof(b), &f));
     assert(lr_agent_receive(&stream, sample, sizeof(sample), 800));
@@ -53,6 +55,7 @@ static void wire(void)
     assert(!lr_agent_event(b, 0, f.token, 1, 1));
     assert(!lr_agent_event(b, 6, f.token, 1, 1));
     assert(!lr_agent_event(b, 3, 0, 1, 1));
+    assert(lr_agent_event(b, LR_AGENT_ASK_QUOTA, f.token, 1, 1) && b[1] == 2);
     assert(lr_agent_event(b, LR_AGENT_BEGIN, f.token, 0x1122, 0x3344));
     assert(!memcmp(event, b, sizeof(b)));
 }

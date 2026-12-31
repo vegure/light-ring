@@ -10,8 +10,7 @@ struct CodexActivityTests {
                       began: Double? = nil) -> BridgeFolder.Record {
         let session = AgentSession(id: "test", provider: .codex, label: "test", phase: phase,
                                    updatedAt: epoch.addingTimeInterval(seconds))
-        return .init(session: session, kind: "hook", lease: nil, quotaAt: nil, invalidatedAt: nil,
-                     turn: turn, beganAt: epoch + (began ?? seconds))
+        return .init(session: session, turn: turn, beganAt: epoch + (began ?? seconds))
     }
 
     @Test func explicitEndOnlyAndNoReplayAfterANewTurn() {

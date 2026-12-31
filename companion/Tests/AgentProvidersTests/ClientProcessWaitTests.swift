@@ -57,7 +57,7 @@ struct ClientProcessWaitTests {
 
     @Test(arguments: [false, true], [false, true])
     func interruptBlockedOperation(close: Bool, afterEOF: Bool) async throws {
-        let lane = SerialCLI(.codex)
+        let lane = SerialCLI()
         let started = AsyncStream<Void>.makeStream()
         let worker = Task {
             try await lane.perform({ deadline -> Void in

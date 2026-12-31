@@ -1,5 +1,7 @@
 # Mac Companion 菜单栏常驻与电池实测
 
+> 这是[移除第二个客户端之前的测量记录](https://github.com/vegure/light-ring/blob/aad2b15eacbf418fafc8f26eab7bd39943e2ea0f/docs/agent-v0.7.0/companion-residency.md)。当前开发版只接入 Codex。下文的版本、功耗和唤醒次数均对应当时的测试副本。新版的[空闲调用量复测](README.md#常驻负载验证)另列。
+
 [开发验证首页](README.md) · [原三模式短测](companion-power.md) · [测量工具](../../companion/Scripts/MeasureDisplay.c)
 
 在一台 10 核 M4、16 GB 的 MacBook Air 上，用同一空会话对照关窗后的两个 Release 进程。系统为 macOS 27.3.1。
@@ -10,7 +12,7 @@
 
 ## 关窗后常驻菜单栏
 
-[本轮优化](https://github.com/vegure/light-ring/commit/62977040dbb45ec3bea8ad7d2d7ae16ac708e436)的对照为三模式版 [2f0f068](https://github.com/vegure/light-ring/commit/2f0f06860b1b95ef086c55c367c1ffa2fc34a3b8)。两边启动时都打开普通窗口，选中同一临时只读 Codex 空会话后关闭窗口并收起菜单。Claude Code 由本机空列表程序替代。两份应用使用相同的窗口控制和计数探针，提交的应用不含探针。外部程序每 5 秒采样，约每 10 分钟复核窗口、会话和灯环状态。
+[本轮优化](https://github.com/vegure/light-ring/commit/62977040dbb45ec3bea8ad7d2d7ae16ac708e436)的对照为三模式版 [2f0f068](https://github.com/vegure/light-ring/commit/2f0f06860b1b95ef086c55c367c1ffa2fc34a3b8)。两边启动时都打开普通窗口，选中同一临时只读 Codex 空会话后关闭窗口并收起菜单。当时的第二个客户端由本机空列表程序替代。两份应用使用相同的窗口控制和计数探针，提交的应用不含探针。外部程序每 5 秒采样，约每 10 分钟复核窗口、会话和灯环状态。
 
 两轮启动时显示器状态不同。亮屏组曾安装灯环动画，取合盖睡眠前、通过首尾复核的连续 70 分钟。另一轮启动时显示器已休眠，应用开窗后未安装灯环动画便关闭，取整机睡眠前有完整会话核验的 100 分钟。睡眠前另有 250 秒可以读取计数，但缺少同一选择状态下的末次核验，因此不计入主表。这轮接电时由独立测试程序临时使用 `caffeinate -s`，仅在本次测量中申请保持系统运行。两边共用这一环境，发布程序没有这个声明。
 
@@ -166,4 +168,4 @@
 
 复测时按[常驻追踪方法](companion-power.md#追踪长时间常驻)使用 `--trace`，分别记录有无选中会话、供电、窗口启动顺序和运行负载。累计中断数除有效时长得到唤醒率，CPU 用时按一个核心为 100%，归属能量按时间加权。内存取有效时段端点中位数。短命子进程、共享服务代理和宿主服务没有并入主进程。[XNU 的中断唤醒记账](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/kern/sched_prim.c#L812-L846)中，平台退出空闲是其中的子集。不要重复相加。
 
-未连接实体灯环，没有在真实 Claude Code、GLM 额度、连续语音或整夜蓝牙连接下测量。这些场景仍需另测。
+未连接实体灯环，没有在连续语音或整夜蓝牙连接下测量。这些场景仍需另测。

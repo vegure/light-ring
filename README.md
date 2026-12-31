@@ -1,14 +1,14 @@
-# Light Ring v0.7.0 · 桌面 Agent 光环
+# Light Ring v0.7.0 · Codex 桌面光环
 
 电脑正在跑测试时，蓝光旋转。需要你回答时，两道琥珀色弧线亮起。单击中心键切换会话，双击查看会员额度，按住半秒通过 Mac 说话。遇到权限请求，橙灯提示你回到电脑处理。
 
-**[在 Mac 上启动虚拟光环](companion/README.md)**　·　[接入 Codex 和 Claude Code](companion/PROVIDERS.md)　·　[ESP32-S3 固件](firmware/agent/README.md)　·　[外接天线与装配图](hardware/antenna-v0.7.0/README.md)　·　[测试与待验项目](docs/agent-v0.7.0/README.md)
+**[在 Mac 上启动虚拟光环](companion/README.md)**　·　[接入 Codex](companion/PROVIDERS.md)　·　[ESP32-S3 固件](firmware/agent/README.md)　·　[外接天线与装配图](hardware/antenna-v0.7.0/README.md)　·　[测试与待验项目](docs/agent-v0.7.0/README.md)
 
 [![Light Ring Companion 的 Mac 原生窗口，离线示例中的 Codex 正在执行任务](docs/agent-v0.7.0/companion.png)](companion/README.md)
 
 ### 没有样机也可以试
 
-在装有 Swift 6 命令行工具的 Mac 上，从仓库根目录运行以下命令。首次启动使用离线示例，选择本机连接后才访问 Agent 接口。麦克风和蓝牙分别启用。
+在装有 Swift 6 命令行工具的 Mac 上，从仓库根目录运行以下命令。首次启动使用离线示例，选择本机连接后才访问 Codex 接口。麦克风和蓝牙分别启用。
 
 ```sh
 ./companion/build-app.sh
@@ -18,13 +18,13 @@ open "companion/dist/Light Ring.app"
 | 使用方式 | 可验证的内容 |
 | --- | --- |
 | 离线示例 | 直接试九种状态、三会话切换、按键和语音，回放 12 项示例测试。选择「关联自检」还可以显示仓库单元测试的真实计数 |
-| 只读联调 | [安装项目 Hooks 和 Claude Mod](companion/INSTALL.md)，从会话列表查看状态来源，切换 Codex 与 Claude Code，按需查看 Codex 额度。禁用任务投递，Claude Code 只提供状态 |
+| 只读联调 | 在多个 Codex 会话间切换，按需查询账户额度，禁止投递。可选[安装项目 Hooks](companion/INSTALL.md)补充独立窗口状态 |
 | 完整连接 | 用户另行选择后，支持向指定会话确认投递普通文字。审批和受阻问答保留在原窗口 |
 | 实体光环 | 蓝牙传输 20 字节状态与按键帧，Mac 负责采集、识别和播报。需安装外接天线，主板供电和温度保护允许后才能使用无线 |
 
-**开发分支验证范围**　Mac 面板已改用事件驱动。两个真实 Codex 只读任务共 5 次状态变化，从发起端收到事件到虚拟环首个正确 RGB 帧为 **11–31 ms**，6 次会话切换均通过。一条命令读取版本，另一条在批准前中断。隔离空闲测试中，60 秒内索引读取从 30 次降至 2 次。详见[实测方法与局限](docs/agent-v0.7.0/README.md#codex-双会话实测)和[接入说明](companion/PROVIDERS.md)。
+**当前开发版只接入 Codex。** 已安装双客户端版本时，请按[升级说明](companion/INSTALL.md#安装与升级)保留原有 Codex Hook 命令。新版打包应用在离线回放中通过 5 次状态变化和 6 次会话切换。两个模拟空闲会话累计观察 60 秒，读取索引 2 次，读取会话元数据 4 次，未重启代理。此前的[真实双会话时延实测](docs/agent-v0.7.0/README.md#codex-双会话实测)单独记录。
 
-此前已验证 Claude Code 空会话和跨客户端切换。虚拟环与 ESP32 共用 C 灯效核心，实物配对、射频、电流、温升和语音质量仍待测。普通电脑 USB100 冷启动保持熄灯，蓝牙关闭。
+虚拟环与 ESP32 共用 C 灯效核心，实物配对、射频、电流、温升和语音质量仍待测。普通电脑 USB100 冷启动保持熄灯，蓝牙关闭。
 
 ### v0.6.10 基础产品和制造资料
 

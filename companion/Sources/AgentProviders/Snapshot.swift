@@ -34,42 +34,6 @@ enum Snapshot {
         }
     }
 
-    static func claudePhase(_ row: Object) -> AgentPhase {
-        let state = row["state"] as? String
-        if row["status"] as? String == "waiting" {
-            switch row["waitingFor"] as? String {
-            case "permission prompt", "sandbox request", "worker request": return .approval
-            default: return .waitingUser
-            }
-        }
-        switch state {
-        case "stopped": return .stopped
-        case "failed": return .failed
-        case "blocked": return .waitingUser
-        case "working": return .running
-        default: break
-        }
-        switch row["status"] as? String {
-        case "busy": return .running
-        case "idle": return .idle
-        default: return state == "done" ? .idle : .unknown
-        }
-    }
-
-    static func claude(_ row: Object, now: Date) -> AgentSession? {
-        let id: String
-        if let stable = uuid(row["sessionId"]) { id = stable }
-        else if let short = row["id"] as? String, short.range(of: #"^[A-Za-z0-9_-]{1,64}$"#, options: .regularExpression) != nil {
-            id = "job-\(short)"
-        } else if let pid = row["pid"] as? Int, pid > 0, let started = row["startedAt"] as? Int, started > 0 {
-            id = "proc-\(pid)-\(started)"
-        } else { return nil }
-        var result = AgentSession(id: id, provider: .claude, label: label(row["cwd"], fallback: "Claude"),
-                                  phase: claudePhase(row), updatedAt: now)
-        result.source = .claudeCLI
-        return result
-    }
-
     static func isRoot(_ row: Object, id: String) -> Bool {
         uuid(row["sessionId"]) == id && row["parentThreadId"] as? String == nil
             && row["forkedFromId"] as? String == nil && row["attachedToThreadId"] as? String == nil
@@ -90,36 +54,31 @@ enum Snapshot {
         return result
     }
 
-    static func quota(_ json: Object, provider: Provider, observed: Date, now: Date) -> Quota? {
-        guard observed <= now.addingTimeInterval(2), now.timeIntervalSince(observed) <= 600 else { return nil }
+    static let quotaLifetime: TimeInterval = 90
+
+    static func quota(_ json: Object, observed: Date, now: Date) -> Quota? {
+        guard observed <= now.addingTimeInterval(2), now.timeIntervalSince(observed) < quotaLifetime else { return nil }
         var result = Quota(observedAt: observed)
-        let claude = provider == .claude
         let limits: Object
-        if claude {
-            guard let snapshot = json["rate_limits"] as? Object else { return nil }
-            limits = snapshot
+        if let buckets = json["rateLimitsByLimitId"] as? Object, !buckets.isEmpty {
+            guard let bucket = buckets["codex"] as? Object else { return nil }
+            limits = bucket
         } else {
-            if let buckets = json["rateLimitsByLimitId"] as? Object, !buckets.isEmpty {
-                guard let bucket = buckets["codex"] as? Object else { return nil }
-                limits = bucket
-            } else {
-                guard let bucket = json["rateLimits"] as? Object else { return nil }
-                limits = bucket
-            }
-            if let id = limits["limitId"] as? String, id != "codex" { return nil }
+            guard let bucket = json["rateLimits"] as? Object else { return nil }
+            limits = bucket
         }
+        if let id = limits["limitId"] as? String, id != "codex" { return nil }
         // Never infer a weekly window from a bucket's position.
-        for key in claude ? ["five_hour", "seven_day"] : ["primary", "secondary"] {
-            guard let window = limits[key] as? Object, let used = number(window[claude ? "used_percentage" : "usedPercent"]),
+        for key in ["primary", "secondary"] {
+            guard let window = limits[key] as? Object, let used = number(window["usedPercent"]),
                   (0...100).contains(used) else { continue }
             var reset: Date?
-            if let raw = window[claude ? "resets_at" : "resetsAt"], !(raw is NSNull) {
+            if let raw = window["resetsAt"], !(raw is NSNull) {
                 guard let s = number(raw), s > now.timeIntervalSince1970, s < 32_503_680_000 else { continue }
                 reset = Date(timeIntervalSince1970: s)
             }
             var minutes: Int?
-            if claude { minutes = key == "five_hour" ? 300 : 10080 }
-            else if let raw = window["windowDurationMins"], !(raw is NSNull) {
+            if let raw = window["windowDurationMins"], !(raw is NSNull) {
                 guard let d = number(raw), d.rounded() == d, (1...525600).contains(d) else { continue }
                 minutes = Int(d)
             }

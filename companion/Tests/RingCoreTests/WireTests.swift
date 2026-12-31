@@ -13,6 +13,16 @@ private func event(_ code: UInt8, _ seq: UInt16, _ gesture: UInt16 = 0) -> Data 
     return Data(b)
 }
 
+@Test func providerByteTracksSelectionAcrossThreeCodexExamples() {
+    let rows = Examples.sessions(now: date)
+    #expect(rows.count == 3 && Set(rows.map(\.key)).count == 3)
+    #expect(RingSnapshot(session: nil, token: token).packet[1] == 0)
+    for row in rows {
+        #expect(row.provider == .codex)
+        #expect(RingSnapshot(session: row, token: token, demo: true, now: date).packet[1] == 1)
+    }
+}
+
 @Test func swiftEncodesCFirmwareDecodes() {
     let snap = RingSnapshot(session: demo, token: token, sequence: 65534,
                             progress: WorkProgress(11, of: 12), quota: true, demo: true, now: date)

@@ -3,5 +3,3 @@
 /.codex/hooks.json
 /.claude/settings.local.json
 /.omc/
-/companion/Integration/ClaudeMod/.claude-plugin/types/
-/companion/Integration/ClaudeMod/tsconfig.json

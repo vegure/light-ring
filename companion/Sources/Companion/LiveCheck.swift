@@ -6,14 +6,25 @@ import SwiftUI
 
 /// Explicit read-only acceptance test. It exercises the same Console, Dashboard
 /// and LED renderer as the app. No screenshots, labels, IDs, account details or
-/// percentage values leave memory. Only the Codex client may request a quota.
+/// percentage values leave memory. Idle and turn checks never request quota.
 @MainActor
 enum LiveCheck {
-    enum Mode: String {
-        case codex, shared, hooks, claude, combined, project, turns
-        var needsMod: Bool { self == .claude || self == .combined || self == .project }
-        var needsSocket: Bool { self == .shared || self == .combined || self == .turns }
-        var needsHook: Bool { self == .hooks || self == .project }
+    enum Mode: String, CaseIterable {
+        case codex, shared, hooks, turns, idle
+        var needsSocket: Bool { self == .shared || self == .turns || self == .idle }
+    }
+
+    struct Request {
+        let mode: Mode
+        let socket: URL?
+
+        init?(_ args: [String]) {
+            guard let raw = args.first, let mode = Mode(rawValue: raw),
+                  args.count == (mode.needsSocket ? 2 : 1),
+                  !mode.needsSocket || args[1].hasPrefix("/") else { return nil }
+            self.mode = mode
+            socket = mode.needsSocket ? URL(fileURLWithPath: args[1]) : nil
+        }
     }
 
     static func log(_ line: String) {
@@ -58,7 +69,7 @@ enum LiveCheck {
         guard m.monitorOnly && m.live, !m.onAir, !m.sending, m.draft == nil,
               m.selected?.key == row.key, m.selected?.canSend == false,
               m.selected?.phase == row.phase, m.frame.packet[2] == row.phase.rawValue,
-              m.frame.packet[1] == (row.provider == .codex ? 1 : 2), m.frame.packet[3] == 0
+              m.frame.packet[1] == 1, m.frame.packet[3] == 0
         else { return false }
         let pixels = RingRenderer.rgb(m.frame, milliseconds: 150, cap: m.cap)
         return pixels.count == 228 && pixels.contains { $0 != 0 } && render(m)
@@ -78,16 +89,14 @@ enum LiveCheck {
             }
             guard !rows.contains(where: { $0.canSend || $0.source == .example }) else { return false }
             let codex = rows.filter { row in
-                guard row.provider == .codex, row.phase != .approval else { return false }
-                if mode.needsHook { return row.source == .hook && row.phase != .unknown }
-                if mode.needsSocket { return row.source == .shared && row.phase == .idle }
+                guard row.phase != .approval else { return false }
+                if mode == .hooks { return row.source == .hook && row.phase != .unknown }
+                if mode == .shared { return row.source == .shared && row.phase == .idle }
                 return row.binding != nil
             }
-            let mod = rows.filter { $0.provider == .claude && $0.source == .mod && $0.phase == .idle }
-            let required = mode == .claude ? 0 : (mode.needsSocket ? 2 : 1)
-            if codex.count >= required, !mode.needsMod || !mod.isEmpty {
+            let required = mode == .shared ? 2 : 1
+            if codex.count >= required {
                 targets = Array(codex.prefix(required))
-                if mode.needsMod { targets += mod.prefix(1) }
                 break
             }
         } while ProcessInfo.processInfo.systemUptime < end
@@ -112,11 +121,9 @@ enum LiveCheck {
             }
         }
         log("live views=" + targets.map { $0.source.rawValue }.joined(separator: ",") + " switches=\(transitions)")
-        if mode == .claude { return true }
-        guard m.selected?.provider == .codex else { return false }
-        if mode.needsHook && m.selected?.binding == nil {
+        if mode == .hooks && m.selected?.binding == nil {
             // A fresh session without an account index is for status only.
-            guard let verified = m.shelf.sessions.first(where: { $0.provider == .codex && $0.binding != nil }) else {
+            guard let verified = m.shelf.sessions.first(where: { $0.binding != nil }) else {
                 log("no verified Codex quota binding")
                 return false
             }
@@ -143,10 +150,8 @@ enum LiveCheck {
         return true
     }
 
-    static func run(_ args: [String]) async -> Int32 {
-        guard let raw = args.first, let mode = Mode(rawValue: raw),
-              args.count == (mode.needsSocket ? 2 : 1) else { return 64 }
-        let url = mode.needsSocket ? URL(fileURLWithPath: args[1]) : nil
+    static func run(_ request: Request) async -> Int32 {
+        let mode = request.mode, url = request.socket
         // Keep target identifiers off the command line. The controller owns
         // both turns. This process only reads state and renders local frames.
         let targets: TurnCheck.Targets?
@@ -168,7 +173,7 @@ enum LiveCheck {
             await bridge.shutdown()
             return 2
         }
-        let model = Console(automate: targets != nil, pinnedSocket: targets == nil ? nil : url) { bridge }
+        let model = Console(automate: targets != nil, pinnedSocket: url) { bridge }
         model.connect(monitor: true)
         log("observer ready")
         let completed: Bool
@@ -176,7 +181,17 @@ enum LiveCheck {
             completed = await TurnCheck.run(model, targets: targets)
             let counts = await bridge.observationCounts()
             log("turns events service=\(counts.serviceEvents) files=\(counts.fileEvents) reads=\(counts.codexReads)" +
-                " maintenance=\(counts.maintenanceReads) presence=\(counts.pulses) otherCLI=\(counts.claudeLaunches)")
+                " maintenance=\(counts.maintenanceReads) presence=\(counts.pulses)")
+        } else if mode == .idle {
+            // A single bounded wait leaves the ordinary event subscription and
+            // its heartbeat running without adding a sampler or polling UI.
+            try? await Task.sleep(for: .seconds(75))
+            let counts = await bridge.observationCounts()
+            completed = !Task.isCancelled && model.live && model.monitorOnly &&
+                !model.requesting && !model.showingQuota && !model.sending && model.draft == nil &&
+                counts.codexReads > 0 && counts.pulses > 0 && !model.shelf.sessions.isEmpty &&
+                model.shelf.sessions.allSatisfy { $0.source == .shared && $0.phase == .idle && !$0.canSend }
+            log("idle reads=\(counts.codexReads) presence=\(counts.pulses)")
         } else {
             completed = await exercise(model, mode: mode)
         }

@@ -42,7 +42,7 @@ private final class CLITicket<Value: Sendable>: @unchecked Sendable {
     }
 }
 
-/// One serial queue per CLI. No pipe waits or file access on the main actor.
+/// One serial queue per transport. No pipe waits or file access on the main actor.
 /// A cancelled/replaced connection must not launch a command still waiting on a queue.
 final class SerialCLI: @unchecked Sendable {
     private let queue: DispatchQueue
@@ -52,8 +52,8 @@ final class SerialCLI: @unchecked Sendable {
     private var closed = false
     private var active: Deadline?
 
-    init(_ provider: Provider) {
-        queue = DispatchQueue(label: "LightRing.\(provider.rawValue)", qos: .userInitiated)
+    init() {
+        queue = DispatchQueue(label: "LightRing.codex", qos: .userInitiated)
     }
 
     func perform<T: Sendable>(_ job: @escaping @Sendable (Deadline) throws -> T,
@@ -199,7 +199,6 @@ final class Deadline: @unchecked Sendable {
 /// Only known installations, never a relative executable or an untrusted working directory.
 struct ClientConfig: Sendable {
     let codex: URL?
-    let claude: URL?
     let state: URL
     private let generation = UUID()
     private let connectedAt = Date()
@@ -215,16 +214,15 @@ struct ClientConfig: Sendable {
 
     static func system() -> Self {
         let home = FileManager.default.homeDirectoryForCurrentUser
-        func executable(_ name: String, extra: [String] = []) -> URL? {
-            let roots = [home.appendingPathComponent(".local/bin").path, "/opt/homebrew/bin", "/usr/local/bin"]
-            return (roots.map { "\($0)/\(name)" } + extra)
-                .first(where: FileManager.default.isExecutableFile(atPath:))
-                .map { URL(fileURLWithPath: $0) }
-        }
-        return Self(codex: executable("codex", extra: [
+        let paths = [
+            home.appendingPathComponent(".local/bin/codex").path,
+            "/opt/homebrew/bin/codex", "/usr/local/bin/codex",
             "/Applications/Codex.app/Contents/Resources/codex",
             "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex"
-        ]), claude: executable("claude"),
+        ]
+        let executable = paths.first(where: FileManager.default.isExecutableFile(atPath:))
+            .map { URL(fileURLWithPath: $0) }
+        return Self(codex: executable,
                     state: home.appendingPathComponent("Library/Application Support/LightRing/Bridge-v1"),
                     desktopNetwork: { DesktopProxy.current($0) })
     }
@@ -253,7 +251,7 @@ final class ClientProcess {
             "HOME": home, "USER": NSUserName(), "LOGNAME": NSUserName(), "LANG": "en_US.UTF-8",
             "TMPDIR": FileManager.default.temporaryDirectory.path,
             "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
-            "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1", "NO_COLOR": "1"
+            "NO_COLOR": "1"
         ]
         if arguments == ["app-server", "--stdio"] {
             for key in ["HTTPS_PROXY", "HTTP_PROXY", "NO_PROXY"] { environment[key] = codexNetwork[key] }

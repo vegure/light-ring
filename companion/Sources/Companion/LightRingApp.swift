@@ -44,7 +44,7 @@ struct Instructions: View {
             Text("01    虚拟光环").font(.headline).foregroundStyle(Ink.mint)
             Text("选择离线示例，可以播放测试、重试或切换九种状态。虚拟环显示与固件相同的 LED 帧，屏幕辉光仅供预览。设置的电流上限只影响预览。")
             Text("02    连接本机").font(.headline).foregroundStyle(Ink.mint)
-            Text("先选「本机 Agent」和「只读联调」，再开目标会话。Codex 独立服务通过 Hooks 获取其他窗口的状态。只读时可查 Codex 额度，Claude Code 仅同步状态。")
+            Text("先选「本机 Codex」和「只读联调」，再开目标会话。只读时可切换会话并查询额度。Codex 独立服务通过 Hooks 获取其他窗口的状态。")
             LocalSetupView()
             Text("03    语音与实体按键").font(.headline).foregroundStyle(Ink.mint)
             Text("选择输入语言并启用本机听写。按住虚拟中心键，或在设备页授权后用实体按键，看到青色再说话，松开识别。试试 Status、Quota、Next session。普通文字需在电脑确认，授权留在原窗口。")
@@ -68,7 +68,7 @@ struct ReviewSheet: View {
             Text(review.key.id).foregroundStyle(.secondary).textSelection(.enabled)
             ScrollView { Text(review.text).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading) }
                 .frame(height: 130).padding().background(.quaternary, in: RoundedRectangle(cornerRadius: 10))
-            Text("Agent 将按此会话已有的权限执行任务。请核对目标及全文。此处不能回答权限请求。").foregroundStyle(.secondary)
+            Text("Codex 将按此会话已有的权限执行任务。请核对目标及全文。文字会出现在本机短时命令参数中，请勿发送密钥。授权请在原窗口处理。").foregroundStyle(.secondary)
             HStack {
                 Button("取消") { model.draft = nil }.keyboardShortcut(.cancelAction)
                 Button("返回编辑") { model.text = review.text; model.draft = nil }
@@ -84,7 +84,7 @@ struct TaskSheet: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 15) {
             Text("关联本地 12 项自检").font(.title2.bold())
-            Text("在本仓库根目录、已配置依赖的 Python 环境运行这条命令。光环会读取匿名计数。程序不会替你执行命令、发送 Agent 消息或改变原会话的权限。")
+            Text("在本仓库根目录、已配置依赖的 Python 环境运行这条命令。光环会读取匿名计数。程序不会替你执行命令、发送 Codex 消息或改变原会话的权限。")
             if let link = model.taskLink {
                 Text(link.command).font(.system(.callout, design: .monospaced)).textSelection(.enabled)
                     .padding().background(.quaternary, in: RoundedRectangle(cornerRadius: 9))
@@ -147,7 +147,7 @@ private struct DashboardContent: View {
             .sheet(isPresented: $model.showHelp) { Instructions(model: model) }
             .sheet(isPresented: $model.showTask) { TaskSheet(model: model) }
             .sheet(item: $model.draft) { review in ReviewSheet(review: review, model: model) }
-            .confirmationDialog("连接本机 Agent？", isPresented: $model.askConnect) {
+            .confirmationDialog("连接本机 Codex？", isPresented: $model.askConnect) {
                 Button("只读联调 · 禁止投递") { model.connect(monitor: true) }
                 if model.pinnedSocket == nil {
                     Button("连接并允许电脑确认后投递") { model.connect() }
@@ -155,7 +155,7 @@ private struct DashboardContent: View {
                 Button("取消", role: .cancel) {}
             } message: {
                 Text(model.pinnedSocket == nil
-                    ? "只读联调可查看两种客户端的状态，并按需查询 Codex 额度。Claude Code 在此模式下仅同步状态。启用投递后，普通文字仍需逐条预览和确认。"
+                    ? "只读联调可查看 Codex 会话状态并按需查询账户额度。启用投递后，普通文字仍需逐条预览和确认。"
                     : "此窗口已绑定本机指定的 Codex 共享服务。仅允许查看状态和 Codex 额度。")
             }
             .onDisappear { if model.listening == .screen { model.cancelSpeech() } }
@@ -166,7 +166,7 @@ private struct MenuPanel: View {
     @ObservedObject var model: Console
     @Environment(\.openWindow) var openWindow
     var body: some View {
-        Text(model.live ? (model.monitorOnly ? "本机 Agent · 只读" : "本机 Agent") : "离线示例")
+        Text(model.live ? (model.monitorOnly ? "本机 Codex · 只读" : "本机 Codex") : "离线示例")
         DisplayModeLabel(power: model.displayPower)
         if let s = model.selected {
             Text("\(s.provider.title) · \(s.phase.title)")
@@ -181,9 +181,8 @@ private struct MenuPanel: View {
             Button("\(model.shelf.selection == s.key ? "✓ " : "")\(s.provider.title) · \(s.label) · \(s.key.suffix)") { model.select(s.key) }
         }
         Divider()
-        let statusOnly = model.monitorOnly && model.selected?.provider == .claude
-        Button(statusOnly ? "Claude Code 仅同步状态" : "查询额度") { model.query(announce: true) }
-            .disabled(model.selected == nil || statusOnly || model.requesting)
+        Button("查询额度") { model.query(announce: true) }
+            .disabled(model.selected == nil || model.requesting)
         Button("打开 Light Ring") { openConsole(openWindow, power: model.displayPower) }
         Button("退出 Light Ring") { model.stop(); NSApp.terminate(nil) }.keyboardShortcut("q")
     }
@@ -214,16 +213,19 @@ struct LightRingApp: App {
         } else { pinned = nil }
         _owner = StateObject(wrappedValue: AppOwner(model: Console(pinnedSocket: pinned)))
         if args.dropFirst().first == "--verify-live" {
+            guard let request = LiveCheck.Request(Array(args.dropFirst(2))) else { exit(64) }
             let _ = NSApplication.shared
             NSApp.setActivationPolicy(.prohibited)
             Task { @MainActor in
-                let code = await LiveCheck.run(Array(args.dropFirst(2)))
+                let code = await LiveCheck.run(request)
                 exit(code)
             }
             RunLoop.main.run()
             exit(2)
         }
-        if args.count == 3 && ["--snapshot", "--snapshot-quota", "--snapshot-approval"].contains(args[1]) {
+        if args.dropFirst().first?.hasPrefix("--snapshot") == true {
+            guard args.count == 3 && ["--snapshot", "--snapshot-quota", "--snapshot-approval"].contains(args[1])
+            else { exit(64) }
             // Reproducible rendering from offline fixtures only. Never capture the desktop.
             let _ = NSApplication.shared
             NSApp.setActivationPolicy(.prohibited)

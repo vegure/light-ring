@@ -1,5 +1,6 @@
 import AgentProviders
 import Combine
+import CryptoKit
 import Foundation
 import RingCore
 import RingEngine
@@ -241,7 +242,7 @@ struct ConsoleTests {
         #expect(await bridge.commands.isEmpty)
     }
 
-    @Test func observerWalksAgentsWithoutSendingOrQueryingClaude() async throws {
+    @Test func observerSwitchesCodexSessionsAndQueriesOnlyOnDemandWithoutSending() async throws {
         let bridge = LocalSessions()
         let m = Console(automate: false, speech: Microphone()) { bridge }
         defer { m.stop() }
@@ -250,25 +251,29 @@ struct ConsoleTests {
         var rows = m.shelf.sessions
         for i in rows.indices {
             rows[i].canSend = true
-            rows[i].quota = Quota(weekly: QuotaWindow(remaining: 10))
-            rows[i].source = rows[i].provider == .codex ? .shared : .mod
+            rows[i].source = .shared
         }
         m.accept(rows, notes: [])
-        let c = try #require(rows.first { $0.provider == .codex })
-        let a = try #require(rows.first { $0.provider == .claude })
+        let first = try #require(rows.first)
+        let second = try #require(rows.dropFirst().first)
         #expect(m.monitorOnly && m.live && m.shelf.sessions.allSatisfy { !$0.canSend })
-        m.select(c.key)
+        m.select(first.key)
+        #expect(await bridge.queries.isEmpty)
         m.query()
         try await waitUntil { m.showingQuota }
         #expect(m.frame.packet[14] == 23 && m.frame.packet[15] == 255)
         let old = m.shelf.token
-        m.select(a.key)
+        m.select(second.key)
         #expect(m.shelf.token != old && !m.showingQuota && m.selected?.quota == nil)
-        m.query()
-        event(m, 2, 1)
-        #expect(!m.requesting && !m.showingQuota && m.frame.packet[3] == 0)
-        #expect(m.frame.packet[14] == 255 && m.frame.packet[15] == 255)
+        #expect(m.frame.packet[1] == 1 && m.frame.packet[3] == 0)
         #expect(await bridge.queries == [.codex])
+        event(m, 2, 1)
+        try await waitUntil { m.showingQuota }
+        #expect(await bridge.queries == [.codex, .codex])
+        m.restore()
+        m.text = "Review the changes"
+        m.process()
+        #expect(m.draft == nil && !m.sending)
         #expect(await bridge.commands.isEmpty)
         m.disconnect()
         #expect(!m.monitorOnly && !m.live)
@@ -308,17 +313,63 @@ struct ConsoleTests {
         #expect(!m.hint.contains("超时") && m.quotaIssue == nil)
     }
 
-    @Test func optInCommandsUseOnlyQuotedLocalPaths() throws {
-        let path = URL(fileURLWithPath: "/Example's apps/Light Ring.app/ClaudeMod")
-        let quoted = "'/Example'\\''s apps/Light Ring.app/ClaudeMod"
-        #expect(LocalSetup.claude.command(path) == "claude --plugin-dir " + quoted + "'")
-        #expect(LocalSetup.codex.command(path) == "/usr/bin/python3 -I " + quoted + "/bridge.py' config codex")
-        let status = try #require(LocalSetup.status.command(path))
-        #expect(status == "claude --settings \"$(/usr/bin/python3 -I " + quoted + "/bridge.py' config claude-status)\"")
-        for cmd in LocalSetup.allCases {
-            #expect(cmd.command(URL(fileURLWithPath: "/Example\nApps/")) == nil)
-            #expect(cmd.command(URL(string: "https://example.org/")!) == nil)
+    @Test func liveChecksAcceptOnlyCodexModesAndRequireExplicitSocketPaths() {
+        let modes = LiveCheck.Mode.allCases.map(\.rawValue).sorted()
+        #expect(modes == ["codex", "hooks", "idle", "shared", "turns"])
+        #expect(LiveCheck.Request([]) == nil)
+        #expect(LiveCheck.Request(["unknown", "/example.sock"]) == nil)
+        for name in ["codex", "hooks"] {
+            #expect(LiveCheck.Request([name])?.mode.rawValue == name)
+            #expect(LiveCheck.Request([name, "/extra"]) == nil)
         }
+        for name in ["shared", "turns", "idle"] {
+            #expect(LiveCheck.Request([name]) == nil)
+            #expect(LiveCheck.Request([name, "relative.sock"]) == nil)
+            #expect(LiveCheck.Request([name, "/example.sock"])?.socket?.path == "/example.sock")
+        }
+    }
+
+    @Test func onlyMatchingCodexReceiptsExposeAQuotedHookCommand() throws {
+        let fm = FileManager.default
+        let root = fm.temporaryDirectory.resolvingSymlinksInPath().appendingPathComponent(UUID().uuidString)
+        let resources = root.appendingPathComponent("Contents/Resources")
+        let reference = resources.appendingPathComponent("Codex/bridge.py")
+        let base = root.appendingPathComponent("Example's apps/Integration-v1")
+        let receipt = base.appendingPathComponent("install.json")
+        try fm.createDirectory(at: reference.deletingLastPathComponent(), withIntermediateDirectories: true)
+        defer { try? fm.removeItem(at: root) }
+        let helper = Data("# fixture\n".utf8)
+        let digest = SHA256.hash(data: helper).map { String(format: "%02x", $0) }.joined()
+        try helper.write(to: reference)
+        func command() -> String? { LocalSetup.command(base: base, resources: resources) }
+        for path in ["Codex/bridge.py", "ClaudeMod/bridge.py", "unknown/bridge.py"] {
+            let file = base.appendingPathComponent(path)
+            try fm.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
+            try helper.write(to: file)
+            #expect(command() == nil)
+            func receiptData(_ schema: Int, targets: [String] = ["codex"], files: [String: String]) throws -> Data {
+                let entries = Dictionary(uniqueKeysWithValues: targets.map { ($0, [String: String]()) })
+                let fields: [String: Any] = ["schema": schema, "targets": entries, "bridge": path, "files": files]
+                return try JSONSerialization.data(withJSONObject: fields)
+            }
+            try receiptData(1, files: [path: digest]).write(to: receipt)
+            #expect(command() == nil)
+            try receiptData(2, targets: ["codex", "other"], files: [path: digest]).write(to: receipt)
+            #expect(command() == nil)
+            try receiptData(2, files: [path: digest, "other": digest]).write(to: receipt)
+            #expect(command() == nil)
+            try receiptData(2, files: [path: "old"]).write(to: receipt)
+            #expect(command() == nil)
+            try receiptData(2, files: [path: digest]).write(to: receipt)
+            let quoted = file.path.replacingOccurrences(of: "'", with: "'\\''")
+            let expected = path.hasPrefix("unknown/") ? nil : "/usr/bin/python3 -I '\(quoted)' config codex"
+            #expect(command() == expected)
+            try Data("# older helper\n".utf8).write(to: file)
+            #expect(command() == nil)
+            try fm.removeItem(at: receipt)
+        }
+        #expect(LocalSetup.command(base: URL(fileURLWithPath: "/Example\nApps/"), resources: resources) == nil)
+        #expect(LocalSetup.command(base: URL(string: "https://example.org/")!, resources: resources) == nil)
     }
 
     @Test func hundredInterleavedButtonTurns() async throws {

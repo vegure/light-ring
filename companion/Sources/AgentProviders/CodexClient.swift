@@ -9,13 +9,12 @@ struct SessionList: Sendable {
 
 /// Mutable RPC state is exclusively owned by queue, including teardown.
 final class CodexClient: @unchecked Sendable {
-    private let queue = SerialCLI(.codex)
-    private let limitQueue = SerialCLI(.codex)
+    private let queue = SerialCLI()
+    private let limitQueue = SerialCLI()
     private let executable: URL?
     private let desktopNetwork: (@Sendable (Deadline) -> [String: String])?
     private let monitorSocket: URL?
     private let turnTargets: Set<String>?
-    private var codexOnly: Bool { turnTargets != nil }
     private let folder: BridgeFolder
     private var server: CodexRPC?
     private var retryProxy = Date.distantPast
@@ -89,7 +88,7 @@ final class CodexClient: @unchecked Sendable {
 
     private func connection(_ deadline: Deadline) throws -> CodexRPC {
         guard let executable else { throw BridgeError.unavailable }
-        guard !codexOnly || monitorSocket != nil else { throw BridgeError.unavailable }
+        guard turnTargets == nil || monitorSocket != nil else { throw BridgeError.unavailable }
         if server?.running == false { clear() }
         if server?.shared != true && Date() >= retryProxy {
             let started = Date()
@@ -181,7 +180,7 @@ final class CodexClient: @unchecked Sendable {
         newRoots.formIntersection(loaded)
         // The dedicated turn observer reads only loaded ephemeral roots on
         // the specified socket. It never opens the account's thread directory.
-        if !codexOnly && (monitorSocket == nil || !loaded.isEmpty) {
+        if turnTargets == nil && (monitorSocket == nil || !loaded.isEmpty) {
             let response = try server.request("thread/list", params, deadline)
             guard let list = response["data"] as? [Object] else { throw BridgeError.invalidSnapshot }
             for row in list.prefix(32) {
@@ -204,7 +203,7 @@ final class CodexClient: @unchecked Sendable {
             if raw["ephemeral"] as? Bool != true {
                 // An interactive CLI can allocate a non-ephemeral root before
                 // its first turn. Do not expose any unindexed history/labels.
-                guard !codexOnly, raw["ephemeral"] as? Bool == false,
+                guard turnTargets == nil, raw["ephemeral"] as? Bool == false,
                       newRoots.contains(id) || (raw["preview"] as? String == "" && live.phase == .idle),
                       let created = Snapshot.number(raw["createdAt"]),
                       (-2...600).contains(Date().timeIntervalSince1970 - created) else { continue }
@@ -222,13 +221,13 @@ final class CodexClient: @unchecked Sendable {
         for id in newRoots { rows[id]?.label = "Codex · 新会话" }
         activity = activity.filter { roots.contains($0.key) }
         let starts = server.takeActivity()
-        let records = roots.isEmpty ? [] : folder.records(for: .codex, now: sampledAt, only: roots)
+        let records = roots.isEmpty ? [] : folder.records(now: sampledAt, only: roots)
         for id in roots {
             guard var row = rows[id], row.source == .shared else {
                 activity[id] = nil
                 continue
             }
-            let hook = records.first { $0.kind == "hook" && $0.session.id == id }
+            let hook = records.first { $0.session.id == id }
             let phase = activity[id, default: CodexActivity(since: sampledAt)].display(
                 row.phase, sawActivity: starts.contains(id), hook: hook, now: sampledAt)
             if phase != row.phase {
@@ -245,13 +244,13 @@ final class CodexClient: @unchecked Sendable {
             observedLimits = nil
         }
         if let update = server.takeLimits(), observedLimits != nil {
-            observedLimits = Snapshot.quota(update, provider: .codex, observed: Date(), now: Date())
+            observedLimits = Snapshot.quota(update, observed: Date(), now: Date())
         }
         if var cached = observedLimits {
             let now = Date()
             if let date = cached.short?.resetsAt, date <= now { cached.short = nil }
             if let date = cached.weekly?.resetsAt, date <= now { cached.weekly = nil }
-            observedLimits = now.timeIntervalSince(cached.observedAt) < 90 && (cached.short != nil || cached.weekly != nil)
+            observedLimits = now.timeIntervalSince(cached.observedAt) < Snapshot.quotaLifetime && (cached.short != nil || cached.weekly != nil)
                 ? cached : nil
         }
         return rows
@@ -274,9 +273,9 @@ final class CodexClient: @unchecked Sendable {
                 }
                 clear()
             }
-            // Never supplement a pinned endpoint with another client's Hooks.
-            let fallback = monitorSocket == nil && !codexOnly ? folder.records(for: .codex, now: Date()) : []
-            for record in fallback where record.kind == "hook" {
+            // Never supplement a pinned endpoint with unrelated Hooks.
+            let fallback = monitorSocket == nil && turnTargets == nil ? folder.records(now: Date()) : []
+            for record in fallback {
                 let id = record.session.id
                 if let value = rows[id], value.phase != .unknown { continue }
                 var session = record.session

@@ -210,7 +210,7 @@ final class Console: ObservableObject {
         diagnostics = []
         monitorOnly = monitor || pinnedSocket != nil
         live = true
-        hint = "正在读取本机 Agent 会话…"
+        hint = "正在读取本机 Codex 会话…"
         publish(force: true)
         let local = makeSource?() ?? (monitorOnly ? AgentBridge.monitor(codexSocket: pinnedSocket) : AgentBridge())
         bridge = local
@@ -231,7 +231,6 @@ final class Console: ObservableObject {
         shelf.replace(monitorOnly ? sessions.map { row in
             var safe = row
             safe.canSend = false
-            if safe.provider == .claude { safe.quota = nil }
             return safe
         } : sessions)
         markPresent()
@@ -520,10 +519,6 @@ final class Console: ObservableObject {
 
     func query(announce: Bool = false) {
         guard let session = selected, !onAir, !requesting else { return }
-        guard !(monitorOnly && session.provider == .claude) else {
-            hint = "只读连接下，Claude Code 仅同步状态，未查询额度。"
-            return
-        }
         stopOverlay()
         let revision = shelf.revision
         let request = refreshID
@@ -538,9 +533,7 @@ final class Console: ObservableObject {
                 do {
                     q = try await bridge.refreshQuota(for: session)
                     if q?.valid(at: Date()) == nil {
-                        issue = session.provider == .claude ?
-                            "未收到订阅窗口。请检查 Claude 状态栏或 Mod 及最近一次回复。" :
-                            "未取得可用窗口。请检查 Codex 当前账户和会话归属。"
+                        issue = "未取得可用窗口。请检查 Codex 当前账户和会话归属。"
                     }
                 } catch BridgeError.timeout {
                     issue = "额度查询超时，请检查原客户端的连接。"
@@ -717,7 +710,7 @@ final class Console: ObservableObject {
         let revision = shelf.revision
         delivery = Task { [weak self] in
             guard !Task.isCancelled else { return }
-            var message = "已交给本机会话通道，执行结果以 Agent 回报为准。"
+            var message = "已交给本机 Codex 队列，执行结果请查看原会话。"
             do { try await bridge.send(reviewed.text, to: target) }
             catch { message = (error as? BridgeError)?.errorDescription ?? "投递未确认，请查看原会话。" }
             // A transport may finish after cancellation. Never retry or clear a newer send.

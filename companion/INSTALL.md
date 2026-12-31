@@ -1,50 +1,34 @@
-# Light Ring · 本机项目接入
+# Light Ring · 在本机接入 Codex
 
-从可信的完整仓库根目录执行，使用 macOS 自带的 Python 3 命令行工具。先查看将要变动的文件数。
+Companion 只连接 Codex。使用离线示例无需安装 Hook。若希望观察独立窗口的状态，在可信的完整仓库根目录先预览安装计划。
 
 ```sh
 /usr/bin/python3 -I companion/Scripts/install-integration.py
 ```
 
-## 安装
+## 安装与升级
 
-如果 `claude` 已指向支持本地 Mod 的 Claude Code **实际可执行文件**，下面一组命令可同时安装 Hooks 和本项目的 Claude 启动器。当前验证使用的 Mod 接口基于 Claude Code 2.1.351。若当前终端默认版本较旧或是符号链接，请将 `cli` 改为合适版本的绝对路径，文件名需为 `claude`。安装器不启动该文件，不检查账号。
+退出正在连接的 Companion。若旧会话加载过上一版插件，也请先关闭该会话，避免旧进程继续使用原来的代码。预览只显示待变动文件数。确认后执行以下命令。
 
 ```sh
-cli="$(command -v claude)"
-/usr/bin/python3 -I companion/Scripts/install-integration.py --install --claude-cli "$cli"
+/usr/bin/python3 -I companion/Scripts/install-integration.py --install
 /usr/bin/python3 -I companion/Scripts/install-integration.py --check
 ```
 
-如需仅安装 Hooks 和 Mod 文件，省略 `--claude-cli "$cli"`。重复安装会同步自己维护的文件，保留已有的启动器。只运行 `--check` 时，退出码 0 表示文件与登记相符，**不能证明客户端已加载、授权或连接**。
+- 全新安装在项目 `.codex/hooks.json` 中追加 7 项事件。观察脚本存放在 `~/Library/Application Support/LightRing/Integration-v1/Codex/bridge.py`，同级安装根目录的 `install.json` 记录项目路径摘要、受管事件和脚本摘要。
+- 从双客户端版本升级时，安装器核对本工作目录的旧收据，清理项目 `.claude/settings.local.json` 中由 Light Ring 追加的完整匹配项、插件清单、插件事件文件和专用启动器。只有先前由安装器创建且清理后为空的设置文件才会删除。
+- **已有 Codex Hook 沿用原始命令**。如果当初审阅的是 `Integration-v1/ClaudeMod/bridge.py`，原位换成只处理 Codex 的脚本，字节与新应用包中的 `Codex/bridge.py` 相同。原来的目录名仅用于保持绝对路径稳定。新安装不会创建该目录。
+- 安装器保留其他 Hook、权限、状态栏、未登记文件和自动生成的类型声明，不修改全局配置或客户端信任记录。若发现同一条 Hook 重复、受管文件被编辑、其他设置仍依赖退役插件或收据来自其他工作目录，会停止自动迁移。请先核对相关配置。
+- 对用户自行保留的观察脚本，只有内容与当前版本完全相同、权限为 `0600` 时才复用。安装器不会更新或删除这样的副本。若旧收据缺少共享脚本的登记，请先核实它的归属并备份自管配置。
+- 重复安装只同步有变化的受管内容。`--check` 退出码 0 表示安装与记录相符。客户端是否加载和信任这些命令，仍需在客户端中核对。安装程序不登录、不启动 Codex。
 
-安装范围如下。
-
-| 位置 | 操作 |
-|---|---|
-| 项目 `.codex/hooks.json` | 追加 Light Ring 的 Codex 事件 |
-| 项目 `.claude/settings.local.json` | 追加 Claude Code 事件，保留其他 Hooks、权限和原来的状态栏 |
-| `~/Library/Application Support/LightRing/Integration-v1/ClaudeMod` | 复制插件清单、两个 Hook 文件及 `bridge.py`，与签名应用和公开源码隔离 |
-| 同级 `install.json` | 私有安装记录，含仓库路径摘要、所添加的事件和受管文件摘要，不含账号、历史配置和使用量 |
-| 同级 `claude-light-ring` | 可选启动器，始终进入这一份仓库，只接受零参数，追加本机 `--plugin-dir` |
-
-不要提交项目本地配置、安装记录、启动器或客户端自动生成的类型声明。私有副本由本机一个工作目录管理。如果需要切换工作目录，请先在原目录卸载。
+私有副本由一份工作目录管理。切换工作目录前，请在原目录卸载。请勿公开项目本地配置或安装记录。
 
 ## 加载和停用
 
-1. 在 Companion 中连接本机客户端。新建会话前先让 Companion 处于准备状态，便于接收启动事件。
-2. 按[官方 Codex Hooks 说明](https://developers.openai.com/codex/hooks/)在可信项目中查看 `/hooks`，逐条检查新增事件的来源、绝对路径和命令。通过客户端审阅后再重开目标会话。安装器不会更改信任记录。已配置相同事件的全局脚本仍会各自运行。
-3. [Claude 项目 Hooks](https://code.claude.com/docs/en/hooks)在当前项目生效。需要 Mod 时，在一个新终端中手动执行下面任意一种方式。`--plugin-dir` 只在[该次会话](https://code.claude.com/docs/en/cli-reference)加载，不改动全局插件列表。请在终端内核对可信来源及授权。退出目标终端会话即可停用 Mod。
-
-```sh
-"$HOME/Library/Application Support/LightRing/Integration-v1/claude-light-ring"
-```
-
-未安装启动器时，在项目根目录手动打开兼容的客户端。
-
-```sh
-claude --plugin-dir "$HOME/Library/Application Support/LightRing/Integration-v1/ClaudeMod"
-```
+1. 在 Companion 中选择「本机 Codex」和「只读联调 · 禁止投递」。新会话启动前先让 Companion 处于连接状态。
+2. 按[官方 Codex Hooks 说明](https://developers.openai.com/codex/hooks/)检查 `/hooks`，逐项核对命令、来源和信任状态，再开启目标会话。全局配置中已有的脚本会独立运行。
+3. 断开 Companion 即停止接收事件。需要移除项目 Hook 时，按下方[卸载说明](#卸载和测试)操作。
 
 ## 本机共享服务
 
@@ -69,11 +53,11 @@ app="companion/dist/Light Ring.app/Contents/MacOS/LightRing"
 codex --remote "unix://$LR_SOCKET" --sandbox read-only
 ```
 
-另开终端启动上面的 Claude Mod。完成后先退出测试窗口和 Companion，最后在第一个终端停止自己的服务。普通启动的桌面客户端可能使用其他服务。切勿为连接灯环而启用公网监听、跳过信任审阅或关闭原有客户端。
+完成后先退出测试窗口和 Companion，最后在第一个终端停止自己的服务。普通启动的桌面客户端可能使用其他服务。切勿为连接灯环而启用公网监听、跳过信任审阅或关闭原有客户端。
 
 ## 只读验收
 
-先退出其他正在连接的 Companion。构建后在仓库根目录按需运行下列命令，每次只启动一项。它们会在内存中验证真实界面与 76 颗灯的帧，不截图、不打开麦克风、不发送模型任务。`claude` 和 `turns` 不请求额度，其他模式会通过官方客户端读取 Codex 额度。**所有模式下 Claude Code 都只用于状态同步**。客户端自己的插件和状态栏仍受原客户端配置控制。
+先退出其他正在连接的 Companion。构建后在仓库根目录按需运行下列命令，每次只启动一项。它们会在内存中验证真实界面与 76 颗灯的帧，不截图、不打开麦克风、不发送模型任务。`idle` 和 `turns` 均不查询额度。`codex`、`shared` 和 `hooks` 会通过官方客户端读取 Codex 额度。
 
 ```sh
 ./companion/build-app.sh
@@ -84,14 +68,12 @@ app="companion/dist/Light Ring.app/Contents/MacOS/LightRing"
 | 传给 `--verify-live` 的参数 | 通过条件 |
 |---|---|
 | `codex` | 选中当前服务能确认的会话，用返回的窗口核对外圈、中圈和未知标记，再恢复状态显示 |
-| `claude` | 在加载 Mod 的本地空闲会话收到状态，确认灯光和选择一致，不查额度 |
 | `hooks` | 观察到 Codex 新 Hook 的真实阶段并核对 Codex 额度，单独启动空窗口不满足要求 |
-| `project` | 同时捕获 Codex 的真实 Hook 和 Claude Mod，跨客户端切换并检查 Codex 额度。空会话测试用 `combined` |
 | `shared /绝对路径/套接字` | 只连接显式指定的本机官方服务，要求两个已加载的空闲 Codex 会话，完成往返切换和额度显示 |
-| `combined /绝对路径/套接字` | 在上一项基础上加入一个 Claude Mod，会话切换一整圈 |
+| `idle /绝对路径/套接字` | 保持只读连接 75 秒，检查空闲会话与心跳。供隔离的空闲调用量测试使用 |
 | `turns /绝对路径/套接字` | 只跟踪指定的两个 Codex 临时根会话，检查五次状态变化和六次切换。需要独立的发起端，见下文 |
 
-除 `turns` 外，程序输出 `observer ready` 后，在另一终端打开要验证的空会话。Claude 使用上方的启动器。Codex 先检查项目 Hooks 是否可信。已在共享服务中确认活动状态的会话优先显示「共享服务」，应选对应验收方式。只有历史索引时不会声称已获得实时状态。Hook 只证明阶段，若该会话未进入当前账户索引，额度验收会另选可证明归属的 Codex 会话，并明确标记这一点。这些模式最多等待 55 秒寻找目标，退出码 2 表示条件未满足或校验不一致。
+在 `codex`、`shared`、`hooks` 模式下，程序输出 `observer ready` 后，在另一终端打开要验证的空会话。请先检查项目 Hooks 是否可信。已在共享服务中确认活动状态的会话优先显示「共享服务」，应选对应验收方式。只有历史索引时不会声称已获得实时状态。Hook 只证明阶段，若该会话未进入当前账户索引，额度验收会另选可证明归属的 Codex 会话，并明确标记这一点。这些模式最多等待 55 秒寻找目标，退出码 2 表示条件未满足或校验不一致。
 
 指定套接字的验收不会自行创建会话、恢复历史或开启服务。须由本机用户拥有套接字、发布目录及实际端点目录，且不向组或其他用户开放。没有此类服务时，直接在「只读联调」内用单击、双击和会话列表验证。未知窗口与剩余 0% 的标记分别为琥珀色与红色。
 
@@ -113,13 +95,13 @@ app="companion/dist/Light Ring.app/Contents/MacOS/LightRing"
 
 ### 空闲调用量复测
 
-构建应用后从仓库根目录运行。脚本使用隔离的模拟客户端，预热 3 秒后测 30 秒，共两轮。默认测试当前应用。可选 `--baseline` 指向自己构建并信任的旧版应用包，放在独立目录下做同时对照。
+构建应用后从仓库根目录运行。脚本使用隔离的模拟客户端，预热 3 秒后测 30 秒，共两轮。默认测试当前应用。可选 `--baseline` 指向自己构建并信任的、支持 `--verify-live idle` 的应用包，放在独立目录下做同时对照。
 
 ```sh
 /usr/bin/python3 -I -B companion/Integration/tests/measure_idle.py
 ```
 
-输出的 `index-load`、`metadata`、`other`、`starts` 分别计数索引读取、会话元数据读取、另一模拟客户端的启动和预热后的代理启动。两轮均检查只读心跳，不读真实账户。实测功耗还需要在目标设备上测量。
+输出的 `index-load`、`metadata`、`starts` 分别计数索引读取、会话元数据读取和预热后的代理启动。两轮均检查只读心跳，不读真实账户。实测功耗还需要在目标设备上测量。
 
 ## 卸载和测试
 

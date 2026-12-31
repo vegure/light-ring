@@ -26,7 +26,7 @@ public struct RingSnapshot: Equatable, Sendable {
         precondition(token != 0)
         var data = [UInt8](repeating: 0, count: 20)
         data[0] = 1
-        data[1] = session.map { $0.provider == .codex ? 1 : 2 } ?? 0
+        data[1] = session == nil ? 0 : 1 // No selection or Codex.
         data[2] = session?.phase.rawValue ?? 0
         let blocked = session?.phase == .approval
         if quota && session != nil && !blocked { data[3] |= 1 }

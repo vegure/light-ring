@@ -1,4 +1,5 @@
 """Only temporary checkouts, fake CLIs and synthetic user data."""
+import hashlib
 import importlib.util
 import json
 import os
@@ -13,7 +14,7 @@ from unittest.mock import patch
 
 
 COMPANION = Path(__file__).resolve().parents[2]
-FILES = (".claude-plugin/plugin.json", "bridge.py", "hooks/hooks.json", "hooks/register.js")
+EVENTS = ("SessionStart", "SessionEnd", "UserPromptSubmit", "PermissionRequest", "PostToolUse", "Stop", "Interrupt")
 
 
 def snapshot(directory):
@@ -32,22 +33,17 @@ class Install(unittest.TestCase):
         self.root = self.base / "Tester's project"
         self.home = self.base / "Synthetic user's home"
         self.runtime = self.home / "Library/Application Support/LightRing/Integration-v1"
-        self.launcher = self.runtime / "claude-light-ring"
-        self.mod = self.runtime / "ClaudeMod"
+        self.receipt = self.runtime / "install.json"
+        self.bridge = self.runtime / "Codex/bridge.py"
+        self.legacy = self.runtime / "ClaudeMod/bridge.py"
         self.codex = self.root / ".codex/hooks.json"
-        self.claude = self.root / ".claude/settings.local.json"
+        self.other = self.root / ".claude/settings.local.json"
         self.installer = self.root / "companion/Scripts/install-integration.py"
-        self.src = self.root / "companion/Integration/ClaudeMod"
+        self.src = self.root / "companion/Integration/Codex/bridge.py"
         self.home.mkdir(mode=0o700)
-        self.installer.parent.mkdir(parents=True)
-        shutil.copy(COMPANION / "Scripts" / self.installer.name, self.installer)
-        for file in FILES:
-            target = self.src / file
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy(COMPANION / "Integration/ClaudeMod" / file, target)
-        self.cli = self.home / "claude"
-        self.cli.write_text("#!/bin/sh\nprintf '%s\\n' \"$PWD\" \"$#\" \"$@\"\n")
-        self.cli.chmod(0o700)
+        for path in (self.installer, self.src):
+            path.parent.mkdir(parents=True)
+            shutil.copy(COMPANION / path.relative_to(self.root / "companion"), path)
         self.env = dict(HOME=str(self.home), PATH="/usr/bin:/bin", TMPDIR=str(work) + "/")
 
     def invoke(self, *args, code=0):
@@ -72,7 +68,7 @@ class Install(unittest.TestCase):
         for event in order:
             pulse.write_text("observe:66666666-7777-8888-9999-AAAAAAAAAAAA")
             argv = shlex.split(commands[event][0]["hooks"][0]["command"])
-            self.assertEqual(argv, ["/usr/bin/python3", "-I", str(self.mod / "bridge.py"), "hook", "codex"])
+            self.assertEqual(argv, ["/usr/bin/python3", "-I", str(self.bridge), "hook", "codex"])
             payload = {"session_id": sid, "hook_event_name": event, "source": "startup",
                        "cwd": str(self.root), "prompt": "synthetic-only", "tool_response": "synthetic-only"}
             result = subprocess.run(argv, cwd=self.root, env=self.env, input=json.dumps(payload), text=True,
@@ -86,64 +82,154 @@ class Install(unittest.TestCase):
             self.assertEqual((row["id"], row["kind"], row["event"]), (sid, "hook", event))
             self.assertEqual(stat.S_IMODE(record.stat().st_mode), 0o600)
 
-    def test_preview_install_launcher_and_retained_compiler_files(self):
+    def test_preview_install_idempotence_and_uninstall(self):
         before = snapshot(self.base)
         self.invoke()
         self.invoke("--check", code=1)
         self.assertEqual(before, snapshot(self.base))
         self.assertFalse(self.runtime.exists())
-        self.invoke("--install", "--claude-cli", self.cli)
-        self.assertEqual(set(snapshot(self.mod)), set(FILES))
-        for f in FILES:
-            self.assertEqual((self.mod / f).read_bytes(), (self.src / f).read_bytes())
-        self.assertEqual(stat.S_IMODE(self.mod.stat().st_mode), 0o700)
-        for path, provider in [(self.codex, "codex"), (self.claude, "claude")]:
-            settings = json.loads(path.read_bytes())
-            self.assertEqual(set(settings), {"hooks"})
-            self.assertGreaterEqual(len(settings["hooks"]), 5)
-            for event in settings["hooks"].values():
-                cmd = event[0]["hooks"][0]["command"]
-                self.assertEqual(shlex.split(cmd),
-                                 ["/usr/bin/python3", "-I", str(self.mod / "bridge.py"), "hook", provider])
-        child = subprocess.run([self.launcher], cwd=self.home, env=self.env,
-                               capture_output=True, text=True, check=True)
-        self.assertEqual(child.stdout.splitlines(), [str(self.root), "2", "--plugin-dir", str(self.mod)])
-        blocked = subprocess.run([self.launcher, "not-a-prompt"], env=self.env, capture_output=True)
-        self.assertEqual(blocked.returncode, 2)
-        self.assertFalse(blocked.stdout)
-        generated = self.mod / ".claude-plugin/types/test.d.ts"
-        generated.parent.mkdir()
-        generated.write_text("unrelated-private-text")
-        (self.mod / "tsconfig.json").write_text("{}")
+        self.invoke("--install")
+        self.assertEqual(set(snapshot(self.runtime)), {"Codex/bridge.py", "install.json"})
+        self.assertEqual(self.src.read_bytes(), self.bridge.read_bytes())
+        self.assertEqual(stat.S_IMODE(self.bridge.parent.stat().st_mode), 0o700)
+        self.assertEqual(stat.S_IMODE(self.bridge.stat().st_mode), 0o600)
+        self.assertFalse(self.other.parent.exists() or self.legacy.parent.exists())
         baseline = snapshot(self.base)
         self.invoke("--check")
-        self.assertIn("changed files 0", self.invoke("--install", "--claude-cli", self.cli))
+        self.assertIn("changed files 0", self.invoke("--install"))
         self.assertEqual(baseline, snapshot(self.base))
         self.invoke("--uninstall")
-        self.assertFalse(self.codex.exists() or self.claude.exists() or self.launcher.exists())
-        self.assertEqual(generated.read_text(), "unrelated-private-text")
-        self.assertTrue((self.mod / "tsconfig.json").is_file())
+        self.assertEqual(before, snapshot(self.base))
         self.assertIn("changed files 0", self.invoke("--uninstall"))
+
+    def legacy_install(self, launcher=True):
+        # Reproduce only v1 ownership records and inert file contents.
+        receipt = {"project": hashlib.sha256(os.fsencode(self.root)).hexdigest(), "targets": {}, "files": {}}
+        self.runtime.mkdir(mode=0o700, parents=True)
+        self.legacy.parent.mkdir(mode=0o700)
+        names = ["ClaudeMod/bridge.py", "ClaudeMod/.claude-plugin/plugin.json",
+                 "ClaudeMod/hooks/hooks.json", "ClaudeMod/hooks/register.js"]
+        if launcher:
+            names.append("claude-light-ring")
+        for name in names:
+            path = self.runtime / name
+            path.parent.mkdir(mode=0o700, exist_ok=True)
+            path.write_bytes(b"synthetic legacy content")
+            path.chmod(0o700 if name == "claude-light-ring" else 0o600)
+            receipt["files"][name] = hashlib.sha256(path.read_bytes()).hexdigest()
+        for name, target, last in (("codex", self.codex, "Interrupt"), ("claude", self.other, "StopFailure")):
+            events = list(EVENTS[:-1]) + [last]
+            command = f"/usr/bin/python3 -I {shlex.quote(str(self.legacy))} hook {name}"
+            entry = {"hooks": [{"type": "command", "timeout": 2, "command": command}]}
+            target.parent.mkdir()
+            target.write_text(json.dumps({"hooks": {e: [entry] for e in events}}, indent=4))
+            receipt["targets"][name] = dict(new_file=True, new_hooks=True, created=events, added=events)
+        self.receipt.write_text(json.dumps(receipt))
+        self.receipt.chmod(0o600)
+
+    def test_upgrade_preserves_trusted_commands_and_unowned_data(self):
+        self.legacy_install()
+        generated = self.legacy.parent / ".claude-plugin/types/test.d.ts"
+        generated.parent.mkdir()
+        generated.write_text("unrelated-private-text")
+        data = json.loads(self.other.read_bytes())
+        private = {"hooks": [{"command": "unrelated-private-text", "type": "command"}]}
+        data["hooks"]["Stop"].append(private)
+        data["statusLine"] = {"command": "original", "type": "command"}
+        data["permissions"] = {"allow": []}
+        self.other.write_text(json.dumps(data))
+        before = snapshot(self.base)
+        original = self.codex.stat()
+        self.invoke()
+        self.invoke("--check", code=1)
+        self.assertEqual(before, snapshot(self.base))
+        self.invoke("--install")
+        self.assertEqual(self.codex.read_bytes(), before[self.codex.relative_to(self.base).as_posix()][0])
+        self.assertEqual(original.st_ino, self.codex.stat().st_ino)
+        self.assertEqual(self.src.read_bytes(), self.legacy.read_bytes())
+        self.assertEqual(set(snapshot(self.runtime)),
+                         {"ClaudeMod/bridge.py", "install.json", "ClaudeMod/.claude-plugin/types/test.d.ts"})
+        saved = json.loads(self.receipt.read_text())
+        self.assertEqual(saved["schema"], 2)
+        self.assertEqual(set(saved["targets"]), {"codex"})
+        self.assertEqual(set(saved["files"]), {"ClaudeMod/bridge.py"})
+        self.assertEqual(saved["bridge"], "ClaudeMod/bridge.py")
+        data["hooks"] = {"Stop": [private]}
+        self.assertEqual(json.loads(self.other.read_bytes()), data)
+        self.assertEqual(generated.read_text(), "unrelated-private-text")
+        self.invoke("--check")
+        self.assertIn("changed files 0", self.invoke("--install"))
+        self.invoke("--uninstall")
+        self.assertFalse(self.codex.exists() or self.legacy.exists() or self.receipt.exists())
+        self.assertEqual(json.loads(self.other.read_bytes()), data)
+        self.assertEqual(generated.read_text(), "unrelated-private-text")
+
+    def test_legacy_uninstall_needs_neither_launcher_nor_client(self):
+        self.legacy_install(launcher=False)
+        self.invoke("--uninstall")
+        self.assertFalse(self.other.exists() or self.codex.exists())
+        self.assertEqual(snapshot(self.runtime), {})
+
+    def test_upgrade_preserves_orphaned_unowned_file_and_ignores_unrelated_config(self):
+        self.legacy_install(launcher=False)
+        launcher = self.runtime / "claude-light-ring"
+        launcher.write_bytes(b"unrelated-private-text")
+        self.invoke("--install")
+        self.assertFalse(self.other.exists())
+        self.assertEqual(launcher.read_bytes(), b"unrelated-private-text")
+        self.other.write_bytes(b"invalid unrelated JSON")
+        self.invoke("--check")
+        self.invoke("--uninstall")
+        self.assertEqual(self.other.read_bytes(), b"invalid unrelated JSON")
+
+    def test_ambiguous_or_edited_legacy_files_refuse_before_writing(self):
+        self.legacy_install()
+        data = json.loads(self.other.read_bytes())
+        for kind in ("duplicate", "edited", "custom"):
+            candidate = json.loads(json.dumps(data))
+            row = candidate["hooks"]["Stop"][0]
+            if kind == "duplicate":
+                candidate["hooks"]["Stop"].append(row)
+            elif kind == "edited":
+                row["hooks"][0]["timeout"] = 10
+            else:
+                candidate["statusLine"] = {"command": str(self.legacy) + " status"}
+            self.other.write_text(json.dumps(candidate))
+            before = snapshot(self.base)
+            self.invoke("--install", code=1)
+            self.assertEqual(snapshot(self.base), before)
+        self.other.write_text(json.dumps(data))
+        (self.legacy.parent / "hooks/register.js").write_text("unrelated-private-text")
+        before = snapshot(self.base)
+        self.invoke("--install", code=1)
+        self.assertEqual(snapshot(self.base), before)
+
+    def test_unowned_or_malformed_receipt_cannot_direct_cleanup(self):
+        self.legacy_install()
+        saved = json.loads(self.receipt.read_bytes())
+        for extra in ({"project": "another"}, {"schema": 3}, {"files": {"../other": "not a hash"}}):
+            self.receipt.write_text(json.dumps(dict(saved, **extra)))
+            before = snapshot(self.base)
+            self.invoke("--install", code=1)
+            self.invoke("--uninstall", code=1)
+            self.assertEqual(snapshot(self.base), before)
 
     def test_merge_and_revoke_preserve_existing_and_later_edits(self):
         settings = {"statusLine": {"command": "original", "type": "command"},
                     "hooks": {"PreToolUse": [{"hooks": []}], "Stop": [], "SessionStart": [
                         {"hooks": [{"type": "command", "command": "unrelated-private-text"}]}]},
                     "permissions": {"allow": []}}
-        for path in (self.claude, self.codex):
-            path.parent.mkdir()
-            path.write_text(json.dumps(settings))
+        self.codex.parent.mkdir()
+        self.codex.write_text(json.dumps(settings))
         self.invoke("--install")
-        for path in (self.claude, self.codex):
-            now = json.loads(path.read_text())
-            self.assertEqual(len(now["hooks"]["SessionStart"]), 2)
-            self.assertEqual(now["statusLine"], settings["statusLine"])
-            now["permissions"]["deny"] = ["old"]
-            path.write_text(json.dumps(now))
+        now = json.loads(self.codex.read_text())
+        self.assertEqual(len(now["hooks"]["SessionStart"]), 2)
+        self.assertEqual(now["statusLine"], settings["statusLine"])
+        now["permissions"]["deny"] = ["old"]
+        self.codex.write_text(json.dumps(now))
         self.invoke("--uninstall")
         settings["permissions"]["deny"] = ["old"]
-        for path in (self.claude, self.codex):
-            self.assertEqual(json.loads(path.read_text()), settings)
+        self.assertEqual(json.loads(self.codex.read_text()), settings)
 
     def test_adopted_matching_entry_is_not_removed(self):
         self.invoke("--install")
@@ -154,15 +240,37 @@ class Install(unittest.TestCase):
         self.invoke("--install")
         self.invoke("--uninstall")
         self.assertEqual(existing, json.loads(self.codex.read_bytes()))
-        self.assertTrue((self.mod / "bridge.py").is_file())
+        self.assertTrue(self.bridge.is_file())
+        prior = self.bridge.stat()
+        self.invoke("--install")
+        self.invoke("--check")
+        self.assertTrue(json.loads(self.receipt.read_bytes())["external"])
+        self.invoke("--uninstall")
+        self.assertEqual(self.bridge.stat().st_ino, prior.st_ino)
+        self.assertEqual(existing, json.loads(self.codex.read_bytes()))
+
+    def test_unowned_helper_is_not_replaced_or_removed(self):
+        self.runtime.mkdir(parents=True, mode=0o700)
+        self.bridge.parent.mkdir(mode=0o700)
+        self.bridge.write_bytes(self.src.read_bytes())
+        self.bridge.chmod(0o600)
+        self.invoke("--install")
+        self.src.write_text(self.src.read_text() + "\n# update")
+        before = snapshot(self.base)
+        self.invoke("--install", code=1)
+        self.assertEqual(snapshot(self.base), before)
+        self.invoke("--uninstall")
+        self.assertTrue(self.bridge.exists())
+        self.assertFalse(self.codex.exists())
+        self.invoke("--install", code=1)
 
     def test_upgrades_only_matching_private_copies(self):
         self.invoke("--install")
-        source = self.src / "hooks/register.js"
-        source.write_text(source.read_text() + "\n// update")
+        source = self.src
+        source.write_text(source.read_text() + "\n# update")
         self.invoke("--check", code=1)
         self.invoke("--install")
-        dest = self.mod / "hooks/register.js"
+        dest = self.bridge
         self.assertEqual(dest.read_bytes(), source.read_bytes())
         dest.write_text("unrelated-private-text")
         edited = snapshot(self.base)
@@ -189,8 +297,7 @@ class Install(unittest.TestCase):
             self.assertEqual(self.codex.read_text(), invalid)
             self.assertFalse(self.runtime.exists())
         self.codex.unlink()
-        self.invoke("--install", "--claude-cli", "relative/claude", code=1)
-        self.invoke("--install", "--claude-cli", str(self.cli) + "\n", code=1)
+        self.invoke("--install", "--claude-cli", "removed", code=2)
         self.assertFalse(self.runtime.exists())
 
     def test_partial_commit_rolls_back(self):
@@ -201,11 +308,11 @@ class Install(unittest.TestCase):
             spec.loader.exec_module(mod)
         self.assertEqual(mod.HOME, self.home)
         self.assertEqual(mod.ROOT, self.root)
-        self.claude.parent.mkdir()
-        self.claude.write_bytes(b"{}")
+        self.codex.parent.mkdir()
+        self.codex.write_bytes(b"{}")
         original = snapshot(self.base)
-        first = (self.claude, mod.read(self.claude), (b'{"test":true}', 0o600))
-        conflict = (self.cli, (None, None), (b"wrong", 0o600))
+        first = (self.codex, mod.read(self.codex), (b'{"test":true}', 0o600))
+        conflict = (self.src, (None, None), (b"wrong", 0o600))
         with self.assertRaises(mod.Refuse):
             mod.commit([first, conflict], install=False)
         self.assertEqual(original, snapshot(self.base))

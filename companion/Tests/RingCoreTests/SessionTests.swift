@@ -30,8 +30,10 @@ private let examples = Examples.sessions(now: now)
 @Test func selectionNeverFollowsAnotherThread() throws {
     var shelf = SessionShelf()
     var a = examples[0], b = examples[1]
-    a.id = "shared"
-    b.id = a.id
+    a.id = "one-shared"
+    b.id = "two-shared"
+    b.label = a.label
+    #expect(a.key.suffix == b.key.suffix && a.key != b.key)
     a.canSend = true
     shelf.replace([a, b])
     #expect(shelf.selection == nil)

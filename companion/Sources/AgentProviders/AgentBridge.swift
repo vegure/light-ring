@@ -4,17 +4,15 @@ import Foundation
 /// alone performs no I/O. After shutdown create a fresh bridge to reconnect.
 public actor AgentBridge {
     private let codex: CodexClient
-    private let claude: ClaudeClient
     private let folder: BridgeFolder
-    public nonisolated let codexOnly: Bool
-    private var inFlight: (feed: UUID, task: Task<[SessionList], Never>)?
+    private var inFlight: (feed: UUID, task: Task<SessionList, Never>)?
     private var latest = [AgentSession]()
     private var notes = [String]()
     private var closed = false
     private var sending = false
     private var ownsPulse = false
     private let turnTargets: Set<String>?
-    private var lanes = [Provider: SessionLane]()
+    private let lane = SessionLane()
     private var listener: AsyncStream<SessionUpdate>.Continuation?
     private var directory: BridgeDirectory?
     private var presence: Task<Void, Never>?
@@ -28,8 +26,7 @@ public actor AgentBridge {
         self.init(config: config)
     }
 
-    /// Read-only with a heartbeat for active Hooks and the local Claude Mod.
-    /// No voice/text submission, no Claude quota or identity requests.
+    /// Read-only with a heartbeat for active Codex Hooks. No task submission.
     public static func monitor(codexSocket: URL? = nil) -> AgentBridge {
         var config = ClientConfig.system()
         config.monitoring = true
@@ -38,7 +35,7 @@ public actor AgentBridge {
     }
 
     /// Only these two ephemeral roots on this socket. Never fall back to the
-    /// default profile, the account index, quota requests or another CLI.
+    /// default profile, the account index, or quota requests.
     public static func monitorTurns(socket: URL, first: UUID, second: UUID) -> AgentBridge {
         var config = ClientConfig.system()
         config.monitoring = true
@@ -49,9 +46,7 @@ public actor AgentBridge {
 
     init(config: ClientConfig) {
         turnTargets = config.turnTargets
-        codexOnly = config.turnTargets != nil
         codex = CodexClient(config)
-        claude = ClaudeClient(config)
         folder = config.folder
     }
 
@@ -59,40 +54,29 @@ public actor AgentBridge {
         guard !closed, !Task.isCancelled else { return [] }
         if listener != nil { return latest }
         if let pending = inFlight {
-            let results = await pending.task.value
+            let result = await pending.task.value
             guard !closed, pending.feed == folder.feedGeneration else { return [] }
-            return ordered(results)
+            return ordered(result)
         }
         renewPulse()
         let feed = folder.feedGeneration
-        let task = Task { [codex, claude, codexOnly] in
-            if codexOnly { return [await codex.sessions()] }
-            async let left = codex.sessions()
-            async let right = claude.sessions()
-            return await [left, right]
-        }
+        let task = Task { [codex] in await codex.sessions() }
         inFlight = (feed, task)
-        let values = await task.value
+        let result = await task.value
         if inFlight?.feed == feed { inFlight = nil }
         guard !closed, feed == folder.feedGeneration else { return [] }
-        notes = values.map(\.diagnostic)
-        if !ownsPulse && !folder.observeOnly {
-            notes.append("未取得本机桥接权限。请检查是否已有其他 Companion 正在运行。")
-        }
-        latest = ordered(values)
+        publishUpdates(result)
         return latest
     }
 
-    private func ordered(_ results: [SessionList]) -> [AgentSession] {
+    private func ordered(_ result: SessionList) -> [AgentSession] {
         let feed = folder.feedGeneration
-        return results.flatMap(\.rows).map { value in
+        return result.rows.map { value in
             var row = value
             row.feedGeneration = feed
             if !folder.allowsDelivery || !ownsPulse { row.canSend = false }
-            if folder.monitoring && row.provider == .claude { row.quota = nil }
             return row
         }.sorted {
-            if $0.provider != $1.provider { return $0.provider == .codex }
             if ($0.phase == .unknown) != ($1.phase == .unknown) { return $0.phase != .unknown }
             if $0.label != $1.label { return $0.label < $1.label }
             return $0.id < $1.id
@@ -104,7 +88,6 @@ public actor AgentBridge {
     public func observationCounts() -> ObservationCounts { counts }
 
     /// The ordinary panel and the read-only verifier share this event path.
-    /// A slow provider must not hold up the other provider's snapshot.
     public func updates() async -> AsyncStream<SessionUpdate> {
         let (stream, sink) = AsyncStream<SessionUpdate>.makeStream(bufferingPolicy: .bufferingNewest(8))
         guard !closed, listener == nil, !Task.isCancelled else {
@@ -113,13 +96,15 @@ public actor AgentBridge {
         }
         listener = sink
         sink.onTermination = { [weak self] _ in Task { await self?.shutdown() } }
+        // A prior one-shot read was never delivered to this subscriber.
+        // Start with a fresh snapshot even when every row is unchanged.
+        latest.removeAll()
+        notes.removeAll()
         renewPulse()
-        lanes[.codex] = SessionLane()
-        if !codexOnly { lanes[.claude] = SessionLane() }
         watchDirectory()
         await codex.observe { [weak self] in Task { await self?.serviceChanged() } }
         guard !closed else { return stream }
-        for provider in lanes.keys { schedule(provider, full: true, immediate: true) }
+        schedule(immediate: true)
         presence = Task { [weak self] in
             while !Task.isCancelled {
                 do { try await Task.sleep(for: .seconds(5), tolerance: .milliseconds(300)) } catch { return }
@@ -140,10 +125,9 @@ public actor AgentBridge {
     private func directoryChanged(_ change: BridgeDirectory.Change) {
         guard !closed else { return }
         switch change {
-        case let .provider(provider):
-            guard lanes[provider] != nil else { return }
+        case .hooks:
             counts.fileEvents += 1
-            schedule(provider)
+            schedule()
         case .detached:
             directory?.cancel()
             directory = nil
@@ -155,7 +139,7 @@ public actor AgentBridge {
     private func serviceChanged() {
         guard !closed else { return }
         counts.serviceEvents += 1
-        schedule(.codex)
+        schedule()
     }
 
     private func maintainPresence() {
@@ -189,18 +173,13 @@ public actor AgentBridge {
         latest.removeAll()
         notes.removeAll()
         listener?.yield(.snapshot([], []))
-        for (provider, lane) in lanes {
-            lane.result = nil
-            lane.worker?.cancel()
-            lane.worker = nil
-            schedule(provider, full: true, immediate: true)
-        }
+        lane.cancel()
+        schedule(immediate: true)
     }
 
-    private func schedule(_ provider: Provider, full: Bool = false, immediate: Bool = false) {
-        guard !closed, let lane = lanes[provider] else { return }
+    private func schedule(immediate: Bool = false) {
+        guard !closed, listener != nil else { return }
         lane.dirty = true
-        lane.force = lane.force || full
         guard lane.worker == nil else { return }
         lane.alarm?.cancel()
         lane.worker = Task { [weak self] in
@@ -209,7 +188,7 @@ public actor AgentBridge {
             if !immediate {
                 guard await Self.waitForBatch() else { return }
             }
-            await self?.read(provider)
+            await self?.read()
         }
     }
 
@@ -231,51 +210,40 @@ public actor AgentBridge {
         return false
     }
 
-    private func read(_ provider: Provider) async {
-        guard !closed, !Task.isCancelled, let lane = lanes[provider] else { return }
-        let full = provider == .codex || lane.force || lane.reconcile <= Date()
-        lane.force = false
+    private func read() async {
+        guard !closed, !Task.isCancelled else { return }
         lane.dirty = false
-        let value: SessionList
-        switch provider {
-        case .codex:
-            counts.codexReads += 1
-            value = await codex.sessions()
-        case .claude:
-            if full { counts.claudeLaunches += 1 }
-            value = await claude.sessions(localOnly: !full)
-        }
+        counts.codexReads += 1
+        let value = await codex.sessions()
         guard !closed, !Task.isCancelled else { return }
         lane.worker = nil
-        lane.result = value
-        publishUpdates()
+        publishUpdates(value)
         let now = Date()
-        let deadline = lane.nextDeadline(for: value, full: full, now: now)
+        let deadline = lane.nextDeadline(for: value, now: now)
         if lane.dirty {
-            schedule(provider)
+            schedule()
         } else {
             let delay = max(0.06, deadline.timeIntervalSince(now) + 0.03)
             lane.alarm = Task { [weak self] in
                 do { try await Task.sleep(for: .seconds(delay), tolerance: .milliseconds(40)) } catch { return }
                 guard let self, !Task.isCancelled else { return }
-                await self.maintenance(provider)
+                await self.maintenance()
             }
         }
     }
 
-    private func maintenance(_ provider: Provider) {
+    private func maintenance() {
         guard !closed, !Task.isCancelled else { return }
         counts.maintenanceReads += 1
-        schedule(provider, immediate: true)
+        schedule(immediate: true)
     }
 
-    private func publishUpdates() {
-        let results = Provider.allCases.compactMap { lanes[$0]?.result }
-        var diagnostics = results.map(\.diagnostic)
+    private func publishUpdates(_ result: SessionList) {
+        var diagnostics = [result.diagnostic]
         if !ownsPulse && !folder.observeOnly {
             diagnostics.append("未取得本机桥接权限。请检查是否已有其他 Companion 正在运行。")
         }
-        let rows = ordered(results)
+        let rows = ordered(result)
         // Advancing liveness timestamps alone must not invalidate SwiftUI.
         let changed = diagnostics != notes || !rows.elementsEqual(latest) { current, prior in
             var comparable = prior
@@ -325,19 +293,12 @@ public actor AgentBridge {
 
     public func refreshQuota(for session: AgentSession) async throws -> Quota? {
         // The live turn observer only consumes lifecycle metadata.
-        guard !codexOnly else { return nil }
+        guard turnTargets == nil else { return nil }
         let row = try bound(session)
-        let quota: Quota?
-        switch row.provider {
-        case .codex:
-            // A quota timeout may have retired the observed proxy. Reconcile
-            // its binding even if the failed channel can no longer signal us.
-            defer { schedule(.codex) }
-            quota = try await codex.quota(for: row)
-        case .claude:
-            guard !folder.monitoring else { return nil }
-            quota = try await claude.quota(for: row)
-        }
+        // A quota timeout may have retired the observed proxy. Reconcile
+        // its binding even if the failed channel can no longer signal us.
+        defer { schedule() }
+        let quota = try await codex.quota(for: row)
         _ = try bound(row)
         return quota
     }
@@ -360,10 +321,7 @@ public actor AgentBridge {
         let permit = BridgeFolder.DeliveryPermit(owner: folder, feed: feed)
         sending = true
         defer { sending = false }
-        switch current.provider {
-        case .codex: try await codex.send(prompt, to: current, permit: permit)
-        case .claude: try await claude.send(prompt, to: current, permit: permit)
-        }
+        try await codex.send(prompt, to: current, permit: permit)
     }
 
     /// AppKit's termination callback may be the last synchronous code the
@@ -380,14 +338,11 @@ public actor AgentBridge {
         directory = nil
         presence?.cancel()
         presence = nil
-        for lane in lanes.values { lane.cancel() }
-        lanes.removeAll()
+        lane.cancel()
         inFlight?.task.cancel()
         inFlight = nil
         latest.removeAll()
         notes.removeAll()
-        async let left: Void = codex.shutdown()
-        async let right: Void = claude.shutdown()
-        _ = await (left, right)
+        await codex.shutdown()
     }
 }

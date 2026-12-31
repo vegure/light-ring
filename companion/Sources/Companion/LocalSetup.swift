@@ -1,83 +1,90 @@
-import SwiftUI
 import AppKit
+import CryptoKit
+import Darwin
+import Foundation
+import SwiftUI
 
-/// The app can be moved after building. Resolve helper paths when the user
-/// opens help and show the entire command before they choose what to copy.
-enum LocalSetup: String, CaseIterable, Identifiable {
-    case codex = "Codex Hooks"
-    case claude = "Claude Mod"
-    case status = "Claude 状态栏"
-
-    var id: String { rawValue }
-    var description: String {
-        switch self {
-        case .codex: return "仅打印配置。已安装本项目的 Hooks 时无需重复添加。用 /hooks 核对来源和信任状态，再打开新会话。"
-        case .claude: return "启动加载私有 Mod 的新会话。启动器会进入已登记的仓库。连接时选择只读联调，Claude Code 只同步状态。"
-        case .status: return "旧版 CLI 可临时加载 Hooks 和额度状态栏。这会替换本次会话的状态栏，收到模型回复后才可能看到额度。退出即停用。"
-        }
+/// Display a command only for the Codex helper installed by this app version.
+/// A migrated installation can keep its previously trusted command path.
+enum LocalSetup {
+    static var installedCommand: String? {
+        guard let resources = Bundle.main.resourceURL else { return nil }
+        let base = FileManager.default.homeDirectoryForCurrentUser
+            .appendingPathComponent("Library/Application Support/LightRing/Integration-v1")
+        return command(base: base, resources: resources)
     }
 
-    // Claude Code generates local type declarations in its plugin directory.
-    // Keep them out of the signed app and the tracked project sources.
-    static var installed: URL? {
-        let dir = FileManager.default.homeDirectoryForCurrentUser
-            .appendingPathComponent("Library/Application Support/LightRing/Integration-v1/ClaudeMod")
-        let files = ["bridge.py", ".claude-plugin/plugin.json", "hooks/hooks.json", "hooks/register.js"]
-        return files.allSatisfy { FileManager.default.isReadableFile(atPath: dir.appendingPathComponent($0).path) } ? dir : nil
+    private static func installedFile(_ url: URL) -> Data? {
+        guard url.resolvingSymlinksInPath().path == url.path else { return nil }
+        let fd = open(url.path, O_RDONLY | O_NONBLOCK | O_NOFOLLOW | O_CLOEXEC)
+        guard fd >= 0 else { return nil }
+        defer { Darwin.close(fd) }
+        var info = stat()
+        guard fstat(fd, &info) == 0, info.st_mode & S_IFMT == S_IFREG,
+              info.st_uid == getuid(), info.st_nlink == 1, info.st_mode & 0o022 == 0,
+              info.st_size > 0, info.st_size <= 2_097_152 else { return nil }
+        var contents = [UInt8](repeating: 0, count: Int(info.st_size))
+        guard Darwin.read(fd, &contents, contents.count) == info.st_size else { return nil }
+        return Data(contents)
     }
 
-    func command(_ directory: URL) -> String? {
-        let path = directory.path
-        guard directory.isFileURL, path.hasPrefix("/"),
-              path.rangeOfCharacter(from: .controlCharacters.union(.newlines)) == nil else { return nil }
-        func quoted(_ s: String) -> String { "'" + s.replacingOccurrences(of: "'", with: "'\\''") + "'" }
-        let helper = "/usr/bin/python3 -I " + quoted(directory.appendingPathComponent("bridge.py").path)
-        switch self {
-        case .codex: return helper + " config codex"
-        case .claude:
-            let launcher = directory.deletingLastPathComponent().appendingPathComponent("claude-light-ring")
-            if directory == Self.installed, FileManager.default.isExecutableFile(atPath: launcher.path) {
-                return quoted(launcher.path)
-            }
-            return "claude --plugin-dir " + quoted(path)
-        case .status: return "claude --settings \"$(\(helper) config claude-status)\""
-        }
+    static func command(base: URL, resources: URL) -> String? {
+        guard base.isFileURL, resources.isFileURL, base.path.hasPrefix("/"),
+              base.path.rangeOfCharacter(from: .controlCharacters.union(.newlines)) == nil,
+              let data = installedFile(base.appendingPathComponent("install.json")),
+              let receipt = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any],
+              receipt["schema"] as? Int == 2,
+              let targets = receipt["targets"] as? [String: [String: Any]],
+              targets.count == 1, targets["codex"] != nil,
+              let bridge = receipt["bridge"] as? String,
+              ["Codex/bridge.py", "ClaudeMod/bridge.py"].contains(bridge),
+              let files = receipt["files"] as? [String: String], files.count == 1,
+              let installed = installedFile(base.appendingPathComponent(bridge)),
+              let reference = try? Data(contentsOf: resources.appendingPathComponent("Codex/bridge.py")),
+              installed == reference,
+              files[bridge] == SHA256.hash(data: reference).map({ String(format: "%02x", $0) }).joined()
+        else { return nil }
+        let path = base.appendingPathComponent(bridge).path.replacingOccurrences(of: "'", with: "'\\''")
+        return "/usr/bin/python3 -I '\(path)' config codex"
     }
 }
 
-private final class SetupSelection: ObservableObject {
-    @Published var choice = LocalSetup.codex
-    @Published var copied: String?
+private final class SetupState: ObservableObject {
+    @Published var command: String?
+    @Published var copied = false
 }
 
 struct LocalSetupView: View {
-    @StateObject private var selection = SetupSelection()
+    @StateObject private var setup = SetupState()
 
     var body: some View {
-        let choice = selection.choice
         VStack(alignment: .leading, spacing: 12) {
-            Picker("本机接入", selection: $selection.choice) {
-                ForEach(LocalSetup.allCases) { option in Text(option.rawValue).tag(option) }
-            }.pickerStyle(.segmented).labelsHidden()
-            Text(choice.description).fixedSize(horizontal: false, vertical: true)
-            if let directory = LocalSetup.installed, let command = choice.command(directory) {
-                Text(command).font(.system(.caption, design: .monospaced))
-                    .textSelection(.enabled).fixedSize(horizontal: false, vertical: true)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+            Text("Codex Hooks").font(.headline)
+            if let command = setup.command {
+                Text("此命令只打印配置。若已安装 Hooks，请在 Codex 的 /hooks 中核对来源和信任状态，再打开新会话。")
+                Text(command).font(.system(.caption, design: .monospaced)).textSelection(.enabled)
                     .padding(12).background(.quaternary, in: RoundedRectangle(cornerRadius: 8))
                 HStack {
                     Text("请在可信的项目中核对命令后手动执行。").foregroundStyle(.secondary).font(.caption)
                     Spacer()
-                    Button(selection.copied == command ? "已复制" : "复制命令") {
+                    Button(setup.copied ? "已复制" : "复制命令") {
+                        guard LocalSetup.installedCommand == command else {
+                            setup.command = nil
+                            return
+                        }
                         NSPasteboard.general.clearContents()
-                        if NSPasteboard.general.setString(command, forType: .string) { selection.copied = command }
+                        setup.copied = NSPasteboard.general.setString(command, forType: .string)
                     }
                 }
             } else {
-                Text("请按 companion/INSTALL.md 在可信的 Light Ring 仓库根目录预览安装计划。检查后再使用 --install。").foregroundStyle(.secondary)
+                Text("请按 companion/INSTALL.md 在可信的 Light Ring 仓库根目录预览安装或升级计划。检查后再使用 --install。").foregroundStyle(.secondary)
                 Text("/usr/bin/python3 -I companion/Scripts/install-integration.py")
                     .font(.system(.caption, design: .monospaced)).textSelection(.enabled)
             }
+        }
+        .onAppear {
+            setup.command = LocalSetup.installedCommand
+            setup.copied = false
         }
     }
 }

@@ -2,17 +2,17 @@
 import json
 import os
 from pathlib import Path
+import io
 import runpy
 import shlex
 import stat
 import subprocess
 import tempfile
-import time
 import unittest
 import uuid
 from unittest import mock
 
-HELPER = Path(__file__).resolve().parents[1] / "ClaudeMod" / "bridge.py"
+HELPER = Path(__file__).resolve().parents[1] / "Codex" / "bridge.py"
 SID = "abcdefab-4444-4444-8888-001122334455"
 
 
@@ -52,30 +52,17 @@ class HookAdapter(unittest.TestCase):
 
     def test_ignores_agents_unrecognized_events_and_paths(self):
         for fields in [{"agent_id":"sub"}, {"parent_thread_id":"x"}, {"session_id":"../bad"},
-                       {"session_id":None}, {"hook_event_name":"SubagentStop"}, {"cwd":99}]:
-            self.assertEqual(self.run_cli("hook", "claude", row=dict(self.record, **fields)), "")
+                       {"session_id":None}, {"hook_event_name":"SubagentStop"}, {"cwd":99},
+                       {"hook_event_name":"StopFailure"}, {"prompt":"a" * 1_048_576}]:
+            self.assertEqual(self.run_cli("hook", "codex", row=dict(self.record, **fields)), "")
         self.assertEqual(self.records(), [])
-
-    def test_usage_and_reset(self):
-        limits = {"five_hour":{"used_percentage":32.5, "resets_at":time.time()+1800},
-                  "seven_day":{"used_percentage":45, "resets_at":time.time()-10},
-                  "spend_limit":{"used_percentage":90}}
-        out = self.run_cli("status", row=dict(self.record, rate_limits=limits))
-        self.assertIn("67.5%", out)
-        file, = self.records()
-        payload = json.loads(file.read_text())
-        self.assertEqual(set(payload["rate_limits"]), {"five_hour"})
-        self.assertNotIn("prompt", payload)
-        self.assertIn("unavailable", self.run_cli("status"))
-        self.assertEqual(json.loads(file.read_text())["rate_limits"], {})
 
     def test_no_connection_no_storage(self):
         pulse = self.path / "active"
         os.utime(pulse, (1, 1))
         self.run_cli("hook", "codex")
         pulse.unlink()
-        self.run_cli("hook", "claude")
-        self.assertEqual(self.run_cli("lease"), "")
+        self.run_cli("hook", "codex")
         self.assertEqual(self.records(), [])
 
     def test_observation_contains_no_usage_or_folder(self):
@@ -83,25 +70,23 @@ class HookAdapter(unittest.TestCase):
         row = dict(self.record, hook_event_name="SessionStart", source="startup", model="example-only",
                    permission_mode="default", session_title="do not copy",
                    rate_limits={"five_hour": {"used_percentage": 32.1}})
-        self.assertEqual(self.run_cli("hook", "claude", row=row), "")
-        self.assertEqual(self.run_cli("status", row=row).strip(), "Light Ring · observation only")
-        records = {p.name: json.loads(p.read_text()) for p in self.records()}
-        self.assertEqual(set(records), {f"claude-hook-{SID}.json", f"claude-reset-{SID}.json"})
-        self.assertEqual(set(records[f"claude-hook-{SID}.json"]), {"id", "at", "kind", "event"})
-        self.assertEqual(set(records[f"claude-reset-{SID}.json"]), {"id", "at", "kind", "invalidatedAt"})
-        self.assertNotIn("private", str(records))
-        self.assertTrue(self.run_cli("lease").strip())
+        self.assertEqual(self.run_cli("hook", "codex", row=row), "")
+        file, = self.records()
+        self.assertEqual(file.name, f"codex-hook-{SID}.json")
+        self.assertEqual(set(json.loads(file.read_bytes())), {"id", "at", "kind", "event"})
 
-    def test_observation_and_stale_generation_cannot_open_fifo(self):
-        with mock.patch.dict(os.environ, {"HOME": str(self.home)}, clear=True):
-            receive = runpy.run_path(str(HELPER))["receive"]
-        lease = "ffeeddcc-aaaa-bbbb-cccc-000000000000"
+    def test_invalid_and_changed_generation_does_not_record(self):
         pulse = self.path / "active"
-        for active in ("observe:" + SID.upper(), lease.upper(), SID, "test", SID.upper()+"\n", ""):
+        for active in (SID, "test", SID.upper()+"\n", ""):
             pulse.write_text(active)
-            with mock.patch.object(os, "open", wraps=os.open) as opened:
-                receive(SID, lease, SID.upper())
-                self.assertEqual([call.args[0] for call in opened.call_args_list], [pulse])
+            self.run_cli("hook", "codex")
+        with mock.patch.dict(os.environ, {"HOME": str(self.home)}, clear=True):
+            observe = runpy.run_path(str(HELPER))["observe"]
+        source = mock.Mock(buffer=io.BytesIO(json.dumps(self.record).encode()))
+        with mock.patch("sys.stdin", source), mock.patch.dict(
+                observe.__globals__, heartbeat=mock.Mock(side_effect=[SID.upper(), "observe:" + SID.upper()])):
+            observe()
+        self.assertEqual(self.records(), [])
 
     def test_turn_reference_is_local_to_one_observation(self):
         active = self.path / "active"
@@ -147,51 +132,27 @@ class HookAdapter(unittest.TestCase):
         self.run_cli("hook", "codex", row=dict(row, source="compact"))
         self.assertEqual(self.records(), [])
 
-    def test_status_redraw_does_not_age_or_revive_reading(self):
-        limits = {"five_hour": {"used_percentage": 15}, "seven_day": {"used_percentage": 10}}
-        self.run_cli("status", row=dict(self.record, rate_limits=limits))
-        path, = self.records()
-        original = json.loads(path.read_text())
-        self.run_cli("status", row=dict(self.record, rate_limits=limits))
-        refreshed = json.loads(path.read_text())
-        self.assertGreater(refreshed["at"], original["at"])
-        self.assertEqual(refreshed["quotaAt"], original["quotaAt"])
-        refreshed["quotaAt"] = time.time() - 601
-        path.write_text(json.dumps(refreshed))
-        self.assertIn("unavailable", self.run_cli("status", row=dict(self.record, rate_limits=limits)))
-        self.assertEqual(json.loads(path.read_text())["quotaAt"], refreshed["quotaAt"])
-        del limits["five_hour"]
-        self.assertIn("unavailable", self.run_cli("status", row=dict(self.record, rate_limits=limits)))
-        limits["seven_day"]["used_percentage"] = 21
-        self.assertIn("79%", self.run_cli("status", row=dict(self.record, rate_limits=limits)))
-        self.assertGreater(json.loads(path.read_text())["quotaAt"], original["quotaAt"])
-
-    def test_authentication_failure_and_session_changes_invalidate(self):
-        path = self.path / f"claude-reset-{SID}.json"
-        for name in ("SessionStart", "StopFailure", "SessionEnd"):
-            before = time.time()
-            self.run_cli("hook", "claude", row=dict(self.record, hook_event_name=name,
-                                                   error="authentication_failed", error_details="do not copy"))
-            snapshot = json.loads(path.read_text())
-            self.assertGreaterEqual(snapshot["invalidatedAt"], before)
-            self.assertEqual(set(snapshot), {"at", "id", "kind", "invalidatedAt"})
-
     def test_config_only_writes_stdout(self):
-        for name in ("claude", "claude-status", "codex"):
-            fragment = json.loads(self.run_cli("config", name))
-            self.assertEqual("statusLine" in fragment, name == "claude-status")
-            hook = fragment["hooks"]["PermissionRequest"][0]["hooks"][0]
-            self.assertEqual(shlex.split(hook["command"])[:4], ["/usr/bin/python3", "-I", str(HELPER), "hook"])
+        fragment = json.loads(self.run_cli("config", "codex"))
+        self.assertEqual(set(fragment), {"hooks"})
+        self.assertEqual(set(fragment["hooks"]), {"SessionStart", "SessionEnd", "UserPromptSubmit",
+                                                   "PostToolUse", "PermissionRequest", "Stop", "Interrupt"})
+        for groups in fragment["hooks"].values():
+            hook = groups[0]["hooks"][0]
+            self.assertEqual(shlex.split(hook["command"]), ["/usr/bin/python3", "-I", str(HELPER), "hook", "codex"])
             self.assertEqual(hook["timeout"], 2)
         self.assertFalse((self.home / ".codex").exists())
         self.assertFalse((self.home / ".claude").exists())
 
-    def test_regular_file_cannot_replay_command(self):
-        lease = self.run_cli("lease").strip()
-        file = self.path / f"send-{SID}-{lease}"
-        file.write_text(json.dumps({"text":"test", "id":SID, "lease":lease, "expires":time.time()+2}))
-        file.chmod(0o600)
-        self.assertEqual(self.run_cli("receive", SID, lease), "")
+    def test_retired_commands_rejected_without_side_effects(self):
+        for args in [("hook", "claude"), ("config", "claude"), ("config", "claude-status"),
+                     ("lease",), ("receive", SID, SID), ("status",)]:
+            result = subprocess.run(["/usr/bin/python3", "-I", str(HELPER), *args], cwd=self.home,
+                                    env={"HOME": str(self.home), "PATH": "/usr/bin:/bin"},
+                                    input=json.dumps(self.record).encode(), capture_output=True, timeout=4)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertEqual(result.stdout, b"")
+            self.assertEqual(self.records(), [])
 
 
 if __name__ == "__main__":

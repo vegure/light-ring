@@ -1,7 +1,7 @@
 import Foundation
 
 public enum Provider: String, CaseIterable, Sendable, Equatable, Codable {
-    case codex, claude
+    case codex
 }
 
 public enum AgentPhase: UInt8, Sendable, Equatable, Codable {
@@ -10,7 +10,7 @@ public enum AgentPhase: UInt8, Sendable, Equatable, Codable {
 
 /// Where the phase was actually observed. Indexed threads are only a directory.
 public enum PhaseSource: String, Sendable, Equatable {
-    case example, index, shared, hook, claudeCLI, mod
+    case example, index, shared, hook
 }
 
 public struct QuotaWindow: Sendable, Equatable {
@@ -61,7 +61,7 @@ public struct AgentSession: Sendable, Equatable {
     public var updatedAt: Date
     public var quota: Quota?
     public var canSend: Bool
-    /// Local connection/mod generation. Invalidate speech drafts when it changes.
+    /// Local connection generation. Invalidate speech drafts when it changes.
     public var binding: UUID?
     /// A local reset or broken lease invalidates confirmations even if the
     /// provider's shared connection and thread identity did not change.

@@ -1,8 +1,7 @@
 import Foundation
 import Darwin
 
-/// Opt-in Hooks and Mods only write small, filtered metadata records here.
-/// Commands use a short-lived private FIFO: no transcript or spool file.
+/// Opt-in Codex Hooks publish small, filtered metadata records here.
 struct BridgeFolder: Sendable {
     private final class Lifetime: @unchecked Sendable {
         let lock = NSLock()
@@ -23,8 +22,8 @@ struct BridgeFolder: Sendable {
         lifetime.lock.withLock { lifetime.feed = UUID() }
     }
 
-    /// The bridge owns this capability, even when provider queues use separate
-    /// folder instances. Reset/stop and the irreversible operation serialize
+    /// The bridge owns this capability, even though Codex uses a separate
+    /// folder instance. Reset/stop and the irreversible operation serialize
     /// locally. The directory lock excludes a cooperating peer's takeover.
     final class DeliveryPermit: @unchecked Sendable {
         private let owner: BridgeFolder
@@ -46,7 +45,7 @@ struct BridgeFolder: Sendable {
             try owner.lifetime.lock.withLock { try validateLocked() }
         }
 
-        /// Never wait for a receiver, process exit or CLI response under either lock.
+        /// Never wait for process exit or a CLI response under either lock.
         func commit(until deadline: Deadline, _ submit: () throws -> Void) throws {
             try owner.lifetime.lock.withLock {
                 try validateLocked()
@@ -71,7 +70,7 @@ struct BridgeFolder: Sendable {
             info.st_uid == getuid() && info.st_mode & 0o077 == 0
     }
 
-    // The heartbeat also controls the Mod's capabilities. A second instance
+    // The heartbeat gates delivery. A second instance
     // must never upgrade or downgrade an active observer in another window.
     private func withOwnerLock(readOnly: Bool = false, _ operation: (URL, Bool, Bool, Int32?) throws -> Void) throws {
         let directory = open(url.path, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC)
@@ -101,7 +100,7 @@ struct BridgeFolder: Sendable {
         let time = Double(info.st_mtimespec.tv_sec) + Double(info.st_mtimespec.tv_nsec) / 1e9
         let owned = Data(data.prefix(n)) == pulseData
         let age = Date().timeIntervalSince1970 - time
-        // Match the Mod's -2 < age < 12 for our own lease. A peer's future
+        // Require -2 < age < 12 for our own lease. A peer's future
         // timestamp is still reserved: clock skew never licenses a takeover.
         try operation(file, owned, age < 12 && (!owned || age > -2), fd)
     }
@@ -162,24 +161,22 @@ struct BridgeFolder: Sendable {
 
     struct Record {
         let session: AgentSession
-        let kind: String
-        let lease: String?
-        let quotaAt: Date?
-        let invalidatedAt: Date?
-        var turn: String? = nil
-        var beganAt: Date? = nil
+        let turn: String?
+        let beganAt: Date?
     }
 
-    func records(for provider: Provider, now: Date, only sessions: Set<String>? = nil) -> [Record] {
-        guard privateDirectory, observeOnly || hasCurrentPulse(),
-              let names = try? files.contentsOfDirectory(atPath: url.path) else { return [] }
+    func records(now: Date, only sessions: Set<String>? = nil) -> [Record] {
+        guard privateDirectory, observeOnly || hasCurrentPulse() else { return [] }
+        let names: [String]
+        if let sessions {
+            names = sessions.map { "codex-hook-\($0).json" }
+        } else {
+            names = (try? files.contentsOfDirectory(atPath: url.path)) ?? []
+        }
         var rows = [Record]()
-        let allowed = sessions.map { ids in Set(ids.map { "\(provider.rawValue)-hook-\($0).json" }) }
-        for name in names.filter({ $0.hasPrefix(provider.rawValue + "-") && $0.hasSuffix(".json")
-            && (allowed?.contains($0) ?? true) }).prefix(512) {
-            if monitoring && name.hasPrefix("claude-status-") { continue }
+        for name in names.lazy.filter({ $0.hasPrefix("codex-hook-") && $0.hasSuffix(".json") }).prefix(512) {
             let file = url.appendingPathComponent(name)
-            let fd = open(file.path, O_RDONLY | O_NOFOLLOW | O_NONBLOCK)
+            let fd = open(file.path, O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC)
             guard fd >= 0 else { continue }
             defer { Darwin.close(fd) }
             var info = stat()
@@ -188,113 +185,43 @@ struct BridgeFolder: Sendable {
             var data = [UInt8](repeating: 0, count: Int(info.st_size))
             guard Darwin.read(fd, &data, data.count) == info.st_size,
                   let row = (try? JSONSerialization.jsonObject(with: Data(data))) as? Object,
-                  let id = Snapshot.uuid(row["id"]), let kind = row["kind"] as? String,
-                  ["mod", "hook", "status", "reset"].contains(kind),
-                  name == "\(provider.rawValue)-\(kind)-\(id).json",
+                  let id = Snapshot.uuid(row["id"]), row["kind"] as? String == "hook",
+                  name == "codex-hook-\(id).json",
                   let at = Snapshot.number(row["at"]) else { continue }
             let age = now.timeIntervalSince1970 - at
             if age > 3600 {
                 if !observeOnly { try? files.removeItem(at: file) }
                 continue
             }
-            guard age >= -2, age <= 600 else { continue }
-            let cleared = Snapshot.number(row["invalidatedAt"]).flatMap { time -> Date? in
-                guard provider == .claude, time <= at + 2 else { return nil }
-                return Date(timeIntervalSince1970: time)
-            }
-            let active = (observeOnly || at >= connectedAt.timeIntervalSince1970) &&
-                age <= (kind == "mod" ? 8 : kind == "hook" ? 45 : 600)
-            // The login boundary must outlive the short Mod liveness lease.
-            if !active || kind == "reset" {
-                if let cleared {
-                    let tombstone = AgentSession(id: id, provider: provider, label: "", phase: .unknown)
-                    rows.append(Record(session: tombstone, kind: "reset", lease: nil,
-                                       quotaAt: nil, invalidatedAt: cleared))
-                }
-                continue
-            }
+            guard (-2...45).contains(age), observeOnly || at >= connectedAt.timeIntervalSince1970 else { continue }
             let date = Date(timeIntervalSince1970: at)
-            let turn = provider == .codex ? Snapshot.uuid(row["turn"]) : nil
+            let turn = Snapshot.uuid(row["turn"])
             let began = Snapshot.number(row["beganAt"]).flatMap { start -> Date? in
                 guard turn != nil, start > 0, start <= at else { return nil }
                 return Date(timeIntervalSince1970: start)
             }
-            let lease: String?
-            var phase = AgentPhase.unknown
-            if kind == "mod", provider == .claude {
-                lease = Snapshot.uuid(row["lease"])
-                phase = Snapshot.claudePhase(row)
-            } else {
-                lease = nil
-                if kind == "hook" {
-                    switch row["event"] as? String {
-                    case "SessionStart": phase = .idle
-                    case "Stop": phase = provider == .codex ? .success : .idle
-                    case "StopFailure": phase = .failed
-                    case "Interrupt": phase = .stopped
-                    case "UserPromptSubmit", "PreToolUse", "PostToolUse": phase = .running
-                    case "PermissionRequest": phase = .approval
-                    default: continue
-                    }
-                    // A turn ending is a short indication, never a permanent
-                    // state or an assertion that the user's task was correct.
-                    if provider == .codex, [.stopped, .success, .failed].contains(phase),
-                       age > 8 || began.map({ observeOnly || $0 >= connectedAt }) != true {
-                        phase = .idle
-                    }
-                }
+            var phase: AgentPhase
+            switch row["event"] as? String {
+            case "SessionStart": phase = .idle
+            case "Stop": phase = .success
+            case "StopFailure": phase = .failed
+            case "Interrupt": phase = .stopped
+            case "UserPromptSubmit", "PreToolUse", "PostToolUse": phase = .running
+            case "PermissionRequest": phase = .approval
+            default: continue
             }
-            let observed = Snapshot.number(row["quotaAt"]).flatMap { time -> Date? in
-                guard !monitoring, provider == .claude, kind != "hook", time > 0, time <= at + 2,
-                      let windows = row["rate_limits"] as? Object,
-                      windows["five_hour"] != nil || windows["seven_day"] != nil else { return nil }
-                return Date(timeIntervalSince1970: time)
+            // Display only recent, tagged endings observed during this connection.
+            if [.stopped, .success, .failed].contains(phase),
+               age > 8 || began.map({ observeOnly || $0 >= connectedAt }) != true {
+                phase = .idle
             }
-            let quota = monitoring ? nil : observed.flatMap { Snapshot.quota(row, provider: .claude, observed: $0, now: now) }
-            let permitted = (row["canSend"] as? NSNumber).map {
-                CFGetTypeID($0) == CFBooleanGetTypeID() && $0.boolValue
-            } ?? false
-            var session = AgentSession(id: id, provider: provider,
-                                       label: Snapshot.label(row["folder"], fallback: provider.rawValue.capitalized),
-                                       phase: phase, updatedAt: date, quota: quota,
-                                       canSend: allowsDelivery && lease != nil && phase == .idle && permitted)
-            session.source = kind == "mod" ? .mod : .hook
-            rows.append(Record(session: session, kind: kind, lease: lease,
-                               quotaAt: observed, invalidatedAt: cleared,
-                               turn: turn, beganAt: began))
+            // Hook metadata never grants delivery or supplies account limits.
+            var session = AgentSession(id: id, provider: .codex,
+                                       label: Snapshot.label(row["folder"], fallback: "Codex"),
+                                       phase: phase, updatedAt: date)
+            session.source = .hook
+            rows.append(Record(session: session, turn: turn, beganAt: began))
         }
         return rows.sorted { $0.session.updatedAt > $1.session.updatedAt }
-    }
-
-    func deliver(_ text: String, id: String, lease: String, deadline: Deadline, permit: DeliveryPermit) throws {
-        guard allowsDelivery, privateDirectory, Snapshot.uuid(id) == id,
-              Snapshot.uuid(lease) == lease else { throw BridgeError.expired }
-        let path = url.appendingPathComponent("send-\(id)-\(lease)").path
-        guard mkfifo(path, 0o600) == 0 else { throw BridgeError.unavailable }
-        defer { unlink(path) }
-        while true {
-            try deadline.check()
-            try permit.check()
-            let fd = open(path, O_WRONLY | O_NONBLOCK | O_NOFOLLOW)
-            if fd == -1 {
-                if errno != ENXIO { throw BridgeError.unavailable }
-                usleep(40_000)
-                continue
-            }
-            defer { Darwin.close(fd) }
-            var info = stat()
-            guard fstat(fd, &info) == 0, info.st_mode & S_IFMT == S_IFIFO, info.st_uid == getuid(),
-                  fcntl(fd, F_SETNOSIGPIPE, 1) != -1 else { throw BridgeError.unavailable }
-            try deadline.check()
-            let payload = try JSONSerialization.data(withJSONObject: [
-                "id": id, "lease": lease, "text": text, "expires": Date().timeIntervalSince1970 + 3
-            ])
-            guard payload.count <= 4096 else { throw BridgeError.rejected }
-            try permit.commit(until: deadline) {
-                let count = payload.withUnsafeBytes { Darwin.write(fd, $0.baseAddress!, $0.count) }
-                if count != payload.count { throw BridgeError.unknownDelivery }
-            }
-            return
-        }
     }
 }

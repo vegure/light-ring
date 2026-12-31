@@ -190,7 +190,7 @@ final class CodexRPC {
         }
         _ = takeLimits()
         let date = Date()
-        return Snapshot.quota(result, provider: .codex, observed: date, now: date)
+        return Snapshot.quota(result, observed: date, now: date)
     }
 
     func request(_ method: String, _ params: Object?, _ deadline: Deadline) throws -> Object {

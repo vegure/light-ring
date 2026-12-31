@@ -22,7 +22,7 @@
     "components/agent/CMakeLists.txt": "b465c818e2883563d2b63e011c28eee8495f0a1228ad39cb25bada197160daa0",
     "components/agent/include/lr/agent.h": "45c3f78ce26d7b5957600960ecd0c8ec1e24cf7c97e832af56b337a767e86737",
     "components/agent/include/lr/controller.h": "4add8f62bb8c0a9c4341ed4eae6ad2069d837687984c9bad1719036ed0bf6d65",
-    "components/agent/src/agent.c": "8cdff0cc1c06421c971c2d6bd543ea566d868b55ce9984f6ab5557bc22472bfa",
+    "components/agent/src/agent.c": "3ed71b25b6039dacc170b368920cf7266bf82376b73329bd6fc6f56d240ba2da",
     "components/agent/src/controller.c": "0070dfa6192a0d7b2534539af8f7553633631e3d80f1fe58783b4b265c36292f",
     "components/core/CMakeLists.txt": "dbf1c4b0fe885e4faa7272743c58398ff2e79f36aa197c896886109de583aab8",
     "components/core/include/lr/app.h": "be0cfb254694b225d93494500a5c661a727c86b0bcfaec9a0c816f42ced78cfc",
@@ -61,7 +61,7 @@
     "bootloader/bootloader.bin": "a43e121d20d854017507dbd44ad9404b46d73fd813a1540673f9bf0e0f3cceaa",
     "flash_args": "d742830020960543199029b73694f9b496f8f30952f302518be9793cadc15a9e",
     "flasher_args.json": "914102fb5b9d820ce03e7ef18765e67d16425c6337a45b8930004c2795e2ffa5",
-    "light_ring_agent.bin": "ff1d57277f3fcab512d5fe3ad49c0d086848d4c28a9c8534c96f9f639be85ff5",
+    "light_ring_agent.bin": "f99ec551357708c75ea34f5209f240bac3deec59c96206576c15217bf85a3a54",
     "partition_table/partition-table.bin": "5295e8c42d6fb5f95e4e8a185932c6191d27cfc5078322475347e40e71af815a"
   },
   "status": "PASS",
@@ -78,5 +78,5 @@
     "xtensa-esp32s3-elf-gcc": "xtensa-esp-elf-gcc (crosstool-NG esp-15.2.0_20251204) 15.2.0"
   },
   "version": "v0.7.0",
-  "zip_sha256": "f97f9b4b84bd5e20ce20bb1dd2a387342d385fb4562a05efce1aa8e457f18ea0"
+  "zip_sha256": "dda09667e84c44d8e165abf0b22ef31f94528ed494122f45185c43820721135b"
 }

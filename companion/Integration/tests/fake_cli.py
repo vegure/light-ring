@@ -1,5 +1,5 @@
 #!/usr/bin/python3 -I
-"""Synthetic Codex/Claude executables. Used only from per-test temporary copies."""
+"""Synthetic Codex executable. Used only from per-test temporary copies."""
 import base64
 import hashlib
 import json
@@ -40,30 +40,6 @@ if argv[0] == "queue":
     assert argv[:3] == ["queue", "--thread", one] and argv[3] == "--message" and len(argv) == 5
     (base / "delivery").write_text(argv[-1])
     sys.exit(0)
-if argv[0] == "agents":
-    assert argv == ["agents", "--json", "--all"]
-    count("claude")
-    if mode("slow-other"):
-        # The panel must process the injected event before the test releases
-        # this client. Leave a bounded escape path if the assertion fails.
-        import select
-        gate = os.open(base / "slow-other", os.O_RDWR)
-        try:
-            if not select.select([gate], [], [], 2.9)[0] or os.read(gate, 1) != b"x":
-                sys.exit(1)
-        finally:
-            os.close(gate)
-        count("other-finished")
-    print(json.dumps([
-        {"cwd": "/" + private + "/desk", "name": private, "sessionId": one,
-         "kind": "interactive", "status": "idle", "startedAt": 1000, "pid": 22},
-        {"cwd": "/projects/b", "name": private, "sessionId": two,
-         "kind": "background", "state": "blocked", "status": "waiting",
-         "waitingFor": "permission prompt", "startedAt": 1000, "pid": 21},
-        {"id": "inactive", "state": "done", "startedAt": 0}
-    ]))
-    sys.exit(0)
-
 assert argv[0] == "app-server"
 shared = argv[1] == "proxy"
 if mode("track-startup"):

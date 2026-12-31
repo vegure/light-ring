@@ -87,7 +87,7 @@ output(last[1:] + packet(method='account/updated', params={})
 """#
 
 private final class EventLog: @unchecked Sendable {
-    let queue = SerialCLI(.codex).ioQueue
+    let queue = SerialCLI().ioQueue
     let advanced = DispatchSemaphore(value: 0)
     // Accessed exclusively on queue.
     var entries: [String] = []

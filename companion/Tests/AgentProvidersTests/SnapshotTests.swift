@@ -31,24 +31,18 @@ struct SnapshotTests {
         #expect(Snapshot.codexPhase(["type":"active","activeFlags":["notRecognized"]]) == .unknown)
         #expect(Snapshot.codexPhase(["type":"notLoaded"]) == .unknown)
         #expect(Snapshot.codexPhase(["type":"systemError"]) == .failed)
-        #expect(Snapshot.claudePhase(["status":"waiting", "waitingFor":"input needed"]) == .waitingUser)
-        #expect(Snapshot.claudePhase(["state":"blocked","status":"waiting","waitingFor":"sandbox request"]) == .approval)
-        #expect(Snapshot.claudePhase(["state":"working","status":"idle"]) == .running)
-        #expect(Snapshot.claudePhase(["state":"failed"]) == .failed)
-        #expect(Snapshot.claudePhase(["state":"stopped"]) == .stopped)
-        #expect(Snapshot.claudePhase(["state":"done"]) == .idle)
-        #expect(Snapshot.claudePhase([:]) == .unknown)
     }
 
     @Test func neverUsesNamesOrPathsAsTheTarget() {
-        #expect(Snapshot.claude(["cwd":"/test", "name":"private"], now: now) == nil)
-        let session = Snapshot.claude(["name":"private", "startedAt": 4_000, "pid": 20, "cwd":"/secret/safe"],
-                                       now: now)
-        #expect(session?.id == "proc-20-4000")
+        #expect(Snapshot.codex(["cwd":"/test", "name":"private"], now: now, shared: true) == nil)
+        let id = UUID().uuidString.lowercased()
+        let session = Snapshot.codex(["id": id, "name":"private", "cwd":"/secret/safe"],
+                                     now: now, shared: false)
+        #expect(session?.id == id)
         #expect(session?.label == "safe")
         #expect(session?.canSend == false)
         #expect(Snapshot.uuid("../../foo") == nil)
-        #expect(Snapshot.claude(["id":"../unsafe"], now: now) == nil)
+        #expect(Snapshot.codex(["id":"../unsafe"], now: now, shared: true) == nil)
     }
 
     @Test func codexUsesOnlyGlobalActualWindows() {
@@ -56,34 +50,33 @@ struct SnapshotTests {
         let standard = ["primary":["usedPercent": 50, "windowDurationMins": 10080, "resetsAt": 2100],
                         "secondary":["usedPercent":25, "windowDurationMins":15]]
         let q = Snapshot.quota(["rateLimitsByLimitId":["codex":standard, "other":other], "rateLimits":other],
-                               provider:.codex, observed:now, now:now)
+                               observed:now, now:now)
         #expect(q?.short == QuotaWindow(remaining:75, minutes:15))
         #expect(q?.weekly == QuotaWindow(remaining:50, resetsAt:Date(timeIntervalSince1970:2100), minutes:10080))
         #expect(Snapshot.quota(["rateLimitsByLimitId":["other":other],"rateLimits":other],
-                               provider:.codex, observed:now, now:now) == nil)
+                               observed:now, now:now) == nil)
         #expect(Snapshot.quota(["rateLimits":["limitId":"other","primary":["usedPercent":50]]],
-                               provider:.codex, observed:now, now:now) == nil)
+                               observed:now, now:now) == nil)
         #expect(Snapshot.quota(["rateLimits":["secondary":["usedPercent":10]]],
-                               provider:.codex, observed:now, now:now) == nil)
+                               observed:now, now:now) == nil)
     }
 
     @Test func absentExpiredAndInvalidAreDifferentFromZero() {
-        let q = Snapshot.quota(["rate_limits":["five_hour":["used_percentage":100],
-                                                 "seven_day":["used_percentage":10,"resets_at":1000]]],
-                               provider:.claude, observed:now, now:now)
-        #expect(q?.short == QuotaWindow(remaining:0,minutes:300))
+        let q = Snapshot.quota(["rateLimits":[
+            "primary":["usedPercent":100, "windowDurationMins":300],
+            "secondary":["usedPercent":10, "windowDurationMins":10080, "resetsAt":1000]
+        ]], observed:now, now:now)
+        #expect(q?.short == QuotaWindow(remaining:0, minutes:300))
         #expect(q?.weekly == nil)
-        #expect(Snapshot.quota(["rate_limits":["spend_limit":["used_percentage":5]]],
-                               provider:.claude, observed:now, now:now) == nil)
-        let fixture = ["rate_limits":["seven_day":["used_percentage":24.6]]]
-        #expect(Snapshot.quota(fixture, provider:.claude, observed:now, now:now)?.weekly?.remaining == 75)
-        #expect(Snapshot.quota(fixture, provider:.claude, observed:now.addingTimeInterval(-601), now:now) == nil)
-        for n:Any in [true, -1, 101, Double.nan, Double.infinity, "40", NSNull()] {
-            #expect(Snapshot.quota(["rate_limits":["five_hour":["used_percentage":n]]],
-                                   provider:.claude, observed:now, now:now) == nil)
+        let fixture: Object = ["rateLimits":["secondary":["usedPercent":24.6, "windowDurationMins":10080]]]
+        #expect(Snapshot.quota(fixture, observed:now - 89, now:now)?.weekly?.remaining == 75)
+        #expect(Snapshot.quota(fixture, observed:now - 90, now:now) == nil)
+        #expect(Snapshot.quota(fixture, observed:now + 3, now:now) == nil)
+        for n: Any in [true, -1, 101, Double.nan, Double.infinity, "40", NSNull()] {
+            #expect(Snapshot.quota(["rateLimits":["primary":["usedPercent":n]]], observed:now, now:now) == nil)
         }
-        #expect(Snapshot.quota(["rate_limits":["five_hour":["used_percentage":0,"resets_at":1_900_000_000_000]]],
-                               provider:.claude, observed:now, now:now) == nil)
+        #expect(Snapshot.quota(["rateLimits":["primary":["usedPercent":0, "resetsAt":1_900_000_000_000]]],
+                               observed:now, now:now) == nil)
     }
 
     @Test func subPercentRemaindersDoNotReportExhaustionOrFullAllowance() {
@@ -92,14 +85,9 @@ struct SnapshotTests {
             (99, 1, nil), (99.8, 1, .underOne), (100, 0, nil)
         ]
         for (used, encoded, detail) in cases {
-            let a = Snapshot.quota(["rate_limits":["five_hour":["used_percentage":used]]],
-                                   provider:.claude, observed:now, now:now)
-            let b = Snapshot.quota(["rateLimits":["primary":["usedPercent":used]]],
-                                   provider:.codex, observed:now, now:now)
-            for q in [a, b] {
-                #expect(q?.short?.remaining == encoded)
-                #expect(q?.short?.boundary == detail)
-            }
+            let q = Snapshot.quota(["rateLimits":["primary":["usedPercent":used]]], observed:now, now:now)
+            #expect(q?.short?.remaining == encoded)
+            #expect(q?.short?.boundary == detail)
         }
     }
 

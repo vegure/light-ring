@@ -57,7 +57,7 @@ private struct Sidebar: View {
                 if !live && model.live { model.disconnect() }
             })) {
                 Text("离线示例").tag(false)
-                Text("本机 Agent").tag(true)
+                Text("本机 Codex").tag(true)
             }.pickerStyle(.segmented).labelsHidden().disabled(model.sending)
             HStack {
                 Text("会话  /  \(model.shelf.sessions.count)" + (model.monitorOnly ? "  ·  只读" : "")).smallLabel()
@@ -69,7 +69,7 @@ private struct Sidebar: View {
             ScrollView {
                 VStack(spacing: 6) {
                     if model.shelf.sessions.isEmpty {
-                        Text("在电脑上打开 Codex 或 Claude Code，然后查看接入状态。")
+                        Text("在电脑上打开 Codex，然后查看接入状态。")
                             .foregroundStyle(Ink.dim).font(.callout).frame(maxWidth: .infinity, alignment: .leading)
                     }
                     ForEach(model.shelf.sessions, id: \.key) { session in
@@ -163,13 +163,11 @@ private struct QuotaCard: View {
             } label: {
                 HStack {
                     Image(systemName: model.showingQuota ? "arrow.uturn.backward" : "gauge.with.dots.needle.50percent")
-                    Text(model.monitorOnly && model.selected?.provider == .claude ? "仅同步状态" :
-                         model.requesting ? "正在读取…" : (model.showingQuota ? "返回会话状态" : "查询并点亮额度"))
+                    Text(model.requesting ? "正在读取…" : (model.showingQuota ? "返回会话状态" : "查询并点亮额度"))
                 }.frame(maxWidth: .infinity).frame(height: 29)
                 .background(RoundedRectangle(cornerRadius: 9).fill(Ink.mint.opacity(0.12))).foregroundStyle(Ink.mint)
             }.buttonStyle(.plain).keyboardShortcut("k")
-                .disabled(model.selected == nil || model.requesting || model.onAir ||
-                          (model.monitorOnly && model.selected?.provider == .claude))
+                .disabled(model.selected == nil || model.requesting || model.onAir)
         }.surface()
     }
 }

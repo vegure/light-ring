@@ -25,14 +25,12 @@ public extension PhaseSource {
         case .index: return "仅有索引"
         case .shared: return "共享服务"
         case .hook: return "Hooks"
-        case .claudeCLI: return "Claude CLI"
-        case .mod: return "Claude Mod"
         }
     }
 }
 
 public extension Provider {
-    var title: String { self == .codex ? "Codex" : "Claude Code" }
+    var title: String { "Codex" }
 }
 
 public extension AgentPhase {
@@ -51,8 +49,7 @@ public extension AgentPhase {
     }
 }
 
-// Keep the most recent observation and its original timestamp. A poll of a
-// cached status line must never renew the age or imply a 100% reset.
+// Keep the original observation date when showing a cached quota window.
 public extension Quota {
     func valid(at now: Date) -> Quota? {
         let age = now.timeIntervalSince(observedAt)
@@ -133,7 +130,7 @@ public struct SessionShelf {
             let left = old[$0.key] ?? Int.max, right = old[$1.key] ?? Int.max
             if left != right { return left < right }
             if ($0.phase == .unknown) != ($1.phase == .unknown) { return $0.phase != .unknown }
-            return ($0.provider == .codex ? 0 : 1, $0.id) < ($1.provider == .codex ? 0 : 1, $1.id)
+            return $0.id < $1.id
         }
         // Never redirect a user command to the first available session.
         if let previous, selected == nil || previous.feedGeneration != selected?.feedGeneration ||

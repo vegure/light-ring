@@ -1,10 +1,10 @@
 import Darwin
 import Foundation
 
-/// Hooks and Mods publish by atomic replacement. Watch their directory, not
+/// Codex Hooks publish by atomic replacement. Watch their directory, not
 /// individual inodes. An observer heartbeat is never itself a provider event.
 final class BridgeDirectory: @unchecked Sendable {
-    enum Change: Sendable { case provider(Provider), detached }
+    enum Change: Sendable { case hooks, detached }
 
     private struct Stamp: Equatable {
         let inode: ino_t
@@ -15,14 +15,12 @@ final class BridgeDirectory: @unchecked Sendable {
     private let source: DispatchSourceFileSystemObject
     private let root: URL
     private let targets: Set<String>?
-    private let monitoring: Bool
     private let send: @Sendable (Change) -> Void
     // Used only on the dispatch source's serial queue after activation.
     private var files = [String: Stamp]()
 
     init?(_ folder: BridgeFolder, targets: Set<String>?, send: @escaping @Sendable (Change) -> Void) {
         root = folder.url
-        monitoring = folder.monitoring
         self.targets = targets.map { Set($0.map { "codex-hook-\($0).json" }) }
         self.send = send
         let fd = open(root.path, O_EVTONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC)
@@ -54,10 +52,7 @@ final class BridgeDirectory: @unchecked Sendable {
     private func scan() -> [String: Stamp] {
         let names = targets.map(Array.init) ?? ((try? FileManager.default.contentsOfDirectory(atPath: root.path)) ?? [])
         var result = [String: Stamp]()
-        for name in names where name.hasSuffix(".json") {
-            guard name.hasPrefix("codex-hook-") || name.hasPrefix("claude-mod-") ||
-                name.hasPrefix("claude-hook-") || name.hasPrefix("claude-reset-") ||
-                (!monitoring && name.hasPrefix("claude-status-")) else { continue }
+        for name in names where name.hasPrefix("codex-hook-") && name.hasSuffix(".json") {
             var s = stat()
             guard lstat(root.appendingPathComponent(name).path, &s) == 0, s.st_uid == getuid(),
                   s.st_mode & S_IFMT == S_IFREG, s.st_size <= 4096 else { continue }
@@ -76,13 +71,7 @@ final class BridgeDirectory: @unchecked Sendable {
         }
         let current = scan()
         guard current != files else { return }
-        let prior = files
         files = current
-        let names = Set(prior.keys).union(current.keys)
-        for provider in Provider.allCases where names.contains(where: {
-            $0.hasPrefix(provider.rawValue + "-") && current[$0] != prior[$0]
-        }) {
-            send(.provider(provider))
-        }
+        send(.hooks)
     }
 }

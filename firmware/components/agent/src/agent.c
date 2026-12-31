@@ -22,7 +22,8 @@ static bool percentage(uint8_t n)
 
 bool lr_agent_decode(const uint8_t *p, size_t len, lr_agent_frame *out)
 {
-    if (!out || !p || len != LR_AGENT_LEN || p[0] != 1 || p[1] > 2 ||
+    /* Status source 0 is neutral, 1 is Codex. Retired source IDs never alias Codex. */
+    if (!out || !p || len != LR_AGENT_LEN || p[0] != 1 || p[1] > 1 ||
         p[2] > LR_AGENT_STOPPED || (p[3] & 0xf0) || !percentage(p[14]) ||
         !percentage(p[15]) || p[16] > 100 || p[17] || p[18] || p[19]) return false;
     lr_agent_frame f = {

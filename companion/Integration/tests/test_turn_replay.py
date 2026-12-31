@@ -38,6 +38,13 @@ def check(home, address, regress=False):
                PATH="/usr/bin:/bin", LANG="en_US.UTF-8")
     pulse = home / "Library/Application Support/LightRing/Bridge-v1/active"
     lines = queue.Queue()
+    if not regress:
+        # Retired modes must fail before the GUI or any provider starts.
+        for args in [("claude",), ("project",), ("combined", address)]:
+            r = subprocess.run([APP / "MacOS/LightRing", "--verify-live", *args], cwd=home, env=env,
+                               stdin=subprocess.DEVNULL, capture_output=True, timeout=6)
+            require(r.returncode == 64 and not pulse.exists() and not (cli / "starts").exists(),
+                    "Retired observer mode started an integration")
 
     def wait_for(expected):
         if expected.startswith(("turns A ", "turns B ")):
@@ -51,12 +58,12 @@ def check(home, address, regress=False):
     def verify_counts():
         line = lines.get(timeout=10)
         match = re.fullmatch(r"LightRing · turns events service=(\d+) files=(\d+) reads=(\d+) "
-                             r"maintenance=(\d+) presence=(\d+) otherCLI=0", line or "")
+                             r"maintenance=(\d+) presence=(\d+)", line or "")
         require(match and int(match[1]) >= 5 and int(match[2]) >= 2, "Missing event wakeups")
 
     def emit(sid, event):
         row = dict(session_id=sid, turn_id="fixture-" + sid, hook_event_name=event)
-        helper = APP / "Resources/ClaudeMod/bridge.py"
+        helper = APP / "Resources/Codex/bridge.py"
         r = subprocess.run(["/usr/bin/python3", "-I", "-B", helper, "hook", "codex"],
                            cwd=home, env=env, input=json.dumps(row).encode(), capture_output=True,
                            timeout=6, check=True)

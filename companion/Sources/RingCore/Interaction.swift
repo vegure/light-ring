@@ -108,7 +108,7 @@ public enum Examples {
         return [
             AgentSession(id: "example-a1c307", provider: .codex, label: "LightRing", phase: .running,
                          updatedAt: now, quota: sample(75, 50)),
-            AgentSession(id: "example-b472e6", provider: .claude, label: "Firmware", phase: .waitingUser,
+            AgentSession(id: "example-b472e6", provider: .codex, label: "Firmware", phase: .waitingUser,
                          updatedAt: now, quota: sample(67, 33)),
             AgentSession(id: "example-c8b103", provider: .codex, label: "Assembly", phase: .idle,
                          updatedAt: now, quota: sample(75, 50))
