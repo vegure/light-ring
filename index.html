@@ -1,78 +1,90 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#081622">
-<title>Light Ring v0.7.0 · Codex 桌面光环</title>
-<meta name="description" content="用 Mac 虚拟光环跟踪 Codex 会话、审批和额度。下载 Companion 和 ESP32-S3 固件，查看四层 PCB、三维装配、温升、光效与算力仿真，核对嘉立创五套打样预算和制造文件。">
-<meta property="og:title" content="Light Ring v0.7.0 · Codex 桌面光环">
-<meta property="og:image" content="https://vegure.github.io/light-ring/companion/v0.7.0/companion.png">
-<meta property="og:type" content="website">
-<link rel="icon" href="mark610.svg" type="image/svg+xml">
-<link rel="stylesheet" href="ring610.css?rev=agent1">
-<script defer src="ringData610.js?rev=voice1"></script>
-<script defer src="temperatures610.js"></script>
-<script defer src="ring610.js?rev=agent1"></script>
-<link rel="stylesheet" href="companion/v0.7.0/companion.css">
-<script defer src="companion/v0.7.0/companion.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#081622">
+  <title>Light Ring · 掌上互动光环</title>
+  <meta name="description" content="体验氛围灯、音乐律动、水平提示、转盘和指南针。下载 Light Ring 基础固件，自己改灯效，查看三维装配、打样预算和仿真。">
+  <meta property="og:title" content="Light Ring · 掌上互动光环">
+  <meta property="og:image" content="https://vegure.github.io/light-ring/media/cover-v0.6.10.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="mark610.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="ring610.css?rev=agent1">
+  <link rel="stylesheet" href="companion/v0.7.0/companion.css?rev=3">
+  <script defer src="companion/v0.7.0/companion.js?rev=3"></script>
+  <script defer src="ringData610.js?rev=voice1"></script>
+  <script defer src="temperatures610.js"></script>
+  <script defer src="ring610.js?rev=agent1"></script>
 </head>
 <body>
-<a class="skip" href="#companion">跳到桌面光环</a>
+<a class="skip" href="#playground">跳到五种玩法</a>
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#companion" aria-label="Light Ring 首页"><img width="32" height="32" alt="" src="mark610.svg">Light Ring <small>v0.7.0</small></a>
-    <nav aria-label="章节"><a href="#companion">桌面</a><a href="#product">影片</a><a href="#pcb">主板</a><a href="#structure">结构</a><a href="#quote">报价</a><a href="#thermal">温升</a><a href="#optics">光效</a><a href="#compute">算力</a><a href="#downloads">文件</a></nav>
-    <a class="top-cta" href="v0.6.10/">三维装配 <span aria-hidden="true">↗</span></a>
+    <a class="brand" href="#playground" aria-label="Light Ring 首页"><img width="32" height="32" alt="" src="mark610.svg">Light Ring</a>
+    <nav aria-label="章节">
+      <a href="#playground">五种玩法</a>
+      <a href="#start">操作</a>
+      <a href="#how">原理</a>
+      <a href="#diy">软件 DIY</a>
+      <a href="#extras">扩展</a>
+      <a href="#engineering">工程资料</a>
+    </nav>
+    <a class="top-cta" href="https://github.com/vegure/light-ring">GitHub <span aria-hidden="true">↗</span></a>
   </div>
 </header>
 <main>
-<section id="companion" class="night" aria-labelledby="companion-title">
-  <div class="wrap">
-    <div class="companion-copy">
-      <a class="companion-release" href="https://github.com/vegure/light-ring/releases/tag/v0.7.0" aria-label="查看 Mac Companion v0.7.0 发布说明与校验文件">
-        Mac Companion <span>v0.7.0 ↗</span>
-      </a>
-      <h1 id="companion-title">一眼看懂<br><span>Codex</span> 的状态</h1>
-      <p class="companion-lead">蓝光旋转，任务正在执行。橙灯双闪，等待你审批。打开 Mac 虚拟光环，单击切换会话，双击查额度，按住说话。</p>
-      <div class="companion-downloads">
-        <a class="fill" href="https://github.com/vegure/light-ring/releases/download/v0.7.0/LightRing-v0.7.0-macOS-arm64-codex.zip">
-          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M10 2v11m-4-4 4 4 4-4M2.5 13v3a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-3"/>
-          </svg>
-          下载 Mac 版
-        </a>
-        <a class="fill" href="https://github.com/vegure/light-ring/releases/download/v0.7.0/LightRing-v0.7.0-firmware-agent.zip">下载 ESP32-S3 固件</a>
-      </div>
-      <div class="companion-notes">
-        <p>Apple Silicon · macOS 14+<br>应用为本地临时签名，未经苹果公证。<a href="https://github.com/vegure/light-ring/tree/v0.7.0/companion#先用虚拟环">从源码构建</a></p>
-        <p>v0.6.10 主板需配 <a href="https://github.com/vegure/light-ring/tree/v0.7.0/hardware/antenna-v0.7.0">RF1 外接天线</a>。<a href="https://github.com/vegure/light-ring/tree/v0.7.0/firmware/agent">固件</a>待上板验证。</p>
+<section id="playground" class="night" aria-labelledby="ring-title">
+  <div class="wrap pair">
+    <div>
+      <h1 id="ring-title">三圈光，<br>五种玩法</h1>
+      <p class="lead">摇一摇，彩虹就变成呼吸灯。<br>放一首歌，看灯光从内圈向外跳动。</p>
+      <p>76 颗彩灯装进直径 84 毫米的光环。按一下中心键，还能切换到水平提示、转盘和指南针。五种玩法都能离线使用。</p>
+      <div class="launch">
+        <a class="fill" href="#product">看 58 秒演示</a>
+        <a href="#diy">改灯效，下载固件</a>
       </div>
     </div>
-    <figure aria-label="Mac 应用离线示例">
-      <div id="companion-preview">
-        <a id="companion-task" href="companion/v0.7.0/companion.png">
-          <img width="2060" height="1420" src="companion/v0.7.0/companion.png" fetchpriority="high" alt="放大离线示例。Codex 正在执行任务，外圈亮起三分之二的蓝灯，中圈显示进度动画。">
-        </a>
-        <a id="companion-quota" href="companion/v0.7.0/quota.png" hidden>
-          <img width="2060" height="1420" src="companion/v0.7.0/quota.png" fetchpriority="low" alt="放大离线示例。外圈青灯显示 5 小时额度剩余 75%，中圈紫灯显示 7 天额度剩余 50%。">
-        </a>
+    <figure class="demo" aria-label="五种基础玩法的模拟灯效">
+      <noscript><img src="media/cover-v0.6.10.jpg" alt="掌上光环的三圈彩虹灯光"></noscript>
+      <div id="lights" data-mode="ambient" hidden>
+        <div class="outer"></div><div class="middle"></div><div class="inner"></div>
+        <button type="button" aria-label="中心键，切换到下一种玩法"><img src="mark610.svg" width="48" height="48" alt=""></button>
       </div>
       <figcaption>
-        <div class="companion-views" role="group" aria-label="切换离线示例" hidden>
-          <button type="button" aria-pressed="true" aria-controls="companion-task">任务执行</button>
-          <button type="button" aria-pressed="false" aria-controls="companion-quota">会员额度</button>
+        <div class="switch" role="group" aria-label="选择玩法" hidden>
+          <button type="button" aria-pressed="true" data-mode="ambient">氛围灯</button>
+          <button type="button" aria-pressed="false" data-mode="sound">音乐律动</button>
+          <button type="button" aria-pressed="false" data-mode="level">水平提示</button>
+          <button type="button" aria-pressed="false" data-mode="spin">转盘</button>
+          <button type="button" aria-pressed="false" data-mode="compass">指南针</button>
         </div>
-        <noscript><a href="companion/v0.7.0/quota.png">查看会员额度示例</a></noscript>
-        <span role="status">离线示例 · 已通过 8 / 12 项测试</span>
+        <p role="status">点一下模拟光环的中心键，试试下一种玩法。</p>
       </figcaption>
     </figure>
   </div>
 </section>
-<section id="product" class="night hero" aria-labelledby="film-label">
+
+<section id="start" class="night" aria-labelledby="start-title">
+  <div class="wrap pair">
+    <div>
+      <h2 id="start-title">用中心键切换玩法</h2>
+      <dl class="controls">
+        <div><dt>长按</dt><dd>按住 1.5 秒开机，开机后长按 1.5 秒再松开即可关机。</dd></div>
+        <div><dt>单击</dt><dd>依次切换氛围灯、音乐律动、水平提示、转盘和指南针。</dd></div>
+        <div><dt>双击</dt><dd>电池供电且温度允许时，切换低亮、中亮和临时高亮。</dd></div>
+        <div><dt>翻面</dt><dd>灯面朝下 1 秒，灯光熄灭。</dd></div>
+      </dl>
+      <p class="small">以上为基础版操作。网页与影片模拟灯效，首件尚未上板验证。</p>
+      <div class="links">
+        <a href="https://github.com/vegure/light-ring/tree/main/firmware#操作">全部按键与校准说明</a>
+        <a href="#how">看看内部结构</a>
+      </div>
+    </div>
+    <section id="product" class="night hero" aria-labelledby="film-label">
   <h2 id="film-label" class="sr">Light Ring 掌上互动光环，三圈光，五种玩法</h2>
   <div class="wrap">
-    <div class="film-index"><span>v0.6.10 宣传片</span><a id="agent-entry" href="#agent">Agent 状态同步 · 40 秒概念片 <span aria-hidden="true">↓</span></a></div>
+    <div class="film-index"><span>v0.6.10 渲染演示</span><a id="agent-entry" href="#voice">看英语问答 · 10 秒</a></div>
     <div class="stage" id="voice">
       <video id="film" aria-label="Light Ring v0.6.10 横版宣传片" aria-describedby="voice-note" controls playsinline preload="none" poster="media/cover-v0.6.10.jpg" width="1920" height="1080">
         <source src="media/promo-v0.6.10-voice.mp4" type="video/mp4">
@@ -93,18 +105,139 @@
     </div>
     <p id="film-status" role="status"></p>
     <p id="voice-note"><a href="media/voice-v0.6.10.mp4">英语问答短片 · 10 秒</a>　约 363 KB · 中英对照<br>
-      <strong>v0.6.10 独立语音演示</strong>　录音、等待和播放的灯效由真实固件逻辑模拟。英语对话使用合成语音，等待时间已压缩，未进行实机联网录制。</p>
+      片中英语对白由语音合成，等待时间已压缩。v0.6.10 独立语音方案需另配扬声器、天线、语音固件和语音网关。</p>
     <noscript><a href="media/promo-v0.6.10-voice.mp4#t=44">从第 44 秒观看英语示例 ↗</a></noscript>
   </div>
 </section>
-<section class="wrap intro">
-  <div><p class="eyebrow">Light Ring　/　设计样机</p><h2>把声音与姿态，<br>变成三圈流动的光。</h2></div>
-  <div><p class="lead">在桌上铺开彩虹，让节拍推着光点绕圈。拿起它，看光环随倾斜移动，或让转盘帮你做个选择。</p>
-  <p>以下硬件和仿真沿用 v0.6.10，未计入 RF1 或蓝牙常驻负载。中心键切换默认五种玩法。音乐律动只需麦克风。水平模式用于粗略找平。指南针需远离磁扰、校准后用电池供电并静置观察。</p>
-  <p>影片中的独立联网语音方案还需语音固件、外接天线和扬声器，并配置 Wi-Fi 与语音网关。演示画面为三维渲染，使用扩散参考参数。</p>
-  <div class="links"><a href="#voice">看英语问答</a><a href="https://github.com/vegure/light-ring/tree/main/firmware">固件与操作</a><a href="https://github.com/vegure/light-ring/tree/main/video/v0.6.10-voice">影片与制作说明</a></div></div>
+  </div>
 </section>
-<section id="agent" class="night" aria-labelledby="agent-title">
+
+<section id="how" class="wrap pair" aria-labelledby="how-title">
+  <div id="hardware">
+    <h2 id="how-title">声音和倾斜怎样变成光？</h2>
+    <p class="lead">声音越响，亮起的圈数越多。把光环轻轻倾斜，蓝色光点就会滑向较低的一侧。</p>
+    <p>主板上的麦克风测音量，惯性传感器感知倾斜和旋转，磁力计提供方向。ESP32-S3 根据当前玩法算出每颗灯的颜色，再按供电和温度限制亮度。</p>
+    <p>外圈 36 颗灯，中圈 24 颗，内圈 16 颗。隔光壁把三圈分开，半透明上盖把点光源柔化成光带。</p>
+    <div class="launch">
+      <a class="fill" href="v0.6.10/#explode">旋转与拆解整机</a>
+      <a href="#pcb">查看主板与物料</a>
+    </div>
+  </div>
+  <figure class="wide">
+    <a href="v0.6.10/#assembly"><img loading="lazy" width="2208" height="1242" src="media/exploded-v0.6.10.jpg" alt="从上盖、按键、隔光架到主板、电池和底座的分解图"></a>
+    <figcaption>v0.6.10 装配模型<a href="v0.6.10/#assembly">逐步查看装配</a></figcaption>
+  </figure>
+</section>
+
+<section id="diy" class="band" aria-labelledby="diy-title">
+  <div class="wrap">
+    <h2 id="diy-title">软件 DIY 与固件下载</h2>
+    <p class="lead">想直接玩，下载基础固件。想做自己的灯效，从改一行 C 代码开始。</p>
+    <div class="two">
+      <article>
+        <h3>直接安装五种玩法</h3>
+        <p>v0.6.10 基础固件适用于装配 D 主板（ESP32-S3，8 MB Flash）。烧录后就能独立运行，无需联网或外接扬声器。</p>
+        <div class="launch">
+          <a class="fill" href="https://github.com/vegure/light-ring/releases/download/v0.6.10/LightRing-v0.6.10-firmware-stock.zip">下载基础固件 ZIP</a>
+          <a href="https://github.com/vegure/light-ring/releases/download/v0.6.10/SHA256SUMS">SHA-256 校验清单</a>
+        </div>
+      </article>
+      <article>
+        <h3>让彩虹的变色速度减半</h3>
+        <p>打开 <a href="https://github.com/vegure/light-ring/blob/v0.6.10/firmware/components/core/src/effects.c">effects.c</a>，在 <code>ambient()</code> 中把 <code>t * 30.0f</code> 改成 <code>t * 15.0f</code>，颜色循环就从 12 秒变成 24 秒。先在电脑上测试，再用 ESP-IDF 编译并通过 USB 写入整套固件。</p>
+        <div class="launch">
+          <a href="https://github.com/vegure/light-ring/tree/v0.6.10/firmware">查看基础版源码</a>
+          <a href="https://github.com/vegure/light-ring/archive/refs/tags/v0.6.10.zip">下载项目源码</a>
+        </div>
+      </article>
+    </div>
+    <p class="notice">烧录会覆盖当前固件。先核对主板版本、两路板温探头 RT1 和 RT2，并完成<a href="https://github.com/vegure/light-ring/blob/v0.6.10/hardware/lceda/assembly/charge.md">上电验收</a>。普通电脑 USB 口冷启动时，光环默认熄灯，等待下载。</p>
+    <details class="instructions">
+      <summary>下载好的固件怎么烧录？</summary>
+      <p>核对 ZIP 与同版校验清单后解压。安装 <a href="https://docs.espressif.com/projects/esptool/en/latest/esp32s3/esptool/flashing-firmware.html">esptool 5</a>，进入含 <code>flash_args</code> 的目录。用 USB 数据线连接主板，按住 BOOT 复位后松开，把 <code>PORT</code> 换成实际串口。以下命令按包内参数写入引导程序、分区表和应用。</p>
+      <pre><code>python -m esptool --chip esp32s3 --port PORT write-flash "@flash_args"</code></pre>
+    </details>
+    <details class="instructions">
+      <summary>改完源码怎么测试、编译和烧录？</summary>
+      <p>在项目的 <code>firmware/</code> 目录操作。先用 CMake 和支持 ASan、UBSan 的 C 编译器检查核心逻辑，不需要开发板。</p>
+      <pre><code>cmake -S test -B build-host
+cmake --build build-host
+ctest --test-dir build-host --output-on-failure</code></pre>
+      <p>加载 <a href="https://docs.espressif.com/projects/esp-idf/en/v6.1.1/esp32s3/get-started/index.html">ESP-IDF v6.1.1</a> 环境，用新目录构建基础版。以下为 macOS 或 Linux 终端示例。</p>
+      <pre><code>idf.py -B build-diy -D SDKCONFIG="$PWD/build-diy/sdkconfig" \
+  -D SDKCONFIG_DEFAULTS=sdkconfig.defaults build</code></pre>
+      <p>确认配置未启用扬声器和语音，完成上电验收后再写入。将 <code>PORT</code> 换成板子的 USB 串口。</p>
+      <pre><code>idf.py -B build-diy -p PORT flash monitor</code></pre>
+      <p><a href="https://github.com/vegure/light-ring/tree/main/firmware#测试与编译">查看完整构建说明</a></p>
+    </details>
+    <details class="instructions">
+      <summary>可以增加第六种玩法，或自己写电脑端程序吗？</summary>
+      <p>可以在 <a href="https://github.com/vegure/light-ring/blob/v0.6.10/firmware/components/core/include/lr/effects.h">effects.h</a> 中追加玩法编号，在 <code>effects.c</code> 中编写渲染函数并注册到 <code>lr_plays</code>。保留原有的限流、温控和休眠逻辑。新玩法需要重新编译和烧录，当前不支持单独安装插件。</p>
+      <p>做电脑端联动时，可以参考 v0.7.0 的<a href="https://github.com/vegure/light-ring/tree/v0.7.0/firmware/agent#协议-v1">蓝牙协议</a>。扩展固件接收规定的状态帧，回传按键事件。要逐颗控制 RGB 灯，还需要自己扩展协议和固件。</p>
+    </details>
+  </div>
+</section>
+
+<section id="extras" aria-labelledby="extras-title">
+  <div class="wrap">
+    <h2 id="extras-title">可选扩展</h2>
+    <p>五种基础玩法可以独立使用。想让光环联网问答或接收电脑状态，再按需增加配件和更换固件。</p>
+  </div>
+  <details class="topic">
+    <summary class="wrap">语音问答<span>按住说话，让光环播放回答</span></summary>
+    <div class="wrap extra-info">
+      <p>独立问答需要扬声器、外接天线、Wi-Fi 和语音网关。编译 v0.6.10 语音版后，在支持的玩法中轻点中心键，300 毫秒内再按住。等内圈变青后说话，松开发送。</p>
+      <div class="links">
+        <a href="#voice">看英语问答演示</a>
+        <a href="https://github.com/vegure/light-ring/tree/main/firmware#扬声器与按键对话">语音版固件配置</a>
+        <a href="https://github.com/vegure/light-ring/tree/main/voice-gateway">搭建网关</a>
+      </div>
+    </div>
+  </details>
+  <details class="topic">
+    <summary class="wrap">Codex 状态灯<span>在 Mac 或实体光环上查看任务、审批提醒和额度</span></summary>
+    <div id="companion" class="wrap pair extra-info">
+      <div>
+        <h3 id="companion-title">先在 Mac 上试用</h3>
+        <p>打开 Light Ring，点「示例回放」。蓝光旋转表示执行中，橙灯双闪表示需要回到原窗口审批。单击切换会话，双击查额度。接入本机 Codex 时，建议先选「只读联调」。</p>
+        <p>Mac 版适用于 Apple Silicon 和 macOS 14 及以上。应用使用本地临时签名，未经 Apple 公证。<a href="https://github.com/vegure/light-ring/tree/v0.7.0/companion#先用虚拟环">从源码构建</a></p>
+        <div class="links">
+          <a href="https://github.com/vegure/light-ring/releases/download/v0.7.0/LightRing-v0.7.0-macOS-arm64-codex.zip">下载 Mac Companion</a>
+          <a href="https://github.com/vegure/light-ring/blob/v0.7.0/companion/INSTALL.md">接入 Codex</a>
+          <a href="https://github.com/vegure/light-ring/blob/v0.7.0/companion/PROVIDERS.md">会话与权限</a>
+        </div>
+        <h3>连接实体光环</h3>
+        <p>另接 <a href="https://github.com/vegure/light-ring/tree/v0.7.0/hardware/antenna-v0.7.0">RF1 天线</a>，使用 v0.7.0 蓝牙固件。默认进入 Agent 模式，仍可切回离线玩法。蓝牙只传状态和按键，录音、听写和播报由 Mac 完成。配对和射频尚待实测。</p>
+        <div class="links">
+          <a href="https://github.com/vegure/light-ring/releases/download/v0.7.0/LightRing-v0.7.0-firmware-agent.zip">下载蓝牙扩展固件</a>
+          <a href="https://github.com/vegure/light-ring/releases/download/v0.7.0/SHA256SUMS">v0.7.0 校验清单</a>
+          <a href="https://github.com/vegure/light-ring/tree/v0.7.0/firmware/agent">烧录与配对</a>
+          <a href="https://github.com/vegure/light-ring/blob/v0.7.0/firmware/components/agent/src/agent.c">灯效源码</a>
+          <a href="https://github.com/vegure/light-ring/tree/v0.7.0/docs/agent-v0.7.0">测试记录</a>
+          <a href="#agent">早期概念片</a>
+        </div>
+      </div>
+      <figure id="companion-preview" aria-label="Mac 应用离线截图">
+        <a id="companion-task" href="companion/v0.7.0/companion.png">
+          <img loading="lazy" width="2060" height="1420" src="companion/v0.7.0/companion.png" alt="放大 Mac 界面。左侧选择会话，右侧回放测试，中央是虚拟光环。">
+        </a>
+        <a id="companion-quota" href="companion/v0.7.0/quota.png" hidden>
+          <img width="2060" height="1420" src="companion/v0.7.0/quota.png" loading="lazy" alt="放大额度示例。外圈青灯显示 5 小时额度剩余 75%，中圈紫灯显示 7 天额度剩余 50%。">
+        </a>
+        <figcaption>
+          <div class="companion-views switch" role="group" aria-label="切换 Mac 截图" hidden>
+            <button type="button" aria-pressed="true" aria-controls="companion-task">任务界面</button>
+            <button type="button" aria-pressed="false" aria-controls="companion-quota">额度界面</button>
+          </div>
+          <noscript><a href="companion/v0.7.0/quota.png">查看额度界面</a></noscript>
+          <span>离线截图，点击可放大</span>
+        </figcaption>
+      </figure>
+    </div>
+  </details>
+  <details class="topic">
+    <summary class="wrap">早期概念片<span>Agent 状态同步 · 40 秒</span></summary>
+    <section id="agent" class="night" aria-labelledby="agent-title">
   <div class="wrap agent-layout">
     <div class="agent-heading">
       <p class="eyebrow">v0.6.10 概念动画　/　40 秒</p>
@@ -154,7 +287,17 @@
     </div>
   </div>
 </section>
-<section id="pcb" class="band">
+  </details>
+</section>
+
+<section id="engineering" class="band" aria-labelledby="engineering-title">
+  <div class="wrap">
+    <h2 id="engineering-title">制作与验证</h2>
+    <p>主板、结构和打样预算以 v0.6.10 为准。装配、光效和温升尚待实测，原报价和仿真未计入外接天线或蓝牙常驻负载。</p>
+  </div>
+  <details class="topic">
+    <summary class="wrap">主板与物料<span>查看四层 PCB，按位号查找元件</span></summary>
+    <section id="pcb" class="band">
   <div class="wrap">
     <div class="kicker"><span>01</span> PCB v0.6.10</div>
     <div class="split"><h2>76 颗灯的正反面</h2><p>直径 74 mm 的四层板。正面排下 36、24、16 颗灯，每颗旁边各放一颗电容。背面留给运算、拾音、姿态感知和电源管理。</p></div>
@@ -195,7 +338,10 @@
     <p class="small">点开物料查看每个焊位的坐标、朝向与锡膏开口数。坐标沿用 EDA 原点。2026-12-29 核价，45 种按 SMT 料库、R3 按客供剪带计费。三只后焊 NTC 另列。</p>
   </div>
 </section>
-<section class="wrap" id="structure">
+  </details>
+  <details class="topic">
+    <summary class="wrap">结构与装配<span>分解整机，核对电池与零件间隙</span></summary>
+    <section class="wrap" id="structure">
   <div class="kicker"><span>02</span> 结构 v0.6.10</div>
   <div class="split"><h2>拆开这枚光环</h2><p>外径 84 mm，总高 20.84 mm。上盖藏有三处暗扣，四颗螺钉只固定 PCB 和隔光架小耳，给连续的隔光环留出空间。</p></div>
   <figure class="wide">
@@ -210,7 +356,10 @@
   </div>
   <aside class="warn"><h3>首件需要实量</h3><p>名义模型核查了 1,007 对装配关系和 1,453 对运动关系。各取 512 组极限公差组合，软垫组有 212 组硬碰，紧固件组有 12 组轴向不合格。这些是极限组合计数，不能用来估算良率。键帽空程只有 0.10 mm，上盖槽底仅 0.80 mm。需逐件核对扣臂回弹、螺母窝止转、软垫压缩、引线和导热贴实隙。</p><div class="links"><a href="v0.6.10/gauges.html">输入实测尺寸</a><a href="v0.6.10/inspection.pdf">六页检查报告</a><a href="v0.6.10/acceptance.csv">验收表</a></div></aside>
 </section>
-<section id="quote" class="band">
+  </details>
+  <details class="topic">
+    <summary class="wrap">打样预算<span>估算五套板件与外壳的费用</span></summary>
+    <section id="quote" class="band">
  <div class="wrap">
   <div class="kicker"><span>03</span> 嘉立创　/　2026-12-29</div>
   <div class="split"><h2>打样五套，要花多少？</h2><p>五块 PCBA 约 <strong>¥1,929.03</strong>。加 120 小时档的 25 件正式打印件约 <strong>¥2,117.93</strong>。这是板件与打印件预算，电池、后焊探头、导热件、五金、整机装配及运费另计。</p></div>
@@ -243,7 +392,10 @@
   <div class="links"><a href="v0.6.10/print.txt">首件工艺卡</a><a href="v0.6.10/production/quote.csv">正式件、工装和试片</a><a href="https://github.com/vegure/light-ring/tree/main/enclosure/product/v0.6.10/production">报价截图与材料参数</a></div>
  </div>
 </section>
-<section id="thermal" class="night">
+  </details>
+  <details class="topic">
+    <summary class="wrap">温升仿真<span>对比电芯、主板和外壳的温度</span></summary>
+    <section id="thermal" class="night">
  <div class="wrap">
   <div class="kicker"><span>04</span> v0.6.10　/　闭环热仿真</div>
   <div class="split"><h2>热量怎样到达电芯？</h2><p>25 °C、满电、普通木桌上活动一小时，电芯热点的模型峰值为 <strong>33.62 °C</strong>。前 15 分钟中亮，随后低亮。40 °C 是这个室温工况的电芯设计目标。</p></div>
@@ -267,7 +419,10 @@
   <div class="launch"><a class="fill" href="thermal/v0.6.10/#desk">打开 60 个工况与热点截面 ↗</a><div class="links"><a href="https://github.com/vegure/light-ring/tree/main/docs/thermal-assembly-v0.6.10">方法与结果</a><a href="thermal/v0.6.10/reference/summary.csv">汇总 CSV</a><a href="media/thermal-v0.6.10.svg">普通工况截面图</a></div></div>
  </div>
 </section>
-<section class="wrap" id="optics">
+  </details>
+  <details class="topic">
+    <summary class="wrap">光学仿真<span>比较上盖和隔光壁对出光的影响</span></summary>
+    <section class="wrap" id="optics">
   <div class="kicker"><span>05</span> v0.6.10　/　光学仿真</div>
   <div class="split"><h2>同一张灯面，三种光场</h2><p>单独点亮中圈时，有多少正面出光落到相邻两圈？答案取决于半透明上盖的散射，也取决于白色隔光壁的遮光能力。</p></div>
   <figure class="wide opt"><a href="v0.6.10/optics/images/materials.png"><img loading="lazy" src="v0.6.10/optics/images/materials.png" alt="三种 8001 光学假设在同一曝光下的出光与串光模拟，点图放大"></a><figcaption>三组均使用 v0.6.10 的灯位、盖板与隔光件。宣传片采用扩散参考。</figcaption></figure>
@@ -295,7 +450,10 @@
   </details>
   <div class="launch"><a class="fill" href="v0.6.10/optics/bench.html">逐灯查看 31 个工况 ↗</a><div class="links"><a href="https://github.com/vegure/light-ring/tree/main/enclosure/product/v0.6.10/optics">建模与复算</a><a href="v0.6.10/optics/data/summary.csv">工况表</a><a href="v0.6.10/optics/images/effects.png">同曝光灯效图</a></div></div>
 </section>
-<section id="compute" class="night" aria-labelledby="compute-title">
+  </details>
+  <details class="topic">
+    <summary class="wrap">算力仿真<span>查看每 10 ms 内各项任务的耗时</span></summary>
+    <section id="compute" class="night" aria-labelledby="compute-title">
  <div class="wrap">
   <div class="kicker"><span>06</span> v0.6.10　/　算力仿真</div>
   <div class="split"><h2 id="compute-title">每 10 ms，<br>主控要做完什么？</h2><p>ESP32-S3 要读取姿态、检查供电、计算灯效，还要把颜色送到 76 颗灯。切换回放场景，比较中等开销假设下，哪一项最接近 10 ms 的期限。</p></div>
@@ -318,18 +476,13 @@
   <div class="launch"><a class="fill" href="compute/v0.6.10/">打开交互算力仿真 ↗</a><div class="links"><a href="compute/v0.6.10/?mode=record&amp;load=stress">高开销下的录音</a><a href="#voice">播放英语示例</a><a href="https://github.com/vegure/light-ring/blob/main/tools/repro/compute/MEMORY.md">固件资源核验 ↗</a></div></div>
  </div>
 </section>
-<section class="band" id="downloads">
+  </details>
+  <details class="topic">
+    <summary class="wrap">工程文件<span>下载主板、结构、仿真数据和影片</span></summary>
+    <section class="band" id="downloads">
  <div class="wrap">
   <div class="kicker"><span>07</span> 交付文件</div>
-  <div class="split"><h2>从源文件到首件</h2><p>Mac Companion 与蓝牙固件为 v0.7.0。主板、结构与制造资料沿用 v0.6.10。核对背面丝印、BOM 与贴片坐标后成套使用。打样前应先核实材料、缺料与特殊工艺，再用无电假包试装。</p></div>
-  <div class="links release-links">
-   <a href="https://github.com/vegure/light-ring/releases/tag/v0.7.0">v0.7.0 发行说明</a>
-   <a href="https://github.com/vegure/light-ring/releases/download/v0.7.0/LightRing-v0.7.0-macOS-arm64-codex.zip">Mac Companion</a>
-   <a href="https://github.com/vegure/light-ring/releases/download/v0.7.0/LightRing-v0.7.0-firmware-agent.zip">ESP32-S3 固件</a>
-   <a href="https://github.com/vegure/light-ring/releases/download/v0.7.0/SHA256SUMS">下载包 SHA-256</a>
-   <a href="https://github.com/vegure/light-ring/tree/v0.7.0/docs/agent-v0.7.0">测试记录</a>
-   <a href="https://github.com/vegure/light-ring/blob/v0.7.0/companion/INSTALL.md">接入 Codex</a>
-  </div>
+  <div class="split"><h2>从源文件到首件</h2><p>主板、结构、固件与制造资料统一为 v0.6.10。核对背面丝印、BOM 与贴片坐标后成套使用。打样前应先核实材料、缺料与特殊工艺，再用无电假包试装。</p></div>
   <div class="downloads">
    <div><h3>主板及贴片</h3><a href="files/LightRing-v0.6.10-EDA.zip">嘉立创 EDA 完整工程</a><a href="files/LightRing-v0.6.10-production.zip">全套主板生产文件</a><a href="electronics/LightRing-v0.6.10-Schematic.pdf">10 页原理图</a><a href="electronics/changes-D.csv">32 个变更位号</a><a href="electronics/release/LightRing-v0.6.10-Gerber.zip">Gerber 与钻孔</a><a href="electronics/release/LightRing-v0.6.10-Stencil.zip">钢网</a><a href="electronics/release/LightRing-v0.6.10-BOM.xlsx">嘉立创 BOM</a><a href="electronics/release/LightRing-v0.6.10-CPL.xlsx">贴片坐标</a><a href="electronics/release/LightRing-v0.6.10-Manual_NTC.csv">后焊 NTC</a><a href="electronics/release/LightRing-v0.6.10-process.txt">工程确认单</a><a href="https://github.com/vegure/light-ring/tree/main/hardware/lceda/LightRing-v0.6.10">EDA 工程 ↗</a></div>
    <div><h3>结构与打印</h3><a href="files/LightRing-v0.6.10-STEP.zip">总装、主板与零件 STEP</a><a href="files/LightRing-v0.6.10-SLA.zip">五种正式件 STL 与工艺卡</a><a href="files/LightRing-v0.6.10-Fitting.zip">工装、试片与选配件</a><a href="v0.6.10/BOM.csv">五金、绝缘及辅料 BOM</a><a href="v0.6.10/production/five.csv">5 套打印件含价清单</a><a href="v0.6.10/output/edge-layout.svg">四段侧壁导热件定位</a><a href="https://github.com/vegure/light-ring/tree/main/enclosure/product/v0.6.10">结构工程 ↗</a></div>
@@ -337,7 +490,18 @@
   </div>
  </div>
 </section>
+  </details>
+</section>
 </main>
-<footer class="night"><div class="wrap"><a href="#companion">Light Ring　↑</a><div><a href="https://github.com/vegure/light-ring">GitHub 工程 ↗</a><a href="https://github.com/vegure/light-ring/tree/main/video/history">历史版本 ↗</a></div></div></footer>
+<footer class="night">
+  <div class="wrap">
+    <a href="#playground">Light Ring　↑</a>
+    <div>
+      <a href="https://github.com/vegure/light-ring/releases/tag/v0.6.10">基础版发布说明</a>
+      <a href="https://github.com/vegure/light-ring">GitHub 工程 ↗</a>
+      <a href="https://github.com/vegure/light-ring/tree/main/video/history">历史版本 ↗</a>
+    </div>
+  </div>
+</footer>
 </body>
 </html>
